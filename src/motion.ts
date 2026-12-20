@@ -1,6 +1,7 @@
 import {cells,ends,room,beyond,elevation,X,Z} from './layout'
 import {ground} from './court'
 import {wallLines,obstacles} from './build'
+import {gates} from './door'
 import {Vector3} from 'three'
 const W=X(920),D=Z(366),q=Math.SQRT1_2
 export function floor(x:number,z:number,y:number){
@@ -26,13 +27,13 @@ export function floor(x:number,z:number,y:number){
  const g=ground(x,z)
  if(g!==undefined&&Math.abs(g-y)<.65)return {y:g,id:'court'}
  if(t>=15.8&&t<25.1&&s<=5.65)return {y:0,id:'entry'}
- if(x>=W&&x<40&&z>-15&&z<34||t>=25&&t<46&&s<13)return {y:0,id:'garden'}
+ if(x>=W&&x<40&&z>-15&&z<34||t>=25&&t<48.5&&s<13)return {y:0,id:t>=25&&s<(x>z?3.6:6.2)?'entry':'garden'}
  if(z>=Z(132)&&z< -D&&Math.abs(x)<2)return {y:0,id:'cinema'}
  return null
 }
 export function clear(x:number,z:number,y:number){
  for(const [a,b,r,l,h] of obstacles)if(y+1.6>l&&y<h&&Math.hypot(x-a,z-b)<r+.26)return false
- for(const [a,b,c,d,lo,hi,r] of wallLines){
+ for(const [a,b,c,d,lo,hi,r] of [...wallLines,...gates]){
  if(y+.2>=hi||y+1.75<lo)continue
  const dx=c-a,dz=d-b,k=Math.max(0,Math.min(1,((x-a)*dx+(z-b)*dz)/(dx*dx+dz*dz)))
  if((x-a-k*dx)**2+(z-b-k*dz)**2<(r+.26)**2)return false

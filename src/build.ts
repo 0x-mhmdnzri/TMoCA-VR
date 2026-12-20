@@ -4,6 +4,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {cells,ends,gate,room,edgeWalls,openings,skins,vaulted,ceiling,wallTop,elevation,X,Z,type Cell} from './layout'
 import {at,basin,flights,level,mirror,parapets,terraces,tread,type Flight} from './court'
 import {hang} from './art'
+import {entrance,SCREEN} from './door'
 import {software} from './device'
 import {Reflector} from 'three/addons/objects/Reflector.js'
 export const scene=new T.Scene(),wallLines:number[][]=[],obstacles:number[][]=[],lights:T.Vector3[]=[]
@@ -19,11 +20,22 @@ function surface(n:string){
  }
  return new T.MeshStandardMaterial({map:tex(''),normalMap:tex('-n'),normalScale:new T.Vector2(.47,.47),roughnessMap:tex('-r'),roughness:1,vertexColors:true,side:T.DoubleSide})
 }
-const concrete=surface('concrete'),rubble=surface('rubble'),carpet=surface('carpet'),paving=surface('paving'),stone=surface('tile'),white=surface('plaster')
+const concrete=surface('concrete'),rubble=surface('rubble'),carpet=surface('carpet'),paving=surface('paving'),stone=surface('tile'),white=surface('plaster'),sett=surface('sett')
 const mat=(color:number,metalness=0,roughness=.65)=>new T.MeshStandardMaterial({color,roughness,metalness,vertexColors:true,side:T.DoubleSide})
-const dark=mat(0x302d28,.48),oak=mat(0x96481f,0,.58),zinc=mat(0x8b918e,.55,.5),brass=mat(0xc89758,.66,.28),cloth=mat(0x64382d),leaves=mat(0x607439),grass=mat(0x83915b)
+const dark=mat(0x302d28,.48),oak=mat(0x96481f,0,.58),zinc=mat(0xa3a8a5,.4,.55),brass=mat(0xc89758,.66,.28),cloth=mat(0x64382d),leaves=foliage(),bark=mat(0x5b4c3e,0,.95),grass=surface('lawn')
 // Opaque glazing; render.ts gives it the sky to reflect.
 export const pane=mat(0x8fa3ad,.85,.1)
+const opal=mat(0xe4e7e0,0,.45),copper=mat(0x8a5638,.35,.5),plaque=mat(0x93ab9a,0,.25),steel=mat(0xb9bcbc,.9,.3),red=mat(0xb3201c,0,.5)
+function foliage(){
+ const c=document.createElement('canvas');c.width=c.height=256
+ const g=c.getContext('2d')!;g.translate(128,250);g.strokeStyle='#4d4630';g.lineWidth=4;g.beginPath();g.moveTo(0,0);g.lineTo(0,-210);g.stroke()
+ for(let i=0;i<11;i++){
+ const s=i%2?1:-1;g.save();g.translate(0,-28-i*18);g.rotate(i===10?0:s*(1.05+.25*Math.sin(i*2.3)));g.fillStyle=['#7c9242','#6b8238','#879c4c','#5f7633'][i%4]
+ const l=i===10?46:66+12*Math.sin(i*1.7);g.beginPath();g.moveTo(0,-8);g.bezierCurveTo(l*.36,-l*.35,l*.2,-l*.85,0,-l-8);g.bezierCurveTo(-l*.2,-l*.85,-l*.36,-l*.35,0,-8);g.fill();g.restore()
+ }
+ const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;map.anisotropy=software?1:4
+ return new T.MeshStandardMaterial({map,alphaTest:.45,roughness:.75,vertexColors:true,side:T.DoubleSide})
+}
 const kerb=mat(0xb9b1a1,0,.9),shrub=mat(0x55702f,0,.9)
 // Step edges lie flush with the paving they border.
 kerb.polygonOffset=true;kerb.polygonOffsetFactor=kerb.polygonOffsetUnits=-2
@@ -42,15 +54,21 @@ function flush(){
 }
 // Open-air surfaces below grade keep full brightness.
 let outdoors=false
+// Photos 0011, 0012 and 0057: outside, the concrete is ochre; indoors it reads grey-brown. Multiplied in linear space.
+const OCHRE=[1.1,.91,.66]
+let ochre=false,tint=[1,1,1]
+function toned(run:()=>void,t?:number[]){const [o,k]=[ochre,tint];ochre=!t;if(t)tint=t;run();ochre=o;tint=k}
 function submit(g:T.BufferGeometry,m:T.Material,ao=0){
  if(g.index)g=g.toNonIndexed()
  const p=g.getAttribute('position'),n=g.getAttribute('normal'),uv=g.getAttribute('uv'),colors=[]
- const scale=m===stone?3.2:m===paving?2.4:3.85
+ const scale=m===stone?3.2:m===grass?4.1:m===paving||m===sett?2.4:3.85,hue=ochre&&m===concrete?OCHRE:tint
  for(let i=0;i<p.count;i++){
  let x=p.getX(i),y=p.getY(i),z=p.getZ(i),vertical=Math.abs(n.getY(i))<.7
- uv.setXY(i,(vertical&&Math.abs(n.getX(i))>.7?z:x)/scale,(vertical?y:z)/scale)
+ if(m!==leaves)uv.setXY(i,(vertical&&Math.abs(n.getX(i))>.7?z:x)/scale,(vertical?y:z)/scale)
+ // Setts are laid square to the entrance axis.
+ if(m===sett)uv.setXY(i,(x-z)*Math.SQRT1_2/scale,(x+z)*Math.SQRT1_2/scale)
  const c=(ao&&y<ao-10+.05?.69:1)*(y<-.5&&!outdoors?.78:1)
- colors.push(c,c,c)
+ colors.push(c*hue[0],c*hue[1],c*hue[2])
  }
  g.setAttribute('color',new T.Float32BufferAttribute(colors,3))
  if(!batch.has(m))batch.set(m,[]);batch.get(m)!.push(g)
@@ -131,7 +149,7 @@ function atrium(){
  box(0,-3.824,0,6.08,.005,6.08,dark)
  for(const s of [-1,1]){
  for(let j=-1;j<=1;j++){track(s*10,7*j,5.49,6,true);track(7*j,s*10,5.49,6)}
- for(let k=0;k<6;k++){const x=8.4+k*.95,short=s<0?Math.max(0,x-W+PORTAL):0;box(s*x,5.68,-short/2,.07,.14,26-short,dark);box(0,5.68,s*(8.4+k*.95),16.4,.14,.07,dark)}
+ for(let k=0;k<6;k++){const x=8.4+k*.95,short=s<0?Math.max(0,x-W+PORTAL):0;const far=s>0?Math.min(13,W+D-4.2-x):13;box(s*x,5.68,(far-13-short)/2,.07,.14,13+far-short,dark);box(0,5.68,s*(8.4+k*.95),16.4,.14,.07,dark)}
  for(const k of [-1,1]){
  pillar(s*9.8,k*6.6,0,5.8,.55,1.15)
  pillar(s*6.6,k*9.8,0,5.8,1.15,.55)
@@ -154,7 +172,8 @@ function atrium(){
  flush()
 }
 // Four concrete scoops on the diagonals, glazed on their outer faces, around a flat central slab.
-const A=2.75,T0=4.1,T1=8.6,RISE=5.1,q=Math.SQRT1_2
+// Width from photos 0019, 0024 and 0057: 4.6 m over the frame, 12.8 m to the top.
+const A=2,T0=4.1,T1=8.6,RISE=5.1,q=Math.SQRT1_2
 const arm=(i:number,r:number,w:number)=>{const c=Math.cos(i*P/2+P/4),n=Math.sin(i*P/2+P/4);return [r*c-w*n,r*n+w*c] as const}
 function slab(outline:(readonly [number,number])[],y:number,h:number,m:T.Material,hole?:(readonly [number,number])[]){
  const shape=new T.Shape(outline.map(([a,b])=>new T.Vector2(a,b)))
@@ -163,8 +182,8 @@ function slab(outline:(readonly [number,number])[],y:number,h:number,m:T.Materia
 }
 function atriumRoof(){
  const hole=[0,1,2,3].flatMap(i=>[arm(i,T0,-A),arm(i,T1,-A),arm(i,T1,A),arm(i,T0,A)])
- const square=[[-W,-D],[W,-D],[W,D],[-W+PORTAL,D],[-W,D-PORTAL]] as const
- slab([...square],5.82,.14,dark,hole);slab([...square],5.96,.2,concrete,hole)
+ const square=[[-W,-D],[W,-D],[W,D-4],[W-4,D],[-W+PORTAL,D],[-W,D-PORTAL]] as const
+ slab([...square],5.82,.14,dark,hole);toned(()=>slab([...square],5.96,.2,concrete,hole))
  hole.forEach((a,i)=>{const b=hole[(i+1)%hole.length];beam(...a,...b,5.3,2.1,.3,concrete)})
  slab([0,1,2,3].flatMap(i=>[arm(i,T0,-A),arm(i,T0,A)]),7.3,.3,concrete)
  for(let i=0;i<4;i++){
@@ -174,15 +193,17 @@ function atriumRoof(){
  const [r,y]=at(k),[t,v]=at(k+1),[ro,yo]=at(k,.16),[to,vo]=at(k+1,.16)
  quad(concrete,...p(r,-A,y),...p(r,A,y),...p(t,A,v),...p(t,-A,v))
  quad(zinc,...p(ro,-A,yo),...p(ro,A,yo),...p(to,A,vo),...p(to,-A,vo))
- for(const w of [-A,A])for(const o of [0,Math.sign(w)*.22])quad(concrete,...p(r,w+o,7.3),...p(t,w+o,7.3),...p(t,w+o,v),...p(r,w+o,y))
+ for(const w of [-A,A])for(const o of [0,Math.sign(w)*.22])toned(()=>quad(concrete,...p(r,w+o,7.3),...p(t,w+o,7.3),...p(t,w+o,v),...p(r,w+o,y)),o?OCHRE:tint)
  }
  const top=7.3+RISE
  quad(sky,...p(T1-.08,-A,7.4),...p(T1-.08,A,7.4),...p(T1-.08,A,top),...p(T1-.08,-A,top))
  quad(pane,...p(T1,-A,7.4),...p(T1,A,7.4),...p(T1,A,top),...p(T1,-A,top))
  const bar=(r:number,w:number,y:number,ww:number,h:number,m=dark,d=.09)=>{const [x,z]=arm(i,r,w);box(x,y,z,d,h,ww,m,i*P/2+P/4)}
- for(const r of [T1-.13,T1+.05]){for(const w of [-.92,.92])bar(r,w,7.35+RISE/2,.07,RISE);for(let k=1;k<4;k++)bar(r,0,7.4+k*RISE/4,2*A,.07)}
- bar(T1-.1,0,top+.14,2*A+.6,.34,concrete,.5)
- for(const w of [-1,1])bar(T1-.05,w*(A+.14),7.3+RISE/2,.32,RISE,concrete,.36)
+ for(const r of [T1-.13,T1+.05]){for(const w of [-A/3,A/3])bar(r,w,7.35+RISE/2,.07,RISE);for(const k of i?[1,2,3]:[1,2.5])bar(r,0,7.4+k*RISE/4,2*A,.07)}
+ // Photos 0011 and 0019: copper panels close the foot of the light facing the entrance.
+ if(!i)for(let k=0;k<9;k++)bar(T1+.03,(k-4)*2*A/9,7.4+RISE/8,2*A/9-.02,RISE/4,copper,.04)
+ toned(()=>{bar(T1-.1,0,top,2*A+.6,.32,concrete,.5)
+ for(const w of [-1,1])bar(T1-.05,w*(A+.14),7.3+RISE/2,.32,RISE,concrete,.36)})
  lights.push(new T.Vector3(...p(7.2,0,9)))
  }
 }
@@ -195,7 +216,7 @@ function screen(x:number,z:number,u:number,v:number,y:number,top:number){
 // Rubble cladding with a concrete cap. axis 0: plane x=fixed, axis 1: plane z=fixed.
 function clad(axis:number,fixed:number,a:number,b:number,out:number,top:number,low=-4.25){
  const f=fixed+out*.23,line=(y:number,h:number,d:number,m:T.Material)=>axis?beam(a,f,b,f,y,h,d,m):beam(f,a,f,b,y,h,d,m)
- line(low,top-.62-low,.14,rubble);line(top-.62,.68,.2,concrete)
+ line(low,top-.62-low,.14,rubble);toned(()=>line(top-.62,.68,.2,concrete))
 }
 // Long gallery: dark coffered centre between two quarter-vault light coves with clerestory glazing.
 function vaults({id,x,z,r,b,y}:Cell){
@@ -205,18 +226,22 @@ function vaults({id,x,z,r,b,y}:Cell){
  for(let k=0;k<d/1.5-.5;k++)box(u,base-.1,z+.75+k*1.5,2*ci,.2,.08,dark)
  for(const k of [-1,0,1])box(u+k*1.25,base-.1,v,.08,.2,d,dark)
  for(const s of [-1,1]){
- const e=s<0?x:r,rx=Math.abs(e-u)-ci
+ // Photos 0004, 0013, 0029, 0073, 0089 and 0100: both vaults of a hall face the same way, glass to the west and the
+ // curved zinc falling east. So the west vault is glazed over the outer wall, the east one over the inner beam.
+ const rx=Math.abs((s<0?x:r)-u)-ci,foot=s<0?u-ci:r,e=foot-rx
  box(u+s*ci,base-.2,v,.3,1.1,d,concrete)
- const at=(k:number,out=0)=>{const a=k*P/28;return [u+s*(ci+rx*(1-Math.cos(a))-out*Math.cos(a)),base+ry*Math.sin(a)+out*Math.sin(a)]}
+ const at=(k:number,out=0)=>{const a=k*P/28;return [foot-rx*(1-Math.cos(a))+out*Math.cos(a),base+ry*Math.sin(a)+out*Math.sin(a)]}
  for(let k=0;k<14;k++){
  const [p,h]=at(k),[t,w]=at(k+1),[po,ho]=at(k,.14),[to,wo]=at(k+1,.14)
  quad(white,p,h,z,p,h,b,t,w,b,t,w,z);quad(zinc,po,ho,z,po,ho,b,to,wo,b,to,wo,z)
- for(const g of [z,b,z-.18,b+.18])quad(concrete,p,base,g,t,base,g,t,w,g,p,h,g)
+ // Standing seams of the zinc.
+ const [pr,hr]=at(k,.18),[tr,wr]=at(k+1,.18);for(let g=z+.6;g<b;g+=1.2){quad(zinc,po,ho,g,pr,hr,g,tr,wr,g,to,wo,g);quad(zinc,pr,hr,g,pr,hr,g+.05,tr,wr,g+.05,tr,wr,g)}
+ for(const g of [z,b,z-.18,b+.18])toned(()=>quad(concrete,p,base,g,t,base,g,t,w,g,p,h,g),g<z||g>b?OCHRE:tint)
  }
  const lo=y+4.3,hi=base+ry
- quad(sky,e-s*.06,lo,z,e-s*.06,lo,b,e-s*.06,hi,b,e-s*.06,hi,z);quad(pane,e+s*.06,lo,z,e+s*.06,lo,b,e+s*.06,hi,b,e+s*.06,hi,z)
+ quad(sky,e+.06,lo,z,e+.06,lo,b,e+.06,hi,b,e+.06,hi,z);quad(pane,e-.06,lo,z,e-.06,lo,b,e-.06,hi,b,e-.06,hi,z)
  for(const o of [-.1,.1])for(let k=0;k<=d/1.3;k++)box(e+o,(lo+hi)/2,z+k*d/Math.floor(d/1.3),.06,hi-lo,.07,dark)
- box(e,hi+.06,v,.5,.22,d+.3,concrete)
+ toned(()=>box(e,hi+.06,v,.5,.22,d+.3,concrete))
  for(let k=0;k<3;k++)lights.push(new T.Vector3(u+s*(ci+rx*.45),y+4.3,z+d*(k+.5)/3))
  }
 }
@@ -225,7 +250,7 @@ function apse(u:number,z:number,sign:number,r:number,top:number,solid=false,side
  for(let k=0;k<14;k++){
  const a=k*P/14,b=(k+1)*P/14,p=(t:number)=>side?[u+sign*r*Math.sin(t),z-r*Math.cos(t)] as const:[u-r*Math.cos(t),z+sign*r*Math.sin(t)] as const
  const [x,v]=p(a),[t,w]=p(b)
- quad(rubble,x,-4.25,v,t,-4.25,w,t,top-.5,w,x,top-.5,v);quad(concrete,x,top-.5,v,t,top-.5,w,t,top,w,x,top,v);quad(concrete,u,top,z,x,top,v,t,top,w,u,top,z)
+ quad(rubble,x,-4.25,v,t,-4.25,w,t,top-.5,w,x,top-.5,v);toned(()=>{quad(concrete,x,top-.5,v,t,top-.5,w,t,top,w,x,top,v);quad(concrete,u,top,z,x,top,v,t,top,w,u,top,z)})
  if(solid)wallLines.push([x,v,t,w,-4.2,top,.06])
  }
 }
@@ -387,22 +412,24 @@ function galleries(){
 let seed=17
 function rand(){seed=seed*16807%2147483647;return seed/2147483647}
 function tree(x:number,y:number,z:number){
- cyl(x,y,z,.22,4.8,dark,.095);obstacles.push([x,z,.24,y,y+5])
- const pts:number[]=[],colors:number[]=[]
+ cyl(x,y,z,.22,4.8,bark,.095);obstacles.push([x,z,.24,y,y+5])
+ const pts:number[]=[],colors:number[]=[],uvs:number[]=[]
  for(let i=0;i<18;i++){
  const a=rand()*tau,r=rand()*2.13,h=3.8+rand()*2.6-r*.35
  const base=new T.Vector3(x,y+2.35,z),tip=new T.Vector3(x+r*Math.cos(a),y+h,z+r*Math.sin(a))
  const branch=tip.clone().sub(base),mid=base.lerp(tip,.5)
- submit(new T.CylinderGeometry(.025,.092,branch.length(),7).applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),branch.normalize())).translate(mid.x,mid.y,mid.z),dark)
- for(let j=0;j<(software?40:175);j++){
- const u=tip.x+rand()*2-1,v=tip.y+rand()*1.7-.85,w=tip.z+rand()*2-1
- const k=.48+rand()*.8,sz=(.06+rand()*.18)*(software?2:1)
- const t=rand()*tau;pts.push(u-sz*Math.cos(t),v,w+sz*Math.sin(t),u+sz*Math.cos(t),v+rand()*.1,w-sz*Math.sin(t),u,v+sz,w)
- for(let c=0;c<3;c++)colors.push(k,k,k*(.5+rand()*.5))
+ submit(new T.CylinderGeometry(.025,.092,branch.length(),7).applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),branch.normalize())).translate(mid.x,mid.y,mid.z),bark)
+ // Sprays of leaves: crossed cards cut from a drawn twig, denser and finer than single triangles.
+ for(let j=0;j<(software?14:44);j++){
+ const u=tip.x+rand()*2-1,v=tip.y+rand()*1.7-.85,w=tip.z+rand()*2-1,k=.5+rand()*.65,sz=.15+rand()*.12,t=rand()*tau,l=rand()*1.1-.3,o=rand()*tau
+ const a=new T.Vector3(Math.cos(t),0,Math.sin(t)).multiplyScalar(sz*(software?1.5:1)),n=new T.Vector3(-Math.sin(t)*Math.sin(l),Math.cos(l),Math.cos(t)*Math.sin(l)).multiplyScalar(sz*(software?1.5:1))
+ for(const [d,e] of [[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]]){const f=d*Math.cos(o)-e*Math.sin(o),h=d*Math.sin(o)+e*Math.cos(o);pts.push(u+a.x*f+n.x*h,v+a.y*f+n.y*h,w+a.z*f+n.z*h);uvs.push((d+1)/2,(e+1)/2);colors.push(k,k,k*(.6+.4*Math.sin(j)**2))}
  }
  }
  const g=new T.BufferGeometry()
- g.setAttribute('position',new T.Float32BufferAttribute(pts,3));g.setAttribute('uv',new T.Float32BufferAttribute(new Float32Array(pts.length/3*2),2));g.computeVertexNormals()
+ g.setAttribute('position',new T.Float32BufferAttribute(pts,3));g.setAttribute('uv',new T.Float32BufferAttribute(uvs,2))
+ // Rounded normals light the crown as a volume.
+ g.setAttribute('normal',new T.Float32BufferAttribute(pts.map((p,i)=>{const o=i-i%3,d=new T.Vector3(pts[o]-x,(pts[o+1]-y-3.6)*1.2+.6,pts[o+2]-z).normalize();return [d.x,d.y,d.z][i%3]}),3))
  submit(g,leaves);g.setAttribute('color',new T.Float32BufferAttribute(colors,3))
 }
 // Closed volume beside the court for a wing that is drawn on plan 87 but not enterable here.
@@ -455,7 +482,7 @@ function portal(x:number,z:number,u:number,v:number,y:number,door:number,top:num
  }
 }
 function court(){
- outdoors=true
+ outdoors=ochre=true
  ends.forEach(niche)
  // Roof lights over the gallery 5 alcoves, and the closed room north of them.
  for(const [u,v] of [[331,654],[331,718.5],[394,718.5],[456,718.5]])scoop(u,v,2.6,3.2,1.95,1.7,-1)
@@ -505,61 +532,123 @@ function court(){
  for(let i=0;i<5;i++)box(u[i],2.6,cz,i===0||i===4?.35:.12,5.2,.3,i===0||i===4?concrete:dark)
  beam(u[0],cz,u[4],cz,2.5,.1,.14,dark);beam(u[0],cz,u[4],cz,2.6,2.1,.04,glass);beam(u[0],cz,u[4],cz,4.6,.74,.42,concrete)
  for(const i of [0,1,3])beam(u[i],cz,u[i+1],cz,0,2.5,.04,glass,true)
- flush();outdoors=false
+ flush();outdoors=ochre=false
 }
 function exterior(){
+ ochre=true
  const q=Math.SQRT1_2
+ // t runs out along the entrance axis, s to the right of someone facing the door.
  function place(t:number,s:number){return [(t+s)*q,(t-s)*q] as const}
  // Closed triangular rooms either side of the lobby, and the round-ended tower at the atrium's far corner.
  for(const s of [-1,1]){
  const tri=[place(18.9,s*5.75),place(22.35,s*9.3),place(25,s*5.75)]
- slab(tri,-.1,4.4,rubble);slab(tri,4.3,.7,concrete)
- for(let i=0;i<2;i++)wallLines.push([...tri[i],...tri[i+1],0,5,.1])
+ slab(tri,-.1,3.25,concrete);slab(tri,3.13,.93,concrete)
+ for(let i=0;i<2;i++)wallLines.push([...tri[i],...tri[i+1],0,4.1,.1])
  }
  box(14.5,1.7,-14.1,2.7,11.5,2.2,concrete,-P/4);cyl(15.3,-4.1,-14.9,1.35,11.55,concrete)
  function block(t:number,s:number,y:number,w:number,h:number,d:number,m:T.Material){
  const [x,z]=place(t,s);box(x,y,z,w,h,d,m,-P/4)
  }
+ // Proportions from photos 0019 and 0024, height from the people in 0069: 11.8 m wide, 4.3 m high, opening 6.2 by 3.1 m.
+ const FACE=25.34,HALF=3.1,HEAD=3.1,TOP=4.3
  for(const s of [-1,1]){
- beam(...place(15.95,s*2.85),...place(18.9,s*5.6),0,5,.36,concrete,true)
- beam(...place(18.9,s*5.6),...place(25,s*5.6),0,5,.46,concrete,true)
- beam(...place(25,s*5.6),...place(25,s*2.65),0,5,.55,concrete,true)
- for(let j=0;j<13;j++)block(24.65,s*(1.55+j*.086),1.46,.025,2.95,.065,dark)
- for(const h of [.12,2.55,2.96])block(24.61,s*2.08,h,1.12,.05,.06,dark)
- for(let j=0;j<9;j++){
- const t=25.15+j*.78
- block(t,s*2.7,.49,.07,.98,.07,dark)
- block(t,s*2.7,.99,.085,.075,.82,dark)
- block(t,s*2.7,.42,.045,.045,.82,dark)
+ beam(...place(15.95,s*2.85),...place(18.9,s*5.6),0,4.2,.36,concrete,true)
+ beam(...place(18.9,s*5.6),...place(25,s*5.6),0,4.2,.46,concrete,true)
+ beam(...place(25,s*5.6),...place(25,s*HALF),0,HEAD+.05,.68,concrete,true)
+ // Steel reveal, and the folding grille stacked against it.
+ beam(...place(FACE-.02,s*(HALF-.03)),...place(SCREEN,s*(HALF-.03)),0,HEAD,.06,dark,true)
+ for(let j=0;j<4;j++){
+ const t=FACE-.1-j*.2,u=s*(HALF-.1-(j%2)*.07)
+ for(const h of [.08,1.15,2.52])block(t,u,h,.045,.045,.2,dark)
+ for(const k of [-.07,0,.07])block(t+k,u,1.3,.03,2.46,.022,dark)
  }
- wallLines.push([...place(25,s*2.7),...place(31.5,s*2.7),0,1,.04])
- block(24.8,s*2.09,1.56,1.12,3,.08,glass)
- wallLines.push([...place(24.8,s*1.52),...place(24.8,s*2.7),0,3,.06])
- for(let j=0;j<3;j++)block(24.72,s*(1.53+j*.56),1.6,.065,3.2,.13,dark)
+ // Fixed side lights on a low sill.
+ beam(...place(SCREEN,s*.98),...place(SCREEN,s*HALF),.13,2.22,.014,glass)
+ beam(...place(SCREEN,s*.98),...place(SCREEN,s*HALF),0,.13,.16,dark)
+ wallLines.push([...place(SCREEN,s*1),...place(SCREEN,s*HALF),0,HEAD,.05])
+ block(SCREEN,s*.99,HEAD/2,.06,HEAD,.11,dark)
+ block(FACE-.02,s*(HALF+1.3),HEAD+.07,2.6,.025,.02,dark)
+ block(FACE-.02,s*(HALF+.01),(HEAD+TOP)/2,.02,TOP-HEAD,.02,dark)
  }
- for(let i=-6;i<=6;i++)block(25.35,i*.89,4.14,.006,1.8,.012,dark)
- block(25.34,0,3.2,11.8,.04,.05,dark)
- block(20.45,0,5.16,11.8,.46,10,concrete);block(25,0,4.08,11.7,1.92,.68,concrete)
- block(24.75,0,3.07,5.3,.18,.28,dark)
- track(14,14,4.72,3)
- for(let k=0;k<8;k++)block(17+k*.94,0,4.84,10,.1,.085,dark)
- const canvas=document.createElement('canvas');canvas.width=1536;canvas.height=235
- const ctx=canvas.getContext('2d')!;ctx.font='bold 54px Arial';ctx.fillText('Tehran Museum of',60,100);ctx.fillText('Contemporary Art',60,164);ctx.font='bold 66px Tahoma';ctx.fillText('موزه هنرهای معاصر تهران',672,142)
- const sign=new T.Mesh(new T.PlaneGeometry(6.6,1),new T.MeshBasicMaterial({map:new T.CanvasTexture(canvas),transparent:true}))
- sign.position.set(17.94,4.04,17.94);sign.rotation.y=P/4;scene.add(sign)
- box(39,-.21,24,51,.38,92,paving);box(9.8,-.21,36,7.4,.38,45.8,paving)
+ // Screen head: transom light over the doors, and the open steel rails at the mouth of the opening.
+ block(SCREEN,0,2.4,2*HALF,.11,.12,dark);block(SCREEN,0,2.74,2*HALF,.6,.014,glass);block(SCREEN,0,2.72,2*HALF,.035,.05,dark);block(SCREEN,0,HEAD-.04,2*HALF,.1,.14,dark)
+ for(const y of [2.6,2.84])block(FACE-.1,0,y,2*HALF-.1,.05,.05,dark)
+ for(const s of [-1.55,0,1.55])block(FACE-.1,s,2.85,.05,.5,.05,dark)
+ block(20,0,4.02,11.8,.34,10,concrete);block(25,0,(HEAD+TOP)/2,11.8,TOP-HEAD,.68,concrete);block(25,0,TOP+.025,11.94,.05,.82,dark)
+ // The lobby is lower than the atrium behind it.
+ beam(W,D-4,W-4,D,4,1.9,.4,concrete)
+ track(14,14,3.6,3)
+ for(let k=0;k<8;k++)block(16.8+k*.94,0,3.78,10,.1,.085,dark)
+ sign(place(FACE+.005,0),[[-1.62,3.72,2.65,.72,['Tehran Museum of','Contemporary Art'],'900 92px "Arial Black",Arial'],[1.45,3.72,2.95,.72,['موزه هنرهای معاصر تهران'],'bold 150px "Arabic Typesetting","Sakkal Majalla",Tahoma']],'#4a3b2f',.012)
+ sign(place(FACE+.075,4.65),[[0,2.15,1.15,.42,['موزه هنرهای معاصر تهران'],'bold 92px "Arabic Typesetting",Tahoma'],[0,1.75,1.15,.42,['Tehran Museum of','Contemporary Art'],'bold 60px Arial']],'#d8c377',0)
+ block(FACE+.06,4.65,1.95,1.25,1.15,.02,plaque)
+ for(const s of [-.55,.55])for(const y of [1.45,2.45])block(FACE+.03,4.65+s,y,.03,.03,.07,steel)
+ // Poster case on two legs, left of the opening; its content changes, so it stays blank.
+ for(const s of [-5.72,-3.78])block(FACE+.5,s,1.2,.14,2.4,.16,dark)
+ block(FACE+.5,-4.75,1.63,2.06,1.6,.16,dark);block(FACE+.585,-4.75,1.63,1.72,1.28,.01,cloth);block(FACE+.595,-4.95,1.68,.62,.86,.006,opal)
+ // Forecourt of small setts with grey margins and the pale rosette before the door.
+ const L=-6.2,R=3.6,NEAR=FACE-.35,FAR=44.5
+ block((NEAR+FAR)/2,(L+R)/2,-.1,R-L,.2,FAR-NEAR,sett)
+ toned(()=>{for(const s of [L+.5,R-.5])block((NEAR+FAR)/2,s,-.094,.95,.2,FAR-NEAR,sett);block(FAR-.5,(L+R)/2,-.094,R-L-1.9,.2,1,sett)},[.72,.82,.92])
+ slab([place(15.6,-2.5),place(18.8,-5.6),place(NEAR,-5.6),place(NEAR,5.6),place(18.8,5.6),place(15.6,2.5)],-.1,.102,stone)
+ toned(()=>{for(let k=0;k<8;k++){
+ const a=k*P/4,pts:number[]=[],n=9,edge=(i:number,o:number)=>{const r=.35+2.15*i/n,w=o*.62*Math.sin(P*i/n)**.8,[x,z]=place(29.4+r*Math.cos(a)-w*Math.sin(a),r*Math.sin(a)+w*Math.cos(a));return [x,.008,z]}
+ for(let i=0;i<n;i++)pts.push(...edge(i,-1),...edge(i+1,1),...edge(i,1),...edge(i,-1),...edge(i+1,-1),...edge(i+1,1))
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pts,3))
+ g.setAttribute('normal',new T.Float32BufferAttribute(pts.map((_,i)=>i%3===1?1:0),3));g.setAttribute('uv',new T.Float32BufferAttribute(new Float32Array(pts.length/3*2),2));submit(g,sett)
+ }},[1.75,1.85,1.75])
+ // Photos 0001 and 0019: exposed-aggregate posts with framed opal lanterns, tall and short in turn, and steel lattice between.
+ for(const s of [L+.12,R-.12]){
+ const inner=s<0?1:-1,end=43.4
+ for(let t=FACE+(s<0?1.1:.5),j=0;t<=end;t+=1.7,j++){
+ toned(()=>block(t,s,.6,.24,1.2,.24,concrete),[1,.88,.74]);lantern(t,s,1.2,.25)
+ if(t+1.7>end)break
+ const m=t+.85;toned(()=>block(m,s+inner*.2,.36,.17,.72,.17,concrete),[1,.88,.74]);lantern(m,s+inner*.2,.72,.17)
+ for(const [o,h] of [[-.42,1.02],[.42,.9]]){
+ for(const k of [-.36,-.12,.12,.36])block(m+o+k,s,h/2+.04,.05,h,.05,dark)
+ for(const y of [.14,h*.42,h*.72,h])block(m+o,s,y,.045,.05,.78,dark)
+ }
+ }
+ wallLines.push([...place(FACE,s),...place(end,s),0,1.1,.08])
+ }
+ function lantern(t:number,s:number,y:number,w:number){
+ block(t,s,y+w*.55,w*.86,w*.9,w*.86,opal);block(t,s,y+w*1.04,w*1.08,w*.1,w*1.08,dark);block(t,s,y+w*.05,w*1.08,w*.1,w*1.08,dark)
+ for(const a of [-1,1])for(const b of [-1,1])block(t+a*w*.48,s+b*w*.48,y+w*.55,w*.1,w,w*.1,dark)
+ }
+  // Photos 0063, 0064 and 0070: lawn east of the building, a narrow path along its wall, and the street pavement across the forecourt.
+ box(15.4,-.2,1,3.6,.38,34,paving);block(46.6,-1.3,-.2,30,.38,4.2,paving);box(9.8,-.23,36,7.4,.38,45.8,paving)
  outdoors=true;box(0,-4.5,0,700,.4,700,grass);outdoors=false;box(182,-.24,0,336,.4,700,grass)
- box(43,.02,4,9,.08,34,grass)
  flush()
  for(const s of [-1,1]){
- block(37,s*10,.025,11.6,.12,22,grass)
- for(let i=0;i<8;i++){const [x,z]=place(28+i*3.1,s*(6.4+rand()*4));tree(x,.08,z)}
+ const inside=s<0?L:R;block(36.2,inside+s*5.85,.02,11.6,.12,20.6,grass)
+ for(let i=0;i<8;i++){const [x,z]=place(28+i*2.5,inside+s*(2.2+rand()*6));tree(x,.08,z)}
+ // Clipped round shrubs behind the fence.
+ for(let i=0;i<9;i++){
+ const r=.42+rand()*.2,[x,z]=place(27.2+i*1.9+rand()*.5,inside+s*(.9+rand()*.35)),g=new T.IcosahedronGeometry(r,software?1:3),p=g.getAttribute('position')
+ for(let k=0;k<p.count;k++){const f=1+.07*Math.sin(p.getX(k)*23+i)*Math.sin(p.getY(k)*19)*Math.sin(p.getZ(k)*21);p.setXYZ(k,p.getX(k)*f,p.getY(k)*f*.92,p.getZ(k)*f)}
+ g.setAttribute('normal',p.clone());submit(g.translate(x,.08+r*.75,z),shrub);obstacles.push([x,z,r,0,1])
+ }
  }
  for(let i=0;i<8;i++){
  const x=39.8+rand()*6,z=rand()*32-12
  tree(x,0,z)
  }
- flush()
+ flush();ochre=false
+ entrance(scene,glass,steel,red)
+}
+// Raised lettering: the same text on a few planes in front of one another.
+function sign([x,z]:readonly [number,number],lines:[number,number,number,number,string[],string][],color:string,depth:number){
+ for(const [s,y,w,h,text,font] of lines){
+ const c=document.createElement('canvas');c.width=1024;c.height=Math.round(1024*h/w)
+ const g=c.getContext('2d')!;g.font=font;g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle'
+ const wide=Math.max(...text.map(t=>g.measureText(t).width)),k=Math.min(1000/wide,1.6);g.scale(k,Math.min(k,c.height/(text.length*105)))
+ text.forEach((t,i)=>g.fillText(t,512/k,(i+.5)*c.height/text.length/Math.min(k,c.height/(text.length*105))))
+ const map=new T.CanvasTexture(c);map.anisotropy=software?1:8
+ for(let i=0;i<(depth?4:1);i++){
+ const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshStandardMaterial({color:new T.Color(color).multiplyScalar(i===3||!depth?1:.5),alphaMap:map,transparent:true,alphaTest:.35,roughness:.7}))
+ const out=.004+i*depth;m.position.set(x+(s+out)*Math.SQRT1_2,y,z+(out-s)*Math.SQRT1_2);m.rotation.y=P/4;m.receiveShadow=true;scene.add(m)
+ }
+ }
 }
 export const art=new T.Group()
 export function build(){atrium();galleries();court();exterior();hang(art);scene.add(art);Object.assign(window,{maps:bake([stone,carpet],wallLines,obstacles),wallLines,obstacles})}

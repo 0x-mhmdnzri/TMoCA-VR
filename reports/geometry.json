@@ -50,19 +50,32 @@
    "confidence": "medium"
   },
   {
-   "element": "entrance portal",
-   "status": "OBSERVED",
+   "element": "entrance front: proportions, sign band, recessed glass screen, double door, folding grille, poster case, plaque",
+   "status": "CORROBORATED",
    "source": [
-    22
+    1,
+    11,
+    12,
+    19,
+    22,
+    24,
+    57,
+    60,
+    69
    ],
-   "confidence": "medium"
+   "confidence": "medium",
+   "limits": "11.8 m width from plan 87; 4.3 m height from people in 0069 and width ratios in 0019 and 0024. Door detail follows 0060; 0012 shows a later arrangement. Poster left blank. Persian sign uses a system font, not the original calligraphy."
   },
   {
    "element": "four quarter-round light scoops on the atrium diagonals, glazed outwards",
    "status": "CORROBORATED",
    "source": [
+    11,
     12,
+    19,
     22,
+    24,
+    57,
     58,
     97,
     115,
@@ -70,7 +83,7 @@
     132
    ],
    "confidence": "medium",
-   "limits": "orientation and form from photographs; width 5.5 m, reach 4.5 m and rise 5.1 m are estimates"
+   "limits": "outer width 4.6 m and top 12.8 m solved from 0019, 0024 and 0057; 0012, held out, gives a width within 2 percent of the model. Reach 4.5 m is an estimate. The solution assumes the 11.8 m front."
   },
   {
    "element": "gallery quarter-vault side coves with clerestory glazing and dark coffered centre",
@@ -294,6 +307,48 @@
    "element": "exhibitions",
    "status": "UNKNOWN",
    "limits": "paintings on the walls are invented placeholders (src/art.ts); no collection work is reproduced"
+  },
+  {
+   "element": "gallery vaults: both vaults of a hall glazed to plan west, zinc falling to plan east",
+   "status": "CORROBORATED",
+   "source": [
+    4,
+    13,
+    57,
+    61,
+    73,
+    89,
+    100,
+    406,
+    6029
+   ],
+   "confidence": "high for direction, low for dimensions",
+   "limits": "radius and height estimated; earlier versions had the east vault reversed"
+  },
+  {
+   "element": "forecourt: setts, grey margins, pale rosette, lantern posts and lattice fence",
+   "status": "OBSERVED",
+   "source": [
+    1,
+    19,
+    24,
+    57,
+    69
+   ],
+   "confidence": "medium",
+   "limits": "state after the lanterns replaced the globe lamps of 0069; post spacing, fence offsets and rosette drawing estimated"
+  },
+  {
+   "element": "lawn, path, street pavement, trees and shrubs outside",
+   "status": "INFERRED",
+   "source": [
+    57,
+    63,
+    64,
+    70
+   ],
+   "confidence": "low",
+   "limits": "lawn east of the building is photographed; tree positions, species and the pavement are invented. Sculptures and Laleh Park omitted."
   }
  ]
 }

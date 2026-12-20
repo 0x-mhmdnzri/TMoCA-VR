@@ -9,6 +9,10 @@ with sync_playwright() as pw:
  p.goto('http://127.0.0.1:5186',wait_until='domcontentloaded')
  p.wait_for_function("window.stats&&document.querySelector('#meter').hidden&&stats.frames.length>2")
  pos=lambda:p.evaluate('rig.position.toArray()')
+ # the visit starts outside: walk up the forecourt, through the opening doors and into the atrium
+ assert 'ورودی' in p.text_content('#loc') and pos()[0]+pos()[2]>50;light=p.evaluate('exposureNow()')
+ p.keyboard.down('Shift');p.keyboard.down('w');p.wait_for_function('rig.position.x+rig.position.z<21');p.keyboard.up('w');p.keyboard.up('Shift')
+ assert p.evaluate('exposureNow()')>light;assert abs(pos()[1])<.01
  # walk forward in gallery 2
  p.click('#settings');p.select_option('#where','2');a=pos()
  p.keyboard.down('w');p.wait_for_function('z=>rig.position.z<z-1',arg=a[2]);p.keyboard.up('w')

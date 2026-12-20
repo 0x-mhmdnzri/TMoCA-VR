@@ -9,6 +9,24 @@ The court follows the diagonal layout of plan 87 with five levels. Riser counts 
 ## Galleries
 Galleries 2 to 9 now follow the rooms, ramps and openings of plan 87. Earlier versions numbered 7, 8 and 9 wrongly: 7 is the ramp beside the court. Still at odds with the plan: the atrium's two northern corners are cut on the inside only, the service rooms and round stair are closed volumes, and the library, bookshop and cinema are not on this plan level, so their places remain assumptions.
 
+## Entrance and exterior
+Rebuilt against photographs 1, 11, 12, 19, 22, 24, 57, 60 and 69. See geometry.json for what is observed and what is assumed.
+
+| Was wrong | Evidence | Now | Still open |
+|---|---|---|---|
+| Front about 0.8 m too tall, opening too narrow | 19, 24, 69 | 4.3 m high, opening 6.2 by 3.1 m | height rests on people of assumed stature |
+| Atrium light scoops 6.1 m wide | 19, 24, 57; checked on 12 | 4.6 m, copper panels on the front one | reach estimated |
+| East vault of galleries 2, 3, 4 and 6 reversed | 4, 13, 61, 73, 89, 100, 6029 | both vaults glazed west, zinc falling east | radius estimated |
+| Open doorway, pale tiles, plain handrails | 1, 19, 24, 57, 60 | hinged glass doors, setts, lantern posts, lattice | detail dimensions estimated |
+| Outside concrete grey | 11, 12, 57 | ochre tint | matched by eye, not colour managed |
+| Visit began inside | - | begins on the forecourt | - |
+
+reports/comparisons/entrance.jpg is made locally and not committed, because reuse of the photographs is unverified. Its "before" column is the nearest earlier render, not the same camera.
+
+Frame time without a GPU rose with the added detail, measured with every frame redrawn at 1280 by 720, ratio .4 (two passes, ms): entrance 125/125 to 156/141, atrium 156/156 to 156/187, gallery 2 156/187 to 188/188, gallery 5 156/156 to 156/188, court 187/156 to 188/212.
+
+Not done: photogrammetric meshes or photo-projected textures, baked global illumination, reflection probes, KTX2 and streaming, audio, sculptures, and any test on a real GPU or headset.
+
 ## Checks
 - Browser comparison captures at 760 × 480. Compare architectural proportions visually, not by pixel correspondence. Camera viewpoint, relative scale, lighting and materials differ. In the first revision the board-form sample produced a repeated edge motif, the lower aperture showed sky and seating obstructed a route. Corrected by reducing patch contrast, closing the chamber, adjusting furniture and checking routes.
 - Collision regression covers the complete guided walk, connected galleries 2 through 9 in both directions, cinema, library/bookshop via cafe, the court in both directions on both sides of the basin, its gallery 5 and cafe doors, atrium threshold, curved ramp and exterior entry, plus spawn checks. This is sampled path coverage only.

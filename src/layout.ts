@@ -137,7 +137,7 @@ for(const c of cells)for(const vertical of [true,false])for(const end of [true,f
  for(const [a,b] of spans)if(b-a>.05&&wallSpans.length)skins.push([+vertical,fixed,a,b,cells.indexOf(c),end?1:-1])
 }
 export const stops:Record<string,[number,number,number,number]>={
- '1':[7.35,0,7.35,.785],entry:[28.5,0,28.5,.785],pool:[-7.5,-3.94,.72,-1.66],
+ '1':[7.35,0,7.35,.785],entry:[27.6,0,30,.684],pool:[-7.5,-3.94,.72,-1.66],
  garden:[37,0,4,1.5],terrace:[X(668),0,Z(380),Math.PI*.75],court:[X(462),-2.175,Z(586),-Math.PI/4],
  cafe:[-16,0,0,1.57],books:[-16.6,0,-9,.12],library:[-22,0,-7.6,.35],cinema:[0,0,-15,0]
 }

@@ -51,3 +51,16 @@ panel=np.exp(-(np.minimum.reduce([u,N-u,v,N-v])/5.)**2)
 tint=np.array([[196,186,170],[204,192,174],[188,180,167],[201,184,165],[194,188,176]])[rng.integers(0,5,T*T)]*rng.normal(1,.03,(T*T,1))
 speck=noise(330,330,12)
 save('paving',tint[slab]*(1+.03*speck+.015*noise(9,9,13)-.2*gap-.42*panel)[...,None],.25*speck-2*gap-5*panel+.3*rng.normal(0,1,T*T)[slab],np.clip(.86+.03*speck,0,1),.45)
+# Entrance forecourt, photos 0057, 0060 and 0069: small hand-laid setts in worn mauve, brown and grey, 24 rows per 2.4 m.
+R=24;row=N/R;wob=u+5*noise(5,5,21);yy=v+4*noise(4,6,22);r=(np.floor(yy/row)%R).astype(int);fy=yy%row
+cols=np.full(R,22);off=rng.uniform(0,N,R);cw=N/22;xx=(wob+off[r])%N;c=np.floor(xx/cw).astype(int);fx=xx%cw
+jit=rng.uniform(-.14,.14,(R,23));jit[:,22]=jit[:,0];lo=jit[r,c]*cw;hi=cw+jit[r,c+1]*cw
+prev=fx<lo;nxt=fx>hi;c=(c-prev+nxt)%22
+e=np.minimum.reduce([np.abs(fx-lo),np.abs(fx-hi),fy,row-fy]);top=np.clip((e-2.2)/6,0,1);top=top*top*(3-2*top)
+pal=np.array([[122,104,100],[108,98,97],[132,110,102],[98,96,98],[116,108,104],[126,98,92]])
+body=(pal[rng.integers(0,6,(R,22))]*rng.normal(1,.09,(R,22,1)))[r,c]
+body*=(1+.05*noise(200,200,23)+.05*noise(6,6,24))[...,None]
+save('sett',body*top[...,None]+np.array([74,69,64])*(1-top[...,None])*(.95+.06*fine[...,None]),5*top+.8*noise(70,70,25)+rng.normal(0,.5,(R,22))[r,c],np.clip(.82+.05*fine-.06*top,0,1),.5)
+# Mown lawn.
+blade=noise(300,90,31);patch=noise(6,6,32);mid=noise(45,45,33)
+save('lawn',np.array([92,108,52])*(1+.15*blade+.07*mid)[...,None],blade+.6*mid,np.full((N,N),.96),.5)

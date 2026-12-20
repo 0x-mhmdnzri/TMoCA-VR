@@ -4,6 +4,7 @@ import {renderer,camera,rig,quality,illuminate,cull,adapt,simplify,invalidate,ta
 import {software} from './device'
 import {floor,move,clear} from './motion'
 import {stops,tour} from './layout'
+import {doors} from './door'
 const $=(s:string)=>document.getElementById(s) as HTMLInputElement
 let en=false,look=0,pitch=0,here='1',playing=false
 let leg=-1,stuck=0
@@ -25,7 +26,7 @@ function note(k:string){return notes[['2','3','4','6'].includes(k)?'vault':k]?.[
 function name(k:string){return names[k]?.[+en]??word('گالری ','Gallery ')+k}
 function translate(){
  document.documentElement.dir=en?'ltr':'rtl';document.documentElement.lang=en?'en':'fa'
- const strings={planToggle:['پلان','Plan'],title:['موزه هنرهای معاصر تهران','Tehran Museum of Contemporary Art'],enter:['ورود به موزه ←','Enter museum →'],tour:['تور خودکار','Guided walk'],artName:['تابلوهای فرضی','Placeholder art'],settings:['راهنما و تنظیمات','Controls'],dest:['مقصد','Go to'],vel:['سرعت','Speed'],sens:['حساسیت','Sensitivity'],seat:['حالت نشسته','Seated VR'],turn:['چرخش پیوسته','Smooth turn'],tele:['فقط پرش در VR','Teleport only'],compare:['تطبیق عکس','Photo overlay'],gfx:['کیفیت','Quality'],guide:['بازسازی آزمایشی · ابعاد و مسیرها تخمینی‌اند','Experimental reconstruction · Estimated dimensions and routes'],help:['حرکت با WASD یا فلش، نگاه با ماوس یا لمس، آزادسازی با Esc، پلان با P، تور با T، تنظیمات با M و مقایسه با C','WASD or arrows to walk · drag to look · Esc releases mouse · P plan · T tour · M menu · C compare'],note:['شماره‌گذاری و مکان خدمات قطعی نیست. تابلوها ساختگی‌اند و آثار موزه را نشان نمی‌دهند. VR به هدست سازگار نیاز دارد.','Room numbering and amenities are approximate. Paintings are invented, not collection works. VR requires compatible hardware.']}
+ const strings={planToggle:['پلان','Plan'],title:['موزه هنرهای معاصر تهران','Tehran Museum of Contemporary Art'],enter:['شروع بازدید ←','Start the visit →'],tour:['تور خودکار','Guided walk'],artName:['تابلوهای فرضی','Placeholder art'],settings:['راهنما و تنظیمات','Controls'],dest:['مقصد','Go to'],vel:['سرعت','Speed'],sens:['حساسیت','Sensitivity'],seat:['حالت نشسته','Seated VR'],turn:['چرخش پیوسته','Smooth turn'],tele:['فقط پرش در VR','Teleport only'],compare:['تطبیق عکس','Photo overlay'],gfx:['کیفیت','Quality'],guide:['بازسازی آزمایشی · ابعاد و مسیرها تخمینی‌اند','Experimental reconstruction · Estimated dimensions and routes'],help:['حرکت با WASD یا فلش، دویدن با Shift، نگاه با ماوس یا لمس، آزادسازی با Esc، پلان با P، تور با T، تنظیمات با M و مقایسه با C','WASD or arrows to walk · Shift to run · drag to look · Esc releases mouse · P plan · T tour · M menu · C compare'],note:['شماره‌گذاری و مکان خدمات قطعی نیست. تابلوها ساختگی‌اند و آثار موزه را نشان نمی‌دهند. VR به هدست سازگار نیاز دارد.','Room numbering and amenities are approximate. Paintings are invented, not collection works. VR requires compatible hardware.']}
  for(const [k,v] of Object.entries(strings))$(k).textContent=v[+en]
  $('lang').textContent=en?'فا':'EN';label()
  $('where').innerHTML=['air',...Object.keys(stops)].map(k=>'<option value="'+k+'">'+name(k)+'</option>').join('')
@@ -33,7 +34,7 @@ function translate(){
 function label(){$('loc').textContent=name(here)+word(' · تخمینی',' · estimated');$('about').textContent=note(here)}
 function go(k:string){
  leg=-1;invalidate();document.body.classList.remove('touring')
- const [x,y,z,a]=k==='air'?[38,27,41,.82]:stops[k];velocity.set(0,0,0);rig.position.set(x,y,z);look=a;pitch=k==='1'?.02:k==='air'?-.5:k==='entry'?.08:0;here=k;illuminate();label()
+ const [x,y,z,a]=k==='air'?[38,27,41,.82]:stops[k];velocity.set(0,0,0);rig.position.set(x,y,z);look=a;pitch=k==='1'?.02:k==='air'?-.5:k==='entry'?.05:0;here=k;illuminate();label()
  $('menu').hidden=true;$('ref').hidden=true;$('photo').value='0'
 }
 function play(){
@@ -85,14 +86,16 @@ $('photo').onchange=()=>{
  if(!id){$('ref').hidden=true;return}
  go(({15:'1',22:'entry',114:'pool',9501:'5'} as Record<number,string>)[id])
  if(id===15){rig.position.set(-10.8,0,-1.65);look=-1.72;pitch=-.18}
- if(id===22){rig.position.set(24.4,0,24.4);pitch=.24}
+ if(id===22){rig.position.set(24.4,0,24.4);look=.785;pitch=.2}
  if(id===9501)rig.position.z+=1.4
  $('ref').src='/ref'+id+'.jpg';$('ref').hidden=false
 }
 manager.onProgress=(_,a,b)=>$('meter').style.width=100*a/b+'%'
 manager.onLoad=()=>{$('meter').hidden=true;invalidate()}
-build();simplify();translate();go('1');quality(graphics.selectedIndex)
+build();simplify();translate();go('entry');renderer.toneMappingExposure=exposure();quality(graphics.selectedIndex)
 $('ref').src='/ref15.jpg'
+// Eyes adapt gently between daylight and the galleries.
+function exposure(){return ['entry','garden','court','terrace','air'].includes(here)&&!((rig.position.x+rig.position.z)*Math.SQRT1_2<24.2&&here==='entry')?.9:1.06}
 let last=performance.now(),frame=0
 const step=(...s:string[])=>+s.some(k=>keys.has(k))
 const plan=$('plan')
@@ -117,7 +120,7 @@ function walkTour(dt:number){
 }
 let pose='',restAt=0
 const stats={ratio:1,frames:[] as number[],calls:0,tris:0}
-Object.assign(window,{camera,scene,go,rig,stats,move,floor,stops})
+Object.assign(window,{exposureNow:()=>renderer.toneMappingExposure,camera,scene,go,rig,stats,move,floor,stops})
 renderer.setAnimationLoop(()=>{
  const oil=scene.getObjectByName('oil')!
  oil.visible=!renderer.xr.isPresenting&&graphics.selectedIndex<2&&Math.hypot(rig.position.x,rig.position.z)<10.3
@@ -127,10 +130,13 @@ renderer.setAnimationLoop(()=>{
  if(renderer.xr.isPresenting)updateXR(dt);else{
  const dir=new T.Vector3(step('KeyD','ArrowRight')-step('KeyA','ArrowLeft')+stick.x,0,step('KeyS','ArrowDown')-step('KeyW','ArrowUp')+stick.y).clampLength(0,1).applyAxisAngle(new T.Vector3(0,1,0),look)
  if(leg>=0)walkTour(dt);
- velocity.lerp(dir.multiplyScalar(+$('speed').value),1-Math.exp(-dt*13))
+ velocity.lerp(dir.multiplyScalar(+$('speed').value*(keys.has('ShiftLeft')||keys.has('ShiftRight')?2.2:1)),1-Math.exp(-dt*9))
  if(here!=='air')move(rig.position,velocity.x*dt,velocity.z*dt)
  camera.position.set(0,1.62,0);camera.rotation.set(pitch,look,0)
  }
+ if(doors(renderer.xr.isPresenting?camera.getWorldPosition(new T.Vector3()).setY(rig.position.y):rig.position,dt))invalidate()
+ const light=exposure()-renderer.toneMappingExposure
+ if(Math.abs(light)>.002){renderer.toneMappingExposure+=light*(1-Math.exp(-dt*1.6));invalidate()}
  if(frame++%12===0){
  const p=rig.position
  if(!plan.hidden){

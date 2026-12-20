@@ -26,9 +26,11 @@ const points=Array.from({length:software?1:5},(_,i)=>{
 })
 export function illuminate(){
  const p=rig.position
- const lamps=lights.concat([new T.Vector3(0,5,0),new T.Vector3(-9.6,3.7,0),new T.Vector3(9.6,3.7,0),new T.Vector3(0,3.7,9.6),new T.Vector3(0,3.7,-9.6),new T.Vector3(-7,-1,0),new T.Vector3(14,3,14)])
+ const lamps=lights.concat([new T.Vector3(0,5,0),new T.Vector3(-9.6,3.7,0),new T.Vector3(9.6,3.7,0),new T.Vector3(0,3.7,9.6),new T.Vector3(0,3.7,-9.6),new T.Vector3(-7,-1,0),new T.Vector3(13.2,2.2,13.2)])
  lamps.sort((a,b)=>a.distanceToSquared(p)-b.distanceToSquared(p))
  points.forEach((l,i)=>l.position.copy(lamps[i]))
+ // Lamps cast no shadows, so the main one is dimmed before it spills through the entrance wall.
+ points[0].intensity=(p.x+p.z)*Math.SQRT1_2>23?30:155
 }
 export function simplify(){
  if(!software)return
@@ -37,7 +39,7 @@ export function simplify(){
  const mesh=o as T.Mesh,m=mesh.material as T.MeshStandardMaterial
  if(!mesh.isMesh||!m.isMeshStandardMaterial)return
  if(!swapped.has(m)){
- const l=new T.MeshLambertMaterial({map:m.map,color:m.color,vertexColors:m.vertexColors,side:m.side,transparent:m.transparent,opacity:m.opacity,depthWrite:m.depthWrite,polygonOffset:m.polygonOffset,polygonOffsetFactor:m.polygonOffsetFactor,polygonOffsetUnits:m.polygonOffsetUnits,emissive:m.emissive,emissiveMap:m.emissiveMap,emissiveIntensity:m.emissiveIntensity})
+ const l=new T.MeshLambertMaterial({map:m.map,color:m.color,vertexColors:m.vertexColors,side:m.side,transparent:m.transparent,opacity:m.opacity,depthWrite:m.depthWrite,alphaTest:m.alphaTest,alphaMap:m.alphaMap,polygonOffset:m.polygonOffset,polygonOffsetFactor:m.polygonOffsetFactor,polygonOffsetUnits:m.polygonOffsetUnits,emissive:m.emissive,emissiveMap:m.emissiveMap,emissiveIntensity:m.emissiveIntensity})
  l.onBeforeCompile=m.onBeforeCompile as typeof l.onBeforeCompile;l.customProgramCacheKey=m.customProgramCacheKey;swapped.set(m,l)
  }
  mesh.material=swapped.get(m)!

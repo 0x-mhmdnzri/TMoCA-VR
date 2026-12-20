@@ -1,0 +1,407 @@
+{
+  "method": "Median of three redraws after warmup, synchronous pixel read, Chrome SwiftShader 640x400. Floor patch is an image-space diagnostic at x270:370, y335:390, 8-bit luma.",
+  "versions": {
+    "local": {
+      "entry": {
+        "times": [
+          197.19999998807907,
+          200.69999998807907,
+          195.4000000357628
+        ],
+        "exposure": 0.9,
+        "triangles": 177214,
+        "calls": 111,
+        "median": 197.2,
+        "floor_patch_median": 42.0
+      },
+      "1": {
+        "times": [
+          163.39999997615814,
+          159,
+          155
+        ],
+        "exposure": 1.06,
+        "triangles": 86854,
+        "calls": 70,
+        "median": 159,
+        "floor_patch_median": 70.0
+      },
+      "pool": {
+        "times": [
+          149.69999998807907,
+          150.69999998807907,
+          150.10000002384186
+        ],
+        "exposure": 1.06,
+        "triangles": 60418,
+        "calls": 101,
+        "median": 150.1,
+        "floor_patch_median": 100.0
+      },
+      "7": {
+        "times": [
+          173,
+          180.80000001192093,
+          170
+        ],
+        "exposure": 1.06,
+        "triangles": 70574,
+        "calls": 74,
+        "median": 173,
+        "floor_patch_median": 82.0
+      },
+      "8": {
+        "times": [
+          152.10000002384186,
+          169.5,
+          156.89999997615814
+        ],
+        "exposure": 1.06,
+        "triangles": 92520,
+        "calls": 76,
+        "median": 156.9,
+        "floor_patch_median": 43.0
+      },
+      "9": {
+        "times": [
+          135.30000001192093,
+          138.89999997615814,
+          134.60000002384186
+        ],
+        "exposure": 1.06,
+        "triangles": 68186,
+        "calls": 69,
+        "median": 135.3,
+        "floor_patch_median": 5.0
+      },
+      "5": {
+        "times": [
+          326,
+          285,
+          287.2999999523163
+        ],
+        "exposure": 1.06,
+        "triangles": 221686,
+        "calls": 242,
+        "median": 287.3,
+        "floor_patch_median": 32.0
+      },
+      "garden": {
+        "times": [
+          139.29999995231628,
+          143.20000004768372,
+          147.79999995231628
+        ],
+        "exposure": 0.9,
+        "triangles": 135786,
+        "calls": 86,
+        "median": 143.2,
+        "floor_patch_median": 47.0
+      },
+      "air": {
+        "times": [
+          232.30000001192093,
+          237.5,
+          223.69999998807907
+        ],
+        "exposure": 0.9,
+        "triangles": 266990,
+        "calls": 258,
+        "median": 232.3,
+        "floor_patch_median": 43.0
+      },
+      "2": {
+        "times": [
+          171.79999995231628,
+          172.4000000357628,
+          162.5
+        ],
+        "exposure": 1.06,
+        "triangles": 120662,
+        "calls": 59,
+        "median": 171.8,
+        "floor_patch_median": 78.0
+      },
+      "court": {
+        "times": [
+          208.19999998807907,
+          279.10000002384186,
+          221.5999999642372
+        ],
+        "exposure": 0.9,
+        "triangles": 210840,
+        "calls": 217,
+        "median": 221.6,
+        "floor_patch_median": 137.0
+      }
+    },
+    "upstream": {
+      "entry": {
+        "times": [
+          150.19999998807907,
+          171.5,
+          176.10000002384186
+        ],
+        "exposure": 0.9,
+        "triangles": 146164,
+        "calls": 111,
+        "median": 171.5,
+        "floor_patch_median": 66.0
+      },
+      "1": {
+        "times": [
+          130.80000001192093,
+          140.89999997615814,
+          159.30000001192093
+        ],
+        "exposure": 1.5,
+        "triangles": 84070,
+        "calls": 73,
+        "median": 140.9,
+        "floor_patch_median": 140.0
+      },
+      "pool": {
+        "times": [
+          198.19999998807907,
+          146.70000004768372,
+          147.0999999642372
+        ],
+        "exposure": 1.5,
+        "triangles": 53990,
+        "calls": 102,
+        "median": 147.1,
+        "floor_patch_median": 26.0
+      },
+      "7": {
+        "times": [
+          172.9000000357628,
+          136,
+          142.19999998807907
+        ],
+        "exposure": 1.5,
+        "triangles": 62358,
+        "calls": 74,
+        "median": 142.2,
+        "floor_patch_median": 160.0
+      },
+      "8": {
+        "times": [
+          126.30000001192093,
+          122.69999998807907,
+          119.69999998807907
+        ],
+        "exposure": 1.5,
+        "triangles": 88432,
+        "calls": 77,
+        "median": 122.7,
+        "floor_patch_median": 82.0
+      },
+      "9": {
+        "times": [
+          112,
+          117.09999996423721,
+          114.60000002384186
+        ],
+        "exposure": 1.5,
+        "triangles": 60970,
+        "calls": 69,
+        "median": 114.6,
+        "floor_patch_median": 60.0
+      },
+      "5": {
+        "times": [
+          216.9000000357628,
+          216.79999995231628,
+          211.60000002384186
+        ],
+        "exposure": 1.5,
+        "triangles": 206856,
+        "calls": 244,
+        "median": 216.8,
+        "floor_patch_median": 80.0
+      },
+      "garden": {
+        "times": [
+          93.69999998807907,
+          85.10000002384186,
+          92
+        ],
+        "exposure": 0.9,
+        "triangles": 105120,
+        "calls": 86,
+        "median": 92,
+        "floor_patch_median": 76.0
+      },
+      "air": {
+        "times": [
+          155,
+          159.69999998807907,
+          161.69999998807907
+        ],
+        "exposure": 0.9,
+        "triangles": 236928,
+        "calls": 260,
+        "median": 159.7,
+        "floor_patch_median": 67.0
+      },
+      "2": {
+        "times": [
+          128.19999998807907,
+          127,
+          130.89999997615814
+        ],
+        "exposure": 1.5,
+        "triangles": 99002,
+        "calls": 60,
+        "median": 128.2,
+        "floor_patch_median": 113.0
+      },
+      "court": {
+        "times": [
+          156.60000002384186,
+          152.0999999642372,
+          163.80000001192093
+        ],
+        "exposure": 0.9,
+        "triangles": 196394,
+        "calls": 219,
+        "median": 156.6,
+        "floor_patch_median": 168.0
+      }
+    },
+    "merged": {
+      "entry": {
+        "times": [
+          206.9000000357628,
+          202.29999995231628,
+          183.70000004768372
+        ],
+        "exposure": 0.9,
+        "triangles": 225706,
+        "calls": 117,
+        "median": 202.3,
+        "floor_patch_median": 51.0
+      },
+      "1": {
+        "times": [
+          120.30000001192093,
+          132.39999997615814,
+          146.5
+        ],
+        "exposure": 1.5,
+        "triangles": 95394,
+        "calls": 74,
+        "median": 132.4,
+        "floor_patch_median": 141.0
+      },
+      "pool": {
+        "times": [
+          122.59999996423721,
+          128.30000001192093,
+          122
+        ],
+        "exposure": 1.5,
+        "triangles": 65698,
+        "calls": 103,
+        "median": 122.6,
+        "floor_patch_median": 30.0
+      },
+      "7": {
+        "times": [
+          136.60000002384186,
+          134.39999997615814,
+          135.39999997615814
+        ],
+        "exposure": 1.5,
+        "triangles": 72530,
+        "calls": 75,
+        "median": 135.4,
+        "floor_patch_median": 159.0
+      },
+      "8": {
+        "times": [
+          150,
+          135.60000002384186,
+          127.09999996423721
+        ],
+        "exposure": 1.5,
+        "triangles": 99756,
+        "calls": 78,
+        "median": 135.6,
+        "floor_patch_median": 101.0
+      },
+      "9": {
+        "times": [
+          129.39999997615814,
+          115.30000001192093,
+          115
+        ],
+        "exposure": 1.5,
+        "triangles": 72294,
+        "calls": 70,
+        "median": 115.3,
+        "floor_patch_median": 77.0
+      },
+      "5": {
+        "times": [
+          285.7000000476837,
+          268.0999999642372,
+          286.9000000357628
+        ],
+        "exposure": 1.5,
+        "triangles": 273438,
+        "calls": 250,
+        "median": 285.7,
+        "floor_patch_median": 65.0
+      },
+      "garden": {
+        "times": [
+          137.89999997615814,
+          139,
+          139.80000001192093
+        ],
+        "exposure": 0.9,
+        "triangles": 184278,
+        "calls": 92,
+        "median": 139,
+        "floor_patch_median": 38.0
+      },
+      "air": {
+        "times": [
+          204.29999995231628,
+          204.4000000357628,
+          214.0999999642372
+        ],
+        "exposure": 0.9,
+        "triangles": 318742,
+        "calls": 266,
+        "median": 204.4,
+        "floor_patch_median": 52.0
+      },
+      "2": {
+        "times": [
+          134.9000000357628,
+          135.89999997615814,
+          145.30000001192093
+        ],
+        "exposure": 1.5,
+        "triangles": 125942,
+        "calls": 61,
+        "median": 135.9,
+        "floor_patch_median": 113.0
+      },
+      "court": {
+        "times": [
+          199.4000000357628,
+          217.5,
+          197.5999999642372
+        ],
+        "exposure": 0.9,
+        "triangles": 262592,
+        "calls": 225,
+        "median": 199.4,
+        "floor_patch_median": 152.0
+      }
+    }
+  }
+}

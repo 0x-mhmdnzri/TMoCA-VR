@@ -17,7 +17,7 @@ src/court.ts holds the terraces, flights and retaining walls in plan 87 pixels. 
 src/door.ts animates the two leaves and supplies their collision line while they are shut. tests/routes.mjs treats them as open; tests/test.py walks through them.
 
 ## Light
-public/light.webp holds all light except direct sun. Its charts follow the build order, so any change to static geometry needs a new bake: `npm run build`, serve dist on port 5186, `python pipelines/light.py trace` (about three minutes on 6 processes), then build again. The console warns when the file belongs to another layout. `python pipelines/light.py mix` only rebalances sky, windows and lamps.
+public/light.webp holds all light except direct sun. Its charts follow the build order, so any change to static geometry needs a new bake: `npm run build`, serve dist on port 5186, `python pipelines/light.py trace` (about three minutes on 6 processes), run `python tests/check_light.py`, then build again. Keep public/context.json, public/alborz.png and reports/SOLAR_LIGHTING_CONFIGURATION.json available to the build. The bake uses the solar vector and intensity from the loaded scene. The Cycles floor map is retained for comparison only. The console warns when the file belongs to another layout. `python pipelines/light.py mix` only rebalances sky, windows and lamps.
 
 ## Sound
 src/sound.ts synthesizes footsteps, breeze and room echo. Switch it off in settings.

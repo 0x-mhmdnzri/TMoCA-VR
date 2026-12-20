@@ -1,5 +1,5 @@
 # Lighting
-All static surfaces share one lightmap traced offline by pipelines/light.py. Only direct sun and its shadow are computed live. The numbers are in LIGHTING_CONFIGURATION.json.
+Static museum surfaces share one lightmap traced offline by pipelines/light.py. Only direct sun and its shadow are computed live. The numbers are in LIGHTING_CONFIGURATION.json.
 
 **Nothing was measured in the museum.** Intensities are relative values matched to photographs by eye. They are not lux, and no lamp model is known.
 
@@ -11,8 +11,12 @@ All static surfaces share one lightmap traced offline by pipelines/light.py. Onl
 - Picture lights are drawn on the wall around each painting and do not enter the bake.
 
 ## Limits
-- One fixed time of day. The sun direction is chosen, not computed for Tehran or a date.
+- One fixed time of day. The renderer computes a fixed Tehran afternoon from SOLAR_LIGHTING_CONFIGURATION.json. The bake reads the same direction and color. The plan bearing is estimated.
 - Glass is treated as a white panel, not as a view of the real sky and trees.
-- No specular bounces and no reflection probes: gloss uses a generic room, darkened where the bake is dark.
+- No specular bounces and no reflection probes: gloss uses the sky PMREM, darkened where the bake is dark.
 - About 4 texels per metre, so small contact shadows are soft. Faint patches remain on the curved atrium walls.
 - .5 percent of texels exceed the stored range and are clipped, mostly beside lamps.
+
+## Integration with 03a9e8b
+
+The 2048² atlas supersedes the earlier probes and Cycles floor texture for live rendering. The earlier floor bake is retained as a diagnostic only. The uncharted outer terrain uses the reserved outdoor sample and blocks rays heading below the museum. Without this occlusion, the reverse side of a thin floor could receive more light than the visible side. Run `python tests/check_light.py` after tracing to check the lightmap ID and lower hemisphere on seven gallery floors. The check covers sampled floor patches only.

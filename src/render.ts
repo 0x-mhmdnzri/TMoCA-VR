@@ -1,7 +1,6 @@
 import * as T from 'three'
-import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js'
-import {Sky} from 'three/addons/objects/Sky.js'
-import {scene,pane,zones} from './build'
+import {atmosphere,direction,cacheSky} from './daylight'
+import {scene,pane,zones,manager} from './build'
 import {software} from './device'
 export const renderer=new T.WebGLRenderer({antialias:!software,powerPreference:'high-performance'})
 renderer.xr.enabled=true;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.02
@@ -9,14 +8,25 @@ renderer.shadowMap.type=software?T.BasicShadowMap:T.PCFSoftShadowMap;renderer.sh
 document.body.prepend(renderer.domElement)
 export const camera=new T.PerspectiveCamera(68,1,.045,800),rig=new T.Group()
 camera.rotation.order='YXZ';rig.add(camera);scene.add(rig)
-const sky=new Sky();sky.scale.setScalar(900);sky.material.uniforms.sunPosition.value.set(70,80,40);sky.material.uniforms.turbidity.value=4
-if(!software){const pm=new T.PMREMGenerator(renderer),s=new T.Scene();s.add(sky);pane.envMap=pm.fromScene(s,0,1,1000).texture;pane.envMapIntensity=.5;pm.dispose()}
-scene.add(sky);scene.fog=new T.Fog(0xdfe8ee,70,330)
-const env=new T.PMREMGenerator(renderer),room=new RoomEnvironment()
-scene.environment=env.fromScene(room,.04).texture;env.dispose();room.dispose()
-const sun=new T.DirectionalLight(0xffedcd,2.1)
-sun.position.set(24,43,21);sun.target.position.set(-5,0,0)
-Object.assign(sun.shadow.camera,{left:-48,right:48,bottom:-45,top:45,near:.2,far:115})
+const sky=atmosphere()
+new T.ImageLoader(manager).load('/alborz.png',image=>{
+ const ridges=sky.material.uniforms.ridges.value as T.Texture
+ ridges.image=image;ridges.needsUpdate=true
+ if(software)cacheSky(renderer,sky)
+ else{
+  const dome=new T.Scene()
+  dome.add(sky)
+  const pm=new T.PMREMGenerator(renderer)
+  scene.environment=pane.envMap=pm.fromScene(dome,0,1,1000).texture
+  pane.envMapIntensity=.5;pm.dispose()
+ }
+ sky.renderOrder=999;scene.add(sky)
+ invalidate()
+})
+scene.fog=new T.Fog(0xd3dce4,54,332)
+const sun=new T.DirectionalLight(0xfff1de,1.85)
+sun.target.position.set(-7,0,26);sun.position.copy(sun.target.position).addScaledVector(direction,92)
+Object.assign(sun.shadow.camera,{left:-76,right:76,bottom:-62,top:62,near:.2,far:185})
 sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=software?-.0006:-.0003;sun.castShadow=true
 scene.add(sun,sun.target)
 scene.environmentIntensity=.8
@@ -28,6 +38,7 @@ export function simplify(){
  if(!mesh.isMesh||!m.isMeshStandardMaterial)return
  if(!swapped.has(m)){
  const l=new T.MeshLambertMaterial({map:m.map,color:m.color,vertexColors:m.vertexColors,side:m.side,transparent:m.transparent,opacity:m.opacity,depthWrite:m.depthWrite,alphaTest:m.alphaTest,alphaMap:m.alphaMap,lightMap:m.lightMap,lightMapIntensity:m.lightMapIntensity,polygonOffset:m.polygonOffset,polygonOffsetFactor:m.polygonOffsetFactor,polygonOffsetUnits:m.polygonOffsetUnits,emissive:m.emissive,emissiveMap:m.emissiveMap,emissiveIntensity:m.emissiveIntensity})
+ l.onBeforeCompile=m.onBeforeCompile as typeof l.onBeforeCompile;l.customProgramCacheKey=m.customProgramCacheKey
  swapped.set(m,l)
  }
  mesh.material=swapped.get(m)!
@@ -38,13 +49,25 @@ let dirty=3
 export const invalidate=()=>{dirty=3}
 export const take=()=>dirty>0&&dirty-->0
 export let profile=1
+// Keep the first four indices stable for the XR session and existing settings.
+const budgets=[
+ {steps:16,shadow:4096,ratio:2},
+ {steps:12,shadow:3072,ratio:1.45},
+ {steps:8,shadow:2048,ratio:1},
+ {steps:5,shadow:1024,ratio:.8},
+ {steps:24,shadow:4096,ratio:2.5},
+ {steps:9,shadow:2048,ratio:1.5}
+]
+export const detailed=()=>!software&&(profile<2||profile===4)&&!renderer.xr.isPresenting
 export function quality(i:number){
  profile=i;renderer.shadowMap.enabled=true
- const size=software?2048:[4096,3072,2048,1024][i]
+ sky.material.uniforms.steps.value=software?5:budgets[i].steps
+ sampleTime=count=0
+ const size=Math.min(renderer.capabilities.maxTextureSize,software?2048:budgets[i].shadow)
  // The offset must span the filter: about two and a half shadow texels, or grazing beams stripe themselves.
- sun.shadow.normalBias=software?.09:2.5*96/size;sun.shadow.mapSize.set(size,size);sun.shadow.map?.dispose();sun.shadow.map=null
+ sun.shadow.normalBias=software?.09:1.65*152/size;sun.shadow.mapSize.set(size,size);sun.shadow.map?.dispose();sun.shadow.map=null
  renderer.shadowMap.needsUpdate=true
- scene.getObjectByName('oil')!.visible=!software&&i<2&&!renderer.xr.isPresenting
+ scene.getObjectByName('oil')!.visible=detailed()
  resize()
 }
 export function resize(){
@@ -53,12 +76,14 @@ export function resize(){
  renderer.setSize(innerWidth,innerHeight)
  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()
 }
-const cap=()=>Math.min(devicePixelRatio,[2,1.45,1,.8][profile])
+const cap=()=>Math.min(profile===4&&!software?Math.max(1.5,devicePixelRatio):devicePixelRatio,budgets[profile].ratio)
 let low=1
 window.onresize=resize
 // Retain adjacent zones in a buffer around the visitor. The shadow pass sees all zones.
 const bounds=new Map<T.Group,T.Box3>()
 export function cull(all=false,open=false){
+ const context=scene.getObjectByName('Mapped context')
+ if(context)context.visible=all||open||rig.position.x>13||rig.position.z>72
  for(const g of zones){
  if(!bounds.has(g))bounds.set(g,new T.Box3().setFromObject(g))
  const d=bounds.get(g)!.distanceToPoint(rig.position)
@@ -69,11 +94,11 @@ export function cull(all=false,open=false){
 }
 let sampleTime=0,count=0
 export function adapt(ms:number){
- if(renderer.xr.isPresenting||profile===0&&!software||document.hidden||ms>3000)return
+ if(renderer.xr.isPresenting||(profile===0||profile===4)&&!software||document.hidden||ms>3000)return
  sampleTime+=ms;count++
  if(count<(software?4:12))return
  const mean=sampleTime/count
- const target=mean>(software?70:35)?Math.max(software?.4:.5,low*.8):mean<(software?35:15)?Math.min(cap(),low+.05):low
+ const target=mean>(software?70:profile===5?23:35)?Math.max(software?.4:.5,low*.8):mean<(software?35:15)?Math.min(cap(),low+.05):low
  low=target
  count=0;sampleTime=0
 }

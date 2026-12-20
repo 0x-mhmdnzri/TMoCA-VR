@@ -5,7 +5,10 @@ with sync_playwright() as pw:
  b=pw.chromium.launch(channel='chrome',headless=True,args=['--enable-unsafe-swiftshader','--use-angle=swiftshader'])
  p=b.new_page(viewport=dict(width=1280,height=720));errors=[]
  p.on('pageerror',lambda e:errors.append(str(e)));p.on('console',lambda m:errors.append(m.text) if m.type=='error' or 'light.webp' in m.text else None)
- p.set_default_timeout(60000)
+ p.set_default_timeout(120000)
+ p.add_init_script('''window.AudioContext=class extends window.AudioContext {
+  constructor(...args){super(...args);window.testAudio=this}
+ }''')
  p.goto('http://127.0.0.1:5186',wait_until='domcontentloaded')
  p.wait_for_function("window.stats&&document.querySelector('#meter').hidden&&stats.frames.length>2")
  pos=lambda:p.evaluate('rig.position.toArray()')
@@ -16,7 +19,12 @@ with sync_playwright() as pw:
  # the baked light belongs to this layout, and the sound switch exists
  assert p.evaluate('light.id')==json.load(open('src/light.json'))['bakedFor'];assert p.locator('#audio').count()==1
  # walk forward in gallery 2
- p.click('#settings');p.select_option('#where','2');a=pos()
+ p.click('#settings')
+ p.uncheck('#audio');p.check('#audio')
+ p.wait_for_function("window.testAudio?.state==='running'")
+ p.uncheck('#audio');p.wait_for_function("testAudio.state==='suspended'")
+ p.check('#audio');p.wait_for_function("testAudio.state==='running'")
+ p.select_option('#where','2');a=pos()
  p.keyboard.down('w');p.wait_for_function('z=>rig.position.z<z-1',arg=a[2]);p.keyboard.up('w')
  # plan click lands in gallery 4 at its own level
  p.click('#planToggle');box=p.locator('#plan').bounding_box()

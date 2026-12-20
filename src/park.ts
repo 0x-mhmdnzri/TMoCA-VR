@@ -35,7 +35,10 @@ export function park(scene:T.Scene,leaves:T.Material,bark:T.Material){
  for(let i=0;i<(software?90:170);i++){
  const a=rand()*Math.PI*2,r=64+rand()*46,x=-12+r*Math.cos(a),z=8+r*Math.sin(a),t=(x+z)*q,s=(x-z)*q,scale=.85+rand()*.5,turn=rand()*6,pine=rand()<.35
  if(t>20&&Math.abs(s+1.3)<9||Math.abs(x-14)<4)continue
- spots[+pine].push(new T.Matrix4().compose(new T.Vector3(x,x<14?-4.3:-.05,z),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),turn),new T.Vector3(scale,scale,scale)))
+ // Match the graded outer ground and the raised east lawn in build.ts.
+ const ground=-4.3+T.MathUtils.smoothstep(Math.hypot(x,z),80,105)*(4.15+.09*Math.sin(x*.044)*Math.cos(z*.067))
+ const base=x>=14&&x<=116&&Math.abs(z)<=102?-.05:ground
+ spots[+pine].push(new T.Matrix4().compose(new T.Vector3(x,base,z),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),turn),new T.Vector3(scale,scale,scale)))
  }
  kinds.forEach(([wood,green],k)=>[[wood,bark],[green,leaves]].forEach(([g,m])=>{
  const mesh=new T.InstancedMesh(g as T.BufferGeometry,m as T.Material,spots[k].length);spots[k].forEach((o,i)=>mesh.setMatrixAt(i,o));mesh.castShadow=false;group.add(mesh)

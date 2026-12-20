@@ -1,0 +1,13 @@
+# Terrain and horizon
+
+The input is [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) in Terrarium format from elevation-tiles-prod, zoom 9, x 328–329, y 201. See [source attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md). The [site coordinates](https://mapcarta.com/W641200650) are approximate. Plan north assumes the main entrance faces west. Verify that bearing against a survey before claiming geographic alignment.
+
+pipelines/horizon.py uses bilinear terrain sampling, earth curvature and 1024 bearings from 1.8 to 27.5 km. It saves the maximum apparent slope per distance band. Raster spacing is roughly 248 m here. The bands approximate depth without distant parallax or urban occlusion. The site perimeter uses inferred gentle relief beyond 85 m. The existing east lawn remains flat. No invented landmark buildings were added. Missing streets and surrounding city blocks are especially visible from above.
+
+## Cycles revision
+
+The current shader supersedes the original three bands with a terrain depth map. At 2,048 azimuths and 256 slope samples the pipeline finds the first intersection in the DEM from 1.6 to 27.5 km, encoding two slope components, range and coverage in alborz.png. The sun vector lights the slopes. Sampling every 80 m interpolates the original grid and adds no source resolution.
+
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. [Source extract](https://api.openstreetmap.org/api/0.6/map.json?bbox=51.384,35.706,51.397,35.717). The separate derived database public/context.json is supplied under ODbL 1.0. Rebuild with python3 pipelines/context.py followed by the path to the extract. In a local tangent plane the atrium is approximately 5 m west and 43 m south of the site coordinate. There are 515 non-museum outlines, only six with explicit heights or level counts, and 314 selected road and path ways. Widths, remaining heights, window patterns and positions of trees inside park 4294984 are inferred. Geometry is clipped around public movement. This is a coarse surrounding context. No geodetic registration or city-wide skyline survey was performed.
+
+The final draw distance keeps 176 outlines whose first vertex lies within 320 m of the origin. Two have recorded heights or floor counts. The larger extract remains available for context and planting exclusions. The elevated test revealed a dark strip from low-angle terrain samples. The shader now fades ground slopes below 0.10 into haze, reaching zero terrain contribution at a slope of 0.012. Compare horizon-draft.jpg with after/alborz.jpg in the viewer directory.

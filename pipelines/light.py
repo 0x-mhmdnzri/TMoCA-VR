@@ -1,5 +1,5 @@
 """Bake public/light.webp: sky, window and lamp light with diffuse bounces for all static surfaces.
-Needs numpy numba embreex opencv-python-headless playwright, Chrome, and the built site on 127.0.0.1:5186.
+Needs numpy numba scipy embreex opencv-python-headless playwright, Chrome, and the built site on 127.0.0.1:5186.
   python pipelines/light.py trace   read the geometry from the browser and trace (cached in reports/light.npz)
   python pipelines/light.py mix     combine the traced parts with GAIN below and write the texture
 Every intensity here is an estimate matched to photographs by eye; nothing was measured on site."""
@@ -7,7 +7,6 @@ import os,sys,json,base64,time
 import numpy as np,numba as nb,cv2
 from concurrent.futures import ProcessPoolExecutor
 SIZE=2048;SPP=96;BOUNCES=6;SCALE=6.
-SUN=np.array([29,43,21],'f4')/np.linalg.norm([29,43,21]);SUNLIGHT=np.array([2.1,1.77,1.32],'f4')
 SKY=np.array([.34,.40,.50],'f4')       # radiance of the open sky, lighter at the horizon
 PANEL=np.array([1.,1.04,1.1],'f4')     # radiance of a window or roof light before GAIN
 LAMP=np.array([1.,.82,.6],'f4')        # intensity of one spotlight head before GAIN
@@ -16,22 +15,23 @@ GAIN=dict(open=1.,panel=3.4,lamp=13.)
 DUMP='''()=>{const out=[];const b64=a=>{const u=new Uint8Array(a.buffer,a.byteOffset,a.byteLength);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)}
 scene.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||!o.geometry.attributes.uv1||o.parent===scene||o.parent?.parent!==scene)return
 const g=o.geometry,a=n=>b64(g.attributes[n].array),c=o.material.color;if(o.matrixWorld.elements.some((v,i)=>Math.abs(v-(i%5?0:1))>1e-6))return
-out.push({name:o.name||'art',p:a('position'),n:a('normal'),u:a('uv1'),c:g.attributes.color?a('color'):'',k:[c.r,c.g,c.b]})});return {id:light.id,spots,sheets,out}}'''
+out.push({name:o.name||'art',p:a('position'),n:a('normal'),u:a('uv1'),c:g.attributes.color?a('color'):'',k:[c.r,c.g,c.b]})});const sun=scene.children.find(o=>o.isDirectionalLight);return {id:light.id,spots,sheets,out,sun:sun.position.clone().sub(sun.target.position).normalize().toArray(),rgb:sun.color.clone().multiplyScalar(sun.intensity).toArray()}}'''
 def lin(c):return np.where(c<=.04045,c/12.92,((c+.055)/1.055)**2.4)
 def read():
     from playwright.sync_api import sync_playwright
     with sync_playwright() as pw:
         b=pw.chromium.launch(channel='chrome',headless=True,args=['--enable-unsafe-swiftshader','--use-angle=swiftshader']);p=b.new_page(viewport=dict(width=320,height=200));p.set_default_timeout(240000)
-        p.goto('http://127.0.0.1:5186',wait_until='domcontentloaded');p.wait_for_function('window.light&&window.stats');d=p.evaluate(DUMP);b.close()
+        p.goto('http://127.0.0.1:5186',wait_until='domcontentloaded');p.wait_for_function("window.light&&window.stats&&document.querySelector('#meter').hidden");d=p.evaluate(DUMP);b.close()
     f=lambda s,k:np.frombuffer(base64.b64decode(s),'f4').reshape(-1,3,k)
     tris=dict(p=[],n=[],u=[],a=[],kind=[])
     for m in d['out']:
         p=f(m['p'],3);path=f"public/{ {'stone':'tile','white':'plaster','grass':'lawn'}.get(m['name'],m['name'])}.jpg";im=cv2.imread(path) if os.path.exists(path) else None
         tex=lin(im[...,::-1].reshape(-1,3)/255.).mean(0) if im is not None else np.ones(3)
         col=f(m['c'],3).mean(1) if m['c'] else np.ones((len(p),3))
-        kind=dict(sky=1,glass=2,glow=2,leaves=3,bark=3,shrub=3).get(m['name'],0)
+        kind=dict(sky=1,terrain=4,glass=2,glow=2,leaves=3,bark=3,shrub=3).get(m['name'],0)
         tris['p'].append(p);tris['n'].append(f(m['n'],3));tris['u'].append(f(m['u'],2)*SIZE-.5);tris['a'].append(np.clip(tex*np.array(m['k'])*col,0,.9));tris['kind'].append(np.full(len(p),kind,'i4'))
-    return d['id'],np.array(d['spots'],'f4'),np.array(d['sheets']),{k:np.concatenate(v).astype('i4' if k=='kind' else 'f4') for k,v in tris.items()}
+    if int(d['id'].split('-')[0])>SIZE:raise ValueError('Light atlas overflow: '+d['id'])
+    return np.array(d['sun'],'f4'),np.array(d['rgb'],'f4'),d['id'],np.array(d['spots'],'f4'),np.array(d['sheets']),{k:np.concatenate(v).astype('i4' if k=='kind' else 'f4') for k,v in tris.items()}
 @nb.njit(cache=True)
 def raster(p,n,u,kind,own,pos,nor):
     """Surface point behind every texel. Chart edges lie on texel centres; thin charts own one texel."""
@@ -63,11 +63,13 @@ def scene(p):
 G={}
 def start(path):
     z=np.load(path);G.update({k:z[k] for k in z.files});k=G['kind'];n=np.arange(len(k))
+    # The uncharted terrain still blocks rays below floors. Without it the
+    # reverse face of a gallery slab can win the two-sided light test.
     card=(k==3)&(n%4>1)                                  # half of the leaf cards stand for their gaps
-    G['ix']=np.flatnonzero((k<=1)|(k==3)&~card);G['S']=scene(G['p'][G['ix']])
-    G['iy']=np.flatnonzero((k==0)|(k==3)&~card);G['B']=scene(G['p'][G['iy']])
+    G['ix']=np.flatnonzero((k<=1)|(k==4)|(k==3)&~card);G['S']=scene(G['p'][G['ix']])
+    G['iy']=np.flatnonzero((k==0)|(k==4)|(k==3)&~card);G['B']=scene(G['p'][G['iy']])
 def gather(job):
-    """First hits for a block of texels: atlas index, or -1 sky, -2 window, -3 leaf, -4 back face near by."""
+    """First hits for a block of texels: atlas index, or -1 sky, -2 window, -3 leaf, -4 back face near by, -5 distant ground."""
     a,b,side=job;o=G['o'][a:b];n=G['m'][a:b]*side;N=len(o);hit=np.empty((N,SPP),'i4');up=np.empty((N,SPP),'i1')
     t1=np.where(np.abs(n[:,:1])>.9,[[0,1,0]],[[1,0,0]]).astype('f4');t1=np.cross(n,t1);t1/=np.linalg.norm(t1,axis=1)[:,None];t2=np.cross(n,t1)
     far=np.zeros(N,'f4');jit=np.random.default_rng(a).random((N,2),'f4');org=(o+n*.012).astype('f4')
@@ -77,11 +79,11 @@ def gather(job):
         h=G['S'].run(org,d,output=1);pid=h['primID'];ok=pid>=0;T=G['ix'][np.where(ok,pid,0)];k=G['kind'][T];u=G['u'][T]
         uv=u[:,0]*(1-h['u']-h['v'])[:,None]+u[:,1]*h['u'][:,None]+u[:,2]*h['v'][:,None];uv=np.clip(np.rint(uv),0,SIZE-1).astype('i4')
         near=(h['Ng']*d).sum(1)*G['hand'][T]>0;out=uv[:,1]*SIZE+uv[:,0]
-        out[k==1]=-2;out[k==3]=-3;out[ok&near&(h['tfar']<.5)&(k==0)&(G['shut'][T])]=-4;out[~ok]=-1;hit[:,s]=out;far+=np.where(ok,np.minimum(h['tfar'],25),25)/SPP;up[:,s]=np.rint(d[:,1]*127)
+        out[k==4]=-5;out[k==1]=-2;out[k==3]=-3;out[ok&near&(h['tfar']<.5)&(k==0)&(G['shut'][T])]=-4;out[~ok]=-1;hit[:,s]=out;far+=np.where(ok,np.minimum(h['tfar'],25),25)/SPP;up[:,s]=np.rint(d[:,1]*127)
     return hit,up,far
 def direct(job):
     """Sunlight reaching each texel (only as a source of bounces) and the lamps."""
-    a,b,side=job;o=G['o'][a:b];n=G['m'][a:b]*side;N=len(o);org=(o+n*.02).astype('f4');c=n@SUN;sun=np.zeros(N,'f4')
+    SUN=G['sunDirection'];a,b,side=job;o=G['o'][a:b];n=G['m'][a:b]*side;N=len(o);org=(o+n*.02).astype('f4');c=n@SUN;sun=np.zeros(N,'f4')
     rng=np.random.default_rng(a+7)
     for s in range(4):
         d=SUN+rng.normal(0,.006,(N,3));i=np.flatnonzero(c>0);h=G['B'].run(org[i],d[i].astype('f4'),query='OCCLUDED') if len(i) else np.empty(0);sun[i]+=(h<0)*c[i]/4
@@ -109,7 +111,7 @@ def bounce(hit,up,B,E,leaf,sky,mean):
                 for c in range(3):s[c]+=sky[c]*((1.25-.45*y) if y>0 else .35)
             elif h==-2:
                 for c in range(3):s[3+c]+=mean[c]
-            else:
+            elif h==-3:
                 for c in range(3):s[c]+=leaf[c]
         for c in range(9):E[i,c]=s[c]/max(n,1)*np.pi
 def smooth(E,bad,o,m,r=.36,k=14):
@@ -129,13 +131,13 @@ def dim(t,spots):
         got+=see*down*np.clip((down-.25)/.5,0,1)**1.5/r2*np.clip(1-r2/90,0,1)
     return np.clip(LEVEL/np.maximum(got,1e-3),.25,1.6).astype('f4')
 def trace():
-    t0=time.time();ident,spots,sheets,t=read();L=len(t['p']);print('read',ident,L,'triangles',len(spots),'lamps',flush=True)
+    t0=time.time();sunDirection,SUNLIGHT,ident,spots,sheets,t=read();L=len(t['p']);print('read',ident,L,'triangles',len(spots),'lamps',flush=True)
     own=np.full((SIZE,SIZE),-1,'i4');pos=np.zeros((SIZE,SIZE,3),'f4');nor=pos.copy();raster(t['p'],t['n'],t['u'],t['kind'],own,pos,nor)
     ys,xs=np.nonzero(own>=0);ids=ys*SIZE+xs;o=pos[ys,xs];m=nor[ys,xs];print('texels',len(ids),'of',SIZE**2,flush=True)
     g=np.cross(t['p'][:,1]-t['p'][:,0],t['p'][:,2]-t['p'][:,0]);hand=np.sign((g*t['n'].mean(1)).sum(1)).astype('f4');hand[hand==0]=1
     # Solids hide their inside; single sheets may be seen from either face. Sheets come as exactly two triangles.
     low=np.rint(t['u'].min(1)).astype('i8');shut=~np.isin(low[:,1]*SIZE+low[:,0],sheets);print('sheets',(~shut).mean().round(3))
-    power=dim(t,spots);print('dimmers',np.percentile(power,[0,25,50,75,100]).round(2));np.savez('reports/geo.npz',o=o,m=m,spots=spots,power=power,hand=hand,shut=shut,**t)
+    power=dim(t,spots);print('dimmers',np.percentile(power,[0,25,50,75,100]).round(2));np.savez('reports/geo.npz',sunDirection=sunDirection,o=o,m=m,spots=spots,power=power,hand=hand,shut=shut,**t)
     step=20000;jobs=[(a,min(a+step,len(ids))) for a in range(0,len(ids),step)]
     with ProcessPoolExecutor(6,initializer=start,initargs=('reports/geo.npz',)) as ex:
         res=list(ex.map(gather,[(a,b,1) for a,b in jobs]));hit=np.concatenate([r[0] for r in res]);up=np.concatenate([r[1] for r in res]);far=np.concatenate([r[2] for r in res]);del res
@@ -163,9 +165,9 @@ def trace():
     E[:,6:]+=src[:,6:]
     faces=m*side[:,None];E=smooth(smooth(E,bad,o,faces),bad,o,faces)
     img=np.zeros((SIZE,SIZE,9),'f4');img[ys,xs]=E;good=np.zeros((SIZE,SIZE),bool);good[ys,xs]=~bad
-    np.savez('reports/light.npz',img=img.astype('f2'),good=good,own=own,id=ident,pos=pos.astype('f2'));print('done',round(time.time()-t0),flush=True)
+    np.savez('reports/light.npz',img=img.astype('f2'),good=good,own=own,sunlight=SUNLIGHT,id=ident,pos=pos.astype('f2'));print('done',round(time.time()-t0),flush=True)
 def mix():
-    z=np.load('reports/light.npz');im=z['img'].astype('f4');good=z['good'].copy();g=GAIN
+    z=np.load('reports/light.npz');SUNLIGHT=z['sunlight'];im=z['img'].astype('f4');good=z['good'].copy();g=GAIN
     e=im[...,:3]*g['open']+im[...,3:6]*g['panel']+im[...,6:]*g['lamp']
     for _ in range(6):                                     # grow into gaps and buried texels
         w=good.astype('f4');k=np.ones((3,3),'f4');n=cv2.filter2D(w,-1,k,borderType=cv2.BORDER_CONSTANT);s=cv2.filter2D(e*w[...,None],-1,k,borderType=cv2.BORDER_CONSTANT);f=~good&(n>0);e[f]=s[f]/n[f][:,None];good|=f

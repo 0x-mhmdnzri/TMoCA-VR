@@ -5,3 +5,6 @@ __pycache__/
 .env*
 reports/comparisons/
 reports/*.npz
+.agents
+graphify-out
+reports/BEFORE_AFTER_COMPARISONS/

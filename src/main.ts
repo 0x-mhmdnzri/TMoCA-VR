@@ -1,13 +1,13 @@
 import * as T from 'three'
-import {scene,manager,build,art} from './build'
-import {renderer,camera,rig,quality,cull,adapt,simplify,invalidate,take,sharpen} from './render'
+import {scene,manager,build,art,windTime} from './build'
+import {renderer,camera,rig,quality,detailed,cull,adapt,simplify,invalidate,take,sharpen} from './render'
 import {software} from './device'
 import {floor,move,clear} from './motion'
 import {stops,tour} from './layout'
 import {doors} from './door'
 import {sound,listen} from './sound'
 const $=(s:string)=>document.getElementById(s) as HTMLInputElement
-let en=false,look=0,pitch=0,here='1',playing=false
+let eyeY=0,en=false,look=0,pitch=0,here='1',playing=false
 let leg=-1,stuck=0
 const word=(a:string,b:string)=>en?b:a
 const names:Record<string,string[]>={air:['نمای هوایی','Aerial view'],entry:['ورودی','Entrance'],garden:['باغ','Garden'],pool:['حوض روغن','Oil pool'],ramp:['رمپ','Ramp'],link:['مسیر ارتباطی','Passage'],return:['تراز پایین','Lower hall'],court:['حیاط','Court'],terrace:['حیاط، تراز بالا','Court, upper terrace'],books:['کتاب‌فروشی','Bookshop'],library:['کتابخانه','Library'],cinema:['سینماتک','Cinema'],cafe:['کافه','Café'],'1':['سرسرای مرکزی','Atrium']}
@@ -35,7 +35,7 @@ function translate(){
 function label(){$('loc').textContent=name(here)+word(' · تخمینی',' · estimated');$('about').textContent=note(here)}
 function go(k:string){
  leg=-1;invalidate();document.body.classList.remove('touring')
- const [x,y,z,a]=k==='air'?[38,27,41,.82]:stops[k];velocity.set(0,0,0);rig.position.set(x,y,z);look=a;pitch=k==='1'?.02:k==='air'?-.5:k==='entry'?.05:0;here=k;label()
+ const [x,y,z,a]=k==='air'?[38,27,41,.82]:stops[k];velocity.set(0,0,0);rig.position.set(x,y,z);eyeY=y;look=a;pitch=k==='1'?.02:k==='air'?-.5:k==='entry'?.05:0;here=k;label()
  $('menu').hidden=true;$('ref').hidden=true;$('photo').value='0'
 }
 function play(){
@@ -108,7 +108,7 @@ plan.onclick=e=>{
  const b=plan.getBoundingClientRect(),x=((e.clientX-b.left)/b.width*1120-800)/8.8,z=((e.clientY-b.top)/b.height*900-250)/8.8
  for(const y of [0,-.6,-1.2,-1.8,-2.4,-2.9,-3.5,-4]){
  const g=floor(x,z,y)
- if(g&&clear(x,z,g.y)){halt();velocity.set(0,0,0);rig.position.set(x,g.y,z);pitch=0;here=g.id;label();invalidate();return}
+ if(g&&clear(x,z,g.y)){halt();velocity.set(0,0,0);rig.position.set(x,g.y,z);eyeY=g.y;pitch=0;here=g.id;label();invalidate();return}
  }
 }
 const face=(x:number,z:number,rate:number)=>{const d=Math.atan2(-x,-z)-look;look+=Math.atan2(Math.sin(d),Math.cos(d))*rate}
@@ -116,18 +116,20 @@ function walkTour(dt:number){
  const p=rig.position,[x,z]=tour[leg],dx=x-p.x,dz=z-p.z,d=Math.hypot(dx,dz)
  if(d<.35){if(++leg>=tour.length){halt();go('1')}return}
  const [ax,az]=tour[Math.min(tour.length-1,leg+(leg>12&&leg<164?9:0))],s=Math.min(d,dt*1.9),ox=p.x,oz=p.z
- face(ax-p.x,az-p.z,1-Math.exp(-dt*2.2));pitch*=.96
+ face(ax-p.x,az-p.z,1-Math.exp(-dt*2.2));pitch*=Math.exp(-dt*2.45)
  move(p,dx/d*s,dz/d*s)
  stuck=Math.hypot(p.x-ox,p.z-oz)<s*.2?stuck+dt:0
  if(stuck>2)halt()
 }
+
+function movedFloor(y:number,target:number,dt:number){return Math.abs(y-target)>.32?target:T.MathUtils.damp(y,target,15,dt)}
 let pose='',restAt=0
 const trail=new T.Vector3()
 const stats={ratio:1,frames:[] as number[],calls:0,tris:0}
 Object.assign(window,{exposureNow:()=>renderer.toneMappingExposure,camera,scene,go,rig,stats,move,floor,stops})
 renderer.setAnimationLoop(()=>{
  const oil=scene.getObjectByName('oil')!
- oil.visible=!renderer.xr.isPresenting&&graphics.selectedIndex<2&&Math.hypot(rig.position.x,rig.position.z)<10.3
+ oil.visible=detailed()&&Math.hypot(rig.position.x,rig.position.z)<10.3
  const now=performance.now(),dt=Math.min(.2,(now-last)/1000)
  if(frame>4){stats.frames.push(now-last);if(stats.frames.length>600)stats.frames.shift()}
  const gap=now-last;last=now
@@ -136,7 +138,7 @@ renderer.setAnimationLoop(()=>{
  if(leg>=0)walkTour(dt);
  velocity.lerp(dir.multiplyScalar(+$('speed').value*(keys.has('ShiftLeft')||keys.has('ShiftRight')?2.2:1)),1-Math.exp(-dt*9))
  if(here!=='air')move(rig.position,velocity.x*dt,velocity.z*dt)
- camera.position.set(0,1.62,0);camera.rotation.set(pitch,look,0)
+ eyeY=movedFloor(eyeY,rig.position.y,dt);camera.position.set(0,1.62+eyeY-rig.position.y,0);camera.rotation.set(pitch,look,0)
  }
  if(doors(renderer.xr.isPresenting?camera.getWorldPosition(new T.Vector3()).setY(rig.position.y):rig.position,dt))invalidate()
  const light=exposure()-renderer.toneMappingExposure
@@ -151,9 +153,12 @@ renderer.setAnimationLoop(()=>{
  }
  listen(here,Math.hypot(rig.position.x-trail.x,rig.position.z-trail.z),dt);trail.copy(rig.position)
  // A still scene needs no redraw; this keeps CPU-only machines and batteries idle.
- const next=[...rig.position.toArray(),look,pitch].map(v=>v.toFixed(4)).join(),moved=next!==pose
+ const next=[...rig.position.toArray(),eyeY,look,pitch].map(v=>v.toFixed(4)).join(),moved=next!==pose
  if(moved){pose=next;restAt=now}
  const changed=sharpen(!moved&&now-restAt>350)
+ if(detailed()&&['court','entry','terrace','garden','air'].includes(here)&&now-windTime.value*1000>40){
+  windTime.value=now/1000;invalidate()
+ }
  if(!renderer.xr.isPresenting&&!moved&&!changed&&!take())return
  if(moved)adapt(gap)
  const open=['court','terrace','5','cafe'].includes(here)||here==='3'&&rig.position.y<-1.4||here==='1'&&rig.position.z-rig.position.x>14

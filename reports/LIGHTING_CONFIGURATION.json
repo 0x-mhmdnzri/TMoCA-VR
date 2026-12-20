@@ -1,7 +1,7 @@
 {
  "note": "Relative values matched by eye. Not photometric measurements.",
  "baked": {
-  "layout": "1478-697710",
+  "layout": "1441-705660",
   "size_px": 2048,
   "samples_per_texel": 96,
   "bounces": 6,
@@ -17,14 +17,14 @@
    1.1
   ],
   "sun_bounce_source": [
-   2.1,
-   1.77,
-   1.32
+   1.85,
+   1.627301,
+   1.351352
   ],
   "sun_direction": [
-   29,
-   43,
-   21
+   0.7989377,
+   0.56128395,
+   0.21600689
   ],
   "lamp_colour": [
    1,
@@ -44,8 +44,8 @@
   "floor_target": 0.2
  },
  "live": {
-  "sun_colour": "#ffedcd",
-  "sun_intensity": 2.1,
+  "sun_colour": "#fff1de",
+  "sun_intensity": 1.85,
   "environment_gloss_intensity": 0.8,
   "exposure_outdoors": 0.9,
   "exposure_indoors": 1.5

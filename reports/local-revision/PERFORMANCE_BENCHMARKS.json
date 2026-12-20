@@ -1,0 +1,462 @@
+{
+  "method": "Benchmark before final 320 m culling and low-angle haze pass. Chrome SwiftShader, 800x500 viewport, mean of three explicit draws with gl.finish per view. Ratios vary. No headset or hardware GPU timings.",
+  "before": {
+    "entry": {
+      "ms": 280.8333333333333,
+      "calls": 106,
+      "triangles": 97672,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 0.0
+    },
+    "1": {
+      "ms": 165.0333333412806,
+      "calls": 70,
+      "triangles": 75530,
+      "ratio": 0.6,
+      "width": 480,
+      "height": 300,
+      "brightPercent": 0.234
+    },
+    "5": {
+      "ms": 501.63333334525424,
+      "calls": 237,
+      "triangles": 155104,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 7.911
+    },
+    "court": {
+      "ms": 529.8999999960264,
+      "calls": 212,
+      "triangles": 144642,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 0.0
+    },
+    "garden": {
+      "ms": 154.60000000397363,
+      "calls": 81,
+      "triangles": 56628,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 0.031
+    },
+    "air": {
+      "ms": 440.46666665871936,
+      "calls": 253,
+      "triangles": 185176,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 0.032
+    },
+    "pool": {
+      "ms": 459.86666665474576,
+      "calls": 101,
+      "triangles": 48710,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 0.001
+    },
+    "terrace": {
+      "ms": 329.066666662693,
+      "calls": 137,
+      "triangles": 89852,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 0.0
+    },
+    "2": {
+      "ms": 469.8333333333333,
+      "calls": 59,
+      "triangles": 93722,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 1.897
+    },
+    "3": {
+      "ms": 258.3333333333333,
+      "calls": 124,
+      "triangles": 93736,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 1.474
+    },
+    "4": {
+      "ms": 290.3333333333333,
+      "calls": 131,
+      "triangles": 75554,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 1.883
+    },
+    "6": {
+      "ms": 399.5,
+      "calls": 72,
+      "triangles": 60398,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 1.645
+    },
+    "7": {
+      "ms": 272.566666662693,
+      "calls": 74,
+      "triangles": 60402,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 10.573
+    },
+    "8": {
+      "ms": 177.43333333730698,
+      "calls": 76,
+      "triangles": 81196,
+      "ratio": 0.7500000000000001,
+      "width": 600,
+      "height": 375,
+      "brightPercent": 0.156
+    },
+    "9": {
+      "ms": 232.73333332935968,
+      "calls": 69,
+      "triangles": 56862,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 1.408
+    }
+  },
+  "previous": {
+    "entry": {
+      "ms": 403.89999999602634,
+      "calls": 106,
+      "triangles": 122692,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 0.0
+    },
+    "1": {
+      "ms": 332.69999998807907,
+      "calls": 70,
+      "triangles": 85318,
+      "ratio": 0.6,
+      "width": 480,
+      "height": 300,
+      "brightPercent": 0.222
+    },
+    "5": {
+      "ms": 529.3999999960264,
+      "calls": 237,
+      "triangles": 164892,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 0.014
+    },
+    "court": {
+      "ms": 516.5666666825613,
+      "calls": 212,
+      "triangles": 154430,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 0.007
+    },
+    "garden": {
+      "ms": 342.96666665871936,
+      "calls": 81,
+      "triangles": 81648,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 0.0
+    },
+    "air": {
+      "ms": 541,
+      "calls": 253,
+      "triangles": 210196,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 0.027
+    },
+    "pool": {
+      "ms": 183.73333332935968,
+      "calls": 101,
+      "triangles": 58498,
+      "ratio": 0.52,
+      "width": 416,
+      "height": 260,
+      "brightPercent": 0.0
+    },
+    "terrace": {
+      "ms": 514.5666666825613,
+      "calls": 137,
+      "triangles": 99640,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 0.0
+    },
+    "2": {
+      "ms": 714.7666666706403,
+      "calls": 59,
+      "triangles": 118742,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 1.909
+    },
+    "3": {
+      "ms": 953.6666666666666,
+      "calls": 124,
+      "triangles": 118756,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 1.243
+    },
+    "4": {
+      "ms": 1257.4333333174388,
+      "calls": 135,
+      "triangles": 128150,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 1.946
+    },
+    "6": {
+      "ms": 470.30000001192093,
+      "calls": 72,
+      "triangles": 70186,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 1.661
+    },
+    "7": {
+      "ms": 175.36666667461395,
+      "calls": 74,
+      "triangles": 70190,
+      "ratio": 0.5700000000000001,
+      "width": 456,
+      "height": 285,
+      "brightPercent": 2.051
+    },
+    "8": {
+      "ms": 366.7333333293597,
+      "calls": 76,
+      "triangles": 90984,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 0.166
+    },
+    "9": {
+      "ms": 217.83333333333334,
+      "calls": 69,
+      "triangles": 66650,
+      "ratio": 0.6200000000000001,
+      "width": 496,
+      "height": 310,
+      "brightPercent": 0.0
+    }
+  },
+  "after": {
+    "entry": {
+      "ms": 590.5,
+      "calls": 111,
+      "triangles": 185402,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 0.0
+    },
+    "1": {
+      "ms": 251.33333333333334,
+      "calls": 70,
+      "triangles": 86854,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 0.165
+    },
+    "5": {
+      "ms": 720.1000000039736,
+      "calls": 242,
+      "triangles": 229874,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 0.014
+    },
+    "court": {
+      "ms": 772.7666666706403,
+      "calls": 217,
+      "triangles": 219028,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 0.001
+    },
+    "garden": {
+      "ms": 521.9000000158945,
+      "calls": 86,
+      "triangles": 143974,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 0.003
+    },
+    "air": {
+      "ms": 625.3666666547457,
+      "calls": 258,
+      "triangles": 275178,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 0.027
+    },
+    "pool": {
+      "ms": 621.6333333452543,
+      "calls": 101,
+      "triangles": 60418,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 0.001
+    },
+    "terrace": {
+      "ms": 556.5333333412806,
+      "calls": 142,
+      "triangles": 163086,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 0.0
+    },
+    "2": {
+      "ms": 968.3333333333334,
+      "calls": 59,
+      "triangles": 120662,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 1.943
+    },
+    "3": {
+      "ms": 957.9666666785876,
+      "calls": 124,
+      "triangles": 119524,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 1.248
+    },
+    "4": {
+      "ms": 826.3666666547457,
+      "calls": 135,
+      "triangles": 130038,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 1.935
+    },
+    "6": {
+      "ms": 424.39999999602634,
+      "calls": 72,
+      "triangles": 70570,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 1.658
+    },
+    "7": {
+      "ms": 398.5,
+      "calls": 74,
+      "triangles": 70574,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 2.262
+    },
+    "8": {
+      "ms": 312.53333334128064,
+      "calls": 76,
+      "triangles": 92520,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 0.166
+    },
+    "9": {
+      "ms": 274.79999999205273,
+      "calls": 69,
+      "triangles": 68186,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 0.0
+    },
+    "well": {
+      "ms": 510.79999999205273,
+      "calls": 157,
+      "triangles": 197218,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 0.203
+    },
+    "west": {
+      "ms": 174,
+      "calls": 12,
+      "triangles": 112730,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 2.79
+    },
+    "close": {
+      "ms": 915.2666666706403,
+      "calls": 98,
+      "triangles": 185280,
+      "ratio": 1,
+      "width": 800,
+      "height": 500,
+      "brightPercent": 0.0
+    }
+  },
+  "walk": {
+    "frames": 44,
+    "begin": [
+      20.832912790352268,
+      0,
+      20.832912790352268,
+      0.9070556977204244
+    ],
+    "end": [
+      10.375648167246204,
+      0,
+      10.375648167246204,
+      1.0581182304127301
+    ],
+    "fields": [
+      "x",
+      "y",
+      "z",
+      "exposure"
+    ]
+  }
+}

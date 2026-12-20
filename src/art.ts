@@ -44,7 +44,7 @@ export function hang(group:T.Group){
  const g=c.getContext('2d')!,r=g.createRadialGradient(64,50,4,64,64,64)
  r.addColorStop(0,'#8d7753');r.addColorStop(.5,'#43382a');r.addColorStop(1,'#000');g.fillStyle=r;g.fillRect(0,0,128,128)
  const add=(list:T.BufferGeometry[],m:T.Material)=>{if(list.length)group.add(new T.Mesh(mergeGeometries(list),m))}
- works.forEach((w,i)=>{const map=paint(i);add(w,new T.MeshStandardMaterial({map,emissiveMap:map,emissive:0xffffff,emissiveIntensity:.3,roughness:.8}))})
+ works.forEach((w,i)=>{const map=paint(i);add(w,new T.MeshStandardMaterial({map,emissiveMap:map,emissive:0xffffff,emissiveIntensity:.16,roughness:.8}))})
  add(frames,new T.MeshStandardMaterial({color:0x1d1a17,roughness:.5}))
- add(pools,new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true,blending:T.AdditiveBlending,depthWrite:false,opacity:.5}))
+ add(pools,new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true,blending:T.AdditiveBlending,depthWrite:false,opacity:.24}))
 }

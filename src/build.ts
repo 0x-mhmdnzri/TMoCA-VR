@@ -1,4 +1,7 @@
 import {chart,flat,sheets,spots,used} from './light'
+import {mineralDetail} from './mineral'
+import {city} from './context'
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {cells,ends,gate,room,edgeWalls,openings,skins,vaulted,ceiling,wallTop,elevation,X,Z,type Cell} from './layout'
@@ -14,13 +17,39 @@ export const manager=new T.LoadingManager(),loader=new T.TextureLoader(manager)
 const P=Math.PI,tau=2*P,H=X(916),W=X(920),D=Z(366)
 // Leg of the chamfered atrium corner that opens to the court.
 const PORTAL=3.1
+const pores=mineralDetail()
 function surface(n:string){
  function tex(end:string){
  const t=loader.load('/'+n+end+'.jpg');t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=software?1:4
  if(!end)t.colorSpace=T.SRGBColorSpace
  return t
  }
- return new T.MeshStandardMaterial({map:tex(''),normalMap:tex('-n'),normalScale:new T.Vector2(.47,.47),roughnessMap:tex('-r'),roughness:1,vertexColors:true,side:T.DoubleSide})
+ const m=new T.MeshStandardMaterial({map:tex(''),normalMap:tex('-n'),normalScale:new T.Vector2(.47,.47),roughnessMap:tex('-r'),roughness:1,vertexColors:true,side:T.DoubleSide})
+ if(n==='tile'){
+  m.roughness=.64
+  m.color.setScalar(1.34)
+ }
+ if(['lawn','concrete','rubble','sett'].includes(n))m.onBeforeCompile=shader=>{
+  shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+   vec2 broad=mat2(.13,.21,-.21,.13)*vMapUv;
+   float tone=dot(texture2D(map,broad).rgb,vec3(.3,.55,.15));
+   diffuseColor.rgb*=clamp(.85+.6*tone,.85,1.18);`)
+ if(n==='concrete'||n==='rubble'){
+  shader.uniforms.pores={value:pores}
+  shader.fragmentShader='uniform sampler2D pores;\n'+shader.fragmentShader
+   .replace('#include <color_fragment>',`#include <color_fragment>
+    vec3 grain=texture2D(pores,vMapUv*12.03).rgb;
+    float micro=1.-smoothstep(1.2,5.,length(vViewPosition));
+    diffuseColor.rgb*=1.-.53*grain.b*micro;`)
+   .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
+    roughnessFactor=clamp(roughnessFactor+micro*(grain.b-.07)*.32,.42,1.);`)
+   .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+    #ifdef USE_NORMALMAP_TANGENTSPACE
+     normal=normalize(normal+tbn*vec3((grain.rg-.502)*micro*.85,0.));
+    #endif`)
+ }
+ }
+ return m
 }
 const concrete=surface('concrete'),rubble=surface('rubble'),carpet=surface('carpet'),paving=surface('paving'),stone=surface('tile'),white=surface('plaster'),sett=surface('sett'),rubber=surface('rubber')
 const mat=(color:number,metalness=0,roughness=.65)=>new T.MeshStandardMaterial({color,roughness,metalness,vertexColors:true,side:T.DoubleSide})
@@ -28,6 +57,7 @@ const dark=mat(0x302d28,.48),oak=mat(0x96481f,0,.58),zinc=mat(0xa3a8a5,.4,.55),b
 // Opaque glazing; render.ts gives it the sky to reflect.
 export const pane=mat(0x8fa3ad,.85,.1)
 const opal=mat(0xe4e7e0,0,.45),copper=mat(0x8a5638,.35,.5),plaque=mat(0x93ab9a,0,.25),steel=mat(0xb9bcbc,.9,.3),red=mat(0xb3201c,0,.5)
+export const windTime={value:0}
 function foliage(){
  const c=document.createElement('canvas');c.width=c.height=256
  const g=c.getContext('2d')!;g.translate(128,250);g.strokeStyle='#4d4630';g.lineWidth=4;g.beginPath();g.moveTo(0,0);g.lineTo(0,-210);g.stroke()
@@ -36,22 +66,35 @@ function foliage(){
  const l=i===10?46:66+12*Math.sin(i*1.7);g.beginPath();g.moveTo(0,-8);g.bezierCurveTo(l*.36,-l*.35,l*.2,-l*.85,0,-l-8);g.bezierCurveTo(-l*.2,-l*.85,-l*.36,-l*.35,0,-8);g.fill();g.restore()
  }
  const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;map.anisotropy=software?1:4
- return new T.MeshStandardMaterial({map,alphaTest:.45,roughness:.75,vertexColors:true,side:T.DoubleSide})
+ const material=new T.MeshStandardMaterial({map,alphaTest:.45,roughness:.75,vertexColors:true,side:T.DoubleSide})
+ if(!software)material.onBeforeCompile=shader=>{
+  shader.uniforms.windTime=windTime
+  shader.vertexShader='uniform float windTime;\n'+shader.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+   float gust=sin(position.x*.47+position.z*.31+windTime*1.6);
+   transformed.xz+=vec2(.044,.018)*uv.y*(gust+.38*sin(position.z*1.73+windTime*3.1));`)
+ }
+ return material
 }
 const kerb=mat(0xb9b1a1,0,.9),shrub=mat(0x55702f,0,.9)
 // Step edges lie flush with the paving they border.
 kerb.polygonOffset=true;kerb.polygonOffsetFactor=kerb.polygonOffsetUnits=-2
 const water=mat(0x2d4a46,.3,.06),glow=new T.MeshBasicMaterial({color:new T.Color(3.2,2.95,2.45),side:T.DoubleSide}),sky=new T.MeshBasicMaterial({color:new T.Color(2.6,3.8,5.5),side:T.DoubleSide})
-const glass=new T.MeshStandardMaterial({transparent:true,opacity:.22,color:0x9dbabd,metalness:.6,roughness:.13,depthWrite:false,side:T.DoubleSide})
+const glass=new T.MeshStandardMaterial({transparent:true,opacity:.22,color:0x9dbabd,metalness:0,roughness:.075,depthWrite:false,side:T.DoubleSide})
 const free=new Set<T.Material>([leaves,bark,shrub,glass,glow,sky])
 let batch=new Map<T.Material,T.BufferGeometry[]>()
+glass.onBeforeCompile=shader=>{
+ shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
+  float edge=pow(1.-clamp(abs(dot(normal,normalize(vViewPosition))),0.,1.),5.);
+  diffuseColor.a=mix(diffuseColor.a,.86,edge);
+  #include <opaque_fragment>`)
+}
 export const zones:T.Group[]=[]
 function flush(){
  const group=new T.Group()
  for(const [m,gs] of batch){
  const geom=mergeGeometries(gs);const mesh=new T.Mesh(geom,m)
  mesh.name=names.get(m)??''
- mesh.receiveShadow=true;mesh.castShadow=m!==glass&&m!==glow&&m!==sky
+ mesh.receiveShadow=true;mesh.castShadow=m!==pane&&m!==glass&&m!==glow&&m!==sky
  group.add(mesh);gs.forEach(g=>g.dispose())
  }
  scene.add(group);zones.push(group);batch.clear()
@@ -66,7 +109,12 @@ function submit(g:T.BufferGeometry,m:T.Material){
  const scale=m===rubber?.64:m===stone?3.2:m===grass?4.1:m===paving||m===sett?2.4:3.85,hue=ochre&&m===concrete?OCHRE:tint
  for(let i=0;i<p.count;i++){
  let x=p.getX(i),y=p.getY(i),z=p.getZ(i),vertical=Math.abs(n.getY(i))<.7
- if(m!==leaves)uv.setXY(i,(vertical&&Math.abs(n.getX(i))>.7?z:x)/scale,(vertical?y:z)/scale)
+ if(m!==leaves){
+ const nx=n.getX(i),nz=n.getZ(i)
+ const diagonal=vertical&&Math.abs(Math.abs(nx)-Math.SQRT1_2)<.0001&&Math.abs(nz)>.7
+ const along=diagonal?(x*nz-z*nx)/Math.hypot(nx,nz):vertical&&Math.abs(nx)>.7?z:x
+ uv.setXY(i,along/scale,(vertical?y:z)/scale)
+ }
  // Setts are laid square to the entrance axis.
  if(m===sett)uv.setXY(i,(x-z)*Math.SQRT1_2/scale,(x+z)*Math.SQRT1_2/scale)
  colors.push(...hue)
@@ -90,11 +138,11 @@ function cyl(x:number,y:number,z:number,r:number,h:number,m:T.Material,top=r){
  submit(new T.CylinderGeometry(top,r,h,20).translate(x,y+h/2,z),m)
 }
 function pillar(x:number,z:number,y:number,top:number,w=.6,d=.6,rot=0){
- box(x,(top+y)/2,z,w,top-y,d,concrete,rot);box(x,y+.045,z,w+.02,.09,d+.02,oak,rot)
+ submit(new RoundedBoxGeometry(w,top-y,d,1,.016).rotateY(-rot).translate(x,(top+y)/2,z),concrete);box(x,y+.045,z,w+.02,.09,d+.02,oak,rot)
  obstacles.push([x,z,Math.max(w,d)*.58,y,top])
 }
-function panel(x:number,y:number,z:number,w:number,d:number){
- box(x,y+.46,z,w,.08,d,sky)
+function panel(x:number,y:number,z:number,w:number,d:number,wellHeight=.46){
+ box(x,y+wellHeight,z,w,.08,d,sky)
  for(const s of [-1,1]){
  box(x+s*w/2,y+.2,z,.17,.65,d+.2,concrete)
  box(x,y+.2,z+s*d/2,w,.65,.17,concrete)
@@ -282,6 +330,20 @@ function corner(edge:number,end:number,dir:number,vert:number,f:number,out:numbe
  const t=end+dir*.15,g=f+out*.25,[x,z]=vert?[g,t]:[t,g]
  return Math.abs(edge-end)<1e-6&&!cells.some(c=>x>c.x&&x<c.r&&z>c.z&&z<c.b)&&!ends.some(e=>Math.hypot(x-e.x,z-e.z)<e.r+.1)?.3:0
 }
+// Haunched concrete beams under the four wells, photo 9501.
+// The taper radius is inferred. Keep the centreline and soffit on the plan grid.
+function coffer(x:number,z:number,top:number,len:number,alongZ:boolean){
+ const profile=new T.Shape()
+ profile.moveTo(-.68,0)
+ profile.bezierCurveTo(-.38,-.04,-.18,-.27,-.14,-.65)
+ profile.lineTo(.14,-.65)
+ profile.bezierCurveTo(.18,-.27,.38,-.04,.68,0)
+ profile.closePath()
+ const g=new T.ExtrudeGeometry(profile,{depth:len,steps:1,curveSegments:12,bevelEnabled:false})
+ g.translate(0,0,-len/2)
+ if(!alongZ)g.rotateY(P/2)
+ submit(g.translate(x,top-.12,z),concrete)
+}
 function galleries(){
  for(const [idx,c] of cells.entries()){
  const {x,z,r,b,y,id}=c,w=r-x,d=b-z,u=x+w/2,v=z+d/2,top=ceiling(c)
@@ -319,10 +381,10 @@ function galleries(){
  // Plan 87: beams on a three-by-three bay grid, eight perimeter piers, four roof lights over the central bay.
  const cx=X(394),cz=Z(654),h=1.7
  slab([[x,z],at(gate[0]),at(gate[1]),[r,b],[x,b]],top-.14,.3,concrete,[[cx-h,cz-h],[cx+h,cz-h],[cx+h,cz+h],[cx-h,cz+h]])
- for(const i of [-1,1])for(const j of [-1,1])panel(cx+i*.9,top,cz+j*.9,1.5,1.5)
+ for(const i of [-1,1])for(const j of [-1,1])panel(cx+i*.9,top,cz+j*.9,1.5,1.5,.16)
  box(cx,top-.02,cz,.36,.6,2*h,concrete);box(cx,top-.02,cz,2*h,.6,.36,concrete)
- for(const k of [378,410])box(X(k),top-.4,v,.46,.8,d,concrete)
- for(const k of [638,670])box(u,top-.4,Z(k),w,.8,.46,concrete)
+ for(const k of [378,410])coffer(X(k),v,top,d,true)
+ for(const k of [638,670])coffer(u,Z(k),top,w,false)
  for(const p of [[378,612],[410,612],[350,638],[436.5,638],[350,670],[436.5,670],[378,698.5],[410,698.5]] as [number,number][])pillar(...at(p),y,top)
  }else if(vaulted(c)){vaults(c)
  for(const p of ({'2':[[780,396],[824,396],[780,541],[824,541]],'3':[[656,581],[701,581],[656,731],[701,731]],'4':[[531,706],[577.5,706],[531,859],[577.5,859]],'6':[[345,363],[391,363],[345,508],[391,508]]} as Record<string,number[][]>)[id] as [number,number][])pillar(...at(p),y,y+3.9,.4,.7)
@@ -626,7 +688,7 @@ function exterior(){
  }
   // Photos 0063, 0064 and 0070: lawn east of the building, a narrow path along its wall, and the street pavement across the forecourt.
  box(15.4,-.2,1,3.6,.38,34,paving);block(46.6,-1.3,-.2,30,.38,4.2,paving);box(9.8,-.23,36,7.4,.38,45.8,paving)
- box(0,-4.5,0,700,.4,700,grass);box(182,-.24,0,336,.4,700,grass)
+ terrain();box(65,-.24,0,102,.4,204,grass)
  flush()
  for(const s of [-1,1]){
  const inside=s<0?L:R;block(36.2,inside+s*5.85,-.09,11.6,.12,20.6,grass)
@@ -641,6 +703,11 @@ function exterior(){
  for(let i=0;i<8;i++){
  const x=39.8+rand()*6,z=rand()*32-12
  tree(x,0,z)
+ }
+ // Peripheral planting outside the walkable footprint, clustered along the site edges.
+ for(let i=0;i<(software?14:32);i++){
+  const x=-76+rand()*85,z=i%2?-23-rand()*12:79+rand()*13
+  tree(x,-4.3,z)
  }
  flush();ochre=false
  entrance(scene,glass,steel,red)
@@ -671,4 +738,36 @@ function illuminate(){
  Object.assign(window,{light,spots,sheets})
 }
 export const art=new T.Group()
-export function build(){atrium();galleries();court();exterior();hang(art);scene.add(art);park(scene,leaves,bark);illuminate();Object.assign(window,{wallLines,obstacles})}
+function terrain(){
+ // Site 6048 and garden photos. Keep the public walk surface and court levels intact.
+ const g=new T.PlaneGeometry(700,700,70,70).rotateX(-P/2),p=g.getAttribute('position')
+ for(let i=0;i<p.count;i++){
+  const x=p.getX(i),z=p.getZ(i),r=Math.hypot(x,z)
+  p.setY(i,-4.3+T.MathUtils.smoothstep(r,80,105)*(4.15+.09*Math.sin(x*.044)*Math.cos(z*.067)))
+ }
+ // A separate material keeps the distant height field out of the building atlas.
+ const ground=grass.clone()
+ ground.onBeforeCompile=grass.onBeforeCompile
+ free.add(ground)
+ names.set(ground,'terrain')
+ g.computeVertexNormals();submit(g,ground)
+}
+export function build(){
+ atrium();galleries();court();exterior();hang(art);scene.add(art)
+ new T.FileLoader(manager).load('/context.json',raw=>{
+  const context=city(JSON.parse(String(raw)))
+  // Distant context arrives after the static bake. Use its outdoor sample for
+  // sky fill without changing the UV layout of the museum.
+  for(const child of context.children){
+   const mesh=child as T.Mesh<T.BufferGeometry,T.MeshLambertMaterial>
+   if(!mesh.material.isMeshLambertMaterial)continue
+   flat(mesh.geometry)
+   mesh.material.lightMap=light.map
+   mesh.material.lightMapIntensity=scale
+  }
+  scene.add(context)
+ })
+ park(scene,leaves,bark)
+ illuminate()
+ Object.assign(window,{wallLines,obstacles})
+}

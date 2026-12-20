@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js'
 import {Sky} from 'three/addons/objects/Sky.js'
-import {scene,lights,pane,zones} from './build'
+import {scene,pane,zones} from './build'
 import {software} from './device'
 export const renderer=new T.WebGLRenderer({antialias:!software,powerPreference:'high-performance'})
 renderer.xr.enabled=true;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.02
@@ -18,20 +18,8 @@ const sun=new T.DirectionalLight(0xffedcd,2.1)
 sun.position.set(24,43,21);sun.target.position.set(-5,0,0)
 Object.assign(sun.shadow.camera,{left:-48,right:48,bottom:-45,top:45,near:.2,far:115})
 sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=software?-.0006:-.0003;sun.castShadow=true
-const fill=new T.HemisphereLight(0xe4efff,0xecc19d,.5)
-scene.add(fill,sun,sun.target)
-scene.environmentIntensity=.21
-const points=Array.from({length:software?1:5},(_,i)=>{
- const l=new T.PointLight(i?0xffdda8:0xe9f5ff,i?45:155,17,1.8);scene.add(l);return l
-})
-export function illuminate(){
- const p=rig.position
- const lamps=lights.concat([new T.Vector3(0,5,0),new T.Vector3(-9.6,3.7,0),new T.Vector3(9.6,3.7,0),new T.Vector3(0,3.7,9.6),new T.Vector3(0,3.7,-9.6),new T.Vector3(-7,-1,0),new T.Vector3(13.2,2.2,13.2)])
- lamps.sort((a,b)=>a.distanceToSquared(p)-b.distanceToSquared(p))
- points.forEach((l,i)=>l.position.copy(lamps[i]))
- // Lamps cast no shadows, so the main one is dimmed before it spills through the entrance wall.
- points[0].intensity=(p.x+p.z)*Math.SQRT1_2>23?30:155
-}
+scene.add(sun,sun.target)
+scene.environmentIntensity=.8
 export function simplify(){
  if(!software)return
  const swapped=new Map<T.Material,T.Material>()
@@ -39,12 +27,12 @@ export function simplify(){
  const mesh=o as T.Mesh,m=mesh.material as T.MeshStandardMaterial
  if(!mesh.isMesh||!m.isMeshStandardMaterial)return
  if(!swapped.has(m)){
- const l=new T.MeshLambertMaterial({map:m.map,color:m.color,vertexColors:m.vertexColors,side:m.side,transparent:m.transparent,opacity:m.opacity,depthWrite:m.depthWrite,alphaTest:m.alphaTest,alphaMap:m.alphaMap,polygonOffset:m.polygonOffset,polygonOffsetFactor:m.polygonOffsetFactor,polygonOffsetUnits:m.polygonOffsetUnits,emissive:m.emissive,emissiveMap:m.emissiveMap,emissiveIntensity:m.emissiveIntensity})
- l.onBeforeCompile=m.onBeforeCompile as typeof l.onBeforeCompile;l.customProgramCacheKey=m.customProgramCacheKey;swapped.set(m,l)
+ const l=new T.MeshLambertMaterial({map:m.map,color:m.color,vertexColors:m.vertexColors,side:m.side,transparent:m.transparent,opacity:m.opacity,depthWrite:m.depthWrite,alphaTest:m.alphaTest,alphaMap:m.alphaMap,lightMap:m.lightMap,lightMapIntensity:m.lightMapIntensity,polygonOffset:m.polygonOffset,polygonOffsetFactor:m.polygonOffsetFactor,polygonOffsetUnits:m.polygonOffsetUnits,emissive:m.emissive,emissiveMap:m.emissiveMap,emissiveIntensity:m.emissiveIntensity})
+ swapped.set(m,l)
  }
  mesh.material=swapped.get(m)!
  })
- pane.color.set(0x1b2429);scene.environment=null;fill.intensity=1.5;fill.color.set(0xf4f2ee)
+ pane.color.set(0x1b2429);scene.environment=null
 }
 let dirty=3
 export const invalidate=()=>{dirty=3}

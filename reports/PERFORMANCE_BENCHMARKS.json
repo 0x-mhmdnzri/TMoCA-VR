@@ -1,0 +1,87 @@
+{
+ "date": "2026-12-20",
+ "machine": "no GPU, Chrome headless with SwiftShader",
+ "method": "every frame redrawn over a full turn at 1280x720, render ratio 0.4, median ms, two interleaved passes",
+ "before": "commit f75aded",
+ "frame_ms": {
+  "entry": {
+   "before": [
+    125,
+    125
+   ],
+   "after": [
+    187,
+    187
+   ]
+  },
+  "atrium": {
+   "before": [
+    156,
+    156
+   ],
+   "after": [
+    156,
+    156
+   ]
+  },
+  "gallery2": {
+   "before": [
+    188,
+    187
+   ],
+   "after": [
+    188,
+    188
+   ]
+  },
+  "gallery5": {
+   "before": [
+    156,
+    156
+   ],
+   "after": [
+    188,
+    203
+   ]
+  },
+  "court": {
+   "before": [
+    156,
+    187
+   ],
+   "after": [
+    188,
+    219
+   ]
+  }
+ },
+ "draw_calls": {
+  "entry": [
+   69,
+   115
+  ],
+  "atrium": [
+   87,
+   93
+  ],
+  "gallery2": [
+   84,
+   102
+  ],
+  "gallery5": [
+   208,
+   255
+  ],
+  "court": [
+   183,
+   230
+  ]
+ },
+ "build_size_mb": 12,
+ "not_measured": [
+  "any real GPU",
+  "any headset",
+  "phone hardware",
+  "GPU memory"
+ ]
+}

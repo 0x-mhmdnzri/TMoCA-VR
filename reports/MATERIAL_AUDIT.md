@@ -1,0 +1,17 @@
+# Materials
+Colours were matched to photographs by eye. The photographs are not colour calibrated and reuse of most is unverified, so none is projected onto the model.
+
+| Material | Source | Reference | Roughness, metalness |
+|---|---|---|---|
+| Board-marked concrete, ochre outside | procedural | 11, 12, 58, 94 | about .8, 0 |
+| Rubble stone | procedural | 52, 58, 406 | about .88, 0 |
+| Setts | procedural | 57, 60, 69 | about .8, 0 |
+| Court paving | procedural | 8, 402 | about .86, 0 |
+| Studded rubber | procedural | 15, 130, 6091 | about .55, 0 |
+| Slate floor, plaster | detail from photo 9501, CC BY-SA 4.0, Behrad.52.2020 | 9501 | .6 and .85, 0 |
+| Carpet, lawn | procedural | 88, 107, 61 | about .96, 0 |
+| Zinc | flat colour, seams modelled | 61, 68 | .55, .4 |
+| Wood rail and skirting | flat colour | 66, 121 | .58, 0 |
+| Glass | flat colour, no refraction | 57, 60 | .13, .6 |
+
+Weak points: wood, zinc, steel and frames have no surface texture; glass metalness is a trick to get a visible reflection, not a physical value.

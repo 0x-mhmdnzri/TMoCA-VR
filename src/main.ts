@@ -1,10 +1,11 @@
 import * as T from 'three'
 import {scene,manager,build,art} from './build'
-import {renderer,camera,rig,quality,illuminate,cull,adapt,simplify,invalidate,take,sharpen} from './render'
+import {renderer,camera,rig,quality,cull,adapt,simplify,invalidate,take,sharpen} from './render'
 import {software} from './device'
 import {floor,move,clear} from './motion'
 import {stops,tour} from './layout'
 import {doors} from './door'
+import {sound,listen} from './sound'
 const $=(s:string)=>document.getElementById(s) as HTMLInputElement
 let en=false,look=0,pitch=0,here='1',playing=false
 let leg=-1,stuck=0
@@ -26,7 +27,7 @@ function note(k:string){return notes[['2','3','4','6'].includes(k)?'vault':k]?.[
 function name(k:string){return names[k]?.[+en]??word('گالری ','Gallery ')+k}
 function translate(){
  document.documentElement.dir=en?'ltr':'rtl';document.documentElement.lang=en?'en':'fa'
- const strings={planToggle:['پلان','Plan'],title:['موزه هنرهای معاصر تهران','Tehran Museum of Contemporary Art'],enter:['شروع بازدید ←','Start the visit →'],tour:['تور خودکار','Guided walk'],artName:['تابلوهای فرضی','Placeholder art'],settings:['راهنما و تنظیمات','Controls'],dest:['مقصد','Go to'],vel:['سرعت','Speed'],sens:['حساسیت','Sensitivity'],seat:['حالت نشسته','Seated VR'],turn:['چرخش پیوسته','Smooth turn'],tele:['فقط پرش در VR','Teleport only'],compare:['تطبیق عکس','Photo overlay'],gfx:['کیفیت','Quality'],guide:['بازسازی آزمایشی · ابعاد و مسیرها تخمینی‌اند','Experimental reconstruction · Estimated dimensions and routes'],help:['حرکت با WASD یا فلش، دویدن با Shift، نگاه با ماوس یا لمس، آزادسازی با Esc، پلان با P، تور با T، تنظیمات با M و مقایسه با C','WASD or arrows to walk · Shift to run · drag to look · Esc releases mouse · P plan · T tour · M menu · C compare'],note:['شماره‌گذاری و مکان خدمات قطعی نیست. تابلوها ساختگی‌اند و آثار موزه را نشان نمی‌دهند. VR به هدست سازگار نیاز دارد.','Room numbering and amenities are approximate. Paintings are invented, not collection works. VR requires compatible hardware.']}
+ const strings={planToggle:['پلان','Plan'],title:['موزه هنرهای معاصر تهران','Tehran Museum of Contemporary Art'],enter:['شروع بازدید ←','Start the visit →'],tour:['تور خودکار','Guided walk'],artName:['تابلوهای فرضی','Placeholder art'],audioName:['صدا','Sound'],settings:['راهنما و تنظیمات','Controls'],dest:['مقصد','Go to'],vel:['سرعت','Speed'],sens:['حساسیت','Sensitivity'],seat:['حالت نشسته','Seated VR'],turn:['چرخش پیوسته','Smooth turn'],tele:['فقط پرش در VR','Teleport only'],compare:['تطبیق عکس','Photo overlay'],gfx:['کیفیت','Quality'],guide:['بازسازی آزمایشی · ابعاد و مسیرها تخمینی‌اند','Experimental reconstruction · Estimated dimensions and routes'],help:['حرکت با WASD یا فلش، دویدن با Shift، نگاه با ماوس یا لمس، آزادسازی با Esc، پلان با P، تور با T، تنظیمات با M و مقایسه با C','WASD or arrows to walk · Shift to run · drag to look · Esc releases mouse · P plan · T tour · M menu · C compare'],note:['شماره‌گذاری و مکان خدمات قطعی نیست. تابلوها ساختگی‌اند و آثار موزه را نشان نمی‌دهند. VR به هدست سازگار نیاز دارد.','Room numbering and amenities are approximate. Paintings are invented, not collection works. VR requires compatible hardware.']}
  for(const [k,v] of Object.entries(strings))$(k).textContent=v[+en]
  $('lang').textContent=en?'فا':'EN';label()
  $('where').innerHTML=['air',...Object.keys(stops)].map(k=>'<option value="'+k+'">'+name(k)+'</option>').join('')
@@ -34,11 +35,11 @@ function translate(){
 function label(){$('loc').textContent=name(here)+word(' · تخمینی',' · estimated');$('about').textContent=note(here)}
 function go(k:string){
  leg=-1;invalidate();document.body.classList.remove('touring')
- const [x,y,z,a]=k==='air'?[38,27,41,.82]:stops[k];velocity.set(0,0,0);rig.position.set(x,y,z);look=a;pitch=k==='1'?.02:k==='air'?-.5:k==='entry'?.05:0;here=k;illuminate();label()
+ const [x,y,z,a]=k==='air'?[38,27,41,.82]:stops[k];velocity.set(0,0,0);rig.position.set(x,y,z);look=a;pitch=k==='1'?.02:k==='air'?-.5:k==='entry'?.05:0;here=k;label()
  $('menu').hidden=true;$('ref').hidden=true;$('photo').value='0'
 }
 function play(){
- playing=true;document.body.classList.add('play');$('menu').hidden=true
+ playing=true;sound($('audio').checked);document.body.classList.add('play');$('menu').hidden=true
  if(matchMedia('(pointer:fine)').matches)renderer.domElement.requestPointerLock()?.catch(()=>{})
 }
 function menu(){document.exitPointerLock?.();$('menu').hidden=!$('menu').hidden;$('where').value=here}
@@ -48,7 +49,9 @@ $('where').onchange=()=>go($('where').value)
 const graphics=$('quality') as unknown as HTMLSelectElement
 graphics.selectedIndex=software?2:innerWidth<750?2:1;graphics.onchange=()=>quality(graphics.selectedIndex)
 $('enter').onclick=play
-$('tour').onclick=()=>{if(leg>=0){leg=-1;document.body.classList.remove('touring');return}go('1');leg=0;stuck=0;playing=true;document.body.classList.add('play','touring')}
+$('tour').onclick=()=>{if(leg>=0){leg=-1;document.body.classList.remove('touring');return}sound($('audio').checked);go('1');leg=0;stuck=0;playing=true;document.body.classList.add('play','touring')}
+$('audio').onchange=()=>sound($('audio').checked)
+$('vr').addEventListener('click',()=>sound($('audio').checked))
 $('art').onchange=()=>{art.visible=$('art').checked;invalidate()}
 const keys=new Set<string>(),velocity=new T.Vector3(),stick=new T.Vector2()
 window.onkeydown=e=>{
@@ -95,7 +98,7 @@ manager.onLoad=()=>{$('meter').hidden=true;invalidate()}
 build();simplify();translate();go('entry');renderer.toneMappingExposure=exposure();quality(graphics.selectedIndex)
 $('ref').src='/ref15.jpg'
 // Eyes adapt gently between daylight and the galleries.
-function exposure(){return ['entry','garden','court','terrace','air'].includes(here)&&!((rig.position.x+rig.position.z)*Math.SQRT1_2<24.2&&here==='entry')?.9:1.06}
+function exposure(){return ['entry','garden','court','terrace','air'].includes(here)&&!((rig.position.x+rig.position.z)*Math.SQRT1_2<24.2&&here==='entry')?.9:1.5}
 let last=performance.now(),frame=0
 const step=(...s:string[])=>+s.some(k=>keys.has(k))
 const plan=$('plan')
@@ -105,7 +108,7 @@ plan.onclick=e=>{
  const b=plan.getBoundingClientRect(),x=((e.clientX-b.left)/b.width*1120-800)/8.8,z=((e.clientY-b.top)/b.height*900-250)/8.8
  for(const y of [0,-.6,-1.2,-1.8,-2.4,-2.9,-3.5,-4]){
  const g=floor(x,z,y)
- if(g&&clear(x,z,g.y)){halt();velocity.set(0,0,0);rig.position.set(x,g.y,z);pitch=0;here=g.id;illuminate();label();invalidate();return}
+ if(g&&clear(x,z,g.y)){halt();velocity.set(0,0,0);rig.position.set(x,g.y,z);pitch=0;here=g.id;label();invalidate();return}
  }
 }
 const face=(x:number,z:number,rate:number)=>{const d=Math.atan2(-x,-z)-look;look+=Math.atan2(Math.sin(d),Math.cos(d))*rate}
@@ -119,6 +122,7 @@ function walkTour(dt:number){
  if(stuck>2)halt()
 }
 let pose='',restAt=0
+const trail=new T.Vector3()
 const stats={ratio:1,frames:[] as number[],calls:0,tris:0}
 Object.assign(window,{exposureNow:()=>renderer.toneMappingExposure,camera,scene,go,rig,stats,move,floor,stops})
 renderer.setAnimationLoop(()=>{
@@ -144,15 +148,17 @@ renderer.setAnimationLoop(()=>{
  marker.style.transform='translate(-50%,-50%) rotate('+(-look)+'rad)'
  }
  if(here!=='air'){const id=floor(p.x,p.z,p.y)?.id??here;if(id!==here){here=id;label();invalidate()}}
- illuminate()
  }
+ listen(here,Math.hypot(rig.position.x-trail.x,rig.position.z-trail.z),dt);trail.copy(rig.position)
  // A still scene needs no redraw; this keeps CPU-only machines and batteries idle.
  const next=[...rig.position.toArray(),look,pitch].map(v=>v.toFixed(4)).join(),moved=next!==pose
  if(moved){pose=next;restAt=now}
  const changed=sharpen(!moved&&now-restAt>350)
  if(!renderer.xr.isPresenting&&!moved&&!changed&&!take())return
  if(moved)adapt(gap)
- cull(here==='air',['court','terrace','5','cafe'].includes(here)||here==='3'&&rig.position.y<-1.4||here==='1'&&rig.position.z-rig.position.x>14);renderer.render(scene,camera)
+ const open=['court','terrace','5','cafe'].includes(here)||here==='3'&&rig.position.y<-1.4||here==='1'&&rig.position.z-rig.position.x>14
+ scene.getObjectByName('park')!.visible=open||['entry','garden','air'].includes(here)
+ cull(here==='air',open);renderer.render(scene,camera)
  stats.ratio=renderer.getPixelRatio();stats.calls=renderer.info.render.calls;stats.tris=renderer.info.render.triangles
 })
 import {setupXR,updateXR} from './xr'

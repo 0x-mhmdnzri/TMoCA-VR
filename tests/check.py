@@ -8,8 +8,7 @@ with sync_playwright() as pw:
  p.goto('http://127.0.0.1:5186',wait_until='domcontentloaded')
  p.wait_for_function("window.stats&&document.querySelector('#meter').hidden")
  print('loaded',time.time()-start,flush=True)
- a=p.evaluate('''() => ({wallLines,obstacles,stops,maps:maps.map(t=>t.image.toDataURL())})''')
- for i,url in enumerate(a.pop('maps')):open('reports/contact%d.png'%i,'wb').write(base64.b64decode(url.split(',')[1]))
+ a=p.evaluate('''() => ({wallLines,obstacles,stops})''')
  json.dump(a,open('reports/collision.json','w'))
  for k in sys.argv[1:]:
   data=p.evaluate('''k=>new Promise(resolve=>{go(k);requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(document.querySelector('canvas').toDataURL('image/jpeg',.92))))})''',k)

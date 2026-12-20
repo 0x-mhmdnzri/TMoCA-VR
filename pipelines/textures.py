@@ -64,3 +64,6 @@ save('sett',body*top[...,None]+np.array([74,69,64])*(1-top[...,None])*(.95+.06*f
 # Mown lawn.
 blade=noise(300,90,31);patch=noise(6,6,32);mid=noise(45,45,33)
 save('lawn',np.array([92,108,52])*(1+.15*blade+.07*mid)[...,None],blade+.6*mid,np.full((N,N),.96),.5)
+# Studded rubber of the atrium ring and ramp: round studs every 4 cm, 0.64 m per tile.
+k=N/16;stud=np.hypot((u%k)-k/2,(v%k)-k/2)/k;dome=np.clip((.36-stud)/.07,0,1);dome=dome*dome*(3-2*dome)
+save('rubber',np.array([62,64,60])*(1+.1*dome+.05*noise(120,120,41)+.04*noise(3,3,42))[...,None],5*dome+.2*fine,np.clip(.62-.1*dome+.04*fine,0,1),.35)

@@ -349,6 +349,24 @@
    ],
    "confidence": "low",
    "limits": "lawn east of the building is photographed; tree positions, species and the pavement are invented. Sculptures and Laleh Park omitted."
+  },
+  {
+   "element": "spotlight heads, their positions, dimming and colour",
+   "status": "INFERRED",
+   "source": [
+    71,
+    97,
+    99,
+    117
+   ],
+   "confidence": "low",
+   "limits": "photographs show heads in the atrium; count and positions are estimated everywhere"
+  },
+  {
+   "element": "trees of the surrounding park",
+   "status": "INFERRED",
+   "confidence": "low",
+   "limits": "src/park.ts; every position is invented"
   }
  ]
 }

@@ -1,0 +1,54 @@
+{
+ "note": "Relative values matched by eye. Not photometric measurements.",
+ "baked": {
+  "layout": "1478-697710",
+  "size_px": 2048,
+  "samples_per_texel": 96,
+  "bounces": 6,
+  "stored_range": 6,
+  "sky_radiance": [
+   0.34,
+   0.4,
+   0.5
+  ],
+  "glazing_radiance": [
+   1,
+   1.04,
+   1.1
+  ],
+  "sun_bounce_source": [
+   2.1,
+   1.77,
+   1.32
+  ],
+  "sun_direction": [
+   29,
+   43,
+   21
+  ],
+  "lamp_colour": [
+   1,
+   0.82,
+   0.6
+  ],
+  "gain": {
+   "open": 1,
+   "panel": 3.4,
+   "lamp": 13
+  },
+  "spot_heads": 401,
+  "dimmer_range": [
+   0.25,
+   1.6
+  ],
+  "floor_target": 0.2
+ },
+ "live": {
+  "sun_colour": "#ffedcd",
+  "sun_intensity": 2.1,
+  "environment_gloss_intensity": 0.8,
+  "exposure_outdoors": 0.9,
+  "exposure_indoors": 1.5
+ },
+ "status": "INFERRED"
+}

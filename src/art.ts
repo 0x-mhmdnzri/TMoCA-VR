@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
+import {chart} from './light'
 import {cells,edgeWalls,ceiling,elevation} from './layout'
 // Invented placeholder compositions. They give the walls scale and do not depict collection works.
 const palettes=[['#e8dfcc','#a8452c','#23282b','#c99a4b','#5c7470'],['#1f2a33','#d8cdb8','#b5623a','#6f8b8e','#e0b15e'],['#efe9dd','#2f3d36','#8c2f26','#b99d74','#44546a']]
@@ -32,7 +33,7 @@ export function hang(group:T.Group){
  const t=a+(k+.5)*(b-a)/count,w=1+rand()*.75,h=Math.min(w*1.25,ceiling(c)-c.y>3?2:1.5),width=h/1.25
  const at=(d:number)=>vert?[f+side*d,t]:[t,f+side*d]
  const [px,pz]=at(.5),y=elevation(c,px,pz)+1.62
- const add=(list:T.BufferGeometry[],g:T.BufferGeometry,d:number)=>{const [x,z]=at(d);list.push(place(g,!!vert,side,x,y,z))}
+ const add=(list:T.BufferGeometry[],g:T.BufferGeometry,d:number)=>{const [x,z]=at(d);g=place(g.toNonIndexed(),!!vert,side,x,y,z);list.push(list===pools?g:chart(g))}
  add(frames,new T.BoxGeometry(width+.09,h+.09,.05),.2)
  // The long galleries hold eight works each; shift the order per eight so they do not repeat one another.
  add(works[(n*5+(n>>3))%8],new T.PlaneGeometry(width,h),.228)

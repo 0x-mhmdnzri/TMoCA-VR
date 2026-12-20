@@ -1,13 +1,15 @@
-import {bake} from './bake'
+import {chart,flat,sheets,spots,used} from './light'
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {cells,ends,gate,room,edgeWalls,openings,skins,vaulted,ceiling,wallTop,elevation,X,Z,type Cell} from './layout'
 import {at,basin,flights,level,mirror,parapets,terraces,tread,type Flight} from './court'
 import {hang} from './art'
 import {entrance,SCREEN} from './door'
+import {park} from './park'
+import {bakedFor,scale} from './light.json'
 import {software} from './device'
 import {Reflector} from 'three/addons/objects/Reflector.js'
-export const scene=new T.Scene(),wallLines:number[][]=[],obstacles:number[][]=[],lights:T.Vector3[]=[]
+export const scene=new T.Scene(),wallLines:number[][]=[],obstacles:number[][]=[]
 export const manager=new T.LoadingManager(),loader=new T.TextureLoader(manager)
 const P=Math.PI,tau=2*P,H=X(916),W=X(920),D=Z(366)
 // Leg of the chamfered atrium corner that opens to the court.
@@ -20,7 +22,7 @@ function surface(n:string){
  }
  return new T.MeshStandardMaterial({map:tex(''),normalMap:tex('-n'),normalScale:new T.Vector2(.47,.47),roughnessMap:tex('-r'),roughness:1,vertexColors:true,side:T.DoubleSide})
 }
-const concrete=surface('concrete'),rubble=surface('rubble'),carpet=surface('carpet'),paving=surface('paving'),stone=surface('tile'),white=surface('plaster'),sett=surface('sett')
+const concrete=surface('concrete'),rubble=surface('rubble'),carpet=surface('carpet'),paving=surface('paving'),stone=surface('tile'),white=surface('plaster'),sett=surface('sett'),rubber=surface('rubber')
 const mat=(color:number,metalness=0,roughness=.65)=>new T.MeshStandardMaterial({color,roughness,metalness,vertexColors:true,side:T.DoubleSide})
 const dark=mat(0x302d28,.48),oak=mat(0x96481f,0,.58),zinc=mat(0xa3a8a5,.4,.55),brass=mat(0xc89758,.66,.28),cloth=mat(0x64382d),leaves=foliage(),bark=mat(0x5b4c3e,0,.95),grass=surface('lawn')
 // Opaque glazing; render.ts gives it the sky to reflect.
@@ -41,41 +43,41 @@ const kerb=mat(0xb9b1a1,0,.9),shrub=mat(0x55702f,0,.9)
 kerb.polygonOffset=true;kerb.polygonOffsetFactor=kerb.polygonOffsetUnits=-2
 const water=mat(0x2d4a46,.3,.06),glow=new T.MeshBasicMaterial({color:new T.Color(3.2,2.95,2.45),side:T.DoubleSide}),sky=new T.MeshBasicMaterial({color:new T.Color(2.6,3.8,5.5),side:T.DoubleSide})
 const glass=new T.MeshStandardMaterial({transparent:true,opacity:.22,color:0x9dbabd,metalness:.6,roughness:.13,depthWrite:false,side:T.DoubleSide})
+const free=new Set<T.Material>([leaves,bark,shrub,glass,glow,sky])
 let batch=new Map<T.Material,T.BufferGeometry[]>()
 export const zones:T.Group[]=[]
 function flush(){
  const group=new T.Group()
  for(const [m,gs] of batch){
  const geom=mergeGeometries(gs);const mesh=new T.Mesh(geom,m)
+ mesh.name=names.get(m)??''
  mesh.receiveShadow=true;mesh.castShadow=m!==glass&&m!==glow&&m!==sky
  group.add(mesh);gs.forEach(g=>g.dispose())
  }
  scene.add(group);zones.push(group);batch.clear()
 }
-// Open-air surfaces below grade keep full brightness.
-let outdoors=false
 // Photos 0011, 0012 and 0057: outside, the concrete is ochre; indoors it reads grey-brown. Multiplied in linear space.
 const OCHRE=[1.1,.91,.66]
 let ochre=false,tint=[1,1,1]
 function toned(run:()=>void,t?:number[]){const [o,k]=[ochre,tint];ochre=!t;if(t)tint=t;run();ochre=o;tint=k}
-function submit(g:T.BufferGeometry,m:T.Material,ao=0){
+function submit(g:T.BufferGeometry,m:T.Material){
  if(g.index)g=g.toNonIndexed()
  const p=g.getAttribute('position'),n=g.getAttribute('normal'),uv=g.getAttribute('uv'),colors=[]
- const scale=m===stone?3.2:m===grass?4.1:m===paving||m===sett?2.4:3.85,hue=ochre&&m===concrete?OCHRE:tint
+ const scale=m===rubber?.64:m===stone?3.2:m===grass?4.1:m===paving||m===sett?2.4:3.85,hue=ochre&&m===concrete?OCHRE:tint
  for(let i=0;i<p.count;i++){
  let x=p.getX(i),y=p.getY(i),z=p.getZ(i),vertical=Math.abs(n.getY(i))<.7
  if(m!==leaves)uv.setXY(i,(vertical&&Math.abs(n.getX(i))>.7?z:x)/scale,(vertical?y:z)/scale)
  // Setts are laid square to the entrance axis.
  if(m===sett)uv.setXY(i,(x-z)*Math.SQRT1_2/scale,(x+z)*Math.SQRT1_2/scale)
- const c=(ao&&y<ao-10+.05?.69:1)*(y<-.5&&!outdoors?.78:1)
- colors.push(c*hue[0],c*hue[1],c*hue[2])
+ colors.push(...hue)
  }
  g.setAttribute('color',new T.Float32BufferAttribute(colors,3))
+ if(free.has(m))flat(g);else chart(g)
  if(!batch.has(m))batch.set(m,[]);batch.get(m)!.push(g)
 }
 function box(x:number,y:number,z:number,w:number,h:number,d:number,m:T.Material,rot=0){
  if(Math.min(w,h,d)<.0001)return
- submit(new T.BoxGeometry(w,h,d).rotateY(-rot).translate(x,y,z),m,10+y-h/2)
+ submit(new T.BoxGeometry(w,h,d).rotateY(-rot).translate(x,y,z),m)
 }
 function beam(x:number,z:number,u:number,v:number,y:number,h:number,d:number,m:T.Material,solid=false){
  box((x+u)/2,y+h/2,(z+v)/2,Math.hypot(u-x,v-z)+.006,h,d,m,Math.atan2(v-z,u-x))
@@ -91,23 +93,30 @@ function pillar(x:number,z:number,y:number,top:number,w=.6,d=.6,rot=0){
  box(x,(top+y)/2,z,w,top-y,d,concrete,rot);box(x,y+.045,z,w+.02,.09,d+.02,oak,rot)
  obstacles.push([x,z,Math.max(w,d)*.58,y,top])
 }
-function panel(x:number,y:number,z:number,w:number,d:number,lamp=true){
+function panel(x:number,y:number,z:number,w:number,d:number){
  box(x,y+.46,z,w,.08,d,sky)
  for(const s of [-1,1]){
  box(x+s*w/2,y+.2,z,.17,.65,d+.2,concrete)
  box(x,y+.2,z+s*d/2,w,.65,.17,concrete)
  }
  for(let k=-1;k<=1;k++)box(x+k*w/4,y+.36,z,.045,.08,d,dark)
- if(lamp)lights.push(new T.Vector3(x,y-.8,z))
 }
 function track(x:number,z:number,y:number,len:number,along=false){
  box(x,y,z,along?.045:len,.07,along?len:.045,dark)
  for(let i=1;i<=4;i++){
  let offset=len*(i/5-.5),u=x+(along?0:offset),v=z+(along?offset:0)
- cyl(u,y-.26,v,.09,.24,dark);cyl(u,y-.27,v,.076,.015,glow)
+ cyl(u,y-.26,v,.09,.24,dark);spots.push([u,y-.29,v]);cyl(u,y-.27,v,.076,.015,glow)
  }
 }
+// Single spotlight head.
+function head(x:number,y:number,z:number){cyl(x,y,z,.09,.24,dark);cyl(x,y-.01,z,.076,.015,glow);spots.push([x,y-.03,z])}
 function atrium(){
+ // Photos 0071, 0097, 0099 and 0117 show spotlights at the column heads and along the ring; positions are estimated.
+ for(let i=0;i<12;i++)head(-10.6*Math.cos(i*P/6+.26),5.2,-10.6*Math.sin(i*P/6+.26))
+ for(let i=0;i<8;i++)head(-5.1*Math.cos(i*P/4+P/8),5.35,-5.1*Math.sin(i*P/4+P/8))
+ for(const a of [.35,.85,1.35,1.85,2.35])head(-7.4*Math.cos(a),-4*a/tau-.55,-7.4*Math.sin(a))
+ // Estimated too: one head on the inner face of each inner pier lights the basin.
+ for(let i=0;i<8;i++){const a=(i>>1)*P/2+(i%2?.253:-.253);head(4*Math.cos(a),.6,4*Math.sin(a))}
  // A continuous descending helicoid from the west landing to the return hall.
  for(let i=0;i<192;i++){
  const a=tau*i/192,b=tau*(i+1)/192
@@ -116,7 +125,8 @@ function atrium(){
  function strip(r:number,s:number,h:number,k:number,m:T.Material){
  quad(m,...p(a,r,y+h),...p(b,r,v+h),...p(b,s,v+k),...p(a,s,y+k))
  }
- strip(5.85,8.85,0,0,stone);
+ // Photos 0015, 0066, 0121 and 0130: studded rubber on the ramp and the upper ring, slate round the basin.
+ strip(5.85,8.85,0,0,rubber);
  if(i<181){
  quad(concrete,...p(a,8.85,-4.2),...p(b,8.85,-4.2),...p(b,8.85,v),...p(a,8.85,y))
  }
@@ -125,7 +135,7 @@ function atrium(){
  for(const r of [5.82,6.04])strip(r,r,-.22,.92,concrete)
  strip(5.8,6.07,.929,.929,oak);strip(6.07,6.07,.865,.93,oak);strip(5.8,5.8,.865,.93,oak)
  function border(t:number){return Math.min(W/Math.abs(Math.cos(t)),D/Math.abs(Math.sin(t)))}
- quad(stone,...p(a,8.84,0),...p(b,8.84,0),...p(b,border(b),0),...p(a,border(a),0))
+ quad(rubber,...p(a,8.84,0),...p(b,8.84,0),...p(b,border(b),0),...p(a,border(a),0))
  if(i>10){
  quad(concrete,...p(a,8.84,y-.16),...p(b,8.84,v-.16),...p(b,8.84,.93),...p(a,8.84,.93))
  quad(concrete,...p(a,9.04,0),...p(b,9.04,0),...p(b,9.04,.93),...p(a,9.04,.93))
@@ -204,7 +214,6 @@ function atriumRoof(){
  if(!i)for(let k=0;k<9;k++)bar(T1+.03,(k-4)*2*A/9,7.4+RISE/8,2*A/9-.02,RISE/4,copper,.04)
  toned(()=>{bar(T1-.1,0,top,2*A+.6,.32,concrete,.5)
  for(const w of [-1,1])bar(T1-.05,w*(A+.14),7.3+RISE/2,.32,RISE,concrete,.36)})
- lights.push(new T.Vector3(...p(7.2,0,9)))
  }
 }
 // Fixed glazing with dark edges.
@@ -242,7 +251,6 @@ function vaults({id,x,z,r,b,y}:Cell){
  quad(sky,e+.06,lo,z,e+.06,lo,b,e+.06,hi,b,e+.06,hi,z);quad(pane,e-.06,lo,z,e-.06,lo,b,e-.06,hi,b,e-.06,hi,z)
  for(const o of [-.1,.1])for(let k=0;k<=d/1.3;k++)box(e+o,(lo+hi)/2,z+k*d/Math.floor(d/1.3),.06,hi-lo,.07,dark)
  toned(()=>box(e,hi+.06,v,.5,.22,d+.3,concrete))
- for(let k=0;k<3;k++)lights.push(new T.Vector3(u+s*(ci+rx*.45),y+4.3,z+d*(k+.5)/3))
  }
 }
 // Rounded stone bay closing a gallery axis, as drawn on plan 87.
@@ -311,9 +319,7 @@ function galleries(){
  // Plan 87: beams on a three-by-three bay grid, eight perimeter piers, four roof lights over the central bay.
  const cx=X(394),cz=Z(654),h=1.7
  slab([[x,z],at(gate[0]),at(gate[1]),[r,b],[x,b]],top-.14,.3,concrete,[[cx-h,cz-h],[cx+h,cz-h],[cx+h,cz+h],[cx-h,cz+h]])
- for(const i of [-1,1])for(const j of [-1,1])panel(cx+i*.9,top,cz+j*.9,1.5,1.5,false)
- // One lamp well below the beams: four level with them raked the board relief into stripes and bleached the walls.
- lights.push(new T.Vector3(cx,top-1.9,cz))
+ for(const i of [-1,1])for(const j of [-1,1])panel(cx+i*.9,top,cz+j*.9,1.5,1.5)
  box(cx,top-.02,cz,.36,.6,2*h,concrete);box(cx,top-.02,cz,2*h,.6,.36,concrete)
  for(const k of [378,410])box(X(k),top-.4,v,.46,.8,d,concrete)
  for(const k of [638,670])box(u,top-.4,Z(k),w,.8,.46,concrete)
@@ -323,8 +329,7 @@ function galleries(){
  }else{
  const gap=!/^[78]$|^bay(5-.[ab]|[34]-n|2-s|8-[wab]|9-[ab])$|cafe|library|books/.test(id)?0:Math.min(3,w*.42)
  if(gap){
- // A lamp this close would bleach the small alcoves; the room lights reach them.
- panel(u,top,v,gap,d*.7,!/^bay|^[78]$/.test(id))
+ panel(u,top,v,gap,d*.7)
  for(const s of [-1,1]){
  box(u+s*(w+gap)/4,top,v,(w-gap)/2,.28,d,concrete)
  box(u,top,v+s*d*.425,gap,.28,d*.15,concrete)
@@ -335,6 +340,8 @@ function galleries(){
  const t=vaulted(c)?y+3.28:top-.48
  for(const s of id.startsWith('bay')?[0]:[-1,1])track(u+s*(vaulted(c)?2.7:w*.31),v,t,d*.93,true)
  }
+ if(id==='9')for(const s of [-1,0,1])track(u,v+s*d*.22,top-.48,w*.5)
+ if(id==='return')for(const s of [-1,1])track(u+s*w*.25,v,-.75,d*.8,true)
  if(id==='9')for(const s of [-1,1])beam(x,v+s*d*.34,r,v+s*d*.34,top-.5,.58,.36,concrete)
  if(id==='cafe'||id==='library'||id==='books'){
  for(let j=0;j<3;j++){
@@ -412,6 +419,8 @@ function galleries(){
 let seed=17
 function rand(){seed=seed*16807%2147483647;return seed/2147483647}
 function tree(x:number,y:number,z:number){
+ // Same planting whatever the detail level draws.
+ const next=seed*48271%2147483647
  cyl(x,y,z,.22,4.8,bark,.095);obstacles.push([x,z,.24,y,y+5])
  const pts:number[]=[],colors:number[]=[],uvs:number[]=[]
  for(let i=0;i<18;i++){
@@ -430,7 +439,7 @@ function tree(x:number,y:number,z:number){
  g.setAttribute('position',new T.Float32BufferAttribute(pts,3));g.setAttribute('uv',new T.Float32BufferAttribute(uvs,2))
  // Rounded normals light the crown as a volume.
  g.setAttribute('normal',new T.Float32BufferAttribute(pts.map((p,i)=>{const o=i-i%3,d=new T.Vector3(pts[o]-x,(pts[o+1]-y-3.6)*1.2+.6,pts[o+2]-z).normalize();return [d.x,d.y,d.z][i%3]}),3))
- submit(g,leaves);g.setAttribute('color',new T.Float32BufferAttribute(colors,3))
+ submit(g,leaves);seed=next;g.setAttribute('color',new T.Float32BufferAttribute(colors,3))
 }
 // Closed volume beside the court for a wing that is drawn on plan 87 but not enterable here.
 function wing(u:number,v:number,r:number,b:number,top:number){
@@ -482,7 +491,7 @@ function portal(x:number,z:number,u:number,v:number,y:number,door:number,top:num
  }
 }
 function court(){
- outdoors=ochre=true
+ ochre=true
  ends.forEach(niche)
  // Roof lights over the gallery 5 alcoves, and the closed room north of them.
  for(const [u,v] of [[331,654],[331,718.5],[394,718.5],[456,718.5]])scoop(u,v,2.6,3.2,1.95,1.7,-1)
@@ -532,7 +541,7 @@ function court(){
  for(let i=0;i<5;i++)box(u[i],2.6,cz,i===0||i===4?.35:.12,5.2,.3,i===0||i===4?concrete:dark)
  beam(u[0],cz,u[4],cz,2.5,.1,.14,dark);beam(u[0],cz,u[4],cz,2.6,2.1,.04,glass);beam(u[0],cz,u[4],cz,4.6,.74,.42,concrete)
  for(const i of [0,1,3])beam(u[i],cz,u[i+1],cz,0,2.5,.04,glass,true)
- flush();outdoors=ochre=false
+ flush();ochre=false
 }
 function exterior(){
  ochre=true
@@ -617,10 +626,10 @@ function exterior(){
  }
   // Photos 0063, 0064 and 0070: lawn east of the building, a narrow path along its wall, and the street pavement across the forecourt.
  box(15.4,-.2,1,3.6,.38,34,paving);block(46.6,-1.3,-.2,30,.38,4.2,paving);box(9.8,-.23,36,7.4,.38,45.8,paving)
- outdoors=true;box(0,-4.5,0,700,.4,700,grass);outdoors=false;box(182,-.24,0,336,.4,700,grass)
+ box(0,-4.5,0,700,.4,700,grass);box(182,-.24,0,336,.4,700,grass)
  flush()
  for(const s of [-1,1]){
- const inside=s<0?L:R;block(36.2,inside+s*5.85,.02,11.6,.12,20.6,grass)
+ const inside=s<0?L:R;block(36.2,inside+s*5.85,-.09,11.6,.12,20.6,grass)
  for(let i=0;i<8;i++){const [x,z]=place(28+i*2.5,inside+s*(2.2+rand()*6));tree(x,.08,z)}
  // Clipped round shrubs behind the fence.
  for(let i=0;i<9;i++){
@@ -645,10 +654,21 @@ function sign([x,z]:readonly [number,number],lines:[number,number,number,number,
  text.forEach((t,i)=>g.fillText(t,512/k,(i+.5)*c.height/text.length/Math.min(k,c.height/(text.length*105))))
  const map=new T.CanvasTexture(c);map.anisotropy=software?1:8
  for(let i=0;i<(depth?4:1);i++){
- const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshStandardMaterial({color:new T.Color(color).multiplyScalar(i===3||!depth?1:.5),alphaMap:map,transparent:true,alphaTest:.35,roughness:.7}))
+ const m=new T.Mesh(flat(new T.PlaneGeometry(w,h)),new T.MeshStandardMaterial({color:new T.Color(color).multiplyScalar(i===3||!depth?1:.5),alphaMap:map,transparent:true,alphaTest:.35,roughness:.7}))
  const out=.004+i*depth;m.position.set(x+(s+out)*Math.SQRT1_2,y,z+(out-s)*Math.SQRT1_2);m.rotation.y=P/4;m.receiveShadow=true;scene.add(m)
  }
  }
 }
+// Every still material shares the baked light. The file name carries the layout it was made for.
+const named={concrete,rubble,carpet,paving,stone,white,sett,rubber,dark,oak,zinc,brass,cloth,grass,opal,copper,plaque,steel,red,kerb,water,pane,leaves,bark,shrub,glass,glow,sky}
+const names=new Map<T.Material,string>(Object.entries(named).map(([k,m])=>[m,k]))
+export const light={id:'',map:null as T.Texture|null}
+function illuminate(){
+ light.id=used().join('-')
+ const map=light.map=loader.load('/light.webp');map.channel=1;map.flipY=false;map.generateMipmaps=false;map.minFilter=T.LinearFilter;map.colorSpace=T.SRGBColorSpace
+ scene.traverse(o=>{const m=(o as T.Mesh).material as T.MeshStandardMaterial;if(m?.isMeshStandardMaterial){m.lightMap=map;m.lightMapIntensity=scale}})
+ if(light.id!==bakedFor)console.warn('light.webp was baked for another layout: run pipelines/light.py',light.id,bakedFor)
+ Object.assign(window,{light,spots,sheets})
+}
 export const art=new T.Group()
-export function build(){atrium();galleries();court();exterior();hang(art);scene.add(art);Object.assign(window,{maps:bake([stone,carpet],wallLines,obstacles),wallLines,obstacles})}
+export function build(){atrium();galleries();court();exterior();hang(art);scene.add(art);park(scene,leaves,bark);illuminate();Object.assign(window,{wallLines,obstacles})}

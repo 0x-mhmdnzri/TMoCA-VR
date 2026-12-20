@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {flat} from './light'
 // Public entrance, photos 0060 and 0057: two frameless glass leaves with patch fittings, bow handles and a red safety strip.
 export const SCREEN=24.2,LEAF=.95
 const q=Math.SQRT1_2,HIGH=2.34,REACH=2.3
@@ -14,7 +15,7 @@ export function entrance(scene:T.Scene,glass:T.Material,steel:T.Material,red:T.M
  const leaf=new T.Group(),[x,z]=at(SCREEN,side*LEAF)
  const part=(g:T.BufferGeometry,m:T.Material,u:number,y:number,w=0)=>{
  g.setAttribute('color',new T.Float32BufferAttribute(new Float32Array(g.getAttribute('position').count*3).fill(1),3))
- const mesh=new T.Mesh(g,m);mesh.position.set(-side*u,y,w);leaf.add(mesh)
+ const mesh=new T.Mesh(flat(g),m);mesh.position.set(-side*u,y,w);leaf.add(mesh)
  }
  part(new T.BoxGeometry(LEAF-.012,HIGH-.03,.012),glass,LEAF/2,HIGH/2+.005)
  for(const y of [.05,HIGH-.06])part(new T.BoxGeometry(.17,.06,.035),steel,.1,y)

@@ -1,0 +1,153 @@
+import * as T from 'three'
+import {scene,manager,build,art} from './build'
+import {renderer,camera,rig,quality,illuminate,cull,adapt,simplify,invalidate,take,sharpen} from './render'
+import {software} from './device'
+import {floor,move,clear} from './motion'
+import {stops,tour} from './layout'
+const $=(s:string)=>document.getElementById(s) as HTMLInputElement
+let en=false,look=0,pitch=0,here='1',playing=false
+let leg=-1,stuck=0
+const word=(a:string,b:string)=>en?b:a
+const names:Record<string,string[]>={air:['نمای هوایی','Aerial view'],entry:['ورودی','Entrance'],garden:['باغ','Garden'],pool:['حوض روغن','Oil pool'],ramp:['رمپ','Ramp'],link:['مسیر ارتباطی','Passage'],return:['تراز پایین','Lower hall'],court:['حیاط','Court'],terrace:['حیاط، تراز بالا','Court, upper terrace'],books:['کتاب‌فروشی','Bookshop'],library:['کتابخانه','Library'],cinema:['سینماتک','Cinema'],cafe:['کافه','Café'],'1':['سرسرای مرکزی','Atrium']}
+const notes:Record<string,string[]>={
+ air:['نگاه کلی به حجم‌ها و نورگیرهای قوسی. برای ورود، یک مقصد یا نقطه‌ای روی پلان را انتخاب کنید.','The volumes and curved light scoops from above. Pick a destination or a point on the plan to go inside.'],
+ entry:['طراحی کامران دیبا، گشایش در ۱۳۵۶. نورگیرهای قوسی پشت سردر از بادگیرهای ایرانی الهام گرفته‌اند.','Designed by Kamran Diba, opened in 1977. The curved scoops behind the portal recall Iranian windcatchers.'],
+ '1':['قلب ساختمان: چهار نورگیر بر فراز رمپی حلقوی که به حوض روغن می‌رسد.','The heart of the building: four light scoops above a spiral ramp leading to the oil pool.'],
+ pool:['جایگاه اثر «ماده و ذهن» نوریوکی هاراگوچی، حوضی از روغن تیره با سطحی آینه‌وار.','Home of Noriyuki Haraguchi’s “Matter and Mind”, a basin of dark oil with a mirror surface.'],
+ ramp:['شیب پیوسته‌ای که سرسرا را به پایین‌ترین تراز وصل می‌کند.','A continuous slope joining the atrium to the lowest level.'],
+ court:['حیاط مجسمه: پنج تراز سنگ‌فرش که بر محوری مورب از درِ سرسرا تا گالری ۵ پایین می‌رود.','The sculpture court: five paved levels stepping down a diagonal axis from the atrium door to Gallery 5.'],
+ terrace:['حوض بتنی در گوشهٔ تراز بالاست و پله‌ها از دو سوی آن پایین می‌روند.','The concrete basin marks the corner of the upper terrace; steps descend on both sides of it.'],
+ '5':['سقف مشبک بتنی با چهار نورگیر، و گوشه‌ای بریده که درِ شیشه‌ای آن رو به محور حیاط باز می‌شود.','A coffered concrete ceiling with four skylights, and a cut corner whose glass door opens on the court axis.'],
+ '7':['رمپ بلندی در امتداد حیاط که گالری ۶ را به گالری ۸ می‌رساند.','A long ramp beside the court, from Gallery 6 down to Gallery 8.'],
+ vault:['نور از پنجره‌های بالای دیوار بر طاق‌های کناری می‌تابد. تابلوها فرضی‌اند.','Clerestory light washes the side vaults. The paintings are invented placeholders.']
+}
+function note(k:string){return notes[['2','3','4','6'].includes(k)?'vault':k]?.[+en]??''}
+function name(k:string){return names[k]?.[+en]??word('گالری ','Gallery ')+k}
+function translate(){
+ document.documentElement.dir=en?'ltr':'rtl';document.documentElement.lang=en?'en':'fa'
+ const strings={planToggle:['پلان','Plan'],title:['موزه هنرهای معاصر تهران','Tehran Museum of Contemporary Art'],enter:['ورود به موزه ←','Enter museum →'],tour:['تور خودکار','Guided walk'],artName:['تابلوهای فرضی','Placeholder art'],settings:['راهنما و تنظیمات','Controls'],dest:['مقصد','Go to'],vel:['سرعت','Speed'],sens:['حساسیت','Sensitivity'],seat:['حالت نشسته','Seated VR'],turn:['چرخش پیوسته','Smooth turn'],tele:['فقط پرش در VR','Teleport only'],compare:['تطبیق عکس','Photo overlay'],gfx:['کیفیت','Quality'],guide:['بازسازی آزمایشی · ابعاد و مسیرها تخمینی‌اند','Experimental reconstruction · Estimated dimensions and routes'],help:['حرکت با WASD یا فلش، نگاه با ماوس یا لمس، آزادسازی با Esc، پلان با P، تور با T، تنظیمات با M و مقایسه با C','WASD or arrows to walk · drag to look · Esc releases mouse · P plan · T tour · M menu · C compare'],note:['شماره‌گذاری و مکان خدمات قطعی نیست. تابلوها ساختگی‌اند و آثار موزه را نشان نمی‌دهند. VR به هدست سازگار نیاز دارد.','Room numbering and amenities are approximate. Paintings are invented, not collection works. VR requires compatible hardware.']}
+ for(const [k,v] of Object.entries(strings))$(k).textContent=v[+en]
+ $('lang').textContent=en?'فا':'EN';label()
+ $('where').innerHTML=['air',...Object.keys(stops)].map(k=>'<option value="'+k+'">'+name(k)+'</option>').join('')
+}
+function label(){$('loc').textContent=name(here)+word(' · تخمینی',' · estimated');$('about').textContent=note(here)}
+function go(k:string){
+ leg=-1;invalidate();document.body.classList.remove('touring')
+ const [x,y,z,a]=k==='air'?[38,27,41,.82]:stops[k];velocity.set(0,0,0);rig.position.set(x,y,z);look=a;pitch=k==='1'?.02:k==='air'?-.5:k==='entry'?.08:0;here=k;illuminate();label()
+ $('menu').hidden=true;$('ref').hidden=true;$('photo').value='0'
+}
+function play(){
+ playing=true;document.body.classList.add('play');$('menu').hidden=true
+ if(matchMedia('(pointer:fine)').matches)renderer.domElement.requestPointerLock()?.catch(()=>{})
+}
+function menu(){document.exitPointerLock?.();$('menu').hidden=!$('menu').hidden;$('where').value=here}
+$('settings').onclick=menu;$('lang').onclick=()=>{en=!en;translate()}
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+$('where').onchange=()=>go($('where').value)
+const graphics=$('quality') as unknown as HTMLSelectElement
+graphics.selectedIndex=software?2:innerWidth<750?2:1;graphics.onchange=()=>quality(graphics.selectedIndex)
+$('enter').onclick=play
+$('tour').onclick=()=>{if(leg>=0){leg=-1;document.body.classList.remove('touring');return}go('1');leg=0;stuck=0;playing=true;document.body.classList.add('play','touring')}
+$('art').onchange=()=>{art.visible=$('art').checked;invalidate()}
+const keys=new Set<string>(),velocity=new T.Vector3(),stick=new T.Vector2()
+window.onkeydown=e=>{
+ if((e.target as HTMLElement).matches('select,input'))return
+ keys.add(e.code);if(e.repeat)return
+ if(/^(Arrow|Key[WASD]$)/.test(e.code))halt()
+ if(e.code==='KeyT')$('tour').click()
+ if(e.code==='KeyM')menu()
+ if(e.code==='KeyP')$('planToggle').click()
+ if(e.code==='KeyC'){
+ if(!$('ref').hidden)$('ref').hidden=true
+ else{$('photo').value='15';$('photo').dispatchEvent(new Event('change'))}
+ }
+}
+window.onkeyup=e=>keys.delete(e.code)
+window.onblur=()=>{keys.clear();stick.set(0,0)}
+const halt=()=>{leg=-1;document.body.classList.remove('touring')}
+let dragging=false
+renderer.domElement.onpointerdown=e=>{
+ if(!$('menu').hidden){$('menu').hidden=true;return}
+ halt();dragging=true;renderer.domElement.setPointerCapture(e.pointerId)
+ if(playing&&e.pointerType==='mouse'&&!document.pointerLockElement)play()
+}
+renderer.domElement.onpointerup=renderer.domElement.onpointercancel=()=>dragging=false
+document.onpointermove=e=>{
+ if(!document.pointerLockElement&&(!dragging||e.target!==renderer.domElement))return
+ const gain=+$('sensitivity').value*(e.pointerType==='touch'?.005:.002)
+ look-=e.movementX*gain;pitch=T.MathUtils.clamp(pitch-e.movementY*gain,-1.49,1.49)
+}
+$('stick').onpointerdown=e=>{halt();$('stick').setPointerCapture(e.pointerId)}
+$('stick').onpointermove=e=>{if($('stick').hasPointerCapture(e.pointerId))stick.set(e.offsetX-46,e.offsetY-46).divideScalar(40).clampLength(0,1)}
+$('stick').onpointerup=$('stick').onpointercancel=()=>stick.set(0,0)
+$('photo').onchange=()=>{
+ const id=+$('photo').value
+ if(!id){$('ref').hidden=true;return}
+ go(({15:'1',22:'entry',114:'pool',9501:'5'} as Record<number,string>)[id])
+ if(id===15){rig.position.set(-10.8,0,-1.65);look=-1.72;pitch=-.18}
+ if(id===22){rig.position.set(24.4,0,24.4);pitch=.24}
+ if(id===9501)rig.position.z+=1.4
+ $('ref').src='/ref'+id+'.jpg';$('ref').hidden=false
+}
+manager.onProgress=(_,a,b)=>$('meter').style.width=100*a/b+'%'
+manager.onLoad=()=>{$('meter').hidden=true;invalidate()}
+build();simplify();translate();go('1');quality(graphics.selectedIndex)
+$('ref').src='/ref15.jpg'
+let last=performance.now(),frame=0
+const step=(...s:string[])=>+s.some(k=>keys.has(k))
+const plan=$('plan')
+$('planToggle').onclick=()=>{plan.hidden=!plan.hidden}
+// Jump to the walkable point under the click, at whichever level exists there.
+plan.onclick=e=>{
+ const b=plan.getBoundingClientRect(),x=((e.clientX-b.left)/b.width*1120-800)/8.8,z=((e.clientY-b.top)/b.height*900-250)/8.8
+ for(const y of [0,-.6,-1.2,-1.8,-2.4,-2.9,-3.5,-4]){
+ const g=floor(x,z,y)
+ if(g&&clear(x,z,g.y)){halt();velocity.set(0,0,0);rig.position.set(x,g.y,z);pitch=0;here=g.id;illuminate();label();invalidate();return}
+ }
+}
+const face=(x:number,z:number,rate:number)=>{const d=Math.atan2(-x,-z)-look;look+=Math.atan2(Math.sin(d),Math.cos(d))*rate}
+function walkTour(dt:number){
+ const p=rig.position,[x,z]=tour[leg],dx=x-p.x,dz=z-p.z,d=Math.hypot(dx,dz)
+ if(d<.35){if(++leg>=tour.length){halt();go('1')}return}
+ const [ax,az]=tour[Math.min(tour.length-1,leg+(leg>12&&leg<164?9:0))],s=Math.min(d,dt*1.9),ox=p.x,oz=p.z
+ face(ax-p.x,az-p.z,1-Math.exp(-dt*2.2));pitch*=.96
+ move(p,dx/d*s,dz/d*s)
+ stuck=Math.hypot(p.x-ox,p.z-oz)<s*.2?stuck+dt:0
+ if(stuck>2)halt()
+}
+let pose='',restAt=0
+const stats={ratio:1,frames:[] as number[],calls:0,tris:0}
+Object.assign(window,{camera,scene,go,rig,stats,move,floor,stops})
+renderer.setAnimationLoop(()=>{
+ const oil=scene.getObjectByName('oil')!
+ oil.visible=!renderer.xr.isPresenting&&graphics.selectedIndex<2&&Math.hypot(rig.position.x,rig.position.z)<10.3
+ const now=performance.now(),dt=Math.min(.2,(now-last)/1000)
+ if(frame>4){stats.frames.push(now-last);if(stats.frames.length>600)stats.frames.shift()}
+ const gap=now-last;last=now
+ if(renderer.xr.isPresenting)updateXR(dt);else{
+ const dir=new T.Vector3(step('KeyD','ArrowRight')-step('KeyA','ArrowLeft')+stick.x,0,step('KeyS','ArrowDown')-step('KeyW','ArrowUp')+stick.y).clampLength(0,1).applyAxisAngle(new T.Vector3(0,1,0),look)
+ if(leg>=0)walkTour(dt);
+ velocity.lerp(dir.multiplyScalar(+$('speed').value),1-Math.exp(-dt*13))
+ if(here!=='air')move(rig.position,velocity.x*dt,velocity.z*dt)
+ camera.position.set(0,1.62,0);camera.rotation.set(pitch,look,0)
+ }
+ if(frame++%12===0){
+ const p=rig.position
+ if(!plan.hidden){
+ const marker=$('dot');marker.style.left=(800+p.x*8.8)/11.2+'%';marker.style.top=(250+p.z*8.8)/9+'%'
+ marker.style.transform='translate(-50%,-50%) rotate('+(-look)+'rad)'
+ }
+ if(here!=='air'){const id=floor(p.x,p.z,p.y)?.id??here;if(id!==here){here=id;label();invalidate()}}
+ illuminate()
+ }
+ // A still scene needs no redraw; this keeps CPU-only machines and batteries idle.
+ const next=[...rig.position.toArray(),look,pitch].map(v=>v.toFixed(4)).join(),moved=next!==pose
+ if(moved){pose=next;restAt=now}
+ const changed=sharpen(!moved&&now-restAt>350)
+ if(!renderer.xr.isPresenting&&!moved&&!changed&&!take())return
+ if(moved)adapt(gap)
+ cull(here==='air',['court','terrace','5','cafe'].includes(here)||here==='3'&&rig.position.y<-1.4||here==='1'&&rig.position.z-rig.position.x>14);renderer.render(scene,camera)
+ stats.ratio=renderer.getPixelRatio();stats.calls=renderer.info.render.calls;stats.tris=renderer.info.render.triangles
+})
+import {setupXR,updateXR} from './xr'
+setupXR()

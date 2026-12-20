@@ -1,0 +1,299 @@
+{
+ "units": "metre per world unit, nominal only",
+ "origin": "centre of atrium at entrance elevation",
+ "axes": "X right and Z down in rotated plan 87, Y up. Not geographic north.",
+ "sources": {
+  "plan": 87,
+  "site": 6048,
+  "atrium": [
+   15,
+   66,
+   114,
+   121
+  ],
+  "entrance": [
+   22,
+   23,
+   24
+  ],
+  "gallery5": [
+   9501
+  ],
+  "services": [
+   6037,
+   6040,
+   6041
+  ],
+  "galleries": [
+   6094,
+   9500
+  ]
+ },
+ "constraints": [
+  {
+   "element": "circuit, courtyard and main atrium adjacency",
+   "status": "DOCUMENTED",
+   "source": [
+    87
+   ],
+   "confidence": "medium",
+   "limits": "rectangularized trace, no survey"
+  },
+  {
+   "element": "central spiral, eight paired supports and oil basin",
+   "status": "CORROBORATED",
+   "source": [
+    15,
+    87,
+    114
+   ],
+   "confidence": "medium"
+  },
+  {
+   "element": "entrance portal",
+   "status": "OBSERVED",
+   "source": [
+    22
+   ],
+   "confidence": "medium"
+  },
+  {
+   "element": "four quarter-round light scoops on the atrium diagonals, glazed outwards",
+   "status": "CORROBORATED",
+   "source": [
+    12,
+    22,
+    58,
+    97,
+    115,
+    117,
+    132
+   ],
+   "confidence": "medium",
+   "limits": "orientation and form from photographs; width 5.5 m, reach 4.5 m and rise 5.1 m are estimates"
+  },
+  {
+   "element": "gallery quarter-vault side coves with clerestory glazing and dark coffered centre",
+   "status": "OBSERVED",
+   "source": [
+    95,
+    100,
+    102,
+    103,
+    6034,
+    6094
+   ],
+   "confidence": "medium",
+   "limits": "gallery number of each photograph is unknown; applied to galleries 2, 3, 4 and 6 by analogy; plan 87 draws the matching pair of ceiling lines in all four"
+  },
+  {
+   "element": "ochre rubble cladding with concrete cap",
+   "status": "OBSERVED",
+   "source": [
+    13,
+    54,
+    58,
+    123,
+    127
+   ],
+   "confidence": "medium",
+   "limits": "procedural texture; extent on unseen walls inferred"
+  },
+  {
+   "element": "rounded stone bays on gallery axes",
+   "status": "CORROBORATED",
+   "source": [
+    13,
+    87
+   ],
+   "confidence": "low",
+   "limits": "heights estimated, not enterable"
+  },
+  {
+   "element": "court layout: diagonal axis, basin, four flights, paired retaining walls, corner portals",
+   "status": "CORROBORATED",
+   "source": [
+    6,
+    14,
+    82,
+    84,
+    87,
+    126,
+    128
+   ],
+   "confidence": "medium",
+   "limits": "outlines read manually from plan 87 and mirrored about its diagonal; not surveyed"
+  },
+  {
+   "element": "court riser counts: 7 beside the basin, then 4 and 4, with 3 up to the gallery 5 door",
+   "status": "OBSERVED",
+   "source": [
+    6,
+    14,
+    82,
+    84,
+    127,
+    128
+   ],
+   "confidence": "medium",
+   "limits": "the split of the first 7 into 4 and 3 around the side terraces is inferred"
+  },
+  {
+   "element": "court levels",
+   "status": "INFERRED",
+   "confidence": "low",
+   "values": {
+    "riser_m": 0.145,
+    "tread_m": 0.42,
+    "levels_m": [
+     0,
+     -0.58,
+     -1.015,
+     -1.595,
+     -2.175
+    ],
+    "gallery5_door_m": -1.8
+   },
+   "limits": "riser height assumed; the result agrees with the separately assumed gallery 5 level"
+  },
+  {
+   "element": "court planting, planter kerbs, closed wings and their roof lights, cafe glazing detail",
+   "status": "INFERRED",
+   "source": [
+    14,
+    82,
+    84,
+    87
+   ],
+   "confidence": "low",
+   "limits": "wings follow plan 87 but their heights are estimated and they cannot be entered; the sculptures shown in photographs are omitted"
+  },
+  {
+   "element": "gallery 5 chamfered corner with glazed court door, four central roof lights, beam grid and eight piers",
+   "status": "CORROBORATED",
+   "source": [
+    6,
+    87,
+    9501
+   ],
+   "confidence": "medium",
+   "limits": "positions read manually from plan 87; heights, beam depth and pier size estimated"
+  },
+  {
+   "element": "gallery 5 west and south niches with rounded ends and side alcoves",
+   "status": "DOCUMENTED",
+   "source": [
+    87
+   ],
+   "confidence": "medium",
+   "limits": "walls and openings from plan 87; ceiling heights, finishes and the form and direction of the alcove roof lights are inferred; no interior photograph identified"
+  },
+  {
+   "element": "gallery 2: passage, vaulted hall, crossing, south room and the ramp to gallery 3",
+   "status": "DOCUMENTED",
+   "source": [
+    87
+   ],
+   "confidence": "medium",
+   "limits": "walls, openings and ramp extent from plan 87; the 0.55 m drop is assumed"
+  },
+  {
+   "element": "galleries 6 to 9: numbering, vaulted hall of 6, ramp 7 beside the court, cross-shaped 8 and 9 with alcoves and rounded ends",
+   "status": "DOCUMENTED",
+   "source": [
+    87
+   ],
+   "confidence": "medium",
+   "limits": "the 1.64 m drop from 6 to 9 is assumed and spread evenly over the drawn ramps; the diagonal hatch north of gallery 8 is built as a plain ramp; ceilings, finishes and roof lights inferred"
+  },
+  {
+   "element": "restaurant footprint, column positions and terrace over gallery 9",
+   "status": "DOCUMENTED",
+   "source": [
+    87
+   ],
+   "confidence": "medium",
+   "limits": "terrace walls, glazing and furniture inferred"
+  },
+  {
+   "element": "triangular rooms beside the lobby and round-ended tower at the atrium corner",
+   "status": "DOCUMENTED",
+   "source": [
+    87,
+    7051
+   ],
+   "confidence": "low",
+   "limits": "closed volumes; heights estimated, tower set just outside the squared corner of the model"
+  },
+  {
+   "element": "gallery 3: vaulted hall, crossing, rounded west turn and the ramps to gallery 4",
+   "status": "DOCUMENTED",
+   "source": [
+    87
+   ],
+   "confidence": "medium",
+   "limits": "walls and ramp extents from plan 87; the 0.6 m drop is assumed and spread evenly over the three ramps; ceilings and finishes inferred"
+  },
+  {
+   "element": "gallery 3 north room at court level, screen to the crossing, and glazed slots",
+   "status": "INFERRED",
+   "source": [
+    87
+   ],
+   "confidence": "low",
+   "limits": "plan 87 shows a door to the third court terrace, a thin line towards the crossing and faint 1.1 m gaps in three walls; reading these as a lower room, a glazed overlook and windows is an interpretation"
+  },
+  {
+   "element": "gallery 4: vaulted hall with south end, crossing, north room with court-side end",
+   "status": "DOCUMENTED",
+   "source": [
+    87
+   ],
+   "confidence": "medium",
+   "limits": "walls, openings and ramp extents from plan 87; level -1.15 m assumed; ceilings, finishes and the north roof light inferred"
+  },
+  {
+   "element": "absolute elevations and construction measurements",
+   "status": "UNKNOWN",
+   "confidence": "unknown"
+  },
+  {
+   "element": "all metric dimensions",
+   "status": "INFERRED",
+   "confidence": "low",
+   "values": {
+    "rectified_plan_px_per_m": 8.8,
+    "lower_level_m": -4,
+    "ramp_radii_m": [
+     5.85,
+     8.85
+    ],
+    "upper_hall_height_m": 5.8,
+    "eye_m": 1.62,
+    "body_radius_m": 0.26,
+    "atrium_centre_ceiling_m": 7.3,
+    "scoop_top_m": 12.4,
+    "gallery_centre_ceiling_m": 3.9,
+    "gallery_vault_top_m": 6.25
+   },
+   "limits": "working hypotheses, not certified scale"
+  },
+  {
+   "element": "gallery boundaries and connectors, incl. stepped lane, curvature, roof completion, structural thicknesses, finishes, furniture, lamps, signs",
+   "status": "INFERRED",
+   "confidence": "low",
+   "implementation": "src/layout.ts and src/build.ts"
+  },
+  {
+   "element": "service wing location and elevations, exterior extents, garden planting, landscape and unobserved facades",
+   "status": "INFERRED",
+   "confidence": "low",
+   "limits": "indicative. Sculptures, non-public spaces and undocumented wings excluded"
+  },
+  {
+   "element": "exhibitions",
+   "status": "UNKNOWN",
+   "limits": "paintings on the walls are invented placeholders (src/art.ts); no collection work is reproduced"
+  }
+ ]
+}

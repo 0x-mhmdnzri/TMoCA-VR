@@ -1,0 +1,9 @@
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>تطبیق با عکس | TMoCA</title>
+<style>body{background:#191915;color:#f2ecdf;font:16px/1.8 Tahoma;margin:4vw}section{display:grid;grid-template-columns:1fr 1fr;gap:12px}img{width:100%;height:34vw;object-fit:contain;background:#101010}h2{margin-top:42px}@media(max-width:650px){section{display:block}img{height:auto}}</style>
+<h1>مقایسهٔ رندر مرورگر و عکس مرجع</h1>
+<p>دوربین‌های مدل تقریبی‌اند و عکس‌ها و رندرها هم‌تراز نیستند. رندرها در مراحل بازبینی تهیه شده‌اند. برای بررسی تغییرات به شمارهٔ فایل مرجع توجه کنید.</p>
+<main></main>
+<script>
+for(const [id,n,label,note] of [['1',15,'سرسرا','فاصلهٔ ستون‌ها، شیب رمپ و تیرهای سقف با تصویر تفاوت دارند.'],['entry',22,'ورودی','فاصلهٔ دوربین، تناسب نورگیرها، در و نرده‌ها تخمینی‌اند.'],['5',9501,'گالری ۵','عکس پانوراماست. قوس سقف، بازشوها و نور فضای واقعی دقیق بازسازی نشده‌اند.'],['pool',114,'حوض روغن','دید حوض، ارتفاع جان‌پناه و بازتاب‌ها متفاوت‌اند.']]){
+document.querySelector('main').insertAdjacentHTML('beforeend','<h2>'+label+'</h2><section><div>عکس '+n+'<img src="../public/ref'+n+'.jpg"></div><div>رندر WebGL<img src="new'+id+'.jpg"></div></section><p>'+note+'</p>')}
+</script></html>

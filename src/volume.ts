@@ -1,0 +1,64 @@
+import * as T from 'three'
+import {spots} from './light'
+import {state} from './environment'
+import {cells} from './layout'
+import {roomLight} from './relight'
+// Light scattered by the air, marched along every line of sight at half resolution: the sun through its shadow map, and the nearest
+// heads by their own cone. Beer-Lambert extinction, Henyey-Greenstein phase. Then a restrained bloom and the tone curve. Desktop only.
+const GAIN=3,MAX=10,half=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,depthBuffer:false}),soft=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,depthBuffer:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter})
+let full:T.WebGLRenderTarget|null=null
+const eye=new T.Camera(),quad=new T.Mesh(new T.PlaneGeometry(2,2)),vs='varying vec2 st;void main(){st=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}';quad.frustumCulled=false
+const u={colour:{value:null as T.Texture|null},depth:{value:null as T.Texture|null},shadow:{value:null as T.Texture|null},shadowMatrix:{value:new T.Matrix4()},inverse:{value:new T.Matrix4()},eyeAt:{value:new T.Vector3()},toSun:{value:new T.Vector3()},sunlight:{value:new T.Color()},ambient:{value:new T.Color()},density:{value:new T.Vector2(.006,.0)},steps:{value:20},n:{value:0},
+ at:{value:Array.from({length:MAX},()=>new T.Vector4())},aim:{value:Array.from({length:MAX},()=>new T.Vector4())},room:{value:Array.from({length:MAX},()=>new T.Vector4())},lampColour:{value:new T.Color()},air:{value:half.texture},soft:{value:soft.texture},texel:{value:new T.Vector2()}}
+const march=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:u,vertexShader:vs,fragmentShader:`
+ #include <packing>
+ varying vec2 st;uniform sampler2D depth,shadow;uniform mat4 shadowMatrix,inverse;uniform vec3 eyeAt,toSun,sunlight,ambient,lampColour;uniform vec2 density;uniform int steps,n;uniform vec4 at[${MAX}],aim[${MAX}],room[${MAX}];
+ float hg(float c,float g){return .0795775*(1.-g*g)/pow(1.+g*g-2.*g*c,1.5);}
+ void main(){
+ vec4 h=inverse*vec4(vec3(st,texture2D(depth,st).r)*2.-1.,1.);vec3 ray=h.xyz/h.w-eyeAt;float len=min(length(ray),46.);ray=normalize(ray);
+ float jitter=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))),ds=len/float(steps),sunPhase=hg(dot(ray,toSun),.62);vec3 got=vec3(0.);float tr=1.;
+ for(int i=0;i<24;i++){
+ if(i>=steps)break;
+ vec3 p=eyeAt+ray*(float(i)+jitter)*ds;float s=density.x,step0=exp(-s*ds);vec3 L=ambient;
+ vec4 c=shadowMatrix*vec4(p,1.);if(c.x>0.&&c.x<1.&&c.y>0.&&c.y<1.)L+=sunlight*sunPhase*step(c.z-.0015,unpackRGBAToDepth(texture2D(shadow,c.xy)));
+ for(int k=0;k<${MAX};k++){
+  if(k>=n)break;
+  if(p.x<room[k].x||p.x>room[k].y||p.z<room[k].z||p.z>room[k].w)continue;
+  vec3 d=p-at[k].xyz;float r2=max(dot(d,d),.04),r=sqrt(r2),down=dot(d,aim[k].xyz)/r;if(r>7.)continue;
+  float x=clamp((down-aim[k].w)/(1.-aim[k].w),0.,1.);L+=lampColour*at[k].w*x*x*hg(dot(ray,-d/r),.45)/r2*(1.-r/7.);
+ }
+ got+=tr*L*(1.-step0);tr*=step0;
+ }
+ gl_FragColor=vec4(got,tr);}`})
+const halve=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:u,vertexShader:vs,fragmentShader:'varying vec2 st;uniform sampler2D colour;void main(){vec3 c=min(texture2D(colour,st).rgb,vec3(24.));gl_FragColor=vec4(c,1.);}'})
+const finish=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:u,vertexShader:vs,fragmentShader:`
+ varying vec2 st;uniform sampler2D colour,air,soft;uniform vec2 texel;
+ void main(){
+ vec4 a=vec4(0.);for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)a+=texture2D(air,st+vec2(float(i),float(j))*texel)/9.;
+ vec3 c=texture2D(colour,st).rgb*a.a+a.rgb,b=vec3(0.);
+ for(int i=0;i<4;i++){float l=2.+float(i);vec2 o=texel*exp2(l)*.5;b+=(textureLod(soft,st+o*vec2(1,.4),l).rgb+textureLod(soft,st+o*vec2(-.4,1),l).rgb+textureLod(soft,st-o*vec2(1,.4),l).rgb+textureLod(soft,st-o*vec2(-.4,1),l).rgb)*.0625;}
+ gl_FragColor=vec4(mix(c,b,.045),1.);
+ #include <tonemapping_fragment>
+ #include <colorspace_fragment>
+ }`})
+for(const m of [finish])m.toneMapped=true
+export const dust={scale:1}
+const size=new T.Vector2(),P=new T.Vector3()
+export function compose(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.PerspectiveCamera,sun:T.DirectionalLight,outside:boolean,fine:boolean,id:string){
+ renderer.getDrawingBufferSize(size)
+ if(!full||full.width!==size.x||full.height!==size.y){
+ full?.depthTexture?.dispose();full?.dispose();full=new T.WebGLRenderTarget(size.x,size.y,{type:T.HalfFloatType,samples:4,depthTexture:new T.DepthTexture(size.x,size.y,T.UnsignedIntType)})
+ const w=Math.max(1,size.x>>1),h=Math.max(1,size.y>>1);half.setSize(w,h);soft.setSize(w,h);u.texel.value.set(1/w,1/h);u.colour.value=full.texture;u.depth.value=full.depthTexture
+ }
+ renderer.setRenderTarget(full);renderer.clear();renderer.render(scene,camera);const calls=renderer.info.render.calls,tris=renderer.info.render.triangles
+ const draw=(to:T.WebGLRenderTarget|null,m:T.Material)=>{quad.material=m;renderer.setRenderTarget(to);renderer.render(quad,eye)}
+ camera.getWorldPosition(u.eyeAt.value);u.inverse.value.multiplyMatrices(camera.matrixWorld,camera.projectionMatrixInverse)
+ u.shadow.value=sun.shadow.map?.texture??null;u.shadowMatrix.value.copy(sun.shadow.matrix);u.toSun.value.copy(state.direction);u.sunlight.value.copy(state.direct).multiplyScalar(outside?1:GAIN)
+ // Filtered museum air shows no beams. A thin dust and a threefold gain on them indoors are a choice of style; outdoors the haze of the day. The mean light of the
+ // room is scattered back as well, so that the air does not merely darken what lies behind it.
+ u.density.value.x=dust.scale*(outside?.0007+.0035*state.weather.aod*(state.weather.humidity>.8?1.6:1):.008);u.ambient.value.setRGB(1,.93,.82).multiplyScalar(outside?0:(roomLight(id)??roomLight('1')??0)*.04);if(outside)u.ambient.value.copy(state.sky).multiplyScalar(.8);u.steps.value=fine?24:14;u.lampColour.value.setRGB(13,10.6,7.8).multiplyScalar(state.lamps*GAIN)
+ const e=u.eyeAt.value,near=(outside?[]:spots.filter(s=>s[6]<2&&Math.abs(s[1]-e.y)<5)).map(s=>({s,d:P.set(s[0],s[1],s[2]).distanceTo(e)})).filter(x=>x.d<15).sort((a,b)=>a.d-b.d).slice(0,MAX)
+ u.n.value=near.length;near.forEach(({s},i)=>{const c=cells.find(c=>s[0]>c.x&&s[0]<c.r&&s[2]>c.z&&s[2]<c.b)??{x:-13.6,r:13.6,z:-13.1,b:13.1};u.at.value[i].set(s[0],s[1],s[2],s[6]?1:.45);u.aim.value[i].set(s[3],s[4],s[5],s[6]?.913:.45);u.room.value[i].set(c.x,c.r,c.z,c.b)})
+ if(u.shadow.value)draw(half,march);else{renderer.setRenderTarget(half);renderer.setClearColor(0,1);renderer.clear()}
+ draw(soft,halve);draw(null,finish);return [calls,tris]
+}

@@ -8,8 +8,13 @@ import {cells,ends,gate,room,edgeWalls,openings,skins,vaulted,ceiling,wallTop,el
 import {at,basin,flights,level,mirror,parapets,terraces,tread,type Flight} from './court'
 import {hang} from './art'
 import {entrance,SCREEN} from './door'
-import {park} from './park'
-import {bakedFor,scale} from './light.json'
+import {fixtures,lamp,KIND} from './fixtures'
+import {grow,plant,planted,type Kind} from './trees'
+import {season,snow} from './nature'
+import {street} from './street'
+import {sow} from './grass'
+import {bakedFor} from './light.json'
+import {target} from './relight'
 import {software} from './device'
 import {Reflector} from 'three/addons/objects/Reflector.js'
 export const scene=new T.Scene(),wallLines:number[][]=[],obstacles:number[][]=[]
@@ -29,11 +34,17 @@ function surface(n:string){
   m.roughness=.64
   m.color.setScalar(1.34)
  }
- if(['lawn','concrete','rubble','sett'].includes(n))m.onBeforeCompile=shader=>{
+ // The patch text is the same for every material, so the key must carry the name.
+ m.customProgramCacheKey=()=>'surface '+n
+ if(['lawn','concrete','rubble','sett','paving'].includes(n))m.onBeforeCompile=shader=>{
+  Object.assign(shader.uniforms,{season,snow})
   shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
    vec2 broad=mat2(.13,.21,-.21,.13)*vMapUv;
    float tone=dot(texture2D(map,broad).rgb,vec3(.3,.55,.15));
-   diffuseColor.rgb*=clamp(.85+.6*tone,.85,1.18);`)
+   diffuseColor.rgb*=clamp(.85+.6*tone,.85,1.18);${n==='lawn'?'float straw=dot(diffuseColor.rgb,vec3(.3,.55,.15));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(2.9,2.15,1.12)*straw,clamp(season.z*(.65+.9*tone*3.),0.,.95));':''}
+   ${n==='concrete'||n==='rubble'?'':'diffuseColor.rgb=mix(diffuseColor.rgb*(1.-.4*season.w),vec3(.78,.8,.84),snow*smoothstep(.02,.16,tone+.08));'}`)
+  shader.fragmentShader='uniform vec4 season;uniform float snow;\n'+shader.fragmentShader
+  if(n==='sett'||n==='paving')shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n roughnessFactor*=1.-.62*season.w*(1.-snow);')
  if(n==='concrete'||n==='rubble'){
   shader.uniforms.pores={value:pores}
   shader.fragmentShader='uniform sampler2D pores;\n'+shader.fragmentShader
@@ -53,34 +64,17 @@ function surface(n:string){
 }
 const concrete=surface('concrete'),rubble=surface('rubble'),carpet=surface('carpet'),paving=surface('paving'),stone=surface('tile'),white=surface('plaster'),sett=surface('sett'),rubber=surface('rubber')
 const mat=(color:number,metalness=0,roughness=.65)=>new T.MeshStandardMaterial({color,roughness,metalness,vertexColors:true,side:T.DoubleSide})
-const dark=mat(0x302d28,.48),oak=mat(0x96481f,0,.58),zinc=mat(0xa3a8a5,.4,.55),brass=mat(0xc89758,.66,.28),cloth=mat(0x64382d),leaves=foliage(),bark=mat(0x5b4c3e,0,.95),grass=surface('lawn')
+const dark=mat(0x302d28,.48),oak=mat(0x96481f,0,.58),zinc=mat(0xa3a8a5,.4,.55),brass=mat(0xc89758,.66,.28),cloth=mat(0x64382d),grass=surface('lawn')
 // Opaque glazing; render.ts gives it the sky to reflect.
 export const pane=mat(0x8fa3ad,.85,.1)
 const opal=mat(0xe4e7e0,0,.45),copper=mat(0x8a5638,.35,.5),plaque=mat(0x93ab9a,0,.25),steel=mat(0xb9bcbc,.9,.3),red=mat(0xb3201c,0,.5)
-export const windTime={value:0}
-function foliage(){
- const c=document.createElement('canvas');c.width=c.height=256
- const g=c.getContext('2d')!;g.translate(128,250);g.strokeStyle='#4d4630';g.lineWidth=4;g.beginPath();g.moveTo(0,0);g.lineTo(0,-210);g.stroke()
- for(let i=0;i<11;i++){
- const s=i%2?1:-1;g.save();g.translate(0,-28-i*18);g.rotate(i===10?0:s*(1.05+.25*Math.sin(i*2.3)));g.fillStyle=['#7c9242','#6b8238','#879c4c','#5f7633'][i%4]
- const l=i===10?46:66+12*Math.sin(i*1.7);g.beginPath();g.moveTo(0,-8);g.bezierCurveTo(l*.36,-l*.35,l*.2,-l*.85,0,-l-8);g.bezierCurveTo(-l*.2,-l*.85,-l*.36,-l*.35,0,-8);g.fill();g.restore()
- }
- const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;map.anisotropy=software?1:4
- const material=new T.MeshStandardMaterial({map,alphaTest:.45,roughness:.75,vertexColors:true,side:T.DoubleSide})
- if(!software)material.onBeforeCompile=shader=>{
-  shader.uniforms.windTime=windTime
-  shader.vertexShader='uniform float windTime;\n'+shader.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
-   float gust=sin(position.x*.47+position.z*.31+windTime*1.6);
-   transformed.xz+=vec2(.044,.018)*uv.y*(gust+.38*sin(position.z*1.73+windTime*3.1));`)
- }
- return material
-}
-const kerb=mat(0xb9b1a1,0,.9),shrub=mat(0x55702f,0,.9)
+const kerb=mat(0xb9b1a1,0,.9)
 // Step edges lie flush with the paving they border.
 kerb.polygonOffset=true;kerb.polygonOffsetFactor=kerb.polygonOffsetUnits=-2
-const water=mat(0x2d4a46,.3,.06),glow=new T.MeshBasicMaterial({color:new T.Color(3.2,2.95,2.45),side:T.DoubleSide}),sky=new T.MeshBasicMaterial({color:new T.Color(2.6,3.8,5.5),side:T.DoubleSide})
+const water=mat(0x2d4a46,.3,.06)
+export const sky=new T.MeshBasicMaterial({color:new T.Color(2.6,3.8,5.5),side:T.DoubleSide})
 const glass=new T.MeshStandardMaterial({transparent:true,opacity:.22,color:0x9dbabd,metalness:0,roughness:.075,depthWrite:false,side:T.DoubleSide})
-const free=new Set<T.Material>([leaves,bark,shrub,glass,glow,sky])
+const free=new Set<T.Material>([glass,sky])
 let batch=new Map<T.Material,T.BufferGeometry[]>()
 glass.onBeforeCompile=shader=>{
  shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
@@ -88,13 +82,13 @@ glass.onBeforeCompile=shader=>{
   diffuseColor.a=mix(diffuseColor.a,.86,edge);
   #include <opaque_fragment>`)
 }
-export const zones:T.Group[]=[]
+export const zones:T.Group[]=[],nightLamps:number[][]=[]
 function flush(){
  const group=new T.Group()
  for(const [m,gs] of batch){
  const geom=mergeGeometries(gs);const mesh=new T.Mesh(geom,m)
  mesh.name=names.get(m)??''
- mesh.receiveShadow=true;mesh.castShadow=m!==pane&&m!==glass&&m!==glow&&m!==sky
+ mesh.receiveShadow=true;mesh.castShadow=m!==pane&&m!==glass&&m!==sky
  group.add(mesh);gs.forEach(g=>g.dispose())
  }
  scene.add(group);zones.push(group);batch.clear()
@@ -109,7 +103,7 @@ function submit(g:T.BufferGeometry,m:T.Material){
  const scale=m===rubber?.64:m===stone?3.2:m===grass?4.1:m===paving||m===sett?2.4:3.85,hue=ochre&&m===concrete?OCHRE:tint
  for(let i=0;i<p.count;i++){
  let x=p.getX(i),y=p.getY(i),z=p.getZ(i),vertical=Math.abs(n.getY(i))<.7
- if(m!==leaves){
+ {
  const nx=n.getX(i),nz=n.getZ(i)
  const diagonal=vertical&&Math.abs(Math.abs(nx)-Math.SQRT1_2)<.0001&&Math.abs(nz)>.7
  const along=diagonal?(x*nz-z*nx)/Math.hypot(nx,nz):vertical&&Math.abs(nx)>.7?z:x
@@ -153,11 +147,11 @@ function track(x:number,z:number,y:number,len:number,along=false){
  box(x,y,z,along?.045:len,.07,along?len:.045,dark)
  for(let i=1;i<=4;i++){
  let offset=len*(i/5-.5),u=x+(along?0:offset),v=z+(along?offset:0)
- cyl(u,y-.26,v,.09,.24,dark);spots.push([u,y-.29,v]);cyl(u,y-.27,v,.076,.015,glow)
+ lamp(u,y-.29,v)
  }
 }
 // Single spotlight head.
-function head(x:number,y:number,z:number){cyl(x,y,z,.09,.24,dark);cyl(x,y-.01,z,.076,.015,glow);spots.push([x,y-.03,z])}
+const head=(x:number,y:number,z:number)=>lamp(x,y+.06,z)
 function atrium(){
  // Photos 0071, 0097, 0099 and 0117 show spotlights at the column heads and along the ring; positions are estimated.
  for(let i=0;i<12;i++)head(-10.6*Math.cos(i*P/6+.26),5.2,-10.6*Math.sin(i*P/6+.26))
@@ -452,7 +446,7 @@ function galleries(){
  const ctx=canvas.getContext('2d')!
  ctx.fillStyle='#12100e';ctx.font='500 328px Arial';ctx.textAlign='center'
  ctx.fillText('0'+id,256,320);ctx.font='42px Arial';ctx.fillText('T M o C A    /    گالری',256,410)
- const label=new T.Mesh(new T.PlaneGeometry(1.35,1.35),new T.MeshBasicMaterial({map:new T.CanvasTexture(canvas),transparent:true}))
+ const label=new T.Mesh(new T.PlaneGeometry(1.35,1.35),new T.MeshBasicMaterial({map:Object.assign(new T.CanvasTexture(canvas),{colorSpace:T.SRGBColorSpace}),transparent:true}))
  const sign=({'5':[X(394),signZ,0],'7':[x+.21,v,P/2],'8':[r-.19,Z(404),-P/2],'9':[X(520),b-.19,P]} as Record<string,number[]>)[id]??[x+1,signZ,face>0?P:0]
  label.position.set(sign[0],elevation(c,sign[0],sign[1])+1.72,sign[1]);label.rotation.y=sign[2]
  scene.add(label)
@@ -480,29 +474,7 @@ function galleries(){
 }
 let seed=17
 function rand(){seed=seed*16807%2147483647;return seed/2147483647}
-function tree(x:number,y:number,z:number){
- // Same planting whatever the detail level draws.
- const next=seed*48271%2147483647
- cyl(x,y,z,.22,4.8,bark,.095);obstacles.push([x,z,.24,y,y+5])
- const pts:number[]=[],colors:number[]=[],uvs:number[]=[]
- for(let i=0;i<18;i++){
- const a=rand()*tau,r=rand()*2.13,h=3.8+rand()*2.6-r*.35
- const base=new T.Vector3(x,y+2.35,z),tip=new T.Vector3(x+r*Math.cos(a),y+h,z+r*Math.sin(a))
- const branch=tip.clone().sub(base),mid=base.lerp(tip,.5)
- submit(new T.CylinderGeometry(.025,.092,branch.length(),7).applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),branch.normalize())).translate(mid.x,mid.y,mid.z),bark)
- // Sprays of leaves: crossed cards cut from a drawn twig, denser and finer than single triangles.
- for(let j=0;j<(software?14:44);j++){
- const u=tip.x+rand()*2-1,v=tip.y+rand()*1.7-.85,w=tip.z+rand()*2-1,k=.5+rand()*.65,sz=.15+rand()*.12,t=rand()*tau,l=rand()*1.1-.3,o=rand()*tau
- const a=new T.Vector3(Math.cos(t),0,Math.sin(t)).multiplyScalar(sz*(software?1.5:1)),n=new T.Vector3(-Math.sin(t)*Math.sin(l),Math.cos(l),Math.cos(t)*Math.sin(l)).multiplyScalar(sz*(software?1.5:1))
- for(const [d,e] of [[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]]){const f=d*Math.cos(o)-e*Math.sin(o),h=d*Math.sin(o)+e*Math.cos(o);pts.push(u+a.x*f+n.x*h,v+a.y*f+n.y*h,w+a.z*f+n.z*h);uvs.push((d+1)/2,(e+1)/2);colors.push(k,k,k*(.6+.4*Math.sin(j)**2))}
- }
- }
- const g=new T.BufferGeometry()
- g.setAttribute('position',new T.Float32BufferAttribute(pts,3));g.setAttribute('uv',new T.Float32BufferAttribute(uvs,2))
- // Rounded normals light the crown as a volume.
- g.setAttribute('normal',new T.Float32BufferAttribute(pts.map((p,i)=>{const o=i-i%3,d=new T.Vector3(pts[o]-x,(pts[o+1]-y-3.6)*1.2+.6,pts[o+2]-z).normalize();return [d.x,d.y,d.z][i%3]}),3))
- submit(g,leaves);seed=next;g.setAttribute('color',new T.Float32BufferAttribute(colors,3))
-}
+function tree(x:number,y:number,z:number,kind:Kind='broad',size=1){plant(kind,x,y,z,size);obstacles.push([x,z,.24*size,y,y+5])}
 // Closed volume beside the court for a wing that is drawn on plan 87 but not enterable here.
 function wing(u:number,v:number,r:number,b:number,top:number){
  const [x,z]=at([u,v]),[w,d]=at([r,b]),cx=(x+w)/2,cz=(z+d)/2
@@ -535,10 +507,9 @@ function planter(u:number,v:number,r:number,b:number,y:number,trees:[number,numb
  for(const s of [x,w])beam(s,z,s,d,y-.1,.4,.2,concrete,true)
  box((x+w)/2,y+.12,(z+d)/2,w-x,.2,d-z,grass)
  for(let k=0;k<(w-x)*(d-z)*1.4;k++){
- const s=.28+rand()*.3,g=new T.IcosahedronGeometry(s,1).scale(1,.75,1)
- submit(g.translate(x+.3+rand()*(w-x-.6),y+.3,z+.3+rand()*(d-z-.6)),shrub)
+ const s=.28+rand()*.3;plant('bush',x+.3+rand()*(w-x-.6),y+.25+s*.5,z+.3+rand()*(d-z-.6),s)
  }
- for(const t of trees){const [tx,tz]=at(t);tree(tx,y+.1,tz)}
+ for(const t of trees){const [tx,tz]=at(t);tree(tx,y+.1,tz,'broad',.82)}
 }
 // Glazed screen between two points with a clear opening in the middle.
 function portal(x:number,z:number,u:number,v:number,y:number,door:number,top:number,post:number,gap:number){
@@ -687,30 +658,33 @@ function exterior(){
  for(const a of [-1,1])for(const b of [-1,1])block(t+a*w*.48,s+b*w*.48,y+w*.55,w*.1,w,w*.1,dark)
  }
   // Photos 0063, 0064 and 0070: lawn east of the building, a narrow path along its wall, and the street pavement across the forecourt.
- box(15.4,-.2,1,3.6,.38,34,paving);block(46.6,-1.3,-.2,30,.38,4.2,paving);box(9.8,-.23,36,7.4,.38,45.8,paving)
- terrain();box(65,-.24,0,102,.4,204,grass)
+ box(15.4,-.2,1,3.6,.38,34,paving);box(9.8,-.23,32.6,7.4,.38,39,paving)
+ // The lawn ends at the fence along the street.
+ terrain();slab([[14,-102],[116,-102],[116,-50.2],[14,51.8]],-.44,.4,grass)
  flush()
  for(const s of [-1,1]){
  const inside=s<0?L:R;block(36.2,inside+s*5.85,-.09,11.6,.12,20.6,grass)
- for(let i=0;i<8;i++){const [x,z]=place(28+i*2.5,inside+s*(2.2+rand()*6));tree(x,.08,z)}
+ for(let i=0;i<8;i++){const [x,z]=place(28+i*2.5,inside+s*(2.2+rand()*6));tree(x,.06,z,'plane',.78+.2*rand())}
  // Clipped round shrubs behind the fence.
  for(let i=0;i<9;i++){
- const r=.42+rand()*.2,[x,z]=place(27.2+i*1.9+rand()*.5,inside+s*(.9+rand()*.35)),g=new T.IcosahedronGeometry(r,software?1:3),p=g.getAttribute('position')
- for(let k=0;k<p.count;k++){const f=1+.07*Math.sin(p.getX(k)*23+i)*Math.sin(p.getY(k)*19)*Math.sin(p.getZ(k)*21);p.setXYZ(k,p.getX(k)*f,p.getY(k)*f*.92,p.getZ(k)*f)}
- g.setAttribute('normal',p.clone());submit(g.translate(x,.08+r*.75,z),shrub);obstacles.push([x,z,r,0,1])
+ const r=.42+rand()*.2,[x,z]=place(27.2+i*1.9+rand()*.5,inside+s*(.9+rand()*.35));plant('bush',x,.08+r*.75,z,r);obstacles.push([x,z,r,0,1])
  }
  }
  for(let i=0;i<8;i++){
  const x=39.8+rand()*6,z=rand()*32-12
- tree(x,0,z)
+ tree(x,-.04,z,i%3?'pine':'broad',.9+.25*rand())
  }
  // Peripheral planting outside the walkable footprint, clustered along the site edges.
- for(let i=0;i<(software?14:32);i++){
+ for(let i=0;i<32;i++){
   const x=-76+rand()*85,z=i%2?-23-rand()*12:79+rand()*13
-  tree(x,-4.3,z)
+  tree(x,-4.3,z,i%3?'plane':'pine',.9+.3*rand())
  }
+ // Rows of pines with bare trunks stand on the eastern lawn (Commons, sculpture garden, winter).
+ for(let i=0;i<13;i++){const x=24+(i%2)*7+rand()*1.6,z=-6-i*6.2+rand()*2;if(x+z<60)tree(x,-.04,z,'pine',.92+.25*rand())}
+ for(let i=0;i<46;i++){const x=50+rand()*62,z=-96+rand()*140;if((x+z)*q<40)tree(x,-.04,z,(['plane','pine','broad'] as const)[i%3],.85+.4*rand())}
  flush();ochre=false
  entrance(scene,glass,steel,red)
+ street(scene,manager,dark,kerb,opal,wallLines,nightLamps)
 }
 // Raised lettering: the same text on a few planes in front of one another.
 function sign([x,z]:readonly [number,number],lines:[number,number,number,number,string[],string][],color:string,depth:number){
@@ -727,47 +701,57 @@ function sign([x,z]:readonly [number,number],lines:[number,number,number,number,
  }
 }
 // Every still material shares the baked light. The file name carries the layout it was made for.
-const named={concrete,rubble,carpet,paving,stone,white,sett,rubber,dark,oak,zinc,brass,cloth,grass,opal,copper,plaque,steel,red,kerb,water,pane,leaves,bark,shrub,glass,glow,sky}
+const named={concrete,rubble,carpet,paving,stone,white,sett,rubber,dark,oak,zinc,brass,cloth,grass,opal,copper,plaque,steel,red,kerb,water,pane,glass,sky}
 const names=new Map<T.Material,string>(Object.entries(named).map(([k,m])=>[m,k]))
 export const light={id:'',map:null as T.Texture|null}
 function illuminate(){
  light.id=used().join('-')
- const map=light.map=loader.load('/light.webp');map.channel=1;map.flipY=false;map.generateMipmaps=false;map.minFilter=T.LinearFilter;map.colorSpace=T.SRGBColorSpace
- scene.traverse(o=>{const m=(o as T.Mesh).material as T.MeshStandardMaterial;if(m?.isMeshStandardMaterial){m.lightMap=map;m.lightMapIntensity=scale}})
- if(light.id!==bakedFor)console.warn('light.webp was baked for another layout: run pipelines/light.py',light.id,bakedFor)
- Object.assign(window,{light,spots,sheets})
+ const map=light.map=target.texture
+ scene.traverse(o=>{const m=(o as T.Mesh).material as T.MeshStandardMaterial;if(m?.isMeshStandardMaterial){m.lightMap=map;m.lightMapIntensity=1}})
+ if(light.id!==bakedFor)console.warn('the light pages were baked for another layout: run pipelines/light.py',light.id,bakedFor)
+ Object.assign(window,{light,spots,sheets,cells,planted})
 }
-export const art=new T.Group()
+// Night photographs (Commons, 2009 and 2015) show warm light from the ground on the rubble walls, the portal and the scoops, and lit
+// lanterns along the forecourt. Places between those seen in the photographs are estimates.
+function nightLights(){
+ const put=(t:number,s:number,y:number,dt:number,ds:number,dy:number)=>lamp((t+s)*q,y,(t-s)*q,(dt+ds)*q,dy,(dt-ds)*q,KIND.ground)
+ for(const s of [-4.9,4.9])put(26.6,s,.1,-.3,0,1)
+ for(const s of [-1,1])put(24.1,s*9.7,.1,-.4,-s*.4,1)
+ // Along the rubble walls either side of the lobby.
+ for(const z of [5,0,-5,-10])lamp(15.5,.1,z,-.45,1,0,KIND.ground)
+ for(const z of [17,22,27,32])lamp(7,.1,z,-.45,1,0,KIND.ground)
+ for(let i=0;i<4;i++){const a=i*P/2+P/4,c=Math.cos(a),n=Math.sin(a);for(const w of [-1,1]){const [x,z]=arm(i,T1-1.1,w*(A+1.5));lamp(x,6.3,z,w*n*.45,1,-w*c*.45,KIND.ground)}}
+ for(const s of [-6.08,3.48])for(let t=27.8;t<43;t+=3.4)lamp((t+s)*q,1.34,(t-s)*q,0,-1,0,KIND.globe)
+ for(const n of nightLamps)lamp(n[0],n[1],n[2],0,-1,0,KIND.globe)
+ for(const [u,v,y] of [[553,360,-.5],[610,352,-.5],[466,674,-1.8],[404,590,-1.8]] as number[][]){const [x,z]=at([u,v]);lamp(x,y+.12,z,0,1,.35,KIND.ground)}
+}
+export const art=new T.Group(),late={run(){}}
+function dress(root?:T.Object3D){root?.traverse(o=>{
+ const mesh=o as T.Mesh<T.BufferGeometry,T.MeshLambertMaterial>;if(!mesh.isMesh||!('lightMap' in mesh.material))return
+ if(!mesh.geometry.getAttribute('uv1'))flat(mesh.geometry);mesh.material.lightMap=light.map;mesh.material.lightMapIntensity=1
+})}
 function terrain(){
  // Site 6048 and garden photos. Keep the public walk surface and court levels intact.
  const g=new T.PlaneGeometry(700,700,70,70).rotateX(-P/2),p=g.getAttribute('position')
  for(let i=0;i<p.count;i++){
   const x=p.getX(i),z=p.getZ(i),r=Math.hypot(x,z)
-  p.setY(i,-4.3+T.MathUtils.smoothstep(r,80,105)*(4.15+.09*Math.sin(x*.044)*Math.cos(z*.067)))
+  p.setY(i,-4.3+T.MathUtils.smoothstep(r,80,105)*(4.15+.09*Math.sin(x*.044)*Math.cos(z*.067))-((x+z)*Math.SQRT1_2>30&&r<230?1.2:0))
  }
  // A separate material keeps the distant height field out of the building atlas.
  const ground=grass.clone()
- ground.onBeforeCompile=grass.onBeforeCompile
+ ground.onBeforeCompile=grass.onBeforeCompile;ground.customProgramCacheKey=grass.customProgramCacheKey
  free.add(ground)
  names.set(ground,'terrain')
  g.computeVertexNormals();submit(g,ground)
 }
 export function build(){
- atrium();galleries();court();exterior();hang(art);scene.add(art)
+ atrium();galleries();court();exterior();hang(art);scene.add(art);nightLights();fixtures(scene,dark)
+ // The quarter and everything planted arrive after the museum. Their own materials take open-air light from the reserved patch.
  new T.FileLoader(manager).load('/context.json',raw=>{
-  const context=city(JSON.parse(String(raw)))
-  // Distant context arrives after the static bake. Use its outdoor sample for
-  // sky fill without changing the UV layout of the museum.
-  for(const child of context.children){
-   const mesh=child as T.Mesh<T.BufferGeometry,T.MeshLambertMaterial>
-   if(!mesh.material.isMeshLambertMaterial)continue
-   flat(mesh.geometry)
-   mesh.material.lightMap=light.map
-   mesh.material.lightMapIntensity=scale
-  }
-  scene.add(context)
+  scene.add(city(JSON.parse(String(raw)),manager));grow(scene,manager);if(!software)sow(scene)
+  for(const name of ['Mapped context','Planting','Grass blades'])dress(scene.getObjectByName(name))
+  late.run()
  })
- park(scene,leaves,bark)
  illuminate()
  Object.assign(window,{wallLines,obstacles})
 }

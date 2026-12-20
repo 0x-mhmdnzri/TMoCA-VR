@@ -1,9 +1,10 @@
 # Exterior light
+Day: sun or moon through a shadow map of 152 m, sky light baked on the museum, even open-air light on planting, street and town.
 
-> Historical local study. For the integrated runtime see [the current lighting report](ARCHITECTURAL_LIGHTING_REPORT.md).
+Night: 24 ground lights and 15 globe lamps. Photographs from 2010 and 2015 on Wikimedia Commons show warm light from below on the rubble walls, the portal and the scoops, and lit areas in the garden. Their number and places here are estimates. They come on between .2° above and 3.5° below the horizon.
 
-SOLAR_LIGHTING_CONFIGURATION.json defines one afternoon scenario. Local solar time includes the longitude offset and equation of time. Declination and hour angle drive a shared world vector. A single orthographic shadow map now spans the gallery circuit. Its wider coverage reduces texel density. Static shadow updates omit leaf movement. Hardware reflections sample the same sky through PMREM. The software fallback uses Lambert shading.
+Wet ground is darker and glossier, with puddles on asphalt and slabs. Snow is a whitened surface without depth. Rain and snow fall only on the desktop path with a GPU.
 
-## Cycles revision
+Not modelled: headlights, shop signs, street lighting of the avenue itself, and light from the town on the museum beyond the general glow. Town and planting beyond the shadow map cast no shadows.
 
-Context buildings receive directional and hemispheric light. The city is excluded from shadow casting to bound cost. Missing contact and canopy shadows are visible from the air. The main museum retains its directional map.
+The older study with one fixed afternoon is superseded; its file SOLAR_LIGHTING_CONFIGURATION.json is kept for pipelines/horizon.py.

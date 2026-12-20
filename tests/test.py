@@ -4,13 +4,16 @@ import json
 with sync_playwright() as pw:
  b=pw.chromium.launch(channel='chrome',headless=True,args=['--enable-unsafe-swiftshader','--use-angle=swiftshader'])
  p=b.new_page(viewport=dict(width=1280,height=720));errors=[]
- p.on('pageerror',lambda e:errors.append(str(e)));p.on('console',lambda m:errors.append(m.text) if m.type=='error' or 'light.webp' in m.text else None)
+ p.on('pageerror',lambda e:errors.append(str(e)));p.on('console',lambda m:errors.append(m.text) if m.type=='error' or 'light pages' in m.text else None)
  p.set_default_timeout(120000)
  p.add_init_script('''window.AudioContext=class extends window.AudioContext {
   constructor(...args){super(...args);window.testAudio=this}
  }''')
  p.goto('http://127.0.0.1:5186',wait_until='domcontentloaded')
  p.wait_for_function("window.stats&&document.querySelector('#meter').hidden&&stats.frames.length>2")
+ # A fixed summer noon with simulated weather, so that the result does not depend on when the test runs.
+ p.evaluate("()=>{Object.assign(environment.settings,{mode:'manual',ms:Date.UTC(2026,5,21,8,30),weather:'clear'});environment.wake()}")
+ p.wait_for_function("Math.abs(Math.log(exposureNow()/tune.adapted('entry',true)))<.02&&environment.state.sun.el>60")
  pos=lambda:p.evaluate('rig.position.toArray()')
  # the visit starts outside: walk up the forecourt, through the opening doors and into the atrium
  assert 'ورودی' in p.text_content('#loc') and pos()[0]+pos()[2]>50;light=p.evaluate('exposureNow()')
@@ -20,6 +23,11 @@ with sync_playwright() as pw:
  assert p.evaluate('light.id')==json.load(open('src/light.json'))['bakedFor'];assert p.locator('#audio').count()==1
  # walk forward in gallery 2
  p.click('#settings')
+ # time, weather and lamps answer to the menu, and the menu says what is simulated
+ p.select_option('#time','manual');p.fill('#date','2026-12-20');p.select_option('#moment','night');p.wait_for_function('environment.state.sun.el<-15&&environment.state.outside===1')
+ p.select_option('#weather','rain');assert 'شبیه‌سازی' in p.inner_text('#source');p.wait_for_function('environment.state.weather.rain>2')
+ p.select_option('#lamps','on');p.wait_for_function('environment.state.lamps===1');p.select_option('#moment','noon');p.select_option('#weather','clear');p.wait_for_function('environment.state.sun.el>25')
+ p.select_option('#time','fast');a=p.evaluate('environment.settings.ms');p.wait_for_function('a=>environment.settings.ms>a+6e5',arg=a);p.select_option('#time','manual')
  p.uncheck('#audio');p.check('#audio')
  p.wait_for_function("window.testAudio?.state==='running'")
  p.uncheck('#audio');p.wait_for_function("testAudio.state==='suspended'")

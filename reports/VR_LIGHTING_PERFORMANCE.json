@@ -1,0 +1,21 @@
+{
+ "tested_on_headset": false,
+ "note": "Nothing here was run on a headset or a real GPU. Settings only.",
+ "profile": "VR Performance",
+ "settings": {
+  "shadow_map": 1024,
+  "sky": "drawn once into a 1536x768 sheet when the light changes",
+  "clouds": "12 steps into a sheet",
+  "volumetric_light": false,
+  "bloom": false,
+  "grass_radius_m": 3.5,
+  "trees": "full to 26 m, lighter to 78 m, pictures beyond",
+  "view_culling_of_plants": false,
+  "light_recompose": "when the sun moves .2 degrees, about once a minute"
+ },
+ "risks": [
+  "planting and grass may be too heavy for a standalone headset",
+  "a shadow redraw about once a minute may drop frames",
+  "alpha-tested leaves shimmer more in a headset"
+ ]
+}

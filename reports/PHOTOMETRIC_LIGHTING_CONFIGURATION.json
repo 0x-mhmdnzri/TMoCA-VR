@@ -1,0 +1,39 @@
+{
+ "note": "Scene settings chosen by eye. They are not lux, lumens or candela of real equipment.",
+ "falloff": "inverse square; the bake adds a floor of .15 m² to the squared distance and fades to zero near 12.6 m",
+ "beams": {
+  "wide": "cosine from .25 to .75 of the axis, power 1.5",
+  "accent": "full within 12°, zero at 24°",
+  "ground": "full within 16°, zero at 38°",
+  "globe": "even in all directions"
+ },
+ "colour": {
+  "interior_rgb": [
+   1,
+   0.82,
+   0.6
+  ],
+  "exterior_rgb": [
+   1,
+   0.6,
+   0.3
+  ],
+  "target": "3000 K inside and 2700 K outside as seen by an eye adapted towards them; not a literal black body against a D65 white"
+ },
+ "strength": {
+  "interior": 13,
+  "exterior": 3.6
+ },
+ "schedule": {
+  "source": "travel guides, see the final report; not confirmed by the museum",
+  "open": "10:00 to 18:00, to 19:00 from 21 March to 21 September",
+  "closed_level": 0.16,
+  "closed_note": "assumed"
+ },
+ "exterior_switch": "from a sun height of .2° down to -3.5°",
+ "dimmers": {
+  "min": 0.25,
+  "median": 0.99,
+  "max": 2.6
+ }
+}

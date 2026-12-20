@@ -1,0 +1,14 @@
+{
+ "atrium, winter noon": {
+  "mean_change_normal": -0.219,
+  "share_brighter_by_2_normal": 0.2191,
+  "mean_change_eightfold": -3.066,
+  "share_brighter_by_2_eightfold": 0.4118
+ },
+ "gallery 2, night, lamps on": {
+  "mean_change_normal": 0.345,
+  "share_brighter_by_2_normal": 0.1523,
+  "mean_change_eightfold": 2.12,
+  "share_brighter_by_2_eightfold": 0.5266
+ }
+}

@@ -1,0 +1,7057 @@
+{
+ "note": "No fixture model, output or colour temperature is known. Nothing here was measured or read from a data sheet.",
+ "count": {
+  "accent": 75,
+  "wide": 326,
+  "ground": 24,
+  "globe": 15
+ },
+ "evidence": {
+  "wide": "Tracks and heads seen in photographs of the atrium and galleries; the position of each head is estimated.",
+  "accent": "The nearest free head of a track, turned to an invented painting.",
+  "ground": "Warm light from the ground on walls, portal and scoops in night and dusk photographs (Commons, Alireza Javaheri, dated 2010, and Mohsen Khazaei, 2015); places between those seen are estimated.",
+  "globe": "Lanterns on the forecourt posts and globe lamps in the area are photographed; that the lanterns are lit, and their spacing on the street, is assumed."
+ },
+ "lamps": [
+  {
+   "id": 1,
+   "kind": "accent",
+   "room": "return",
+   "position": [
+    -10.24,
+    5.26,
+    -2.73
+   ],
+   "aim": [
+    -0.636,
+    -0.725,
+    -0.264
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 2,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    -7.51,
+    5.26,
+    -7.48
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 3,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    -2.76,
+    5.26,
+    -10.23
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 4,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    2.73,
+    5.26,
+    -10.24
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 5,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    7.48,
+    5.26,
+    -7.51
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 6,
+   "kind": "accent",
+   "room": "atrium",
+   "position": [
+    10.23,
+    5.26,
+    -2.76
+   ],
+   "aim": [
+    0.639,
+    -0.725,
+    -0.257
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 7,
+   "kind": "accent",
+   "room": "atrium",
+   "position": [
+    10.24,
+    5.26,
+    2.73
+   ],
+   "aim": [
+    0.641,
+    -0.73,
+    0.236
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 8,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    7.51,
+    5.26,
+    7.48
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 9,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    2.76,
+    5.26,
+    10.23
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 10,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    -2.73,
+    5.26,
+    10.24
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 11,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    -7.48,
+    5.26,
+    7.51
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 12,
+   "kind": "wide",
+   "room": "return",
+   "position": [
+    -10.23,
+    5.26,
+    2.76
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 13,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    -4.71,
+    5.41,
+    -1.95
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.25
+  },
+  {
+   "id": 14,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    -1.95,
+    5.41,
+    -4.71
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.25
+  },
+  {
+   "id": 15,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    1.95,
+    5.41,
+    -4.71
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.25
+  },
+  {
+   "id": 16,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    4.71,
+    5.41,
+    -1.95
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.25
+  },
+  {
+   "id": 17,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    4.71,
+    5.41,
+    1.95
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.25
+  },
+  {
+   "id": 18,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    1.95,
+    5.41,
+    4.71
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.25
+  },
+  {
+   "id": 19,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    -1.95,
+    5.41,
+    4.71
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.25
+  },
+  {
+   "id": 20,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    -4.71,
+    5.41,
+    1.95
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.25
+  },
+  {
+   "id": 21,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    -6.95,
+    -0.71,
+    -2.54
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 22,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    -4.88,
+    -1.03,
+    -5.56
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.42
+  },
+  {
+   "id": 23,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    -1.62,
+    -1.35,
+    -7.22
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.24
+  },
+  {
+   "id": 24,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    2.04,
+    -1.67,
+    -7.11
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.95
+  },
+  {
+   "id": 25,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    5.2,
+    -1.99,
+    -5.26
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.73
+  },
+  {
+   "id": 26,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    3.87,
+    0.66,
+    -1.0
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 27,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    3.87,
+    0.66,
+    1.0
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 28,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    1.0,
+    0.66,
+    3.87
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 29,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    -1.0,
+    0.66,
+    3.87
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 30,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    -3.87,
+    0.66,
+    1.0
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 31,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    -3.87,
+    0.66,
+    -1.0
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 32,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    -1.0,
+    0.66,
+    -3.87
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 33,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    1.0,
+    0.66,
+    -3.87
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 34,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    -10,
+    5.2,
+    -8.8
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 35,
+   "kind": "accent",
+   "room": "atrium",
+   "position": [
+    -10,
+    5.2,
+    -7.6
+   ],
+   "aim": [
+    -0.693,
+    -0.721,
+    -0.03
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 36,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    -10,
+    5.2,
+    -6.4
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 37,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    -10,
+    5.2,
+    -5.2
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 38,
+   "kind": "accent",
+   "room": "atrium",
+   "position": [
+    -8.8,
+    5.2,
+    -10
+   ],
+   "aim": [
+    0.117,
+    -0.763,
+    -0.635
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 39,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    -7.6,
+    5.2,
+    -10
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 40,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    -6.4,
+    5.2,
+    -10
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 41,
+   "kind": "accent",
+   "room": "atrium",
+   "position": [
+    -5.2,
+    5.2,
+    -10
+   ],
+   "aim": [
+    0.096,
+    -0.765,
+    -0.637
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 42,
+   "kind": "wide",
+   "room": "return",
+   "position": [
+    -10,
+    5.2,
+    -1.8
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 43,
+   "kind": "wide",
+   "room": "return",
+   "position": [
+    -10,
+    5.2,
+    -0.6
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 44,
+   "kind": "wide",
+   "room": "return",
+   "position": [
+    -10,
+    5.2,
+    0.6
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 45,
+   "kind": "wide",
+   "room": "return",
+   "position": [
+    -10,
+    5.2,
+    1.8
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 46,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    -1.8,
+    5.2,
+    -10
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 47,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    -0.6,
+    5.2,
+    -10
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.58
+  },
+  {
+   "id": 48,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    0.6,
+    5.2,
+    -10
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.58
+  },
+  {
+   "id": 49,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    1.8,
+    5.2,
+    -10
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 50,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    -10,
+    5.2,
+    5.2
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 51,
+   "kind": "accent",
+   "room": "atrium",
+   "position": [
+    -10,
+    5.2,
+    6.4
+   ],
+   "aim": [
+    -0.693,
+    -0.721,
+    0.02
+   ],
+   "dimmer": 0.3
+  },
+  {
+   "id": 52,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    -10,
+    5.2,
+    7.6
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 53,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    -10,
+    5.2,
+    8.8
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 54,
+   "kind": "accent",
+   "room": "atrium",
+   "position": [
+    5.2,
+    5.2,
+    -10
+   ],
+   "aim": [
+    -0.096,
+    -0.765,
+    -0.637
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 55,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    6.4,
+    5.2,
+    -10
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 56,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    7.6,
+    5.2,
+    -10
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 57,
+   "kind": "accent",
+   "room": "atrium",
+   "position": [
+    8.8,
+    5.2,
+    -10
+   ],
+   "aim": [
+    -0.117,
+    -0.763,
+    -0.635
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 58,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    10,
+    5.2,
+    -8.8
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 59,
+   "kind": "accent",
+   "room": "atrium",
+   "position": [
+    10,
+    5.2,
+    -7.6
+   ],
+   "aim": [
+    0.693,
+    -0.721,
+    -0.03
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 60,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    10,
+    5.2,
+    -6.4
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 61,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    10,
+    5.2,
+    -5.2
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 62,
+   "kind": "accent",
+   "room": "atrium",
+   "position": [
+    -8.8,
+    5.2,
+    10
+   ],
+   "aim": [
+    0.117,
+    -0.763,
+    0.635
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 63,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    -7.6,
+    5.2,
+    10
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 64,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    -6.4,
+    5.2,
+    10
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 65,
+   "kind": "accent",
+   "room": "atrium",
+   "position": [
+    -5.2,
+    5.2,
+    10
+   ],
+   "aim": [
+    0.096,
+    -0.765,
+    0.637
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 66,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    10,
+    5.2,
+    -1.8
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 67,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    10,
+    5.2,
+    -0.6
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 68,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    10,
+    5.2,
+    0.6
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 69,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    10,
+    5.2,
+    1.8
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 70,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    -1.8,
+    5.2,
+    10
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.54
+  },
+  {
+   "id": 71,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    -0.6,
+    5.2,
+    10
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.34
+  },
+  {
+   "id": 72,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    0.6,
+    5.2,
+    10
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.31
+  },
+  {
+   "id": 73,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    1.8,
+    5.2,
+    10
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.43
+  },
+  {
+   "id": 74,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    10,
+    5.2,
+    5.2
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 75,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    10,
+    5.2,
+    6.4
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 76,
+   "kind": "accent",
+   "room": "atrium",
+   "position": [
+    10,
+    5.2,
+    7.6
+   ],
+   "aim": [
+    0.692,
+    -0.72,
+    -0.06
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 77,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    10,
+    5.2,
+    8.8
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 78,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    5.2,
+    5.2,
+    10
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 79,
+   "kind": "accent",
+   "room": "atrium",
+   "position": [
+    6.4,
+    5.2,
+    10
+   ],
+   "aim": [
+    -0.086,
+    -0.766,
+    0.637
+   ],
+   "dimmer": 0.3
+  },
+  {
+   "id": 80,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    7.6,
+    5.2,
+    10
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 81,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    8.8,
+    5.2,
+    10
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 82,
+   "kind": "accent",
+   "room": "2",
+   "position": [
+    -2.93,
+    2.99,
+    19.92
+   ],
+   "aim": [
+    -0.794,
+    -0.426,
+    0.433
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 83,
+   "kind": "accent",
+   "room": "2",
+   "position": [
+    -2.93,
+    2.99,
+    23.19
+   ],
+   "aim": [
+    -0.767,
+    -0.411,
+    0.492
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 84,
+   "kind": "wide",
+   "room": "2",
+   "position": [
+    -2.93,
+    2.99,
+    26.47
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 85,
+   "kind": "accent",
+   "room": "2",
+   "position": [
+    -2.93,
+    2.99,
+    29.74
+   ],
+   "aim": [
+    -0.794,
+    -0.426,
+    -0.433
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 86,
+   "kind": "accent",
+   "room": "2",
+   "position": [
+    2.47,
+    2.99,
+    19.92
+   ],
+   "aim": [
+    0.794,
+    -0.426,
+    0.433
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 87,
+   "kind": "accent",
+   "room": "2",
+   "position": [
+    2.47,
+    2.99,
+    23.19
+   ],
+   "aim": [
+    0.767,
+    -0.411,
+    0.492
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 88,
+   "kind": "wide",
+   "room": "2",
+   "position": [
+    2.47,
+    2.99,
+    26.47
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 89,
+   "kind": "accent",
+   "room": "2",
+   "position": [
+    2.47,
+    2.99,
+    29.74
+   ],
+   "aim": [
+    0.794,
+    -0.426,
+    -0.433
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 90,
+   "kind": "wide",
+   "room": "bay2-e",
+   "position": [
+    -0.17,
+    2.68,
+    13.81
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.39
+  },
+  {
+   "id": 91,
+   "kind": "wide",
+   "room": "bay2-e",
+   "position": [
+    -0.17,
+    2.68,
+    14.34
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.37
+  },
+  {
+   "id": 92,
+   "kind": "wide",
+   "room": "bay2-e",
+   "position": [
+    -0.17,
+    2.68,
+    14.87
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.38
+  },
+  {
+   "id": 93,
+   "kind": "wide",
+   "room": "bay2-e",
+   "position": [
+    -0.17,
+    2.68,
+    15.39
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.42
+  },
+  {
+   "id": 94,
+   "kind": "wide",
+   "room": "bay2-h",
+   "position": [
+    0.23,
+    2.68,
+    34.41
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.6
+  },
+  {
+   "id": 95,
+   "kind": "accent",
+   "room": "bay2-h",
+   "position": [
+    0.23,
+    2.68,
+    35.07
+   ],
+   "aim": [
+    0.882,
+    -0.451,
+    0.139
+   ],
+   "dimmer": 1.75
+  },
+  {
+   "id": 96,
+   "kind": "wide",
+   "room": "bay2-h",
+   "position": [
+    0.23,
+    2.68,
+    35.73
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.44
+  },
+  {
+   "id": 97,
+   "kind": "wide",
+   "room": "bay2-h",
+   "position": [
+    0.23,
+    2.68,
+    36.38
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.4
+  },
+  {
+   "id": 98,
+   "kind": "wide",
+   "room": "bay2-s",
+   "position": [
+    -0.23,
+    2.68,
+    38.01
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.36
+  },
+  {
+   "id": 99,
+   "kind": "wide",
+   "room": "bay2-s",
+   "position": [
+    -0.23,
+    2.68,
+    38.73
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.36
+  },
+  {
+   "id": 100,
+   "kind": "wide",
+   "room": "bay2-s",
+   "position": [
+    -0.23,
+    2.68,
+    39.45
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.4
+  },
+  {
+   "id": 101,
+   "kind": "wide",
+   "room": "bay2-s",
+   "position": [
+    -0.23,
+    2.68,
+    40.17
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.47
+  },
+  {
+   "id": 102,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -9.59,
+    2.13,
+    34.41
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.42
+  },
+  {
+   "id": 103,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -9.59,
+    2.13,
+    35.07
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.37
+  },
+  {
+   "id": 104,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -9.59,
+    2.13,
+    35.73
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.37
+  },
+  {
+   "id": 105,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -9.59,
+    2.13,
+    36.38
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.42
+  },
+  {
+   "id": 106,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -3.82,
+    2.13,
+    34.41
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.37
+  },
+  {
+   "id": 107,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -3.82,
+    2.13,
+    35.07
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.34
+  },
+  {
+   "id": 108,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -3.82,
+    2.13,
+    35.73
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.37
+  },
+  {
+   "id": 109,
+   "kind": "accent",
+   "room": "link",
+   "position": [
+    -3.82,
+    2.13,
+    36.38
+   ],
+   "aim": [
+    -0.023,
+    -0.114,
+    0.993
+   ],
+   "dimmer": 0.3
+  },
+  {
+   "id": 110,
+   "kind": "wide",
+   "room": "3",
+   "position": [
+    -16.85,
+    2.44,
+    41.13
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 111,
+   "kind": "accent",
+   "room": "3",
+   "position": [
+    -16.85,
+    2.44,
+    44.47
+   ],
+   "aim": [
+    -0.799,
+    -0.438,
+    -0.411
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 112,
+   "kind": "accent",
+   "room": "3",
+   "position": [
+    -16.85,
+    2.44,
+    47.81
+   ],
+   "aim": [
+    -0.857,
+    -0.47,
+    -0.209
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 113,
+   "kind": "accent",
+   "room": "3",
+   "position": [
+    -16.85,
+    2.44,
+    51.15
+   ],
+   "aim": [
+    -0.767,
+    -0.42,
+    0.485
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 114,
+   "kind": "accent",
+   "room": "3",
+   "position": [
+    -11.45,
+    2.44,
+    41.13
+   ],
+   "aim": [
+    0.785,
+    -0.43,
+    0.446
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 115,
+   "kind": "accent",
+   "room": "3",
+   "position": [
+    -11.45,
+    2.44,
+    44.47
+   ],
+   "aim": [
+    0.756,
+    -0.415,
+    0.506
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 116,
+   "kind": "wide",
+   "room": "3",
+   "position": [
+    -11.45,
+    2.44,
+    47.81
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 117,
+   "kind": "accent",
+   "room": "3",
+   "position": [
+    -11.45,
+    2.44,
+    51.15
+   ],
+   "aim": [
+    0.785,
+    -0.43,
+    -0.446
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 118,
+   "kind": "wide",
+   "room": "bay3-h",
+   "position": [
+    -13.81,
+    2.13,
+    34.41
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.29
+  },
+  {
+   "id": 119,
+   "kind": "wide",
+   "room": "bay3-h",
+   "position": [
+    -13.81,
+    2.13,
+    35.07
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.29
+  },
+  {
+   "id": 120,
+   "kind": "wide",
+   "room": "bay3-h",
+   "position": [
+    -13.81,
+    2.13,
+    35.73
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.31
+  },
+  {
+   "id": 121,
+   "kind": "wide",
+   "room": "bay3-h",
+   "position": [
+    -13.81,
+    2.13,
+    36.38
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.37
+  },
+  {
+   "id": 122,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -18.92,
+    2.01,
+    34.41
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.26
+  },
+  {
+   "id": 123,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -18.92,
+    2.01,
+    35.07
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.25
+  },
+  {
+   "id": 124,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -18.92,
+    2.01,
+    35.73
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.25
+  },
+  {
+   "id": 125,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -18.92,
+    2.01,
+    36.38
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.26
+  },
+  {
+   "id": 126,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -16.88,
+    2.01,
+    34.41
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.26
+  },
+  {
+   "id": 127,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -16.88,
+    2.01,
+    35.07
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.25
+  },
+  {
+   "id": 128,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -16.88,
+    2.01,
+    35.73
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.25
+  },
+  {
+   "id": 129,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -16.88,
+    2.01,
+    36.38
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.27
+  },
+  {
+   "id": 130,
+   "kind": "wide",
+   "room": "bay3-w",
+   "position": [
+    -21.36,
+    2.01,
+    34.41
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.34
+  },
+  {
+   "id": 131,
+   "kind": "wide",
+   "room": "bay3-w",
+   "position": [
+    -21.36,
+    2.01,
+    35.07
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.3
+  },
+  {
+   "id": 132,
+   "kind": "wide",
+   "room": "bay3-w",
+   "position": [
+    -21.36,
+    2.01,
+    35.73
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.29
+  },
+  {
+   "id": 133,
+   "kind": "wide",
+   "room": "bay3-w",
+   "position": [
+    -21.36,
+    2.01,
+    36.38
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.32
+  },
+  {
+   "id": 134,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -22.49,
+    2.01,
+    39.49
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.61
+  },
+  {
+   "id": 135,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -22.49,
+    2.01,
+    41.46
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.54
+  },
+  {
+   "id": 136,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -22.49,
+    2.01,
+    43.43
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.56
+  },
+  {
+   "id": 137,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -22.49,
+    2.01,
+    45.39
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.7
+  },
+  {
+   "id": 138,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -20.24,
+    2.01,
+    39.49
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.62
+  },
+  {
+   "id": 139,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -20.24,
+    2.01,
+    41.46
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.54
+  },
+  {
+   "id": 140,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -20.24,
+    2.01,
+    43.43
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.56
+  },
+  {
+   "id": 141,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -20.24,
+    2.01,
+    45.39
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.69
+  },
+  {
+   "id": 142,
+   "kind": "wide",
+   "room": "bay3-n",
+   "position": [
+    -14.15,
+    2.14,
+    30.8
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.79
+  },
+  {
+   "id": 143,
+   "kind": "wide",
+   "room": "bay3-n",
+   "position": [
+    -14.15,
+    2.14,
+    31.48
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.66
+  },
+  {
+   "id": 144,
+   "kind": "wide",
+   "room": "bay3-n",
+   "position": [
+    -14.15,
+    2.14,
+    32.16
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.58
+  },
+  {
+   "id": 145,
+   "kind": "wide",
+   "room": "bay3-n",
+   "position": [
+    -14.15,
+    2.14,
+    32.83
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.69
+  },
+  {
+   "id": 146,
+   "kind": "wide",
+   "room": "bay4-l",
+   "position": [
+    -21.36,
+    1.62,
+    48.53
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.37
+  },
+  {
+   "id": 147,
+   "kind": "accent",
+   "room": "bay4-l",
+   "position": [
+    -21.36,
+    1.62,
+    49.21
+   ],
+   "aim": [
+    0,
+    -0.476,
+    0.879
+   ],
+   "dimmer": 1.56
+  },
+  {
+   "id": 148,
+   "kind": "wide",
+   "room": "bay4-l",
+   "position": [
+    -21.36,
+    1.62,
+    49.88
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.34
+  },
+  {
+   "id": 149,
+   "kind": "wide",
+   "room": "bay4-l",
+   "position": [
+    -21.36,
+    1.62,
+    50.56
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.38
+  },
+  {
+   "id": 150,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -25.11,
+    1.53,
+    48.53
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.25
+  },
+  {
+   "id": 151,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -25.11,
+    1.53,
+    49.21
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.25
+  },
+  {
+   "id": 152,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -25.11,
+    1.53,
+    49.88
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.25
+  },
+  {
+   "id": 153,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -25.11,
+    1.53,
+    50.56
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.25
+  },
+  {
+   "id": 154,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -23.64,
+    1.53,
+    48.53
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.25
+  },
+  {
+   "id": 155,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -23.64,
+    1.53,
+    49.21
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.25
+  },
+  {
+   "id": 156,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -23.64,
+    1.53,
+    49.88
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.25
+  },
+  {
+   "id": 157,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -23.64,
+    1.53,
+    50.56
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.25
+  },
+  {
+   "id": 158,
+   "kind": "accent",
+   "room": "4",
+   "position": [
+    -31.22,
+    1.84,
+    55.43
+   ],
+   "aim": [
+    -0.774,
+    -0.434,
+    0.461
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 159,
+   "kind": "wide",
+   "room": "4",
+   "position": [
+    -31.22,
+    1.84,
+    58.86
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.57
+  },
+  {
+   "id": 160,
+   "kind": "wide",
+   "room": "4",
+   "position": [
+    -31.22,
+    1.84,
+    62.28
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.57
+  },
+  {
+   "id": 161,
+   "kind": "accent",
+   "room": "4",
+   "position": [
+    -31.22,
+    1.84,
+    65.7
+   ],
+   "aim": [
+    -0.774,
+    -0.434,
+    -0.461
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 162,
+   "kind": "accent",
+   "room": "4",
+   "position": [
+    -25.82,
+    1.84,
+    55.43
+   ],
+   "aim": [
+    0.774,
+    -0.434,
+    0.461
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 163,
+   "kind": "wide",
+   "room": "4",
+   "position": [
+    -25.82,
+    1.84,
+    58.86
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.57
+  },
+  {
+   "id": 164,
+   "kind": "wide",
+   "room": "4",
+   "position": [
+    -25.82,
+    1.84,
+    62.28
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.57
+  },
+  {
+   "id": 165,
+   "kind": "accent",
+   "room": "4",
+   "position": [
+    -25.82,
+    1.84,
+    65.7
+   ],
+   "aim": [
+    0.774,
+    -0.434,
+    -0.461
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 166,
+   "kind": "wide",
+   "room": "bay4-h",
+   "position": [
+    -27.95,
+    1.53,
+    48.53
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.28
+  },
+  {
+   "id": 167,
+   "kind": "wide",
+   "room": "bay4-h",
+   "position": [
+    -27.95,
+    1.53,
+    49.21
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.28
+  },
+  {
+   "id": 168,
+   "kind": "wide",
+   "room": "bay4-h",
+   "position": [
+    -27.95,
+    1.53,
+    49.88
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.3
+  },
+  {
+   "id": 169,
+   "kind": "wide",
+   "room": "bay4-h",
+   "position": [
+    -27.95,
+    1.53,
+    50.56
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.36
+  },
+  {
+   "id": 170,
+   "kind": "wide",
+   "room": "bay4-n",
+   "position": [
+    -28.52,
+    1.53,
+    45.07
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.44
+  },
+  {
+   "id": 171,
+   "kind": "wide",
+   "room": "bay4-n",
+   "position": [
+    -28.52,
+    1.53,
+    45.71
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.37
+  },
+  {
+   "id": 172,
+   "kind": "wide",
+   "room": "bay4-n",
+   "position": [
+    -28.52,
+    1.53,
+    46.34
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.34
+  },
+  {
+   "id": 173,
+   "kind": "wide",
+   "room": "bay4-n",
+   "position": [
+    -28.52,
+    1.53,
+    46.97
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.32
+  },
+  {
+   "id": 174,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -38.9,
+    0.88,
+    48.53
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.43
+  },
+  {
+   "id": 175,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -38.9,
+    0.88,
+    49.21
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.37
+  },
+  {
+   "id": 176,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -38.9,
+    0.88,
+    49.88
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.37
+  },
+  {
+   "id": 177,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -38.9,
+    0.88,
+    50.56
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.43
+  },
+  {
+   "id": 178,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -32.35,
+    0.88,
+    48.53
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.32
+  },
+  {
+   "id": 179,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -32.35,
+    0.88,
+    49.21
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.26
+  },
+  {
+   "id": 180,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -32.35,
+    0.88,
+    49.88
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.26
+  },
+  {
+   "id": 181,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -32.35,
+    0.88,
+    50.56
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.32
+  },
+  {
+   "id": 182,
+   "kind": "wide",
+   "room": "5",
+   "position": [
+    -49.47,
+    1.58,
+    43.08
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.43
+  },
+  {
+   "id": 183,
+   "kind": "accent",
+   "room": "5",
+   "position": [
+    -49.47,
+    1.58,
+    45.06
+   ],
+   "aim": [
+    -0.679,
+    -0.661,
+    0.32
+   ],
+   "dimmer": 2.25
+  },
+  {
+   "id": 184,
+   "kind": "wide",
+   "room": "5",
+   "position": [
+    -49.47,
+    1.58,
+    47.03
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.32
+  },
+  {
+   "id": 185,
+   "kind": "wide",
+   "room": "5",
+   "position": [
+    -49.47,
+    1.58,
+    49.01
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.99
+  },
+  {
+   "id": 186,
+   "kind": "wide",
+   "room": "5",
+   "position": [
+    -42.92,
+    1.58,
+    43.08
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 187,
+   "kind": "accent",
+   "room": "5",
+   "position": [
+    -42.92,
+    1.58,
+    45.06
+   ],
+   "aim": [
+    0.711,
+    -0.692,
+    0.123
+   ],
+   "dimmer": 2.05
+  },
+  {
+   "id": 188,
+   "kind": "wide",
+   "room": "5",
+   "position": [
+    -42.92,
+    1.58,
+    47.03
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.02
+  },
+  {
+   "id": 189,
+   "kind": "wide",
+   "room": "5",
+   "position": [
+    -42.92,
+    1.58,
+    49.01
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.02
+  },
+  {
+   "id": 190,
+   "kind": "wide",
+   "room": "bay5-w1",
+   "position": [
+    -53.3,
+    0.88,
+    41.47
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.44
+  },
+  {
+   "id": 191,
+   "kind": "wide",
+   "room": "bay5-w1",
+   "position": [
+    -53.3,
+    0.88,
+    42.1
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.38
+  },
+  {
+   "id": 192,
+   "kind": "wide",
+   "room": "bay5-w1",
+   "position": [
+    -53.3,
+    0.88,
+    42.72
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.35
+  },
+  {
+   "id": 193,
+   "kind": "wide",
+   "room": "bay5-w1",
+   "position": [
+    -53.3,
+    0.88,
+    43.35
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.37
+  },
+  {
+   "id": 194,
+   "kind": "wide",
+   "room": "bay5-wa",
+   "position": [
+    -53.3,
+    0.88,
+    44.89
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.51
+  },
+  {
+   "id": 195,
+   "kind": "accent",
+   "room": "bay5-wa",
+   "position": [
+    -53.3,
+    0.88,
+    45.57
+   ],
+   "aim": [
+    -0.824,
+    -0.54,
+    0.172
+   ],
+   "dimmer": 1.2
+  },
+  {
+   "id": 196,
+   "kind": "accent",
+   "room": "bay5-wa",
+   "position": [
+    -53.3,
+    0.88,
+    46.25
+   ],
+   "aim": [
+    0,
+    -0.638,
+    0.77
+   ],
+   "dimmer": 0.84
+  },
+  {
+   "id": 197,
+   "kind": "wide",
+   "room": "bay5-wa",
+   "position": [
+    -53.3,
+    0.88,
+    46.92
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.89
+  },
+  {
+   "id": 198,
+   "kind": "wide",
+   "room": "bay5-w2",
+   "position": [
+    -53.3,
+    0.88,
+    48.53
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.46
+  },
+  {
+   "id": 199,
+   "kind": "wide",
+   "room": "bay5-w2",
+   "position": [
+    -53.3,
+    0.88,
+    49.21
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.4
+  },
+  {
+   "id": 200,
+   "kind": "wide",
+   "room": "bay5-w2",
+   "position": [
+    -53.3,
+    0.88,
+    49.88
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.4
+  },
+  {
+   "id": 201,
+   "kind": "wide",
+   "room": "bay5-w2",
+   "position": [
+    -53.3,
+    0.88,
+    50.56
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.45
+  },
+  {
+   "id": 202,
+   "kind": "accent",
+   "room": "bay5-wb",
+   "position": [
+    -53.3,
+    0.88,
+    52.19
+   ],
+   "aim": [
+    0,
+    -0.363,
+    0.932
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 203,
+   "kind": "accent",
+   "room": "bay5-wb",
+   "position": [
+    -53.3,
+    0.88,
+    52.89
+   ],
+   "aim": [
+    0.823,
+    -0.539,
+    0.177
+   ],
+   "dimmer": 1.2
+  },
+  {
+   "id": 204,
+   "kind": "accent",
+   "room": "bay5-wb",
+   "position": [
+    -53.3,
+    0.88,
+    53.59
+   ],
+   "aim": [
+    -0.823,
+    -0.539,
+    -0.177
+   ],
+   "dimmer": 1.2
+  },
+  {
+   "id": 205,
+   "kind": "wide",
+   "room": "bay5-wb",
+   "position": [
+    -53.3,
+    0.88,
+    54.28
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.28
+  },
+  {
+   "id": 206,
+   "kind": "wide",
+   "room": "bay5-s1",
+   "position": [
+    -49.72,
+    0.88,
+    52.19
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.42
+  },
+  {
+   "id": 207,
+   "kind": "wide",
+   "room": "bay5-s1",
+   "position": [
+    -49.72,
+    0.88,
+    52.89
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.39
+  },
+  {
+   "id": 208,
+   "kind": "wide",
+   "room": "bay5-s1",
+   "position": [
+    -49.72,
+    0.88,
+    53.59
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.4
+  },
+  {
+   "id": 209,
+   "kind": "wide",
+   "room": "bay5-s1",
+   "position": [
+    -49.72,
+    0.88,
+    54.28
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.46
+  },
+  {
+   "id": 210,
+   "kind": "wide",
+   "room": "bay5-sa",
+   "position": [
+    -46.14,
+    0.88,
+    52.19
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.83
+  },
+  {
+   "id": 211,
+   "kind": "accent",
+   "room": "bay5-sa",
+   "position": [
+    -46.14,
+    0.88,
+    52.89
+   ],
+   "aim": [
+    0.823,
+    -0.539,
+    0.177
+   ],
+   "dimmer": 1.2
+  },
+  {
+   "id": 212,
+   "kind": "accent",
+   "room": "bay5-sa",
+   "position": [
+    -46.14,
+    0.88,
+    53.59
+   ],
+   "aim": [
+    0,
+    -0.624,
+    0.781
+   ],
+   "dimmer": 0.88
+  },
+  {
+   "id": 213,
+   "kind": "wide",
+   "room": "bay5-sa",
+   "position": [
+    -46.14,
+    0.88,
+    54.28
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.83
+  },
+  {
+   "id": 214,
+   "kind": "wide",
+   "room": "bay5-s2",
+   "position": [
+    -42.61,
+    0.88,
+    52.19
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.42
+  },
+  {
+   "id": 215,
+   "kind": "wide",
+   "room": "bay5-s2",
+   "position": [
+    -42.61,
+    0.88,
+    52.89
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.39
+  },
+  {
+   "id": 216,
+   "kind": "wide",
+   "room": "bay5-s2",
+   "position": [
+    -42.61,
+    0.88,
+    53.59
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.4
+  },
+  {
+   "id": 217,
+   "kind": "wide",
+   "room": "bay5-s2",
+   "position": [
+    -42.61,
+    0.88,
+    54.28
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.46
+  },
+  {
+   "id": 218,
+   "kind": "wide",
+   "room": "bay5-sb",
+   "position": [
+    -39.09,
+    0.88,
+    52.19
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.82
+  },
+  {
+   "id": 219,
+   "kind": "accent",
+   "room": "bay5-sb",
+   "position": [
+    -39.09,
+    0.88,
+    52.89
+   ],
+   "aim": [
+    0.823,
+    -0.539,
+    0.177
+   ],
+   "dimmer": 1.2
+  },
+  {
+   "id": 220,
+   "kind": "accent",
+   "room": "bay5-sb",
+   "position": [
+    -39.09,
+    0.88,
+    53.59
+   ],
+   "aim": [
+    0,
+    -0.624,
+    0.781
+   ],
+   "dimmer": 0.88
+  },
+  {
+   "id": 221,
+   "kind": "wide",
+   "room": "bay5-sb",
+   "position": [
+    -39.09,
+    0.88,
+    54.28
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.82
+  },
+  {
+   "id": 222,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -50.76,
+    0.32,
+    35.2
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.45
+  },
+  {
+   "id": 223,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -50.76,
+    0.32,
+    36.52
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.36
+  },
+  {
+   "id": 224,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -50.76,
+    0.32,
+    37.84
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.35
+  },
+  {
+   "id": 225,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -50.76,
+    0.32,
+    39.16
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.43
+  },
+  {
+   "id": 226,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -48.44,
+    0.32,
+    35.2
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.43
+  },
+  {
+   "id": 227,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -48.44,
+    0.32,
+    36.52
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.35
+  },
+  {
+   "id": 228,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -48.44,
+    0.32,
+    37.84
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.34
+  },
+  {
+   "id": 229,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -48.44,
+    0.32,
+    39.16
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.43
+  },
+  {
+   "id": 230,
+   "kind": "accent",
+   "room": "6",
+   "position": [
+    -52.3,
+    0.63,
+    16.17
+   ],
+   "aim": [
+    -0.774,
+    -0.445,
+    0.452
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 231,
+   "kind": "accent",
+   "room": "6",
+   "position": [
+    -52.3,
+    0.63,
+    19.44
+   ],
+   "aim": [
+    -0.745,
+    -0.428,
+    0.512
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 232,
+   "kind": "wide",
+   "room": "6",
+   "position": [
+    -52.3,
+    0.63,
+    22.72
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 233,
+   "kind": "accent",
+   "room": "6",
+   "position": [
+    -52.3,
+    0.63,
+    25.99
+   ],
+   "aim": [
+    -0.774,
+    -0.445,
+    -0.452
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 234,
+   "kind": "accent",
+   "room": "6",
+   "position": [
+    -46.9,
+    0.63,
+    16.17
+   ],
+   "aim": [
+    0.774,
+    -0.445,
+    0.452
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 235,
+   "kind": "accent",
+   "room": "6",
+   "position": [
+    -46.9,
+    0.63,
+    19.44
+   ],
+   "aim": [
+    0.745,
+    -0.428,
+    0.512
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 236,
+   "kind": "wide",
+   "room": "6",
+   "position": [
+    -46.9,
+    0.63,
+    22.72
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 237,
+   "kind": "accent",
+   "room": "6",
+   "position": [
+    -46.9,
+    0.63,
+    25.99
+   ],
+   "aim": [
+    0.774,
+    -0.445,
+    -0.452
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 238,
+   "kind": "wide",
+   "room": "bay6-h",
+   "position": [
+    -49.15,
+    0.32,
+    30.72
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.48
+  },
+  {
+   "id": 239,
+   "kind": "accent",
+   "room": "bay6-h",
+   "position": [
+    -49.15,
+    0.32,
+    31.41
+   ],
+   "aim": [
+    -0.886,
+    -0.441,
+    0.145
+   ],
+   "dimmer": 1.83
+  },
+  {
+   "id": 240,
+   "kind": "wide",
+   "room": "bay6-h",
+   "position": [
+    -49.15,
+    0.32,
+    32.11
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.38
+  },
+  {
+   "id": 241,
+   "kind": "wide",
+   "room": "bay6-h",
+   "position": [
+    -49.15,
+    0.32,
+    32.81
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.38
+  },
+  {
+   "id": 242,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -46.34,
+    0.32,
+    30.72
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.27
+  },
+  {
+   "id": 243,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -46.34,
+    0.32,
+    31.41
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.25
+  },
+  {
+   "id": 244,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -46.34,
+    0.32,
+    32.11
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.25
+  },
+  {
+   "id": 245,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -46.34,
+    0.32,
+    32.81
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.26
+  },
+  {
+   "id": 246,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -44.79,
+    0.32,
+    30.72
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.27
+  },
+  {
+   "id": 247,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -44.79,
+    0.32,
+    31.41
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.25
+  },
+  {
+   "id": 248,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -44.79,
+    0.32,
+    32.11
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.25
+  },
+  {
+   "id": 249,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -44.79,
+    0.32,
+    32.81
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.26
+  },
+  {
+   "id": 250,
+   "kind": "wide",
+   "room": "bay6-t",
+   "position": [
+    -42.44,
+    0.17,
+    30.72
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.41
+  },
+  {
+   "id": 251,
+   "kind": "accent",
+   "room": "bay6-t",
+   "position": [
+    -42.44,
+    0.17,
+    31.41
+   ],
+   "aim": [
+    0,
+    -0.464,
+    0.886
+   ],
+   "dimmer": 1.65
+  },
+  {
+   "id": 252,
+   "kind": "wide",
+   "room": "bay6-t",
+   "position": [
+    -42.44,
+    0.17,
+    32.11
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.35
+  },
+  {
+   "id": 253,
+   "kind": "wide",
+   "room": "bay6-t",
+   "position": [
+    -42.44,
+    0.17,
+    32.81
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.39
+  },
+  {
+   "id": 254,
+   "kind": "wide",
+   "room": "7",
+   "position": [
+    -43.61,
+    0.28,
+    18.73
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.33
+  },
+  {
+   "id": 255,
+   "kind": "accent",
+   "room": "7",
+   "position": [
+    -43.61,
+    0.28,
+    21.4
+   ],
+   "aim": [
+    0.858,
+    -0.509,
+    -0.067
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 256,
+   "kind": "accent",
+   "room": "7",
+   "position": [
+    -43.61,
+    0.28,
+    24.06
+   ],
+   "aim": [
+    0.872,
+    -0.454,
+    0.184
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 257,
+   "kind": "accent",
+   "room": "7",
+   "position": [
+    -43.61,
+    0.28,
+    26.72
+   ],
+   "aim": [
+    0.83,
+    -0.372,
+    0.416
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 258,
+   "kind": "wide",
+   "room": "7",
+   "position": [
+    -41.28,
+    0.28,
+    18.73
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.2
+  },
+  {
+   "id": 259,
+   "kind": "wide",
+   "room": "7",
+   "position": [
+    -41.28,
+    0.28,
+    21.4
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.13
+  },
+  {
+   "id": 260,
+   "kind": "wide",
+   "room": "7",
+   "position": [
+    -41.28,
+    0.28,
+    24.06
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.13
+  },
+  {
+   "id": 261,
+   "kind": "wide",
+   "room": "7",
+   "position": [
+    -41.28,
+    0.28,
+    26.72
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.22
+  },
+  {
+   "id": 262,
+   "kind": "wide",
+   "room": "bay7-l",
+   "position": [
+    -42.44,
+    -0.67,
+    13.0
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.34
+  },
+  {
+   "id": 263,
+   "kind": "wide",
+   "room": "bay7-l",
+   "position": [
+    -42.44,
+    -0.67,
+    13.61
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.3
+  },
+  {
+   "id": 264,
+   "kind": "wide",
+   "room": "bay7-l",
+   "position": [
+    -42.44,
+    -0.67,
+    14.23
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.3
+  },
+  {
+   "id": 265,
+   "kind": "wide",
+   "room": "bay7-l",
+   "position": [
+    -42.44,
+    -0.67,
+    14.84
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.33
+  },
+  {
+   "id": 266,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -39.92,
+    -0.67,
+    13.0
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.25
+  },
+  {
+   "id": 267,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -39.92,
+    -0.67,
+    13.61
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.25
+  },
+  {
+   "id": 268,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -39.92,
+    -0.67,
+    14.23
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.25
+  },
+  {
+   "id": 269,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -39.92,
+    -0.67,
+    14.84
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.25
+  },
+  {
+   "id": 270,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -37.81,
+    -0.67,
+    13.0
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.27
+  },
+  {
+   "id": 271,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -37.81,
+    -0.67,
+    13.61
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.25
+  },
+  {
+   "id": 272,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -37.81,
+    -0.67,
+    14.23
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.25
+  },
+  {
+   "id": 273,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -37.81,
+    -0.67,
+    14.84
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.26
+  },
+  {
+   "id": 274,
+   "kind": "wide",
+   "room": "8",
+   "position": [
+    -36.51,
+    0.26,
+    13.85
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.26
+  },
+  {
+   "id": 275,
+   "kind": "wide",
+   "room": "8",
+   "position": [
+    -36.51,
+    0.26,
+    15.19
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.29
+  },
+  {
+   "id": 276,
+   "kind": "wide",
+   "room": "8",
+   "position": [
+    -36.51,
+    0.26,
+    16.52
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.43
+  },
+  {
+   "id": 277,
+   "kind": "wide",
+   "room": "8",
+   "position": [
+    -36.51,
+    0.26,
+    17.85
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.64
+  },
+  {
+   "id": 278,
+   "kind": "wide",
+   "room": "8",
+   "position": [
+    -34.4,
+    0.26,
+    13.85
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.32
+  },
+  {
+   "id": 279,
+   "kind": "wide",
+   "room": "8",
+   "position": [
+    -34.4,
+    0.26,
+    15.19
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.38
+  },
+  {
+   "id": 280,
+   "kind": "wide",
+   "room": "8",
+   "position": [
+    -34.4,
+    0.26,
+    16.52
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.55
+  },
+  {
+   "id": 281,
+   "kind": "wide",
+   "room": "8",
+   "position": [
+    -34.4,
+    0.26,
+    17.85
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.74
+  },
+  {
+   "id": 282,
+   "kind": "wide",
+   "room": "bay8-w",
+   "position": [
+    -38.86,
+    0.26,
+    16.42
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.1
+  },
+  {
+   "id": 283,
+   "kind": "accent",
+   "room": "bay8-w",
+   "position": [
+    -38.86,
+    0.26,
+    17.14
+   ],
+   "aim": [
+    -0.558,
+    -0.819,
+    0.133
+   ],
+   "dimmer": 2.29
+  },
+  {
+   "id": 284,
+   "kind": "accent",
+   "room": "bay8-w",
+   "position": [
+    -38.86,
+    0.26,
+    17.86
+   ],
+   "aim": [
+    0,
+    -0.85,
+    0.528
+   ],
+   "dimmer": 2.12
+  },
+  {
+   "id": 285,
+   "kind": "wide",
+   "room": "bay8-w",
+   "position": [
+    -38.86,
+    0.26,
+    18.58
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.1
+  },
+  {
+   "id": 286,
+   "kind": "wide",
+   "room": "bay8-e",
+   "position": [
+    -31.93,
+    0.26,
+    13.0
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.49
+  },
+  {
+   "id": 287,
+   "kind": "wide",
+   "room": "bay8-e",
+   "position": [
+    -31.93,
+    0.26,
+    13.61
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.48
+  },
+  {
+   "id": 288,
+   "kind": "wide",
+   "room": "bay8-e",
+   "position": [
+    -31.93,
+    0.26,
+    14.23
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.48
+  },
+  {
+   "id": 289,
+   "kind": "wide",
+   "room": "bay8-e",
+   "position": [
+    -31.93,
+    0.26,
+    14.84
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.51
+  },
+  {
+   "id": 290,
+   "kind": "wide",
+   "room": "bay8-a",
+   "position": [
+    -31.93,
+    0.26,
+    9.53
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.01
+  },
+  {
+   "id": 291,
+   "kind": "accent",
+   "room": "bay8-a",
+   "position": [
+    -31.93,
+    0.26,
+    10.18
+   ],
+   "aim": [
+    0.587,
+    -0.801,
+    0.119
+   ],
+   "dimmer": 2.41
+  },
+  {
+   "id": 292,
+   "kind": "wide",
+   "room": "bay8-a",
+   "position": [
+    -31.93,
+    0.26,
+    10.84
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.69
+  },
+  {
+   "id": 293,
+   "kind": "wide",
+   "room": "bay8-a",
+   "position": [
+    -31.93,
+    0.26,
+    11.49
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.6
+  },
+  {
+   "id": 294,
+   "kind": "wide",
+   "room": "bay8-b",
+   "position": [
+    -31.93,
+    0.26,
+    16.42
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.77
+  },
+  {
+   "id": 295,
+   "kind": "accent",
+   "room": "bay8-b",
+   "position": [
+    -31.93,
+    0.26,
+    17.14
+   ],
+   "aim": [
+    0.586,
+    -0.8,
+    0.13
+   ],
+   "dimmer": 2.41
+  },
+  {
+   "id": 296,
+   "kind": "accent",
+   "room": "bay8-b",
+   "position": [
+    -31.93,
+    0.26,
+    17.86
+   ],
+   "aim": [
+    0,
+    -0.85,
+    0.528
+   ],
+   "dimmer": 2.12
+  },
+  {
+   "id": 297,
+   "kind": "wide",
+   "room": "bay8-b",
+   "position": [
+    -31.93,
+    0.26,
+    18.58
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.49
+  },
+  {
+   "id": 298,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -36.51,
+    -1.1,
+    9.35
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.29
+  },
+  {
+   "id": 299,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -36.51,
+    -1.1,
+    10.05
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.25
+  },
+  {
+   "id": 300,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -36.51,
+    -1.1,
+    10.75
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.25
+  },
+  {
+   "id": 301,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -36.51,
+    -1.1,
+    11.44
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.25
+  },
+  {
+   "id": 302,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -34.4,
+    -1.1,
+    9.35
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.28
+  },
+  {
+   "id": 303,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -34.4,
+    -1.1,
+    10.05
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.25
+  },
+  {
+   "id": 304,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -34.4,
+    -1.1,
+    10.75
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.25
+  },
+  {
+   "id": 305,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -34.4,
+    -1.1,
+    11.44
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.25
+  },
+  {
+   "id": 306,
+   "kind": "wide",
+   "room": "bay9-l",
+   "position": [
+    -35.45,
+    -0.15,
+    5.96
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.43
+  },
+  {
+   "id": 307,
+   "kind": "accent",
+   "room": "bay9-l",
+   "position": [
+    -35.45,
+    -0.15,
+    6.57
+   ],
+   "aim": [
+    0.595,
+    -0.795,
+    0.121
+   ],
+   "dimmer": 2.01
+  },
+  {
+   "id": 308,
+   "kind": "accent",
+   "room": "bay9-l",
+   "position": [
+    -35.45,
+    -0.15,
+    7.18
+   ],
+   "aim": [
+    -0.595,
+    -0.795,
+    -0.121
+   ],
+   "dimmer": 2.01
+  },
+  {
+   "id": 309,
+   "kind": "wide",
+   "room": "bay9-l",
+   "position": [
+    -35.45,
+    -0.15,
+    7.79
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.45
+  },
+  {
+   "id": 310,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -36.51,
+    -1.32,
+    2.31
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.26
+  },
+  {
+   "id": 311,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -36.51,
+    -1.32,
+    3.0
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.25
+  },
+  {
+   "id": 312,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -36.51,
+    -1.32,
+    3.7
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.25
+  },
+  {
+   "id": 313,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -36.51,
+    -1.32,
+    4.4
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.27
+  },
+  {
+   "id": 314,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -34.4,
+    -1.32,
+    2.31
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.26
+  },
+  {
+   "id": 315,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -34.4,
+    -1.32,
+    3.0
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.25
+  },
+  {
+   "id": 316,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -34.4,
+    -1.32,
+    3.7
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.25
+  },
+  {
+   "id": 317,
+   "kind": "wide",
+   "room": "link",
+   "position": [
+    -34.4,
+    -1.32,
+    4.4
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.27
+  },
+  {
+   "id": 318,
+   "kind": "accent",
+   "room": "9",
+   "position": [
+    -29.93,
+    -1.06,
+    -3.18
+   ],
+   "aim": [
+    -0.93,
+    -0.339,
+    -0.146
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 319,
+   "kind": "accent",
+   "room": "9",
+   "position": [
+    -29.93,
+    -1.06,
+    -1.17
+   ],
+   "aim": [
+    0.265,
+    -0.29,
+    -0.92
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 320,
+   "kind": "wide",
+   "room": "9",
+   "position": [
+    -29.93,
+    -1.06,
+    0.83
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.2
+  },
+  {
+   "id": 321,
+   "kind": "accent",
+   "room": "9",
+   "position": [
+    -29.93,
+    -1.06,
+    2.84
+   ],
+   "aim": [
+    -0.931,
+    -0.339,
+    0.131
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 322,
+   "kind": "accent",
+   "room": "9",
+   "position": [
+    -17.46,
+    -1.06,
+    -3.18
+   ],
+   "aim": [
+    -0.427,
+    -0.467,
+    -0.774
+   ],
+   "dimmer": 2.55
+  },
+  {
+   "id": 323,
+   "kind": "wide",
+   "room": "9",
+   "position": [
+    -17.46,
+    -1.06,
+    -1.17
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.86
+  },
+  {
+   "id": 324,
+   "kind": "wide",
+   "room": "9",
+   "position": [
+    -17.46,
+    -1.06,
+    0.83
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.71
+  },
+  {
+   "id": 325,
+   "kind": "wide",
+   "room": "9",
+   "position": [
+    -17.46,
+    -1.06,
+    2.84
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.94
+  },
+  {
+   "id": 326,
+   "kind": "wide",
+   "room": "9",
+   "position": [
+    -26.71,
+    -1.06,
+    -2.55
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.95
+  },
+  {
+   "id": 327,
+   "kind": "accent",
+   "room": "9",
+   "position": [
+    -24.7,
+    -1.06,
+    -2.55
+   ],
+   "aim": [
+    -0.21,
+    -0.414,
+    -0.886
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 328,
+   "kind": "wide",
+   "room": "9",
+   "position": [
+    -22.69,
+    -1.06,
+    -2.55
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.69
+  },
+  {
+   "id": 329,
+   "kind": "wide",
+   "room": "9",
+   "position": [
+    -20.68,
+    -1.06,
+    -2.55
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.72
+  },
+  {
+   "id": 330,
+   "kind": "wide",
+   "room": "9",
+   "position": [
+    -26.71,
+    -1.06,
+    -0.17
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.61
+  },
+  {
+   "id": 331,
+   "kind": "wide",
+   "room": "9",
+   "position": [
+    -24.7,
+    -1.06,
+    -0.17
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.51
+  },
+  {
+   "id": 332,
+   "kind": "wide",
+   "room": "9",
+   "position": [
+    -22.69,
+    -1.06,
+    -0.17
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.48
+  },
+  {
+   "id": 333,
+   "kind": "wide",
+   "room": "9",
+   "position": [
+    -20.68,
+    -1.06,
+    -0.17
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.54
+  },
+  {
+   "id": 334,
+   "kind": "wide",
+   "room": "9",
+   "position": [
+    -26.71,
+    -1.06,
+    2.2
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.72
+  },
+  {
+   "id": 335,
+   "kind": "wide",
+   "room": "9",
+   "position": [
+    -24.7,
+    -1.06,
+    2.2
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.58
+  },
+  {
+   "id": 336,
+   "kind": "wide",
+   "room": "9",
+   "position": [
+    -22.69,
+    -1.06,
+    2.2
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.57
+  },
+  {
+   "id": 337,
+   "kind": "wide",
+   "room": "9",
+   "position": [
+    -20.68,
+    -1.06,
+    2.2
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.66
+  },
+  {
+   "id": 338,
+   "kind": "wide",
+   "room": "bay9-c",
+   "position": [
+    -35.45,
+    -0.37,
+    -1.18
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.42
+  },
+  {
+   "id": 339,
+   "kind": "wide",
+   "room": "bay9-c",
+   "position": [
+    -35.45,
+    -0.37,
+    -0.54
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.39
+  },
+  {
+   "id": 340,
+   "kind": "wide",
+   "room": "bay9-c",
+   "position": [
+    -35.45,
+    -0.37,
+    0.09
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.35
+  },
+  {
+   "id": 341,
+   "kind": "wide",
+   "room": "bay9-c",
+   "position": [
+    -35.45,
+    -0.37,
+    0.72
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.32
+  },
+  {
+   "id": 342,
+   "kind": "wide",
+   "room": "bay9-n",
+   "position": [
+    -35.45,
+    -0.37,
+    -4.76
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.75
+  },
+  {
+   "id": 343,
+   "kind": "wide",
+   "room": "bay9-n",
+   "position": [
+    -35.45,
+    -0.37,
+    -4.09
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.64
+  },
+  {
+   "id": 344,
+   "kind": "wide",
+   "room": "bay9-n",
+   "position": [
+    -35.45,
+    -0.37,
+    -3.41
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.56
+  },
+  {
+   "id": 345,
+   "kind": "wide",
+   "room": "bay9-n",
+   "position": [
+    -35.45,
+    -0.37,
+    -2.74
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.5
+  },
+  {
+   "id": 346,
+   "kind": "wide",
+   "room": "bay9-w",
+   "position": [
+    -39.03,
+    -0.37,
+    -1.18
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.52
+  },
+  {
+   "id": 347,
+   "kind": "wide",
+   "room": "bay9-w",
+   "position": [
+    -39.03,
+    -0.37,
+    -0.54
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.48
+  },
+  {
+   "id": 348,
+   "kind": "wide",
+   "room": "bay9-w",
+   "position": [
+    -39.03,
+    -0.37,
+    0.09
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.48
+  },
+  {
+   "id": 349,
+   "kind": "wide",
+   "room": "bay9-w",
+   "position": [
+    -39.03,
+    -0.37,
+    0.72
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.51
+  },
+  {
+   "id": 350,
+   "kind": "wide",
+   "room": "bay9-a",
+   "position": [
+    -39.03,
+    -0.37,
+    -4.76
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.36
+  },
+  {
+   "id": 351,
+   "kind": "accent",
+   "room": "bay9-a",
+   "position": [
+    -39.03,
+    -0.37,
+    -4.09
+   ],
+   "aim": [
+    -0.635,
+    -0.762,
+    0.128
+   ],
+   "dimmer": 2.2
+  },
+  {
+   "id": 352,
+   "kind": "accent",
+   "room": "bay9-a",
+   "position": [
+    -39.03,
+    -0.37,
+    -3.41
+   ],
+   "aim": [
+    0.635,
+    -0.762,
+    -0.128
+   ],
+   "dimmer": 2.2
+  },
+  {
+   "id": 353,
+   "kind": "wide",
+   "room": "bay9-a",
+   "position": [
+    -39.03,
+    -0.37,
+    -2.74
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.72
+  },
+  {
+   "id": 354,
+   "kind": "wide",
+   "room": "bay9-b",
+   "position": [
+    -39.03,
+    -0.37,
+    2.31
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.72
+  },
+  {
+   "id": 355,
+   "kind": "accent",
+   "room": "bay9-b",
+   "position": [
+    -39.03,
+    -0.37,
+    3.0
+   ],
+   "aim": [
+    -0.635,
+    -0.761,
+    0.132
+   ],
+   "dimmer": 2.2
+  },
+  {
+   "id": 356,
+   "kind": "accent",
+   "room": "bay9-b",
+   "position": [
+    -39.03,
+    -0.37,
+    3.7
+   ],
+   "aim": [
+    0,
+    -0.835,
+    0.551
+   ],
+   "dimmer": 1.81
+  },
+  {
+   "id": 357,
+   "kind": "wide",
+   "room": "bay9-b",
+   "position": [
+    -39.03,
+    -0.37,
+    4.4
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.4
+  },
+  {
+   "id": 358,
+   "kind": "wide",
+   "room": "return",
+   "position": [
+    -12.44,
+    -1.04,
+    -1.25
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.46
+  },
+  {
+   "id": 359,
+   "kind": "wide",
+   "room": "return",
+   "position": [
+    -12.44,
+    -1.04,
+    -0.34
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.38
+  },
+  {
+   "id": 360,
+   "kind": "wide",
+   "room": "return",
+   "position": [
+    -12.44,
+    -1.04,
+    0.57
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.38
+  },
+  {
+   "id": 361,
+   "kind": "wide",
+   "room": "return",
+   "position": [
+    -12.44,
+    -1.04,
+    1.48
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.46
+  },
+  {
+   "id": 362,
+   "kind": "wide",
+   "room": "return",
+   "position": [
+    -10.06,
+    -1.04,
+    -1.25
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.46
+  },
+  {
+   "id": 363,
+   "kind": "wide",
+   "room": "return",
+   "position": [
+    -10.06,
+    -1.04,
+    -0.34
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.39
+  },
+  {
+   "id": 364,
+   "kind": "wide",
+   "room": "return",
+   "position": [
+    -10.06,
+    -1.04,
+    0.57
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.39
+  },
+  {
+   "id": 365,
+   "kind": "wide",
+   "room": "return",
+   "position": [
+    -10.06,
+    -1.04,
+    1.48
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.46
+  },
+  {
+   "id": 366,
+   "kind": "accent",
+   "room": "9",
+   "position": [
+    -21.64,
+    4.48,
+    -3.18
+   ],
+   "aim": [
+    -0.052,
+    -0.952,
+    -0.303
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 367,
+   "kind": "wide",
+   "room": "9",
+   "position": [
+    -21.64,
+    4.48,
+    -1.17
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 368,
+   "kind": "wide",
+   "room": "9",
+   "position": [
+    -21.64,
+    4.48,
+    0.83
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 369,
+   "kind": "wide",
+   "room": "9",
+   "position": [
+    -21.64,
+    4.48,
+    2.84
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 370,
+   "kind": "accent",
+   "room": "9",
+   "position": [
+    -15.51,
+    4.48,
+    -3.18
+   ],
+   "aim": [
+    0.237,
+    -0.97,
+    -0.049
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 371,
+   "kind": "accent",
+   "room": "9",
+   "position": [
+    -15.51,
+    4.48,
+    -1.17
+   ],
+   "aim": [
+    0.025,
+    -0.853,
+    -0.521
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 372,
+   "kind": "wide",
+   "room": "9",
+   "position": [
+    -15.51,
+    4.48,
+    0.83
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 373,
+   "kind": "accent",
+   "room": "9",
+   "position": [
+    -15.51,
+    4.48,
+    2.84
+   ],
+   "aim": [
+    0.237,
+    -0.968,
+    0.089
+   ],
+   "dimmer": 2.6
+  },
+  {
+   "id": 374,
+   "kind": "wide",
+   "room": "library",
+   "position": [
+    -27.73,
+    4.48,
+    -14.51
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 375,
+   "kind": "wide",
+   "room": "library",
+   "position": [
+    -27.73,
+    4.48,
+    -12.37
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.24
+  },
+  {
+   "id": 376,
+   "kind": "wide",
+   "room": "library",
+   "position": [
+    -27.73,
+    4.48,
+    -10.24
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.24
+  },
+  {
+   "id": 377,
+   "kind": "wide",
+   "room": "library",
+   "position": [
+    -27.73,
+    4.48,
+    -8.1
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 378,
+   "kind": "wide",
+   "room": "library",
+   "position": [
+    -21.81,
+    4.48,
+    -14.51
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 379,
+   "kind": "wide",
+   "room": "library",
+   "position": [
+    -21.81,
+    4.48,
+    -12.37
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.35
+  },
+  {
+   "id": 380,
+   "kind": "wide",
+   "room": "library",
+   "position": [
+    -21.81,
+    4.48,
+    -10.24
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.35
+  },
+  {
+   "id": 381,
+   "kind": "wide",
+   "room": "library",
+   "position": [
+    -21.81,
+    4.48,
+    -8.1
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 382,
+   "kind": "wide",
+   "room": "books",
+   "position": [
+    -18.79,
+    4.48,
+    -14.51
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 383,
+   "kind": "wide",
+   "room": "books",
+   "position": [
+    -18.79,
+    4.48,
+    -12.37
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.13
+  },
+  {
+   "id": 384,
+   "kind": "wide",
+   "room": "books",
+   "position": [
+    -18.79,
+    4.48,
+    -10.24
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.13
+  },
+  {
+   "id": 385,
+   "kind": "wide",
+   "room": "books",
+   "position": [
+    -18.79,
+    4.48,
+    -8.1
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 386,
+   "kind": "wide",
+   "room": "books",
+   "position": [
+    -14.85,
+    4.48,
+    -14.51
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 387,
+   "kind": "wide",
+   "room": "books",
+   "position": [
+    -14.85,
+    4.48,
+    -12.37
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.43
+  },
+  {
+   "id": 388,
+   "kind": "wide",
+   "room": "books",
+   "position": [
+    -14.85,
+    4.48,
+    -10.24
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.43
+  },
+  {
+   "id": 389,
+   "kind": "wide",
+   "room": "books",
+   "position": [
+    -14.85,
+    4.48,
+    -8.1
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 390,
+   "kind": "wide",
+   "room": "cinema",
+   "position": [
+    -9.23,
+    4.48,
+    -20.84
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 391,
+   "kind": "wide",
+   "room": "cinema",
+   "position": [
+    -9.23,
+    4.48,
+    -19.07
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 392,
+   "kind": "wide",
+   "room": "cinema",
+   "position": [
+    -9.23,
+    4.48,
+    -17.29
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 393,
+   "kind": "wide",
+   "room": "cinema",
+   "position": [
+    -9.23,
+    4.48,
+    -15.52
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 394,
+   "kind": "wide",
+   "room": "cinema",
+   "position": [
+    5.14,
+    4.48,
+    -20.84
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 395,
+   "kind": "wide",
+   "room": "cinema",
+   "position": [
+    5.14,
+    4.48,
+    -19.07
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 396,
+   "kind": "wide",
+   "room": "cinema",
+   "position": [
+    5.14,
+    4.48,
+    -17.29
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.94
+  },
+  {
+   "id": 397,
+   "kind": "wide",
+   "room": "cinema",
+   "position": [
+    5.14,
+    4.48,
+    -15.52
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.6
+  },
+  {
+   "id": 398,
+   "kind": "wide",
+   "room": "outside",
+   "position": [
+    13.1,
+    3.31,
+    14
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.68
+  },
+  {
+   "id": 399,
+   "kind": "wide",
+   "room": "outside",
+   "position": [
+    13.7,
+    3.31,
+    14
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.63
+  },
+  {
+   "id": 400,
+   "kind": "wide",
+   "room": "outside",
+   "position": [
+    14.3,
+    3.31,
+    14
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.63
+  },
+  {
+   "id": 401,
+   "kind": "wide",
+   "room": "outside",
+   "position": [
+    14.9,
+    3.31,
+    14
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.69
+  },
+  {
+   "id": 402,
+   "kind": "ground",
+   "room": "outside",
+   "position": [
+    15.34,
+    0.1,
+    22.27
+   ],
+   "aim": [
+    -0.203,
+    0.958,
+    -0.203
+   ],
+   "dimmer": 1.5
+  },
+  {
+   "id": 403,
+   "kind": "ground",
+   "room": "outside",
+   "position": [
+    22.27,
+    0.1,
+    15.34
+   ],
+   "aim": [
+    -0.203,
+    0.958,
+    -0.203
+   ],
+   "dimmer": 1.5
+  },
+  {
+   "id": 404,
+   "kind": "ground",
+   "room": "outside",
+   "position": [
+    10.18,
+    0.1,
+    23.9
+   ],
+   "aim": [
+    0,
+    0.87,
+    -0.492
+   ],
+   "dimmer": 1.5
+  },
+  {
+   "id": 405,
+   "kind": "ground",
+   "room": "outside",
+   "position": [
+    23.9,
+    0.1,
+    10.18
+   ],
+   "aim": [
+    -0.492,
+    0.87,
+    0
+   ],
+   "dimmer": 1.5
+  },
+  {
+   "id": 406,
+   "kind": "ground",
+   "room": "outside",
+   "position": [
+    15.5,
+    0.1,
+    5
+   ],
+   "aim": [
+    -0.41,
+    0.912,
+    0
+   ],
+   "dimmer": 1.5
+  },
+  {
+   "id": 407,
+   "kind": "ground",
+   "room": "outside",
+   "position": [
+    15.5,
+    0.1,
+    0
+   ],
+   "aim": [
+    -0.41,
+    0.912,
+    0
+   ],
+   "dimmer": 1.5
+  },
+  {
+   "id": 408,
+   "kind": "ground",
+   "room": "outside",
+   "position": [
+    15.5,
+    0.1,
+    -5
+   ],
+   "aim": [
+    -0.41,
+    0.912,
+    0
+   ],
+   "dimmer": 1.5
+  },
+  {
+   "id": 409,
+   "kind": "ground",
+   "room": "outside",
+   "position": [
+    15.5,
+    0.1,
+    -10
+   ],
+   "aim": [
+    -0.41,
+    0.912,
+    0
+   ],
+   "dimmer": 1.5
+  },
+  {
+   "id": 410,
+   "kind": "ground",
+   "room": "outside",
+   "position": [
+    7,
+    0.1,
+    17
+   ],
+   "aim": [
+    -0.41,
+    0.912,
+    0
+   ],
+   "dimmer": 1.5
+  },
+  {
+   "id": 411,
+   "kind": "ground",
+   "room": "outside",
+   "position": [
+    7,
+    0.1,
+    22
+   ],
+   "aim": [
+    -0.41,
+    0.912,
+    0
+   ],
+   "dimmer": 1.5
+  },
+  {
+   "id": 412,
+   "kind": "ground",
+   "room": "outside",
+   "position": [
+    7,
+    0.1,
+    27
+   ],
+   "aim": [
+    -0.41,
+    0.912,
+    0
+   ],
+   "dimmer": 1.5
+  },
+  {
+   "id": 413,
+   "kind": "ground",
+   "room": "outside",
+   "position": [
+    7,
+    0.1,
+    32
+   ],
+   "aim": [
+    -0.41,
+    0.912,
+    0
+   ],
+   "dimmer": 1.5
+  },
+  {
+   "id": 414,
+   "kind": "ground",
+   "room": "outside",
+   "position": [
+    7.78,
+    6.3,
+    2.83
+   ],
+   "aim": [
+    -0.29,
+    0.912,
+    0.29
+   ],
+   "dimmer": 1.5
+  },
+  {
+   "id": 415,
+   "kind": "ground",
+   "room": "outside",
+   "position": [
+    2.83,
+    6.3,
+    7.78
+   ],
+   "aim": [
+    0.29,
+    0.912,
+    -0.29
+   ],
+   "dimmer": 1.5
+  },
+  {
+   "id": 416,
+   "kind": "ground",
+   "room": "outside",
+   "position": [
+    -2.83,
+    6.3,
+    7.78
+   ],
+   "aim": [
+    -0.29,
+    0.912,
+    -0.29
+   ],
+   "dimmer": 1.5
+  },
+  {
+   "id": 417,
+   "kind": "ground",
+   "room": "outside",
+   "position": [
+    -7.78,
+    6.3,
+    2.83
+   ],
+   "aim": [
+    0.29,
+    0.912,
+    0.29
+   ],
+   "dimmer": 1.5
+  },
+  {
+   "id": 418,
+   "kind": "ground",
+   "room": "outside",
+   "position": [
+    -7.78,
+    6.3,
+    -2.83
+   ],
+   "aim": [
+    0.29,
+    0.912,
+    -0.29
+   ],
+   "dimmer": 1.5
+  },
+  {
+   "id": 419,
+   "kind": "ground",
+   "room": "outside",
+   "position": [
+    -2.83,
+    6.3,
+    -7.78
+   ],
+   "aim": [
+    -0.29,
+    0.912,
+    0.29
+   ],
+   "dimmer": 1.5
+  },
+  {
+   "id": 420,
+   "kind": "ground",
+   "room": "outside",
+   "position": [
+    2.83,
+    6.3,
+    -7.78
+   ],
+   "aim": [
+    0.29,
+    0.912,
+    0.29
+   ],
+   "dimmer": 1.5
+  },
+  {
+   "id": 421,
+   "kind": "ground",
+   "room": "outside",
+   "position": [
+    7.78,
+    6.3,
+    -2.83
+   ],
+   "aim": [
+    -0.29,
+    0.912,
+    -0.29
+   ],
+   "dimmer": 1.5
+  },
+  {
+   "id": 422,
+   "kind": "globe",
+   "room": "outside",
+   "position": [
+    15.36,
+    1.34,
+    23.96
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.0
+  },
+  {
+   "id": 423,
+   "kind": "globe",
+   "room": "outside",
+   "position": [
+    17.76,
+    1.34,
+    26.36
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.0
+  },
+  {
+   "id": 424,
+   "kind": "globe",
+   "room": "outside",
+   "position": [
+    20.17,
+    1.34,
+    28.77
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.0
+  },
+  {
+   "id": 425,
+   "kind": "globe",
+   "room": "outside",
+   "position": [
+    22.57,
+    1.34,
+    31.17
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.0
+  },
+  {
+   "id": 426,
+   "kind": "globe",
+   "room": "outside",
+   "position": [
+    24.98,
+    1.34,
+    33.57
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.0
+  },
+  {
+   "id": 427,
+   "kind": "globe",
+   "room": "outside",
+   "position": [
+    22.12,
+    1.34,
+    17.2
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.0
+  },
+  {
+   "id": 428,
+   "kind": "globe",
+   "room": "outside",
+   "position": [
+    24.52,
+    1.34,
+    19.6
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.0
+  },
+  {
+   "id": 429,
+   "kind": "globe",
+   "room": "outside",
+   "position": [
+    26.93,
+    1.34,
+    22.01
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.0
+  },
+  {
+   "id": 430,
+   "kind": "globe",
+   "room": "outside",
+   "position": [
+    29.33,
+    1.34,
+    24.41
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.0
+  },
+  {
+   "id": 431,
+   "kind": "globe",
+   "room": "outside",
+   "position": [
+    31.73,
+    1.34,
+    26.81
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.0
+  },
+  {
+   "id": 432,
+   "kind": "globe",
+   "room": "outside",
+   "position": [
+    -3.89,
+    3.68,
+    71.06
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.0
+  },
+  {
+   "id": 433,
+   "kind": "globe",
+   "room": "outside",
+   "position": [
+    15.91,
+    3.68,
+    51.27
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.0
+  },
+  {
+   "id": 434,
+   "kind": "globe",
+   "room": "outside",
+   "position": [
+    35.71,
+    3.68,
+    31.47
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.0
+  },
+  {
+   "id": 435,
+   "kind": "globe",
+   "room": "outside",
+   "position": [
+    55.51,
+    3.68,
+    11.67
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.0
+  },
+  {
+   "id": 436,
+   "kind": "globe",
+   "room": "outside",
+   "position": [
+    75.31,
+    3.68,
+    -8.13
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.0
+  },
+  {
+   "id": 437,
+   "kind": "ground",
+   "room": "outside",
+   "position": [
+    -28.07,
+    -0.38,
+    12.5
+   ],
+   "aim": [
+    0,
+    0.944,
+    0.33
+   ],
+   "dimmer": 1.5
+  },
+  {
+   "id": 438,
+   "kind": "ground",
+   "room": "outside",
+   "position": [
+    -21.59,
+    -0.38,
+    11.59
+   ],
+   "aim": [
+    0,
+    0.944,
+    0.33
+   ],
+   "dimmer": 1.5
+  },
+  {
+   "id": 439,
+   "kind": "ground",
+   "room": "outside",
+   "position": [
+    -37.95,
+    -1.68,
+    48.18
+   ],
+   "aim": [
+    0,
+    0.944,
+    0.33
+   ],
+   "dimmer": 1.5
+  },
+  {
+   "id": 440,
+   "kind": "ground",
+   "room": "outside",
+   "position": [
+    -45.0,
+    -1.68,
+    38.64
+   ],
+   "aim": [
+    0,
+    0.944,
+    0.33
+   ],
+   "dimmer": 1.5
+  }
+ ]
+}

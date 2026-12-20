@@ -1,6 +1,7 @@
 import * as T from 'three'
-import {atmosphere,direction,cacheSky} from './daylight'
-import {scene,pane,zones,manager} from './build'
+import {sky as air} from './daylight'
+import {begin} from './environment'
+import {scene,pane,sky,zones,manager} from './build'
 import {software} from './device'
 export const renderer=new T.WebGLRenderer({antialias:!software,powerPreference:'high-performance'})
 renderer.xr.enabled=true;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.02
@@ -8,28 +9,13 @@ renderer.shadowMap.type=software?T.BasicShadowMap:T.PCFSoftShadowMap;renderer.sh
 document.body.prepend(renderer.domElement)
 export const camera=new T.PerspectiveCamera(68,1,.045,800),rig=new T.Group()
 camera.rotation.order='YXZ';rig.add(camera);scene.add(rig)
-const sky=atmosphere()
-new T.ImageLoader(manager).load('/alborz.png',image=>{
- const ridges=sky.material.uniforms.ridges.value as T.Texture
- ridges.image=image;ridges.needsUpdate=true
- if(software)cacheSky(renderer,sky)
- else{
-  const dome=new T.Scene()
-  dome.add(sky)
-  const pm=new T.PMREMGenerator(renderer)
-  scene.environment=pane.envMap=pm.fromScene(dome,0,1,1000).texture
-  pane.envMapIntensity=.5;pm.dispose()
- }
- sky.renderOrder=999;scene.add(sky)
- invalidate()
-})
-scene.fog=new T.Fog(0xd3dce4,54,332)
-const sun=new T.DirectionalLight(0xfff1de,1.85)
-sun.target.position.set(-7,0,26);sun.position.copy(sun.target.position).addScaledVector(direction,92)
+// Sun by day, moon by night: src/environment.ts moves and colours it.
+export const sun=new T.DirectionalLight(0xffffff,1)
+sun.target.position.set(-7,0,26)
 Object.assign(sun.shadow.camera,{left:-76,right:76,bottom:-62,top:62,near:.2,far:185})
 sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=software?-.0006:-.0003;sun.castShadow=true
 scene.add(sun,sun.target)
-scene.environmentIntensity=.8
+export const start=()=>begin({renderer,scene,pane,windows:sky,lamp:sun,manager})
 export function simplify(){
  if(!software)return
  const swapped=new Map<T.Material,T.Material>()
@@ -43,7 +29,7 @@ export function simplify(){
  }
  mesh.material=swapped.get(m)!
  })
- pane.color.set(0x1b2429);scene.environment=null
+ pane.color.set(0x55626a)
 }
 let dirty=3
 export const invalidate=()=>{dirty=3}
@@ -51,17 +37,18 @@ export const take=()=>dirty>0&&dirty-->0
 export let profile=1
 // Keep the first four indices stable for the XR session and existing settings.
 const budgets=[
- {steps:16,shadow:4096,ratio:2},
- {steps:12,shadow:3072,ratio:1.45},
- {steps:8,shadow:2048,ratio:1},
- {steps:5,shadow:1024,ratio:.8},
- {steps:24,shadow:4096,ratio:2.5},
- {steps:9,shadow:2048,ratio:1.5}
+ {steps:32,shadow:4096,ratio:2},
+ {steps:24,shadow:3072,ratio:1.45},
+ {steps:18,shadow:2048,ratio:1},
+ {steps:12,shadow:1024,ratio:.8},
+ {steps:40,shadow:4096,ratio:2.5},
+ {steps:18,shadow:2048,ratio:1.5}
 ]
+export const grassReach=()=>renderer.xr.isPresenting?3.5:[8,6.5,5,0,9,6.5][profile]
 export const detailed=()=>!software&&(profile<2||profile===4)&&!renderer.xr.isPresenting
 export function quality(i:number){
  profile=i;renderer.shadowMap.enabled=true
- sky.material.uniforms.steps.value=software?5:budgets[i].steps
+ air.steps.value=software?10:budgets[i].steps
  sampleTime=count=0
  const size=Math.min(renderer.capabilities.maxTextureSize,software?2048:budgets[i].shadow)
  // The offset must span the filter: about two and a half shadow texels, or grazing beams stripe themselves.

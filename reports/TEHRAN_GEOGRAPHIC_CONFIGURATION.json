@@ -1,0 +1,12 @@
+{
+ "latitude": 35.71148,
+ "longitude": 51.3904,
+ "altitude_m": 1244,
+ "timezone": "Asia/Tehran",
+ "north": [-0.771321, 0, 0.636446],
+ "sources": {
+  "position": "OpenStreetMap way 601652789, museum building",
+  "altitude": "elevation returned by Open-Meteo for the museum's grid cell; not surveyed",
+  "north": "similarity fit of the OpenStreetMap outline to eleven corners of plan 87; residuals .2 to 1.2 m, 3 m at the portal. Replaces an earlier estimate of exactly 45 degrees, which was 5.5 degrees off."
+ }
+}

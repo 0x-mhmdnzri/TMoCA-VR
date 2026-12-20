@@ -4,14 +4,21 @@
 @media(pointer:coarse){body.play #stick{display:block}}@media(max-width:680px){button,select{padding:7px;font-size:13px}header{gap:5px;padding:12px;flex-wrap:wrap}strong{font-size:16px;width:100%}#plan,#menu{top:112px}footer{flex-wrap:wrap}}
 #plan{position:fixed;left:2vw;top:82px;width:min(36vw,450px);cursor:crosshair;opacity:.94;box-shadow:0 6px 40px #0005}#plan img{display:block;width:100%}#dot{position:absolute;pointer-events:none;background:#993e26;border-radius:50%;font:13px Arial;padding:4px;line-height:13px}
 @media(max-width:680px){#plan{width:63vw}}
+fieldset{border:1px solid #fff3;border-radius:5px;margin:0 0 12px;padding:8px 12px}legend{padding:0 6px;font-weight:bold}#clock{font-size:13.5px;margin-bottom:8px;font-variant-numeric:tabular-nums}#source{display:block;margin:-6px 0 10px;opacity:.85}input[type=date]{background:#211e19;color:#fff;border:1px solid #fff6;border-radius:4px;padding:4px;color-scheme:dark}
 </style>
 <body><img hidden id="ref"><div id="plan" hidden><img src="/plan.png" alt="Plan 87"><span id="dot">▲</span></div><div id="pin"></div><div id="stick"></div><header><strong>TMoCA</strong><button id="tour"></button><button id="planToggle"></button><button id="lang">EN</button><button id="full">⛶</button><button id="vr" disabled>VR</button><button id="settings"></button></header>
 <footer><div id="intro"><h1 id="title"></h1><div id="guide"></div><button id="enter"></button></div><div id="here"><div id="loc" aria-live="polite"></div><div id="about"></div></div></footer>
 <section id="menu" hidden><label><span id="dest"></span><select id="where"></select></label><label><span id="gfx"></span><select id="quality"><option>Ultra</option><option>High</option><option>Balanced</option><option>VR Performance</option><option>Cinematic Reference</option><option>Adaptive</option></select></label>
+<fieldset><legend id="skyTitle"></legend><div id="clock" aria-live="off"></div>
+<label><span id="timeName"></span><select id="time"></select></label><div id="manual" hidden><label><span id="dateName"></span><input id="date" type="date" min="1977-10-14" max="2100-12-31"></label><label><span id="hourName"></span><input id="hour" type="range" min="0" max="23.95" step=".05"></label><label><span id="momentName"></span><select id="moment"></select></label></div>
+<label id="rateRow" hidden><span id="rateName"></span><select id="rate"><option value="60">60×</option><option value="600" selected>600×</option><option value="3600">3600×</option></select></label>
+<label><span id="weatherName"></span><select id="weather"></select></label><small id="source"></small>
+<label><span id="lampsName"></span><select id="lamps"></select></label><label><span id="starsName"></span><input type="checkbox" id="showcase"></label></fieldset>
 <label><span id="vel"></span><input id="speed" type="range" min=".6" max="4" step=".1" value="1.4"></label>
 <label><span id="sens"></span><input id="sensitivity" type="range" min=".4" max="2.5" step=".1" value="1"></label>
 <label><span id="seat"></span><input type="checkbox" id="seated"></label><label><span id="turn"></span><input type="checkbox" id="smooth"></label><label><span id="tele"></span><input type="checkbox" id="only"></label>
 <label><span id="audioName"></span><input type="checkbox" id="audio" checked></label>
 <label><span id="artName"></span><input type="checkbox" id="art" checked></label><label><span id="compare"></span><select id="photo"><option value="0">—</option><option>15</option><option>22</option><option>9501</option><option>114</option></select></label>
-<div id="help"></div><hr><small id="note"></small><br><a style="color:inherit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors · ODbL</a></section><div id="meter"></div>
+<label><span id="closeName"></span><select id="close"></select></label>
+<div id="help"></div><hr><small id="note"></small><br><a style="color:inherit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors · ODbL</a> · <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a> · <a style="color:inherit" href="https://polyhaven.com/" target="_blank" rel="noopener">Poly Haven CC0</a></section><div id="meter"></div>
 <script type="module" src="/src/main.ts"></script></body></html>

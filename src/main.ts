@@ -1,6 +1,13 @@
 import * as T from 'three'
-import {scene,manager,build,art,windTime} from './build'
-import {renderer,camera,rig,quality,detailed,cull,adapt,simplify,invalidate,take,sharpen} from './render'
+import {scene,manager,build,art,light,late} from './build'
+import {portraits,tend} from './trees'
+import {mow,survey} from './grass'
+import {season,wind} from './nature'
+import {tick,exposure as adapted,settings as sky,state as air,wake} from './environment'
+import {compose,dust} from './volume'
+import {fall} from './rain'
+import {controls,words} from './controls'
+import {renderer,camera,rig,quality,grassReach,profile,start,sun,detailed,cull,adapt,simplify,invalidate,take,sharpen} from './render'
 import {software} from './device'
 import {floor,move,clear} from './motion'
 import {stops,tour} from './layout'
@@ -29,7 +36,7 @@ function translate(){
  document.documentElement.dir=en?'ltr':'rtl';document.documentElement.lang=en?'en':'fa'
  const strings={planToggle:['پلان','Plan'],title:['موزه هنرهای معاصر تهران','Tehran Museum of Contemporary Art'],enter:['شروع بازدید ←','Start the visit →'],tour:['تور خودکار','Guided walk'],artName:['تابلوهای فرضی','Placeholder art'],audioName:['صدا','Sound'],settings:['راهنما و تنظیمات','Controls'],dest:['مقصد','Go to'],vel:['سرعت','Speed'],sens:['حساسیت','Sensitivity'],seat:['حالت نشسته','Seated VR'],turn:['چرخش پیوسته','Smooth turn'],tele:['فقط پرش در VR','Teleport only'],compare:['تطبیق عکس','Photo overlay'],gfx:['کیفیت','Quality'],guide:['بازسازی آزمایشی · ابعاد و مسیرها تخمینی‌اند','Experimental reconstruction · Estimated dimensions and routes'],help:['حرکت با WASD یا فلش، دویدن با Shift، نگاه با ماوس یا لمس، آزادسازی با Esc، پلان با P، تور با T، تنظیمات با M و مقایسه با C','WASD or arrows to walk · Shift to run · drag to look · Esc releases mouse · P plan · T tour · M menu · C compare'],note:['شماره‌گذاری و مکان خدمات قطعی نیست. تابلوها ساختگی‌اند و آثار موزه را نشان نمی‌دهند. VR به هدست سازگار نیاز دارد.','Room numbering and amenities are approximate. Paintings are invented, not collection works. VR requires compatible hardware.']}
  for(const [k,v] of Object.entries(strings))$(k).textContent=v[+en]
- $('lang').textContent=en?'فا':'EN';label()
+ $('lang').textContent=en?'فا':'EN';label();words(en)
  $('where').innerHTML=['air',...Object.keys(stops)].map(k=>'<option value="'+k+'">'+name(k)+'</option>').join('')
 }
 function label(){$('loc').textContent=name(here)+word(' · تخمینی',' · estimated');$('about').textContent=note(here)}
@@ -38,6 +45,8 @@ function go(k:string){
  const [x,y,z,a]=k==='air'?[38,27,41,.82]:stops[k];velocity.set(0,0,0);rig.position.set(x,y,z);eyeY=y;look=a;pitch=k==='1'?.02:k==='air'?-.5:k==='entry'?.05:0;here=k;label()
  $('menu').hidden=true;$('ref').hidden=true;$('photo').value='0'
 }
+// Close-range views for judging materials: no walking limits, no interface.
+function view(x:number,y:number,z:number,turn:number,tilt:number){leg=-1;velocity.set(0,0,0);rig.position.set(x,y-1.62,z);eyeY=y-1.62;look=turn;pitch=tilt;here='garden';label();invalidate()}
 function play(){
  playing=true;sound($('audio').checked);document.body.classList.add('play');$('menu').hidden=true
  if(matchMedia('(pointer:fine)').matches)renderer.domElement.requestPointerLock()?.catch(()=>{})
@@ -94,11 +103,17 @@ $('photo').onchange=()=>{
  $('ref').src='/ref'+id+'.jpg';$('ref').hidden=false
 }
 manager.onProgress=(_,a,b)=>$('meter').style.width=100*a/b+'%'
-manager.onLoad=()=>{$('meter').hidden=true;invalidate()}
-build();simplify();translate();go('entry');renderer.toneMappingExposure=exposure();quality(graphics.selectedIndex)
+manager.onLoad=()=>{
+ $('meter').hidden=true;if(!scene.getObjectByName('Planting'))return
+ portraits(renderer,light);if(!software)survey(renderer,scene,m=>m.name==='grass'||m.name==='terrain');ready=true;tend(rig.position);renderer.shadowMap.needsUpdate=true;invalidate()
+}
+late.run=simplify
+let ready=false
+build();simplify();start();translate();controls(()=>{wake();invalidate()},view);go('entry');quality(graphics.selectedIndex)
 $('ref').src='/ref15.jpg'
 // Eyes adapt gently between daylight and the galleries.
-function exposure(){return ['entry','garden','court','terrace','air'].includes(here)&&!((rig.position.x+rig.position.z)*Math.SQRT1_2<24.2&&here==='entry')?.9:1.5}
+const outside=()=>['entry','garden','court','terrace','air'].includes(here)&&!(here==='entry'&&(rig.position.x+rig.position.z)*Math.SQRT1_2<24.2)
+let fresh=true,drawnIn=''
 let last=performance.now(),frame=0
 const step=(...s:string[])=>+s.some(k=>keys.has(k))
 const plan=$('plan')
@@ -124,9 +139,10 @@ function walkTour(dt:number){
 
 function movedFloor(y:number,target:number,dt:number){return Math.abs(y-target)>.32?target:T.MathUtils.damp(y,target,15,dt)}
 let pose='',restAt=0
-const trail=new T.Vector3()
+let again=false
+const still0=new T.Vector3(0,0,-1),trail=new T.Vector3(),trail2=new T.Vector3()
 const stats={ratio:1,frames:[] as number[],calls:0,tris:0}
-Object.assign(window,{exposureNow:()=>renderer.toneMappingExposure,camera,scene,go,rig,stats,move,floor,stops})
+Object.assign(window,{environment:{settings:sky,state:air,wake},tune:{adapted,dust},exposureNow:()=>renderer.toneMappingExposure,camera,scene,go,rig,stats,move,floor,stops})
 renderer.setAnimationLoop(()=>{
  const oil=scene.getObjectByName('oil')!
  oil.visible=detailed()&&Math.hypot(rig.position.x,rig.position.z)<10.3
@@ -141,8 +157,12 @@ renderer.setAnimationLoop(()=>{
  eyeY=movedFloor(eyeY,rig.position.y,dt);camera.position.set(0,1.62+eyeY-rig.position.y,0);camera.rotation.set(pitch,look,0)
  }
  if(doors(renderer.xr.isPresenting?camera.getWorldPosition(new T.Vector3()).setY(rig.position.y):rig.position,dt))invalidate()
- const light=exposure()-renderer.toneMappingExposure
- if(Math.abs(light)>.002){renderer.toneMappingExposure+=light*(1-Math.exp(-dt*1.6));invalidate()}
+ const news=tick(dt,detailed());if(news){if(news>1)renderer.shadowMap.needsUpdate=true;invalidate()}
+ const leafy=season.value.toArray().slice(0,2).map(v=>Math.round(v*8)).join();if(ready&&leafy!==drawnIn){drawnIn=leafy;portraits(renderer,light)}
+ // Dilating takes longer than closing. The first frame starts adapted.
+ const goal=Math.log(adapted(here,outside())),held=Math.log(renderer.toneMappingExposure),drift=goal-held
+ if(fresh&&frame>1){fresh=false;renderer.toneMappingExposure=Math.exp(goal);invalidate()}
+ else if(Math.abs(drift)>.003){renderer.toneMappingExposure=Math.exp(held+drift*(1-Math.exp(-dt*(drift<0?2.6:1.3))));invalidate()}
  if(frame++%12===0){
  const p=rig.position
  if(!plan.hidden){
@@ -156,15 +176,20 @@ renderer.setAnimationLoop(()=>{
  const next=[...rig.position.toArray(),eyeY,look,pitch].map(v=>v.toFixed(4)).join(),moved=next!==pose
  if(moved){pose=next;restAt=now}
  const changed=sharpen(!moved&&now-restAt>350)
- if(detailed()&&['court','entry','terrace','garden','air'].includes(here)&&now-windTime.value*1000>40){
-  windTime.value=now/1000;invalidate()
+ if(detailed()&&['court','entry','terrace','garden','air'].includes(here)&&now-wind.value.w*1000>40){
+  wind.value.w=now/1000;invalidate()
  }
  if(!renderer.xr.isPresenting&&!moved&&!changed&&!take())return
  if(moved)adapt(gap)
  const open=['court','terrace','5','cafe'].includes(here)||here==='3'&&rig.position.y<-1.4||here==='1'&&rig.position.z-rig.position.x>14
- scene.getObjectByName('park')!.visible=open||['entry','garden','air'].includes(here)
- cull(here==='air',open);renderer.render(scene,camera)
- stats.ratio=renderer.getPixelRatio();stats.calls=renderer.info.render.calls;stats.tris=renderer.info.render.triangles
+ const planting=scene.getObjectByName('Planting');if(planting)planting.visible=open||['entry','garden','air'].includes(here)
+ if(ready){if(renderer.shadowMap.needsUpdate){tend(rig.position);again=true}else if(renderer.xr.isPresenting)tend(rig.position,still0,Math.PI);else{tend(rig.position,camera.getWorldDirection(trail2),Math.atan(Math.tan(camera.fov*Math.PI/360)*Math.hypot(1,camera.aspect)));if(again){again=false;invalidate()}}
+ if(!software)mow(rig.position.x,rig.position.z,grassReach())}
+ cull(here==='air',open)
+ const wet=air.weather.snow>.05?2:air.weather.rain>.05?1:0;if(fall(scene,camera.getWorldPosition(trail2),wet&&detailed()&&outside()?wet:0,air.sky))invalidate()
+ stats.ratio=renderer.getPixelRatio()
+ if(detailed())[stats.calls,stats.tris]=compose(renderer,scene,camera,sun,outside(),profile!==1,here)
+ else{renderer.render(scene,camera);stats.calls=renderer.info.render.calls;stats.tris=renderer.info.render.triangles}
 })
 import {setupXR,updateXR} from './xr'
 setupXR()

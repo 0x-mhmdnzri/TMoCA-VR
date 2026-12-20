@@ -1,0 +1,130 @@
+{
+ "note": "Assets added on 20 December 2026. Older assets: sources.json.",
+ "assets": [
+  {
+   "files": [
+    "public/asphalt.webp",
+    "public/asphalt-n.webp",
+    "public/asphalt-r.webp"
+   ],
+   "source": "https://polyhaven.com/a/asphalt_01",
+   "licence": "CC0 1.0",
+   "changes": "scaled to 1024 px, WebP"
+  },
+  {
+   "files": [
+    "public/planebark.webp",
+    "public/planebark-n.webp",
+    "public/planebark-r.webp"
+   ],
+   "source": "https://polyhaven.com/a/japanese_sycamore",
+   "licence": "CC0 1.0",
+   "changes": "scaled to 1024 px, WebP"
+  },
+  {
+   "files": [
+    "public/pinebark.webp",
+    "public/pinebark-n.webp",
+    "public/pinebark-r.webp"
+   ],
+   "source": "https://polyhaven.com/a/pine_bark",
+   "licence": "CC0 1.0",
+   "changes": "scaled to 1024 px, WebP"
+  },
+  {
+   "files": [
+    "public/slabs.webp",
+    "public/slabs-n.webp",
+    "public/slabs-r.webp"
+   ],
+   "source": "https://polyhaven.com/a/large_grey_tiles",
+   "licence": "CC0 1.0",
+   "changes": "scaled to 1024 px, WebP"
+  },
+  {
+   "files": [
+    "public/soil.webp",
+    "public/soil-n.webp",
+    "public/soil-r.webp"
+   ],
+   "source": "https://polyhaven.com/a/park_dirt",
+   "licence": "CC0 1.0",
+   "changes": "scaled to 1024 px, WebP"
+  },
+  {
+   "files": [
+    "public/facebrick.webp",
+    "public/facebrick-n.webp",
+    "public/facebrick-r.webp"
+   ],
+   "source": "https://polyhaven.com/a/yellow_brick",
+   "licence": "CC0 1.0",
+   "changes": "scaled to 1024 px, WebP"
+  },
+  {
+   "files": [
+    "public/facestone.webp",
+    "public/facestone-n.webp",
+    "public/facestone-r.webp"
+   ],
+   "source": "https://polyhaven.com/a/white_sandstone_bricks_03",
+   "licence": "CC0 1.0",
+   "changes": "scaled to 1024 px, WebP"
+  },
+  {
+   "files": [
+    "public/faceplaster.webp",
+    "public/faceplaster-n.webp",
+    "public/faceplaster-r.webp"
+   ],
+   "source": "https://polyhaven.com/a/plastered_wall",
+   "licence": "CC0 1.0",
+   "changes": "scaled to 1024 px, WebP"
+  },
+  {
+   "files": [
+    "public/foliage.webp",
+    "public/foliage-n.webp"
+   ],
+   "source": "drawn by pipelines/flora.py in this project",
+   "licence": "project"
+  },
+  {
+   "files": [
+    "public/stars.json"
+   ],
+   "source": "Yale Bright Star Catalogue, 5th revised edition (Hoffleit and Warren), JSON copy on GitHub",
+   "licence": "catalogue distributed freely by the CDS; the terms of the JSON copy were not verified"
+  },
+  {
+   "files": [
+    "public/context.json"
+   ],
+   "source": "OpenStreetMap contributors",
+   "licence": "ODbL 1.0; credit shown in the menu"
+  },
+  {
+   "files": [
+    "public/light-a.webp",
+    "public/light-b.webp",
+    "public/light-hue.webp"
+   ],
+   "source": "pipelines/light.py in this project",
+   "licence": "project"
+  },
+  {
+   "files": [
+    "references/exterior-refinement/**"
+   ],
+   "source": "Wikimedia Commons, see EXTERIOR_REFERENCE_MANIFEST.json",
+   "licence": "CC BY or CC BY-SA per file; never used as textures"
+  },
+  {
+   "files": [
+    "live weather"
+   ],
+   "source": "https://open-meteo.com",
+   "licence": "CC BY 4.0, non-commercial terms of the free service"
+  }
+ ]
+}

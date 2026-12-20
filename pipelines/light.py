@@ -1,21 +1,27 @@
-"""Bake public/light.webp: sky, window and lamp light with diffuse bounces for all static surfaces.
+"""Bake the transport of light to every static surface, one page per kind of light, so that any hour can be put together at run time:
+sky, window panels, gallery heads, heads aimed at works, outside lamps, and the bounce of sunlight from seven directions.
 Needs numpy numba scipy embreex opencv-python-headless playwright, Chrome, and the built site on 127.0.0.1:5186.
   python pipelines/light.py trace   read the geometry from the browser and trace (cached in reports/light.npz)
-  python pipelines/light.py mix     combine the traced parts with GAIN below and write the texture
-Every intensity here is an estimate matched to photographs by eye; nothing was measured on site."""
+  python pipelines/light.py mix     write public/light-a.webp, light-b.webp, light-hue.webp and src/light.json from the trace
+Pages hold irradiance for one unit of source; src/environment.ts decides the strength and colour. Nothing was measured on site."""
 import os,sys,json,base64,time
 import numpy as np,numba as nb,cv2
 from concurrent.futures import ProcessPoolExecutor
-SIZE=2048;SPP=96;BOUNCES=6;SCALE=6.
-SKY=np.array([.34,.40,.50],'f4')       # radiance of the open sky, lighter at the horizon
-PANEL=np.array([1.,1.04,1.1],'f4')     # radiance of a window or roof light before GAIN
-LAMP=np.array([1.,.82,.6],'f4')        # intensity of one spotlight head before GAIN
-LEVEL=.2                                # light wanted on the floor under a head; crowded rooms are dimmed to it
-GAIN=dict(open=1.,panel=3.4,lamp=13.)
+SIZE=2048;SPP=96;BOUNCES=6
+LEVEL=.2                                # light wanted on the floor under a wide head; crowded rooms are dimmed to it
+# Sun azimuth and height in degrees. Between them the run time blends; below 12 degrees the lowest ring is kept.
+SUNS=[(75,12),(105,35),(150,30),(180,70),(210,30),(255,35),(285,12)]
+NAMES=['sky','panel','wide','accent','outside']+[f'sun {a}/{e}' for a,e in SUNS];C=len(NAMES)
+# White-light mix whose colour after bounces is stored as the hue page.
+MIX=np.array([.42,3.5,13,13,6,.2,.3,.3,.4,.3,.3,.2],'f4')
+NORTH=json.load(open('reports/TEHRAN_GEOGRAPHIC_CONFIGURATION.json'))['north']
+def toward(az,el):
+    a,e=np.radians(az),np.radians(el);n=np.array(NORTH);east=np.array([-n[2],0,n[0]]);return (n*np.cos(a)+east*np.sin(a))*np.cos(e)+np.array([0,np.sin(e),0])
+SUN=np.array([toward(*s) for s in SUNS],'f4')
 DUMP='''()=>{const out=[];const b64=a=>{const u=new Uint8Array(a.buffer,a.byteOffset,a.byteLength);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)}
-scene.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||!o.geometry.attributes.uv1||o.parent===scene||o.parent?.parent!==scene)return
-const g=o.geometry,a=n=>b64(g.attributes[n].array),c=o.material.color;if(o.matrixWorld.elements.some((v,i)=>Math.abs(v-(i%5?0:1))>1e-6))return
-out.push({name:o.name||'art',p:a('position'),n:a('normal'),u:a('uv1'),c:g.attributes.color?a('color'):'',k:[c.r,c.g,c.b]})});const sun=scene.children.find(o=>o.isDirectionalLight);return {id:light.id,spots,sheets,out,sun:sun.position.clone().sub(sun.target.position).normalize().toArray(),rgb:sun.color.clone().multiplyScalar(sun.intensity).toArray()}}'''
+scene.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||!o.geometry.attributes.uv1||o.parent===scene||o.parent?.parent!==scene||['Planting','Mapped context','Fixtures'].includes(o.parent.name))return
+const g=o.geometry.index?o.geometry.toNonIndexed():o.geometry,a=n=>b64(g.attributes[n].array),c=o.material.color;if(o.matrixWorld.elements.some((v,i)=>Math.abs(v-(i%5?0:1))>1e-6))return
+out.push({name:o.parent.name==='Street'?'terrain':o.name||'art',p:a('position'),n:a('normal'),u:a('uv1'),c:g.attributes.color?a('color'):'',k:[c.r,c.g,c.b]})});return {id:light.id,spots,sheets,out,cells,plants:planted().map(p=>[['plane','pine','broad','bush','hedge'].indexOf(p.kind),p.x,p.y,p.z,p.scale])}}'''
 def lin(c):return np.where(c<=.04045,c/12.92,((c+.055)/1.055)**2.4)
 def read():
     from playwright.sync_api import sync_playwright
@@ -30,8 +36,24 @@ def read():
         col=f(m['c'],3).mean(1) if m['c'] else np.ones((len(p),3))
         kind=dict(sky=1,terrain=4,glass=2,glow=2,leaves=3,bark=3,shrub=3).get(m['name'],0)
         tris['p'].append(p);tris['n'].append(f(m['n'],3));tris['u'].append(f(m['u'],2)*SIZE-.5);tris['a'].append(np.clip(tex*np.array(m['k'])*col,0,.9));tris['kind'].append(np.full(len(p),kind,'i4'))
+    P=crowns(np.array(d['plants'],'f4'));n=len(P);fn=np.cross(P[:,1]-P[:,0],P[:,2]-P[:,0]);fn/=np.linalg.norm(fn,axis=1)[:,None]
+    for k,v in dict(p=P,n=np.repeat(fn[:,None],3,1),u=np.full((n,3,2),-5.),a=np.full((n,3),.05),kind=np.full(n,3,'i4')).items():tris[k].append(v)
     if int(d['id'].split('-')[0])>SIZE:raise ValueError('Light atlas overflow: '+d['id'])
-    return np.array(d['sun'],'f4'),np.array(d['rgb'],'f4'),d['id'],np.array(d['spots'],'f4'),np.array(d['sheets']),{k:np.concatenate(v).astype('i4' if k=='kind' else 'f4') for k,v in tris.items()}
+    return d['cells'],d['id'],np.array(d['spots'],'f4'),np.array(d['sheets']),{k:np.concatenate(v).astype('i4' if k=='kind' else 'f4') for k,v in tris.items()}
+def crowns(plants):
+    """Stand-ins for the planting: scattered leaf cards the size of each crown, in pairs, and a square trunk."""
+    g=np.random.default_rng(5);out=[]
+    for kind,x,y,z,k in plants:
+        if np.hypot(x,z)>75:continue
+        c,rx,ry,n,size={0:(7.3,3.6,3.2,230,.55),1:(8.4,2.4,2.2,170,.5),2:(4.4,2.7,2.2,170,.5),3:(0,1.,1.,26,.5),4:(.6,.55,.6,16,.5)}[int(kind)]
+        v=g.normal(size=(n,3));v/=np.linalg.norm(v,axis=1)[:,None];q=v*(g.random((n,1))**.45)*[rx,ry,rx]*k+[x,y+c*k,z]
+        a=g.normal(size=(n,3));a/=np.linalg.norm(a,axis=1)[:,None];b=np.cross(a,v);b/=np.linalg.norm(b,axis=1)[:,None]+1e-6;a*=size*k/2;b*=size*k/2
+        out.append(np.stack([np.stack([q-a-b,q+a-b,q+a+b],1),np.stack([q-a-b,q+a+b,q-a+b],1)],1).reshape(-1,3,3))
+        if kind<3:
+            r=.16*k;h=c*k
+            for i in range(4):
+                t,u=np.pi/2*i,np.pi/2*(i+1);e,f=[np.array([x+r*np.cos(w),y,z+r*np.sin(w)]) for w in (t,u)];up=np.array([0,h,0]);out.append(np.array([[e,f,f+up],[e,f+up,e+up]]))
+    return np.concatenate(out).astype('f4')
 @nb.njit(cache=True)
 def raster(p,n,u,kind,own,pos,nor):
     """Surface point behind every texel. Chart edges lie on texel centres; thin charts own one texel."""
@@ -81,39 +103,50 @@ def gather(job):
         near=(h['Ng']*d).sum(1)*G['hand'][T]>0;out=uv[:,1]*SIZE+uv[:,0]
         out[k==4]=-5;out[k==1]=-2;out[k==3]=-3;out[ok&near&(h['tfar']<.5)&(k==0)&(G['shut'][T])]=-4;out[~ok]=-1;hit[:,s]=out;far+=np.where(ok,np.minimum(h['tfar'],25),25)/SPP;up[:,s]=np.rint(d[:,1]*127)
     return hit,up,far
+def throw(q,down):
+    """Relative intensity of a lamp along the cosine from its axis: wide head, aimed head, ground light, globe."""
+    k=int(q[6])
+    if k==0:return np.clip((down-.25)/.5,0,1)**1.5
+    if k==3:return np.full_like(down,.35)
+    a,b=(np.cos(np.radians(24)),np.cos(np.radians(12))) if k==1 else (np.cos(np.radians(38)),np.cos(np.radians(16)));x=np.clip((down-a)/(b-a),0,1);return x*x*(3-2*x)
 def direct(job):
-    """Sunlight reaching each texel (only as a source of bounces) and the lamps."""
-    SUN=G['sunDirection'];a,b,side=job;o=G['o'][a:b];n=G['m'][a:b]*side;N=len(o);org=(o+n*.02).astype('f4');c=n@SUN;sun=np.zeros(N,'f4')
-    rng=np.random.default_rng(a+7)
-    for s in range(4):
-        d=SUN+rng.normal(0,.006,(N,3));i=np.flatnonzero(c>0);h=G['B'].run(org[i],d[i].astype('f4'),query='OCCLUDED') if len(i) else np.empty(0);sun[i]+=(h<0)*c[i]/4
-    lamp=np.zeros(N,'f4')
+    """Sunlight reaching each texel (only as a source of bounces) and the three groups of lamps."""
+    a,b,side=job;o=G['o'][a:b];n=G['m'][a:b]*side;N=len(o);org=(o+n*.02).astype('f4');out=np.zeros((N,10),'f4');rng=np.random.default_rng(a+7)
+    for k,S in enumerate(SUN):
+        c=n@S;i=np.flatnonzero(c>0)
+        if not len(i):continue
+        for s in range(4):
+            d=S+rng.normal(0,.006,(N,3));h=G['B'].run(org[i],d[i].astype('f4'),query='OCCLUDED');out[i,3+k]+=(h<0)*c[i]/4
     for q,power in zip(G['spots'],G['power']):
-        v=q-o;r2=(v*v).sum(1);i=np.flatnonzero(r2<90)
+        v=q[:3]-o;r2=(v*v).sum(1);i=np.flatnonzero(r2<(90 if q[6]<3 else 160))
         if not len(i):continue
-        r=np.sqrt(r2[i]);d=v[i]/r[:,None];cs=(n[i]*d).sum(1);down=d[:,1]        # heads throw a wide downward cone
-        e=np.clip(cs,0,1)*np.clip((down-.25)/.5,0,1)**1.5/np.maximum(r2[i],.15)*np.clip(1-r2[i]/90,0,1)*power;j=np.flatnonzero(e>1e-4);i=i[j]
+        r=np.sqrt(r2[i]);d=v[i]/r[:,None];cs=(n[i]*d).sum(1);e=np.clip(cs,0,1)*throw(q,-(d@q[3:6]))/np.maximum(r2[i],.15)*np.clip(1-r2[i]/160,0,1)*power;j=np.flatnonzero(e>1e-4);i=i[j]
         if not len(i):continue
-        w=(v[i]*.96).astype('f4');h=G['B'].run(org[i],w,query='DISTANCE');lamp[i]+=e[j]*(h>=1.)
-    return sun,lamp
+        w=(v[i]*.96).astype('f4');h=G['B'].run(org[i],w,query='DISTANCE');out[i,min(2,int(q[6]))]+=e[j]*(h>=1.)
+    return out
 @nb.njit(parallel=True,cache=True)
-def bounce(hit,up,B,E,leaf,sky,mean):
+def bounce(hit,up,B,E,leaf,land):
+    """Columns: one per page, then red, green and blue of the white mix."""
+    n0=B.shape[1]
     for i in nb.prange(len(hit)):
-        s=np.zeros(9);n=0
+        s=np.zeros(n0);n=0
         for k in range(hit.shape[1]):
             h=hit[i,k]
             if h==-4:continue
             n+=1
             if h>=0:
-                for c in range(9):s[c]+=B[h,c]
+                for c in range(n0):s[c]+=B[h,c]
             elif h==-1:
-                y=up[i,k]/127.
-                for c in range(3):s[c]+=sky[c]*((1.25-.45*y) if y>0 else .35)
+                y=up[i,k]/127.;v=(1.25-.45*y) if y>0 else .3;s[0]+=v
+                for c in range(3):s[n0-3+c]+=v*.42
             elif h==-2:
-                for c in range(3):s[3+c]+=mean[c]
+                s[1]+=1
+                for c in range(3):s[n0-3+c]+=3.5
             elif h==-3:
-                for c in range(3):s[c]+=leaf[c]
-        for c in range(9):E[i,c]=s[c]/max(n,1)*np.pi
+                for c in range(n0):s[c]+=leaf[c]
+            elif h==-5:
+                for c in range(n0):s[c]+=land[c]
+        for c in range(n0):E[i,c]=s[c]/max(n,1)*np.pi
 def smooth(E,bad,o,m,r=.36,k=14):
     """Average over nearby texels that face the same way, across chart borders too."""
     from scipy.spatial import cKDTree
@@ -124,26 +157,29 @@ def smooth(E,bad,o,m,r=.36,k=14):
     return out.astype('f4')
 def dim(t,spots):
     """Dimmer per head: compare the light arriving on the floor below it, from all heads in view, with LEVEL."""
-    S=scene(t['p'][t['kind']==0]);org=spots.copy();org[:,1]-=.05;h=S.run(org,np.tile(np.array([0,-1,0],'f4'),(len(org),1)),query='DISTANCE')
+    S=scene(t['p'][t['kind']==0]);power=np.ones(len(spots));wide=spots[:,6]==0
+    # A head aimed at a work gives about two and a half times the general light on it; outside lamps are set by eye.
+    aim=spots[spots[:,6]==1];d=S.run((aim[:,:3]+aim[:,3:6]*.05).astype('f4'),aim[:,3:6].astype('f4'),query='DISTANCE');power[spots[:,6]==1]=np.clip(np.minimum(d,6)**2*.34,.3,2.6);power[spots[:,6]==2]=1.5
+    org=spots[wide,:3].copy();org[:,1]-=.05;h=S.run(org,np.tile(np.array([0,-1,0],'f4'),(len(org),1)),query='DISTANCE')
     floor=org.copy();floor[:,1]-=np.minimum(h,20)-.03;got=np.zeros(len(org))
     for q in org:
         v=q-floor;r2=(v*v).sum(1);down=np.clip(v[:,1]/np.sqrt(r2),0,1);see=S.run(floor,(v*.97).astype('f4'),query='DISTANCE')>=1
         got+=see*down*np.clip((down-.25)/.5,0,1)**1.5/r2*np.clip(1-r2/90,0,1)
-    return np.clip(LEVEL/np.maximum(got,1e-3),.25,1.6).astype('f4')
+    power[wide]=np.clip(LEVEL/np.maximum(got,1e-3),.25,1.6);return power.astype('f4')
 def trace():
-    t0=time.time();sunDirection,SUNLIGHT,ident,spots,sheets,t=read();L=len(t['p']);print('read',ident,L,'triangles',len(spots),'lamps',flush=True)
+    t0=time.time();cells,ident,spots,sheets,t=read();L=len(t['p']);print('read',ident,L,'triangles',len(spots),'lamps',flush=True)
     own=np.full((SIZE,SIZE),-1,'i4');pos=np.zeros((SIZE,SIZE,3),'f4');nor=pos.copy();raster(t['p'],t['n'],t['u'],t['kind'],own,pos,nor)
     ys,xs=np.nonzero(own>=0);ids=ys*SIZE+xs;o=pos[ys,xs];m=nor[ys,xs];print('texels',len(ids),'of',SIZE**2,flush=True)
     g=np.cross(t['p'][:,1]-t['p'][:,0],t['p'][:,2]-t['p'][:,0]);hand=np.sign((g*t['n'].mean(1)).sum(1)).astype('f4');hand[hand==0]=1
     # Solids hide their inside; single sheets may be seen from either face. Sheets come as exactly two triangles.
     low=np.rint(t['u'].min(1)).astype('i8');shut=~np.isin(low[:,1]*SIZE+low[:,0],sheets);print('sheets',(~shut).mean().round(3))
-    power=dim(t,spots);print('dimmers',np.percentile(power,[0,25,50,75,100]).round(2));np.savez('reports/geo.npz',sunDirection=sunDirection,o=o,m=m,spots=spots,power=power,hand=hand,shut=shut,**t)
+    power=dim(t,spots);print('dimmers',np.percentile(power,[0,25,50,75,100]).round(2));np.savez('reports/geo.npz',o=o,m=m,spots=spots,power=power,hand=hand,shut=shut,**t)
     step=20000;jobs=[(a,min(a+step,len(ids))) for a in range(0,len(ids),step)]
     with ProcessPoolExecutor(6,initializer=start,initargs=('reports/geo.npz',)) as ex:
         res=list(ex.map(gather,[(a,b,1) for a,b in jobs]));hit=np.concatenate([r[0] for r in res]);up=np.concatenate([r[1] for r in res]);far=np.concatenate([r[2] for r in res]);del res
         buried=(hit==-4).mean(1)>.4;sheet=~shut[own[ys,xs]];inside=buried|sheet;print('front',round(time.time()-t0),'buried',buried.mean().round(3),flush=True)
         one=list(ex.map(direct,[(a,b,1) for a,b in jobs]));two=list(ex.map(direct,[(a,b,-1) for a,b in jobs]))
-        sun,lamp,sun2,lamp2=(np.concatenate([r[c] for r in o]) for o in (one,two) for c in (0,1))
+        own1,own2=np.concatenate(one),np.concatenate(two);del one,two;sun,lamp,sun2,lamp2=own1[:,3:].mean(1),own1[:,:3].sum(1),own2[:,3:].mean(1),own2[:,:3].sum(1)
         # A sheet is seen from the side that gets light: windows, sky or lamps. Cavities stay dark.
         lit=lambda h,s,l:np.isin(h,(-1,-2)).mean(1)+s+3*l
         back=list(ex.map(gather,[(a,b,-1) for a,b in jobs if inside[a:b].any()]));n=0;side=np.ones(len(ids),'f4');keep=[];p,r,q=np.zeros((3,len(ids)),'f4');worse=np.zeros(len(ids),bool)
@@ -155,25 +191,42 @@ def trace():
         flip=np.where(sheet,np.where(np.maximum(P,R)>.004,R>P,Q>0),buried&~worse)
         for i,h,v in keep:
             j=flip[i];i=i[j];hit[i]=h[j];up[i]=v[j];side[i]=-1
-        bad=(hit==-4).mean(1)>.4;sun=np.where(side>0,sun,sun2);lamp=np.where(side>0,lamp,lamp2)
+        bad=(hit==-4).mean(1)>.4;own1=np.where(side[:,None]>0,own1,own2);del own2
     print('rays',round(time.time()-t0),'dark',bad.mean().round(3),flush=True)
-    np.savez('reports/rays.npz',hit=hit,up=up,sun=sun,lamp=lamp,bad=bad)
-    alb=t['a'][own[ys,xs]];src=np.zeros((len(ids),9),'f4');src[:,:3]=sun[:,None]*SUNLIGHT;src[:,6:]=lamp[:,None]*LAMP
-    E=np.zeros((len(ids),9),'f4');B=np.zeros((SIZE*SIZE,9),'f4');leaf=np.array([.1,.14,.05])*.5;A=np.tile(alb,3)/np.pi
+    np.savez('reports/rays.npz',hit=hit,up=up,bad=bad)
+    alb=t['a'][own[ys,xs]].astype('f4');lum=alb@np.array([.3,.55,.15],'f4');src=np.zeros((len(ids),C+3),'f4');src[:,2:C]=own1;white=own1@MIX[2:];src[:,C:]=white[:,None];del own1
+    A=np.concatenate([np.repeat(lum[:,None],C,1),alb],1)/np.pi
+    # Leaves and the ground beyond the atlas return a little of what falls on them from the sky and the sun.
+    high=np.maximum(0,SUN[:,1]);leaf=np.zeros(C+3);land=np.zeros(C+3);leaf[0]=.055;leaf[5:C]=.02;land[0]=.17;land[5:C]=.17*high/np.pi
+    leaf[C:]=np.array([.9,1.2,.4])*(leaf[:C]*MIX).sum();land[C:]=np.array([1.05,1.,.85])*(land[:C]*MIX).sum()
+    E=np.zeros((len(ids),C+3),'f4');B=np.zeros((SIZE*SIZE,C+3),'f4')
     for i in range(BOUNCES):
-        B[ids]=(E+src)*A*~bad[:,None];bounce(hit,up,B,E,leaf,SKY.astype('f8'),PANEL.astype('f8'));print('bounce',i,(E*~bad[:,None]).mean(0).round(4),flush=True)
-    E[:,6:]+=src[:,6:]
+        B[ids]=(E+src)*A*~bad[:,None];bounce(hit,up,B,E,leaf,land);print('bounce',i,(E*~bad[:,None]).mean(0).round(4),flush=True)
+    E[:,2:5]+=src[:,2:5];E[:,C:]+=(src[:,2:5]@MIX[2:5])[:,None]
     faces=m*side[:,None];E=smooth(smooth(E,bad,o,faces),bad,o,faces)
-    img=np.zeros((SIZE,SIZE,9),'f4');img[ys,xs]=E;good=np.zeros((SIZE,SIZE),bool);good[ys,xs]=~bad
-    np.savez('reports/light.npz',img=img.astype('f2'),good=good,own=own,sunlight=SUNLIGHT,id=ident,pos=pos.astype('f2'));print('done',round(time.time()-t0),flush=True)
+    img=np.zeros((SIZE,SIZE,C+3),'f4');img[ys,xs]=E;good=np.zeros((SIZE,SIZE),bool);good[ys,xs]=~bad
+    np.savez('reports/light.npz',img=img.astype('f2'),good=good,own=own,id=ident,cells=json.dumps(cells),nor=(nor).astype('f2'),spots=spots,power=power,pos=pos.astype('f2'));print('done',round(time.time()-t0),flush=True)
 def mix():
-    z=np.load('reports/light.npz');SUNLIGHT=z['sunlight'];im=z['img'].astype('f4');good=z['good'].copy();g=GAIN
-    e=im[...,:3]*g['open']+im[...,3:6]*g['panel']+im[...,6:]*g['lamp']
+    z=np.load('reports/light.npz');im=z['img'].astype('f4');good=z['good'].copy();valid=good.copy();pos=z['pos'].astype('f4');nor=z['nor'].astype('f4');used=int(str(z['id']).split('-')[0]);k=np.ones((3,3),'f4')
+    # Mean light in each room, for the eye's adaptation.
+    probes={}
+    for c in json.loads(str(z['cells']))+[dict(id='1',x=-13.6,r=13.6,z=-13.1,b=13.1,y=0)]:
+        m=valid&(pos[...,0]>c['x'])&(pos[...,0]<c['r'])&(pos[...,2]>c['z'])&(pos[...,2]<c['b'])&(pos[...,1]>c['y']-(4.1 if c['id']=='1' else .5))&(pos[...,1]<c['y']+2.4)
+        if m.sum()>20 and c['id'] not in probes:probes[c['id']]=[float(f'{v:.4g}') for v in im[m][:,:C].mean(0)]
     for _ in range(6):                                     # grow into gaps and buried texels
-        w=good.astype('f4');k=np.ones((3,3),'f4');n=cv2.filter2D(w,-1,k,borderType=cv2.BORDER_CONSTANT);s=cv2.filter2D(e*w[...,None],-1,k,borderType=cv2.BORDER_CONSTANT);f=~good&(n>0);e[f]=s[f]/n[f][:,None];good|=f
-    e[~good]=0;e[:8,:8]=SKY*np.pi*.75+SUNLIGHT*.08
-    c=np.clip(e/SCALE,0,1);c=np.where(c<=.0031308,c*12.92,1.055*c**(1/2.4)-.055)
-    cv2.imwrite('public/light.webp',np.rint(c*255).astype('u1')[...,::-1],[cv2.IMWRITE_WEBP_QUALITY,96]);json.dump(dict(bakedFor=str(z['id']),scale=SCALE),open('src/light.json','w'));print('light.webp',z['id'],'clipped',(e>SCALE).any(-1).mean().round(5),'median',np.median(e[z['good']],0).round(3))
+        w=good.astype('f4');n=cv2.filter2D(w,-1,k,borderType=cv2.BORDER_CONSTANT);f=~good&(n>0)
+        for c in range(C+3):
+            s=cv2.filter2D(im[...,c]*w,-1,k,borderType=cv2.BORDER_CONSTANT);im[...,c][f]=s[f]/n[f]
+        good|=f
+    im[~good]=0
+    # Open air for leaves, glass, the street and moving parts.
+    im[:8,:8]=0;im[:8,:8,0]=np.pi*.82;im[:8,:8,4]=.05;im[:8,:8,5:C]=.1*np.maximum(0,SUN[:,1]);im[:8,:8,C:]=1
+    scale=[float(f'{max(1e-4,np.percentile(im[...,c][valid],99.97)*1.08):.4g}') for c in range(C)];scale[0]=3.2
+    page=lambda c:np.rint(np.clip(im[:used+2,:,c]/scale[c],0,1)**(1/2.2)*255).astype('u1')
+    for name,cs in (('a',range(0,6)),('b',range(6,12))):cv2.imwrite(f'public/light-{name}.webp',np.concatenate([page(c) for c in cs]),[cv2.IMWRITE_WEBP_QUALITY,93])
+    hue=im[:used+2,:,C:];hue=hue/np.maximum((hue@np.array([.3,.55,.15],'f4')),1e-5)[...,None];hue[~good[:used+2]]=1;cv2.imwrite('public/light-hue.webp',np.rint(np.clip(cv2.GaussianBlur(hue,(3,3),0)/2,0,1)*255).astype('u1')[...,::-1],[cv2.IMWRITE_WEBP_QUALITY,88])
+    json.dump(dict(bakedFor=str(z['id']),rows=used+2,names=NAMES,scale=scale,suns=SUNS,probes=probes),open('src/light.json','w'),indent=1)
+    print('light pages',z['id'],dict(zip(NAMES,scale)),{k:v[:5] for k,v in probes.items()})
 if __name__=='__main__':
     if sys.argv[1]=='trace':trace()
     mix()

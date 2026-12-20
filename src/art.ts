@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {chart} from './light'
+import {aim} from './fixtures'
 import {cells,edgeWalls,ceiling,elevation} from './layout'
 // Invented placeholder compositions. They give the walls scale and do not depict collection works.
 const palettes=[['#e8dfcc','#a8452c','#23282b','#c99a4b','#5c7470'],['#1f2a33','#d8cdb8','#b5623a','#6f8b8e','#e0b15e'],['#efe9dd','#2f3d36','#8c2f26','#b99d74','#44546a']]
@@ -18,7 +19,7 @@ function paint(i:number){
  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t
 }
 export function hang(group:T.Group){
- const works:T.BufferGeometry[][]=Array.from({length:8},()=>[]),frames:T.BufferGeometry[]=[],pools:T.BufferGeometry[]=[]
+ const works:T.BufferGeometry[][]=Array.from({length:8},()=>[]),frames:T.BufferGeometry[]=[]
  const place=(g:T.BufferGeometry,vertical:boolean,side:number,x:number,y:number,z:number)=>g.rotateY(vertical?side*Math.PI/2:side>0?0:Math.PI).translate(x,y,z)
  let n=0
  const hall={id:'1',x:-1,r:1,z:-1,b:1,y:0,dy:0,dx:0}
@@ -33,18 +34,14 @@ export function hang(group:T.Group){
  const t=a+(k+.5)*(b-a)/count,w=1+rand()*.75,h=Math.min(w*1.25,ceiling(c)-c.y>3?2:1.5),width=h/1.25
  const at=(d:number)=>vert?[f+side*d,t]:[t,f+side*d]
  const [px,pz]=at(.5),y=elevation(c,px,pz)+1.62
- const add=(list:T.BufferGeometry[],g:T.BufferGeometry,d:number)=>{const [x,z]=at(d);g=place(g.toNonIndexed(),!!vert,side,x,y,z);list.push(list===pools?g:chart(g))}
+ const add=(list:T.BufferGeometry[],g:T.BufferGeometry,d:number)=>{const [x,z]=at(d);g=place(g.toNonIndexed(),!!vert,side,x,y,z);list.push(chart(g))}
  add(frames,new T.BoxGeometry(width+.09,h+.09,.05),.2)
  // The long galleries hold eight works each; shift the order per eight so they do not repeat one another.
  add(works[(n*5+(n>>3))%8],new T.PlaneGeometry(width,h),.228)
- add(pools,new T.PlaneGeometry(width*2.3,h*1.9),.172)
+ const [wx,wz]=at(.2);aim(wx,y,wz,vert?side:0,vert?0:side)
  }
  }
- const c=document.createElement('canvas');c.width=c.height=128
- const g=c.getContext('2d')!,r=g.createRadialGradient(64,50,4,64,64,64)
- r.addColorStop(0,'#8d7753');r.addColorStop(.5,'#43382a');r.addColorStop(1,'#000');g.fillStyle=r;g.fillRect(0,0,128,128)
  const add=(list:T.BufferGeometry[],m:T.Material)=>{if(list.length)group.add(new T.Mesh(mergeGeometries(list),m))}
- works.forEach((w,i)=>{const map=paint(i);add(w,new T.MeshStandardMaterial({map,emissiveMap:map,emissive:0xffffff,emissiveIntensity:.16,roughness:.8}))})
+ works.forEach((w,i)=>{const map=paint(i);add(w,new T.MeshStandardMaterial({map,roughness:.8}))})
  add(frames,new T.MeshStandardMaterial({color:0x1d1a17,roughness:.5}))
- add(pools,new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true,blending:T.AdditiveBlending,depthWrite:false,opacity:.24}))
 }

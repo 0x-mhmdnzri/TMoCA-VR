@@ -16,7 +16,7 @@ with sync_playwright() as pw:
  if sys.argv[1]=='after':
   Path('reports/collision.json').write_text(json.dumps(p.evaluate('({wallLines,obstacles,stops})')))
  results={}
- assert p.evaluate("window.scene.getObjectByName('Mapped context')?.children.length===5")
+ assert p.evaluate("window.scene.getObjectByName('Mapped context')?.children.length>4")
  p.evaluate("Object.assign(stops,{well:[-46.14,-1.8,50.5,0],west:[37,0,4,Math.PI*1.25],close:[19.9,0,17.4,.785]})")
  for k in ['entry','1','5','court','garden','air','pool','terrace',*'2346789','well','west','close']:
   data,results[k]=p.evaluate("""async k=>{

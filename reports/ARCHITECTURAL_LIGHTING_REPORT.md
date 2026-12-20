@@ -1,4 +1,6 @@
 # Lighting
+
+> Superseded on 20 December 2026 by [the present light system](ENVIRONMENT_LIGHTING_ARCHITECTURE.md). Kept as history.
 Static museum surfaces share one lightmap traced offline by pipelines/light.py. Only direct sun and its shadow are computed live. The numbers are in LIGHTING_CONFIGURATION.json.
 
 **Nothing was measured in the museum.** Intensities are relative values matched to photographs by eye. They are not lux, and no lamp model is known.

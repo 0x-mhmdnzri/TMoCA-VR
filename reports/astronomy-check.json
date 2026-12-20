@@ -1,0 +1,28 @@
+{
+ "sun": {
+  "n": 296,
+  "max_deg": 0.0151,
+  "mean_deg": 0.0063
+ },
+ "moon": {
+  "n": 270,
+  "max_deg": 0.0531,
+  "mean_deg": 0.0155
+ },
+ "stars": {
+  "n": 53,
+  "max_deg": 0.0243,
+  "mean_deg": 0.0082
+ },
+ "moon_lit_fraction_max_error": 0.0015,
+ "events_max_seconds": {
+  "astronomicalDawn": 1,
+  "civilDusk": 3,
+  "moonrise": 13,
+  "moonset": 10,
+  "sunrise": 1,
+  "sunset": 3
+ },
+ "zone_offset_mismatches": 0,
+ "reference": "PyEphem 4.2.1"
+}

@@ -1,0 +1,108 @@
+{
+ "date": "2026-12-20",
+ "machine": "no GPU, Chrome headless with SwiftShader",
+ "method": "every frame redrawn over a full turn at 1280x720, render ratio 0.4, median ms, two interleaved passes, nothing else running",
+ "before": "commit 314281e",
+ "frame_ms": {
+  "entry": {
+   "before": [
+    317,
+    250
+   ],
+   "after": [
+    283,
+    242
+   ]
+  },
+  "atrium": {
+   "before": [
+    217,
+    167
+   ],
+   "after": [
+    250,
+    233
+   ]
+  },
+  "gallery2": {
+   "before": [
+    233,
+    200
+   ],
+   "after": [
+    250,
+    267
+   ]
+  },
+  "gallery5": {
+   "before": [
+    333,
+    292
+   ],
+   "after": [
+    283,
+    317
+   ]
+  },
+  "court": {
+   "before": [
+    292,
+    317
+   ],
+   "after": [
+    308,
+    275
+   ]
+  }
+ },
+ "load_s": {
+  "before": [
+   21.0,
+   20.0
+  ],
+  "after": [
+   27.6,
+   29.7
+  ]
+ },
+ "build_size_mb": {
+  "before": 13,
+  "after": 24
+ },
+ "draw_calls": {
+  "entry": [
+   121,
+   141
+  ],
+  "atrium": [
+   94,
+   104
+  ],
+  "gallery2": [
+   103,
+   108
+  ],
+  "gallery5": [
+   261,
+   266
+  ],
+  "court": [
+   236,
+   244
+  ]
+ },
+ "gpu_path": {
+  "note": "counted while a software rasterizer stood in for a GPU at 800x512; frame times there mean nothing",
+  "triangles": {
+   "entry": 945021,
+   "atrium": 451032,
+   "gallery2": 461612
+  },
+  "draw_calls": {
+   "entry": 163,
+   "atrium": 110,
+   "gallery2": 111
+  }
+ },
+ "reading": "About level with the previous commit outdoors and in gallery 5; the atrium and gallery 2 are slower by about a quarter; loading takes 7 to 10 s longer. No real GPU or headset was available."
+}

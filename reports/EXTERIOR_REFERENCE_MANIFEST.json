@@ -1,0 +1,557 @@
+{
+ "source": "Wikimedia Commons API, collected 2026-12-20",
+ "searched": 493,
+ "kept": 26,
+ "empty_folders": {
+  "asphalt": "No licensed close photograph of the asphalt at this site was found. The surface is a CC0 scan of another road.",
+  "urban-details": "No licensed photograph of utility covers, drains or signs at this site was found. None were modelled."
+ },
+ "images": [
+  {
+   "file": "lighting-references/002-Iran-Tehran-Contemporary-art-Museum-at-night-Inf.jpg",
+   "title": "File:Iran - Tehran - Contemporary art Museum at night - (Information in page 1) - panoramio.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Iran_-_Tehran_-_Contemporary_art_Museum_at_night_-_(Information_in_page_1)_-_panoramio.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Iran_-_Tehran_-_Contemporary_art_Museum_at_night_-_%28Information_in_page_1%29_-_panoramio.jpg",
+   "photographer": "Alireza Javaheri",
+   "licence": "CC BY 3.0",
+   "date": "8 October 2010",
+   "original_size": [
+    3000,
+    4000
+   ],
+   "stored": "scaled copy from Wikimedia Commons, not altered otherwise",
+   "zone": "sculpture garden",
+   "features": "warm ground lights on sculpture and rubble wall",
+   "season": "autumn (from the date)",
+   "light": "night",
+   "confidence": "high",
+   "used_for": "places and colour of the outside lamps",
+   "reuse": "Attribution and licence notice required; share-alike applies to BY-SA files. Not used as a texture."
+  },
+  {
+   "file": "lighting-references/003-Iran-Tehran-Contemporary-art-Museum-at-night-Inf.jpg",
+   "title": "File:Iran - Tehran - Contemporary art Museum at night - (Information in page 1) - panoramio (1).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Iran_-_Tehran_-_Contemporary_art_Museum_at_night_-_(Information_in_page_1)_-_panoramio_(1).jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Iran_-_Tehran_-_Contemporary_art_Museum_at_night_-_%28Information_in_page_1%29_-_panoramio_%281%29.jpg",
+   "photographer": "Alireza Javaheri",
+   "licence": "CC BY 3.0",
+   "date": "8 October 2010",
+   "original_size": [
+    4000,
+    3000
+   ],
+   "stored": "scaled copy from Wikimedia Commons, not altered otherwise",
+   "zone": "museum facade",
+   "features": "warm light from below on rubble and concrete",
+   "season": "autumn (from the date)",
+   "light": "night",
+   "confidence": "high",
+   "used_for": "uplights on the walls",
+   "reuse": "Attribution and licence notice required; share-alike applies to BY-SA files. Not used as a texture."
+  },
+  {
+   "file": "lighting-references/159-commons.jpg",
+   "title": "File:موزه هنرهای معاصر در عروب.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%D9%85%D9%88%D8%B2%D9%87_%D9%87%D9%86%D8%B1%D9%87%D8%A7%DB%8C_%D9%85%D8%B9%D8%A7%D8%B5%D8%B1_%D8%AF%D8%B1_%D8%B9%D8%B1%D9%88%D8%A8.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/a/a8/%D9%85%D9%88%D8%B2%D9%87_%D9%87%D9%86%D8%B1%D9%87%D8%A7%DB%8C_%D9%85%D8%B9%D8%A7%D8%B5%D8%B1_%D8%AF%D8%B1_%D8%B9%D8%B1%D9%88%D8%A8.jpg",
+   "photographer": "Mohsen Khazaei",
+   "licence": "CC BY-SA 4.0",
+   "date": "2015-10-10 17:58:36",
+   "original_size": [
+    3264,
+    2448
+   ],
+   "stored": "scaled copy from Wikimedia Commons, not altered otherwise",
+   "zone": "museum facade and garden",
+   "features": "uplit facade and scoops, pines, lanterns",
+   "season": "autumn (from the date)",
+   "light": "dusk",
+   "confidence": "high",
+   "used_for": "dusk balance, pine forms",
+   "reuse": "Attribution and licence notice required; share-alike applies to BY-SA files. Not used as a texture."
+  },
+  {
+   "file": "lighting-references/005-Laleh-park-panoramio.jpg",
+   "title": "File:Laleh park پارک لاله - panoramio.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Laleh_park_%D9%BE%D8%A7%D8%B1%DA%A9_%D9%84%D8%A7%D9%84%D9%87_-_panoramio.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/4/46/Laleh_park_%D9%BE%D8%A7%D8%B1%DA%A9_%D9%84%D8%A7%D9%84%D9%87_-_panoramio.jpg",
+   "photographer": "Mahdi Kalhor",
+   "licence": "CC BY 3.0",
+   "date": "20 January 2009 (original upload date)",
+   "original_size": [
+    2048,
+    1536
+   ],
+   "stored": "scaled copy from Wikimedia Commons, not altered otherwise",
+   "zone": "Laleh Park",
+   "features": "park lamps",
+   "season": "winter (from the date)",
+   "light": "day",
+   "confidence": "medium",
+   "used_for": "globe lamp form",
+   "reuse": "Attribution and licence notice required; share-alike applies to BY-SA files. Not used as a texture."
+  },
+  {
+   "file": "museum-facades/161-1396102017015525213007964.jpg",
+   "title": "File:1396102017015525213007964 موزه هنرهای معاصر تهران.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:1396102017015525213007964_%D9%85%D9%88%D8%B2%D9%87_%D9%87%D9%86%D8%B1%D9%87%D8%A7%DB%8C_%D9%85%D8%B9%D8%A7%D8%B5%D8%B1_%D8%AA%D9%87%D8%B1%D8%A7%D9%86.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/a/af/1396102017015525213007964_%D9%85%D9%88%D8%B2%D9%87_%D9%87%D9%86%D8%B1%D9%87%D8%A7%DB%8C_%D9%85%D8%B9%D8%A7%D8%B5%D8%B1_%D8%AA%D9%87%D8%B1%D8%A7%D9%86.jpg",
+   "photographer": "Mohammad Hasan Aslani",
+   "licence": "CC BY 4.0",
+   "date": "20 February 2018",
+   "original_size": [
+    800,
+    490
+   ],
+   "stored": "scaled copy from Wikimedia Commons, not altered otherwise",
+   "zone": "forecourt",
+   "features": "setts, concrete posts with lanterns, bare planes holding a few brown leaves",
+   "season": "winter (from the date)",
+   "light": "overcast",
+   "confidence": "high",
+   "used_for": "winter planes, forecourt",
+   "reuse": "Attribution and licence notice required; share-alike applies to BY-SA files. Not used as a texture."
+  },
+  {
+   "file": "museum-facades/107-Tehran-Museum-of-Contemporary-Art-NorthFacade.jpg",
+   "title": "File:Tehran Museum of Contemporary Art NorthFacade.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Tehran_Museum_of_Contemporary_Art_NorthFacade.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/5/57/Tehran_Museum_of_Contemporary_Art_NorthFacade.jpg",
+   "photographer": "آرش حکیمی",
+   "licence": "CC BY-SA 4.0",
+   "date": "2018-09-14 14:25:45",
+   "original_size": [
+    3840,
+    2160
+   ],
+   "stored": "scaled copy from Wikimedia Commons, not altered otherwise",
+   "zone": "north side",
+   "features": "rubble wall, lawn, broadleaf trees",
+   "season": "late summer (from the date)",
+   "light": "day",
+   "confidence": "high",
+   "used_for": "lawn edge, tree sizes",
+   "reuse": "Attribution and licence notice required; share-alike applies to BY-SA files. Not used as a texture."
+  },
+  {
+   "file": "landscaping/102-Tehran-Museum-of-Contemporary-Art.jpg",
+   "title": "File:Tehran Museum of Contemporary Art.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Tehran_Museum_of_Contemporary_Art.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Tehran_Museum_of_Contemporary_Art.jpg",
+   "photographer": "Farzaneh",
+   "licence": "CC BY-SA 4.0",
+   "date": "2017-07-17",
+   "original_size": [
+    4048,
+    3036
+   ],
+   "stored": "scaled copy from Wikimedia Commons, not altered otherwise",
+   "zone": "sculpture garden",
+   "features": "lawn, hedges, broadleaf trees",
+   "season": "summer (from the date)",
+   "light": "day",
+   "confidence": "high",
+   "used_for": "lawn colour in summer",
+   "reuse": "Attribution and licence notice required; share-alike applies to BY-SA files. Not used as a texture."
+  },
+  {
+   "file": "landscaping/103-Tehran-Museum-of-Contemporary-Art-2.jpg",
+   "title": "File:Tehran Museum of Contemporary Art 2.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Tehran_Museum_of_Contemporary_Art_2.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Tehran_Museum_of_Contemporary_Art_2.jpg",
+   "photographer": "Farzaneh",
+   "licence": "CC BY-SA 4.0",
+   "date": "2017-07-17",
+   "original_size": [
+    4048,
+    3036
+   ],
+   "stored": "scaled copy from Wikimedia Commons, not altered otherwise",
+   "zone": "sculpture garden",
+   "features": "lawn and planting",
+   "season": "summer (from the date)",
+   "light": "day",
+   "confidence": "high",
+   "used_for": "planting density",
+   "reuse": "Attribution and licence notice required; share-alike applies to BY-SA files. Not used as a texture."
+  },
+  {
+   "file": "grass-and-vegetation/033-Tehran-Museum-of-Contemporary-Art-3.jpg",
+   "title": "File:Tehran Museum of Contemporary Art-3.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Tehran_Museum_of_Contemporary_Art-3.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Tehran_Museum_of_Contemporary_Art-3.jpg",
+   "photographer": "Farid.R",
+   "licence": "CC BY-SA 4.0",
+   "date": "2017-09-25 17:48:42",
+   "original_size": [
+    4160,
+    3120
+   ],
+   "stored": "scaled copy from Wikimedia Commons, not altered otherwise",
+   "zone": "sculpture garden",
+   "features": "worn and uneven lawn",
+   "season": "early autumn (from the date)",
+   "light": "day",
+   "confidence": "high",
+   "used_for": "colour variation of the lawn",
+   "reuse": "Attribution and licence notice required; share-alike applies to BY-SA files. Not used as a texture."
+  },
+  {
+   "file": "grass-and-vegetation/109-The-Sculpture-garden-of-Tehran-Museum-of-Contemp.jpg",
+   "title": "File:The Sculpture garden of Tehran Museum of Contemporary Art.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Sculpture_garden_of_Tehran_Museum_of_Contemporary_Art.JPG",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/b/b3/The_Sculpture_garden_of_Tehran_Museum_of_Contemporary_Art.JPG",
+   "photographer": "MRG90",
+   "licence": "CC BY-SA 4.0",
+   "date": "2015-01-20 11:33:13",
+   "original_size": [
+    3435,
+    2203
+   ],
+   "stored": "scaled copy from Wikimedia Commons, not altered otherwise",
+   "zone": "sculpture garden",
+   "features": "straw-coloured lawn, row of pines with bare trunks",
+   "season": "winter (from the date)",
+   "light": "day",
+   "confidence": "high",
+   "used_for": "winter lawn, pine row",
+   "reuse": "Attribution and licence notice required; share-alike applies to BY-SA files. Not used as a texture."
+  },
+  {
+   "file": "trees/full-tree/010-TMoCA-01.jpg",
+   "title": "File:TMoCA 01.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:TMoCA_01.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/b/b3/TMoCA_01.jpg",
+   "photographer": "Alireza.heydear",
+   "licence": "CC BY-SA 4.0",
+   "date": "2018-05-30 18:04:39",
+   "original_size": [
+    4000,
+    6000
+   ],
+   "stored": "scaled copy from Wikimedia Commons, not altered otherwise",
+   "zone": "sculpture garden",
+   "features": "pines",
+   "season": "spring (from the date)",
+   "light": "day",
+   "confidence": "high",
+   "used_for": "pine form",
+   "reuse": "Attribution and licence notice required; share-alike applies to BY-SA files. Not used as a texture."
+  },
+  {
+   "file": "trees/full-tree/015-TMoCA-06.jpg",
+   "title": "File:TMoCA 06.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:TMoCA_06.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/3/34/TMoCA_06.jpg",
+   "photographer": "Alireza.heydear",
+   "licence": "CC BY-SA 4.0",
+   "date": "2018-05-30 18:07:22",
+   "original_size": [
+    3738,
+    6000
+   ],
+   "stored": "scaled copy from Wikimedia Commons, not altered otherwise",
+   "zone": "sculpture garden",
+   "features": "pines",
+   "season": "spring (from the date)",
+   "light": "day",
+   "confidence": "high",
+   "used_for": "pine form",
+   "reuse": "Attribution and licence notice required; share-alike applies to BY-SA files. Not used as a texture."
+  },
+  {
+   "file": "trees/trunks/032-Tehran-Museum-of-Contemporary-Art-2.jpg",
+   "title": "File:Tehran Museum of Contemporary Art-2.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Tehran_Museum_of_Contemporary_Art-2.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Tehran_Museum_of_Contemporary_Art-2.jpg",
+   "photographer": "Farid.R",
+   "licence": "CC BY-SA 4.0",
+   "date": "2017-09-25 17:46:58",
+   "original_size": [
+    3120,
+    4160
+   ],
+   "stored": "scaled copy from Wikimedia Commons, not altered otherwise",
+   "zone": "sculpture garden",
+   "features": "pine trunks",
+   "season": "early autumn (from the date)",
+   "light": "day",
+   "confidence": "high",
+   "used_for": "trunk height without branches",
+   "reuse": "Attribution and licence notice required; share-alike applies to BY-SA files. Not used as a texture."
+  },
+  {
+   "file": "aerial-references/098-South-View-Laleh-Intl-Hotel-from-Southern-Tehran.jpg",
+   "title": "File:South View Laleh Intl Hotel from Southern Tehran Skyline Over Laleh Park.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:South_View_Laleh_Intl_Hotel_from_Southern_Tehran_Skyline_Over_Laleh_Park.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/9/9c/South_View_Laleh_Intl_Hotel_from_Southern_Tehran_Skyline_Over_Laleh_Park.jpg",
+   "photographer": "A.Davey from Portland, Oregon, EE UU",
+   "licence": "CC BY 2.0",
+   "date": "9 April 2010, 14:19",
+   "original_size": [
+    4288,
+    2848
+   ],
+   "stored": "scaled copy from Wikimedia Commons, not altered otherwise",
+   "zone": "Laleh Park",
+   "features": "canopy from above, mix of broadleaf trees and conifers",
+   "season": "spring (from the date)",
+   "light": "day",
+   "confidence": "medium",
+   "used_for": "share of conifers in the park",
+   "reuse": "Attribution and licence notice required; share-alike applies to BY-SA files. Not used as a texture."
+  },
+  {
+   "file": "trees/branches-and-leaves/061-Laleh-Park-North-Kargar-Teheran-Iran-panoramio.jpg",
+   "title": "File:Laleh Park, North Kargar, Teheran, Iran - panoramio.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Laleh_Park,_North_Kargar,_Teheran,_Iran_-_panoramio.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Laleh_Park%2C_North_Kargar%2C_Teheran%2C_Iran_-_panoramio.jpg",
+   "photographer": "✿ Vlinder  ✿",
+   "licence": "CC BY 3.0",
+   "date": "16 September 2013",
+   "original_size": [
+    1836,
+    3264
+   ],
+   "stored": "scaled copy from Wikimedia Commons, not altered otherwise",
+   "zone": "Laleh Park, North Kargar",
+   "features": "plane leaf",
+   "season": "early autumn (from the date)",
+   "light": "day",
+   "confidence": "high",
+   "used_for": "leaf outline",
+   "reuse": "Attribution and licence notice required; share-alike applies to BY-SA files. Not used as a texture."
+  },
+  {
+   "file": "trees/bark/069-Tehran-Park-Laleh-panoramio.jpg",
+   "title": "File:Tehran-Park Laleh - panoramio.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Tehran-Park_Laleh_-_panoramio.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Tehran-Park_Laleh_-_panoramio.jpg",
+   "photographer": "hassan jafari",
+   "licence": "CC BY 3.0",
+   "date": "5 February 2004",
+   "original_size": [
+    1024,
+    768
+   ],
+   "stored": "scaled copy from Wikimedia Commons, not altered otherwise",
+   "zone": "Laleh Park",
+   "features": "plane trunks",
+   "season": "winter (from the date)",
+   "light": "day",
+   "confidence": "medium",
+   "used_for": "bark pattern",
+   "reuse": "Attribution and licence notice required; share-alike applies to BY-SA files. Not used as a texture."
+  },
+  {
+   "file": "trees/bark/089-Laleh-Park-Tehran-Tehran-Iran-panoramio.jpg",
+   "title": "File:Laleh Park, Tehran, Tehran, Iran - panoramio.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Laleh_Park,_Tehran,_Tehran,_Iran_-_panoramio.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Laleh_Park%2C_Tehran%2C_Tehran%2C_Iran_-_panoramio.jpg",
+   "photographer": "hassan jafari",
+   "licence": "CC BY 3.0",
+   "date": "5 February 2004",
+   "original_size": [
+    2048,
+    1536
+   ],
+   "stored": "scaled copy from Wikimedia Commons, not altered otherwise",
+   "zone": "Laleh Park",
+   "features": "plane trunks",
+   "season": "winter (from the date)",
+   "light": "day",
+   "confidence": "medium",
+   "used_for": "bark pattern",
+   "reuse": "Attribution and licence notice required; share-alike applies to BY-SA files. Not used as a texture."
+  },
+  {
+   "file": "trees/bark/243-Chenar.jpg",
+   "title": "File:Chenar.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Chenar.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Chenar.jpg",
+   "photographer": "Ahura21",
+   "licence": "CC BY 3.0",
+   "date": "2009-11-26",
+   "original_size": [
+    2592,
+    1944
+   ],
+   "stored": "scaled copy from Wikimedia Commons, not altered otherwise",
+   "zone": "Saadabad, north Tehran",
+   "features": "oriental plane, species named by the photographer",
+   "season": "autumn (from the date)",
+   "light": "day",
+   "confidence": "medium",
+   "used_for": "same species in the same city, not at this site",
+   "reuse": "Attribution and licence notice required; share-alike applies to BY-SA files. Not used as a texture."
+  },
+  {
+   "file": "trees/canopy/252-Platanus-orientalis-avenue-Sa-ad-Abad-Palace-Teh.jpg",
+   "title": "File:Platanus orientalis avenue, Sa'ad Abad Palace, Tehran, Iran (14473686382).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Platanus_orientalis_avenue,_Sa%27ad_Abad_Palace,_Tehran,_Iran_(14473686382).jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/0/03/Platanus_orientalis_avenue%2C_Sa%27ad_Abad_Palace%2C_Tehran%2C_Iran_%2814473686382%29.jpg",
+   "photographer": "Julia Maudlin from Lake Oswego, Oregon, USA",
+   "licence": "CC BY 2.0",
+   "date": "2008-10-10 01:44",
+   "original_size": [
+    2021,
+    3031
+   ],
+   "stored": "scaled copy from Wikimedia Commons, not altered otherwise",
+   "zone": "Saadabad, north Tehran",
+   "features": "oriental plane avenue, species named by the photographer",
+   "season": "autumn (from the date)",
+   "light": "day",
+   "confidence": "medium",
+   "used_for": "branching, not at this site",
+   "reuse": "Attribution and licence notice required; share-alike applies to BY-SA files. Not used as a texture."
+  },
+  {
+   "file": "sidewalks/007-On-The-Way-To-Contemporary-Museum-Of-Arts-panora.jpg",
+   "title": "File:On The Way To Contemporary Museum Of Arts - panoramio.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:On_The_Way_To_Contemporary_Museum_Of_Arts_-_panoramio.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/1/16/On_The_Way_To_Contemporary_Museum_Of_Arts_-_panoramio.jpg",
+   "photographer": "M. PINARCI",
+   "licence": "CC BY-SA 3.0",
+   "date": "12 April 2012",
+   "original_size": [
+    2048,
+    1536
+   ],
+   "stored": "scaled copy from Wikimedia Commons, not altered otherwise",
+   "zone": "North Kargar, museum side",
+   "features": "grey slabs, red-brown tactile strip, hedge, green fence, trees at the kerb",
+   "season": "spring (from the date)",
+   "light": "day",
+   "confidence": "high",
+   "used_for": "layout of the pavement",
+   "reuse": "Attribution and licence notice required; share-alike applies to BY-SA files. Not used as a texture."
+  },
+  {
+   "file": "pavement/009-Slow-Walking-panoramio.jpg",
+   "title": "File:Slow Walking - panoramio.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Slow_Walking_-_panoramio.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Slow_Walking_-_panoramio.jpg",
+   "photographer": "M. PINARCI",
+   "licence": "CC BY-SA 3.0",
+   "date": "12 April 2012",
+   "original_size": [
+    2048,
+    1536
+   ],
+   "stored": "scaled copy from Wikimedia Commons, not altered otherwise",
+   "zone": "North Kargar, museum side",
+   "features": "slab size and joints",
+   "season": "spring (from the date)",
+   "light": "day",
+   "confidence": "high",
+   "used_for": "slab size",
+   "reuse": "Attribution and licence notice required; share-alike applies to BY-SA files. Not used as a texture."
+  },
+  {
+   "file": "curbs/035-Thank-You-panoramio-1.jpg",
+   "title": "File:Thank You - panoramio (1).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Thank_You_-_panoramio_(1).jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Thank_You_-_panoramio_%281%29.jpg",
+   "photographer": "M. PINARCI",
+   "licence": "CC BY-SA 3.0",
+   "date": "12 April 2012",
+   "original_size": [
+    2048,
+    1536
+   ],
+   "stored": "scaled copy from Wikimedia Commons, not altered otherwise",
+   "zone": "North Kargar, museum side",
+   "features": "kerb, tree pits",
+   "season": "spring (from the date)",
+   "light": "day",
+   "confidence": "high",
+   "used_for": "kerb and tree pits",
+   "reuse": "Attribution and licence notice required; share-alike applies to BY-SA files. Not used as a texture."
+  },
+  {
+   "file": "landscaping/132-Laleh-Park-07.jpg",
+   "title": "File:Laleh Park 07.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Laleh_Park_07.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/1/18/Laleh_Park_07.jpg",
+   "photographer": "Asadi s",
+   "licence": "CC BY-SA 4.0",
+   "date": "2015-11-11 08:50:52",
+   "original_size": [
+    3759,
+    2116
+   ],
+   "stored": "scaled copy from Wikimedia Commons, not altered otherwise",
+   "zone": "Laleh Park",
+   "features": "paths and lamps",
+   "season": "autumn (from the date)",
+   "light": "day",
+   "confidence": "medium",
+   "used_for": "park context",
+   "reuse": "Attribution and licence notice required; share-alike applies to BY-SA files. Not used as a texture."
+  },
+  {
+   "file": "surrounding-buildings/146-Parc-Laleh-T-h-ran-1.jpg",
+   "title": "File:Parc Laleh, Téhéran (1).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Parc_Laleh,_T%C3%A9h%C3%A9ran_(1).jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Parc_Laleh%2C_T%C3%A9h%C3%A9ran_%281%29.jpg",
+   "photographer": "ZarlokX",
+   "licence": "CC BY-SA 4.0",
+   "date": "2024-05-23",
+   "original_size": [
+    6000,
+    4000
+   ],
+   "stored": "scaled copy from Wikimedia Commons, not altered otherwise",
+   "zone": "Laleh Park edge",
+   "features": "buildings beyond the park",
+   "season": "spring (from the date)",
+   "light": "day",
+   "confidence": "medium",
+   "used_for": "height of surrounding buildings",
+   "reuse": "Attribution and licence notice required; share-alike applies to BY-SA files. Not used as a texture."
+  },
+  {
+   "file": "surrounding-buildings/088-Keshavarz-Blvd-Dec07-86-panoramio.jpg",
+   "title": "File:Keshavarz Blvd. Dec07, بلوار كشاورز، آذر86 - panoramio.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Keshavarz_Blvd._Dec07,_%D8%A8%D9%84%D9%88%D8%A7%D8%B1_%D9%83%D8%B4%D8%A7%D9%88%D8%B1%D8%B2%D8%8C_%D8%A2%D8%B0%D8%B186_-_panoramio.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Keshavarz_Blvd._Dec07%2C_%D8%A8%D9%84%D9%88%D8%A7%D8%B1_%D9%83%D8%B4%D8%A7%D9%88%D8%B1%D8%B2%D8%8C_%D8%A2%D8%B0%D8%B186_-_panoramio.jpg",
+   "photographer": "faramarzb",
+   "licence": "CC BY 3.0",
+   "date": "20 December 2007",
+   "original_size": [
+    2816,
+    1880
+   ],
+   "stored": "scaled copy from Wikimedia Commons, not altered otherwise",
+   "zone": "Keshavarz Boulevard",
+   "features": "four and five storey stone and brick fronts",
+   "season": "autumn (from the date)",
+   "light": "day",
+   "confidence": "medium",
+   "used_for": "facade materials, not the street in front of the museum",
+   "reuse": "Attribution and licence notice required; share-alike applies to BY-SA files. Not used as a texture."
+  },
+  {
+   "file": "road-markings/215-Tehran-KargarAve.jpg",
+   "title": "File:Tehran KargarAve.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Tehran_KargarAve.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/0/07/Tehran_KargarAve.jpg",
+   "photographer": "Ensie & Matthias",
+   "licence": "CC BY-SA 2.0",
+   "date": "2006-09-24 03:34:45",
+   "original_size": [
+    2592,
+    1944
+   ],
+   "stored": "scaled copy from Wikimedia Commons, not altered otherwise",
+   "zone": "Kargar Avenue",
+   "features": "asphalt, lane marks, zebra crossing, median rail",
+   "season": "early autumn (from the date)",
+   "light": "day",
+   "confidence": "medium",
+   "used_for": "wear of markings; exact position on the avenue not stated",
+   "reuse": "Attribution and licence notice required; share-alike applies to BY-SA files. Not used as a texture."
+  }
+ ]
+}

@@ -27,6 +27,9 @@ Frame time without a GPU rose at the entrance, in gallery 5 and in the court, an
 
 Not done: photogrammetric meshes or photo-projected textures, reflection probes, KTX2 and streaming, sculptures, and any test on a real GPU or headset.
 
+## Surroundings and light, December 2026
+See EXTERIOR_REFINEMENT_CHANGELOG.md, EXTERIOR_LIGHTING_VALIDATION.md and FINAL_LIGHTING_QUALITY_REPORT.md. The statements above about one fixed afternoon no longer apply.
+
 ## Checks
 - Browser comparison captures at 760 × 480. Compare architectural proportions visually, not by pixel correspondence. Camera viewpoint, relative scale, lighting and materials differ. In the first revision the board-form sample produced a repeated edge motif, the lower aperture showed sky and seating obstructed a route. Corrected by reducing patch contrast, closing the chamber, adjusting furniture and checking routes.
 - Collision regression covers the complete guided walk, connected galleries 2 through 9 in both directions, cinema, library/bookshop via cafe, the court in both directions on both sides of the basin, its gallery 5 and cafe doors, atrium threshold, curved ramp and exterior entry, plus spawn checks. This is sampled path coverage only.

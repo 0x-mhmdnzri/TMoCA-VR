@@ -1,0 +1,13 @@
+{
+ "provider": "Open-Meteo",
+ "kind": "weather model analysis for the grid cell of the museum, not a station at the museum",
+ "endpoints": ["https://api.open-meteo.com/v1/forecast", "https://air-quality-api.open-meteo.com/v1/air-quality"],
+ "key": "none needed",
+ "licence": "CC BY 4.0, free for non-commercial use within the provider's limits; a public or commercial launch needs their terms checked again",
+ "sent": "the museum's coordinates and the list of variables. As with any web request the provider sees the visitor's IP address. No referrer or cookies.",
+ "variables": ["temperature_2m", "relative_humidity_2m", "cloud_cover", "cloud_cover_low", "cloud_cover_high", "visibility", "rain", "showers", "snowfall", "wind_speed_10m", "wind_direction_10m", "aerosol_optical_depth"],
+ "cache_minutes": 15, "timeout_s": 8, "attempts": 3, "pause_after_429_minutes": 60, "pause_after_failure_minutes": 5,
+ "shown_to_visitor": "source, age in minutes, a stale mark after 90 minutes, and whether the weather is live or simulated",
+ "without_report": "last stored report; if there is none, a clear sky, and the menu says so",
+ "limits": "Past or future dates keep the present weather, which the menu also states. Historical weather is not requested."
+}

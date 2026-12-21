@@ -82,3 +82,18 @@ At the same winter time and view, mean absolute horizontal Sobel response in the
 Use tests/depth_views.py with tags baseline-4k, integrated-4k and ridge-4k on the corresponding builds. The private full frames and 1:1 crops live in reports/BEFORE_AFTER_COMPARISONS. Run pipelines/depth_comparison.py to reproduce reports/depth-comparison.json.
 
 The 1920 × 1080 pan check on the Radeon Pro 560X ranged from 3.64 fps in the court to 10.14 fps at the mountain view, below the 60 fps target. These are headless Chrome samples during concurrent validation, including CPU emulation. They do not establish a standalone display rate. See reports/motion-1080.json. XR frame rate remains untested.
+
+## Stills beyond the viewport (21 December 2026, SwiftShader)
+
+`still(width,height)` renders one frustum through `setViewOffset` tiles once the frame exceeds the GPU viewport. The tile limit is 4096 px a side. `tests/still.py all` ran on the merged branch (8585e04) at 09:00 UTC on 21 December, crystal profile, roof view toward the Alborz.
+
+| Check | Result |
+|---|---|
+| 1200 × 700, six 400 px tiles against one tile | mean absolute difference 0.269 of 255 (0.004 before the origin/main merge) |
+| 3840 × 2160 | 1 tile, 9 s |
+| 5120 × 2880 | 2 tiles of 2560 × 2880 |
+| 7680 × 4320 | 4 tiles of 3840 × 2160 |
+
+The run with six tiles used the software path, so bloom and the volume pass were not in the frame. On the desktop path these passes run per tile, and their seams were not checked. The 7680 × 4320 crop at 100 percent shows the DEM ridges, drainage lines and the snow edge on the Tochal massif behind the OSM envelopes. No upscaling or sharpening is applied. The frames stay local in reports/BEFORE_AFTER_COMPARISONS/still/.
+
+A fresh checkout had no public/tehran-*.bin or skyline.bin. The dev server then returned index.html, and terrain loading threw a page error. The loader now checks the byte length and continues without terrain, with a console warning. The rebuilt grids match the figures above: 3953.2 m maximum on the 30 m grid, 5588.1 m on the 120 m grid, and 44,577 envelopes, 6,077 of them with heights.

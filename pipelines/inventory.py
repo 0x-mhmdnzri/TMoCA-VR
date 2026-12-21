@@ -27,7 +27,7 @@ kinds=['wide','accent','ground','globe']
 def room(s):
     if -12.65<s[0]<-10.65 and -20.69<s[2]<-2.73 and s[1]<0:return 'cinemaLink'
     if s[1]<-4:
-        return 'office stair' if s[0]>-14.1 else 'administration B'+str(round((-s[1]-.95)/3.4))
+        return 'office stair' if s[0]>-14.1 else 'administration B'+str(round((-s[1]-.65)/3.6))
     for c in d['cells']:
         if c['x']<s[0]<c['r'] and c['z']<s[2]<c['b']:return c['id']
     return 'atrium' if abs(s[0])<13.6 and abs(s[2])<13.1 else 'outside'

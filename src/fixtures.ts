@@ -16,8 +16,8 @@ export function aim(x:number,y:number,z:number,nx:number,nz:number){
  const dx=s[0]-x,dz=s[2]-z,out=dx*nx+dz*nz,side=Math.abs(dx*nz-dz*nx),up=s[1]-y;if(out<.8||out>4.6||side>1.7||up<.5)return
  const d=Math.abs(out-1.7)+side*.8;if(d<score){score=d;best=i}
  })
- if(best<0)return false
- taken.add(best);const s=spots[best],d=new T.Vector3(x-s[0],y-s[1],z-s[2]).normalize();s.splice(3,4,d.x,d.y,d.z,KIND.accent);return true
+ if(best<0)return -1
+ taken.add(best);const s=spots[best],d=new T.Vector3(x-s[0],y-s[1],z-s[2]).normalize();s.splice(3,4,d.x,d.y,d.z,KIND.accent);return best
 }
 export const tint=(k:number)=>{
  // Black-body colour in linear sRGB, approximation by Tanner Helland, scaled to its brightest channel.

@@ -1,0 +1,24 @@
+{
+ "note": "Settings of the 'Cinematic Ultra' graphics profile (menu index 4), as in src/render.ts, src/hd.ts and src/trees.ts. For stills and capable desktops; it has no frame-rate budget. On the software renderer (no GPU) it falls back to the software limits shown. None of it was benchmarked on a GPU: the build machine has none.",
+ "source": ["src/render.ts budgets[4], quality(), cap()", "src/hd.ts", "src/trees.ts reach", "public/hd/index.json"],
+ "comparedWith": {"Ultra": {"steps": 32, "shadowMap": 4096, "pixelRatioCap": 2, "grassReach_m": 8, "treeNear_m": 26, "treeMid_m": 78, "textures": "1024 px"}},
+ "cinematicUltra": {
+  "volumetricSteps": 48,
+  "sunShadowMap_px": "8192, or the GPU's largest texture if smaller",
+  "sunShadowNormalBias": "1.65 * 152 / mapSize (about 2.5 shadow texels)",
+  "pixelRatio": "at least 1.5, at most 3 (supersampling on standard-density screens)",
+  "grassReach_m": 12,
+  "treeDetail": {"fullModels_within_m": 44, "midModels_within_m": 140},
+  "textures": {
+   "procedural": "2048 px maps reduced from 4096 px masters (pipelines/textures.py 4096 masters/textures, then pipelines/hd.py). Masters are kept out of git and out of the site.",
+   "scans": "Poly Haven CC0 surface scans at 2k (pipelines/scans.py 2k hd)",
+   "count": 45,
+   "notUpgraded": ["board", "plaster", "tile (pipelines/prepare.py, 1024 px only)"],
+   "anisotropy": "the GPU's maximum",
+   "swap": "on entering the profile the 1024 px images are replaced in place; leaving it restores them. No material or UV changes, so the light bake still applies."
+  },
+  "bakedLight": "unchanged: one 2048 px atlas (1984 of 2048 rows used). Cinematic Ultra does not trace light at run time."
+ },
+ "softwareFallback": {"volumetricSteps": 10, "shadowMap_px": 2048, "normalBias": 0.2, "pixelRatio": 0.6, "hdTextures": false, "treeMid_m": 20},
+ "mastersKeptSeparate": "Runtime maps derive from masters; masters are never served. Artwork images likewise: curator uploads keep the original file as master and serve a WebP derivative of at most 4096 px (src/artworks/data.ts)."
+}

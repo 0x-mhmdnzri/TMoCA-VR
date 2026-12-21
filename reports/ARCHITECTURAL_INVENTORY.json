@@ -1,0 +1,837 @@
+{
+ "note": "Spaces are the light-probe cells of the model (galleries, bays, halls, the café, library, cinema and the interpretive levels). \"VERIFIED_ARCHITECTURE\" means plan 87 or photographs show the space exists; its dimensions are still inferred (no survey). Unknown values are null.",
+ "units": "metre per world unit, nominal only",
+ "origin": "centre of atrium at entrance elevation",
+ "axes": "X right and Z down in rotated plan 87, Y up. Not geographic north.",
+ "evidenceSources": {
+  "plan": 87,
+  "site": 6048,
+  "atrium": [
+   15,
+   66,
+   114,
+   121
+  ],
+  "entrance": [
+   22,
+   23,
+   24
+  ],
+  "gallery5": [
+   9501
+  ],
+  "services": [
+   6037,
+   6040,
+   6041
+  ],
+  "galleries": [
+   6094,
+   9500
+  ]
+ },
+ "spaces": [
+  {
+   "id": "1",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": 14,
+   "walkStop": true
+  },
+  {
+   "id": "2",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": 16,
+   "walkStop": true
+  },
+  {
+   "id": "3",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": 12,
+   "walkStop": true
+  },
+  {
+   "id": "4",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": 16,
+   "walkStop": true
+  },
+  {
+   "id": "5",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": 12,
+   "walkStop": true
+  },
+  {
+   "id": "6",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": 14,
+   "walkStop": true
+  },
+  {
+   "id": "7",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": 3,
+   "walkStop": true
+  },
+  {
+   "id": "8",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": 5,
+   "walkStop": true
+  },
+  {
+   "id": "9",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": 15,
+   "walkStop": true
+  },
+  {
+   "id": "annex1",
+   "layer": "INTERPRETIVE_ARCHITECTURE",
+   "artworkSlots": 0,
+   "walkStop": true
+  },
+  {
+   "id": "annex2",
+   "layer": "INTERPRETIVE_ARCHITECTURE",
+   "artworkSlots": 0,
+   "walkStop": true
+  },
+  {
+   "id": "annex3",
+   "layer": "INTERPRETIVE_ARCHITECTURE",
+   "artworkSlots": 0,
+   "walkStop": true
+  },
+  {
+   "id": "bay2-e",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": null,
+   "walkStop": false
+  },
+  {
+   "id": "bay2-h",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": null,
+   "walkStop": false
+  },
+  {
+   "id": "bay2-s",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": null,
+   "walkStop": false
+  },
+  {
+   "id": "bay3-h",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": null,
+   "walkStop": false
+  },
+  {
+   "id": "bay3-n",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": null,
+   "walkStop": false
+  },
+  {
+   "id": "bay3-w",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": null,
+   "walkStop": false
+  },
+  {
+   "id": "bay4-h",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": null,
+   "walkStop": false
+  },
+  {
+   "id": "bay4-l",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": null,
+   "walkStop": false
+  },
+  {
+   "id": "bay4-n",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": null,
+   "walkStop": false
+  },
+  {
+   "id": "bay5-s1",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": null,
+   "walkStop": false
+  },
+  {
+   "id": "bay5-s2",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": null,
+   "walkStop": false
+  },
+  {
+   "id": "bay5-sa",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": null,
+   "walkStop": false
+  },
+  {
+   "id": "bay5-sb",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": null,
+   "walkStop": false
+  },
+  {
+   "id": "bay5-w1",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": null,
+   "walkStop": false
+  },
+  {
+   "id": "bay5-w2",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": null,
+   "walkStop": false
+  },
+  {
+   "id": "bay5-wa",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": null,
+   "walkStop": false
+  },
+  {
+   "id": "bay5-wb",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": null,
+   "walkStop": false
+  },
+  {
+   "id": "bay6-h",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": null,
+   "walkStop": false
+  },
+  {
+   "id": "bay6-t",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": null,
+   "walkStop": false
+  },
+  {
+   "id": "bay7-l",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": null,
+   "walkStop": false
+  },
+  {
+   "id": "bay8-a",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": null,
+   "walkStop": false
+  },
+  {
+   "id": "bay8-b",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": null,
+   "walkStop": false
+  },
+  {
+   "id": "bay8-e",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": null,
+   "walkStop": false
+  },
+  {
+   "id": "bay8-w",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": null,
+   "walkStop": false
+  },
+  {
+   "id": "bay9-a",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": null,
+   "walkStop": false
+  },
+  {
+   "id": "bay9-b",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": null,
+   "walkStop": false
+  },
+  {
+   "id": "bay9-c",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": null,
+   "walkStop": false
+  },
+  {
+   "id": "bay9-l",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": null,
+   "walkStop": false
+  },
+  {
+   "id": "bay9-n",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": null,
+   "walkStop": false
+  },
+  {
+   "id": "bay9-w",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": null,
+   "walkStop": false
+  },
+  {
+   "id": "books",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": 0,
+   "walkStop": true
+  },
+  {
+   "id": "cafe",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": 0,
+   "walkStop": true
+  },
+  {
+   "id": "cinema",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": 0,
+   "walkStop": true
+  },
+  {
+   "id": "library",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": 0,
+   "walkStop": true
+  },
+  {
+   "id": "link",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": 0,
+   "walkStop": false
+  },
+  {
+   "id": "return",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "artworkSlots": 0,
+   "walkStop": false
+  },
+  {
+   "id": "stair",
+   "layer": "INTERPRETIVE_ARCHITECTURE",
+   "artworkSlots": 0,
+   "walkStop": true
+  }
+ ],
+ "elements": [
+  {
+   "element": "circuit, courtyard and main atrium adjacency",
+   "status": "DOCUMENTED",
+   "source": [
+    87
+   ],
+   "confidence": "medium",
+   "limits": "rectangularized trace, no survey"
+  },
+  {
+   "element": "central spiral, eight paired supports and oil basin",
+   "status": "CORROBORATED",
+   "source": [
+    15,
+    87,
+    114
+   ],
+   "confidence": "medium"
+  },
+  {
+   "element": "entrance front: proportions, sign band, recessed glass screen, double door, folding grille, poster case, plaque",
+   "status": "CORROBORATED",
+   "source": [
+    1,
+    11,
+    12,
+    19,
+    22,
+    24,
+    57,
+    60,
+    69
+   ],
+   "confidence": "medium",
+   "limits": "11.8 m width from plan 87; 4.3 m height from people in 0069 and width ratios in 0019 and 0024. Door detail follows 0060; 0012 shows a later arrangement. Poster left blank. Persian sign uses a system font, not the original calligraphy."
+  },
+  {
+   "element": "four quarter-round light scoops on the atrium diagonals, glazed outwards",
+   "status": "CORROBORATED",
+   "source": [
+    11,
+    12,
+    19,
+    22,
+    24,
+    57,
+    58,
+    97,
+    115,
+    117,
+    132
+   ],
+   "confidence": "medium",
+   "limits": "outer width 4.6 m and top 12.8 m solved from 0019, 0024 and 0057; 0012, held out, gives a width within 2 percent of the model. Reach 4.5 m is an estimate. The solution assumes the 11.8 m front."
+  },
+  {
+   "element": "gallery quarter-vault side coves with clerestory glazing and dark coffered centre",
+   "status": "OBSERVED",
+   "source": [
+    95,
+    100,
+    102,
+    103,
+    6034,
+    6094
+   ],
+   "confidence": "medium",
+   "limits": "gallery number of each photograph is unknown; applied to galleries 2, 3, 4 and 6 by analogy; plan 87 draws the matching pair of ceiling lines in all four"
+  },
+  {
+   "element": "ochre rubble cladding with concrete cap",
+   "status": "OBSERVED",
+   "source": [
+    13,
+    54,
+    58,
+    123,
+    127
+   ],
+   "confidence": "medium",
+   "limits": "procedural texture; extent on unseen walls inferred"
+  },
+  {
+   "element": "rounded stone bays on gallery axes",
+   "status": "CORROBORATED",
+   "source": [
+    13,
+    87
+   ],
+   "confidence": "low",
+   "limits": "heights estimated, not enterable"
+  },
+  {
+   "element": "court layout: diagonal axis, basin, four flights, paired retaining walls, corner portals",
+   "status": "CORROBORATED",
+   "source": [
+    6,
+    14,
+    82,
+    84,
+    87,
+    126,
+    128
+   ],
+   "confidence": "medium",
+   "limits": "outlines read manually from plan 87 and mirrored about its diagonal; not surveyed"
+  },
+  {
+   "element": "court riser counts: 7 beside the basin, then 4 and 4, with 3 up to the gallery 5 door",
+   "status": "OBSERVED",
+   "source": [
+    6,
+    14,
+    82,
+    84,
+    127,
+    128
+   ],
+   "confidence": "medium",
+   "limits": "the split of the first 7 into 4 and 3 around the side terraces is inferred"
+  },
+  {
+   "element": "court levels",
+   "status": "INFERRED",
+   "confidence": "low",
+   "values": {
+    "riser_m": 0.145,
+    "tread_m": 0.42,
+    "levels_m": [
+     0,
+     -0.58,
+     -1.015,
+     -1.595,
+     -2.175
+    ],
+    "gallery5_door_m": -1.8
+   },
+   "limits": "riser height assumed; the result agrees with the separately assumed gallery 5 level"
+  },
+  {
+   "element": "court planting, planter kerbs, closed wings and their roof lights, cafe glazing detail",
+   "status": "INFERRED",
+   "source": [
+    14,
+    82,
+    84,
+    87
+   ],
+   "confidence": "low",
+   "limits": "wings follow plan 87 but their heights are estimated and they cannot be entered; the sculptures shown in photographs are omitted"
+  },
+  {
+   "element": "gallery 5 chamfered corner with glazed court door, four central roof lights, beam grid and eight piers",
+   "status": "CORROBORATED",
+   "source": [
+    6,
+    87,
+    9501
+   ],
+   "confidence": "medium",
+   "limits": "positions read manually from plan 87; heights, beam depth and pier size estimated"
+  },
+  {
+   "element": "gallery 5 west and south niches with rounded ends and side alcoves",
+   "status": "DOCUMENTED",
+   "source": [
+    87
+   ],
+   "confidence": "medium",
+   "limits": "walls and openings from plan 87; ceiling heights, finishes and the form and direction of the alcove roof lights are inferred; no interior photograph identified"
+  },
+  {
+   "element": "gallery 2: passage, vaulted hall, crossing, south room and the ramp to gallery 3",
+   "status": "DOCUMENTED",
+   "source": [
+    87
+   ],
+   "confidence": "medium",
+   "limits": "walls, openings and ramp extent from plan 87; the 0.55 m drop is assumed"
+  },
+  {
+   "element": "galleries 6 to 9: numbering, vaulted hall of 6, ramp 7 beside the court, cross-shaped 8 and 9 with alcoves and rounded ends",
+   "status": "DOCUMENTED",
+   "source": [
+    87
+   ],
+   "confidence": "medium",
+   "limits": "the 1.64 m drop from 6 to 9 is assumed and spread evenly over the drawn ramps; the diagonal hatch north of gallery 8 is built as a plain ramp; ceilings, finishes and roof lights inferred"
+  },
+  {
+   "element": "restaurant footprint, column positions and terrace over gallery 9",
+   "status": "DOCUMENTED",
+   "source": [
+    87
+   ],
+   "confidence": "medium",
+   "limits": "terrace walls, glazing and furniture inferred"
+  },
+  {
+   "element": "triangular rooms beside the lobby and round-ended tower at the atrium corner",
+   "status": "DOCUMENTED",
+   "source": [
+    87,
+    7051
+   ],
+   "confidence": "low",
+   "limits": "closed volumes; heights estimated, tower set just outside the squared corner of the model"
+  },
+  {
+   "element": "gallery 3: vaulted hall, crossing, rounded west turn and the ramps to gallery 4",
+   "status": "DOCUMENTED",
+   "source": [
+    87
+   ],
+   "confidence": "medium",
+   "limits": "walls and ramp extents from plan 87; the 0.6 m drop is assumed and spread evenly over the three ramps; ceilings and finishes inferred"
+  },
+  {
+   "element": "gallery 3 north room at court level, screen to the crossing, and glazed slots",
+   "status": "INFERRED",
+   "source": [
+    87
+   ],
+   "confidence": "low",
+   "limits": "plan 87 shows a door to the third court terrace, a thin line towards the crossing and faint 1.1 m gaps in three walls; reading these as a lower room, a glazed overlook and windows is an interpretation"
+  },
+  {
+   "element": "gallery 4: vaulted hall with south end, crossing, north room with court-side end",
+   "status": "DOCUMENTED",
+   "source": [
+    87
+   ],
+   "confidence": "medium",
+   "limits": "walls, openings and ramp extents from plan 87; level -1.15 m assumed; ceilings, finishes and the north roof light inferred"
+  },
+  {
+   "element": "absolute elevations and construction measurements",
+   "status": "UNKNOWN",
+   "confidence": "unknown"
+  },
+  {
+   "element": "all metric dimensions",
+   "status": "INFERRED",
+   "confidence": "low",
+   "values": {
+    "rectified_plan_px_per_m": 8.8,
+    "lower_level_m": -4,
+    "ramp_radii_m": [
+     5.85,
+     8.85
+    ],
+    "upper_hall_height_m": 5.8,
+    "eye_m": 1.62,
+    "body_radius_m": 0.26,
+    "atrium_centre_ceiling_m": 7.3,
+    "scoop_top_m": 12.4,
+    "gallery_centre_ceiling_m": 3.9,
+    "gallery_vault_top_m": 6.25
+   },
+   "limits": "working hypotheses, not certified scale"
+  },
+  {
+   "element": "gallery boundaries and connectors, incl. stepped lane, curvature, roof completion, structural thicknesses, finishes, furniture, lamps, signs",
+   "status": "INFERRED",
+   "confidence": "low",
+   "implementation": "src/layout.ts and src/build.ts"
+  },
+  {
+   "element": "service wing location and elevations, exterior extents, garden planting, landscape and unobserved facades",
+   "status": "INFERRED",
+   "confidence": "low",
+   "limits": "indicative. Sculptures, non-public spaces and undocumented wings excluded"
+  },
+  {
+   "element": "exhibitions",
+   "status": "UNKNOWN",
+   "limits": "paintings on the walls are invented placeholders (src/art.ts); no collection work is reproduced"
+  },
+  {
+   "element": "gallery vaults: both vaults of a hall glazed to plan west, zinc falling to plan east",
+   "status": "CORROBORATED",
+   "source": [
+    4,
+    13,
+    57,
+    61,
+    73,
+    89,
+    100,
+    406,
+    6029
+   ],
+   "confidence": "high for direction, low for dimensions",
+   "limits": "radius and height estimated; earlier versions had the east vault reversed"
+  },
+  {
+   "element": "forecourt: setts, grey margins, pale rosette, lantern posts and lattice fence",
+   "status": "OBSERVED",
+   "source": [
+    1,
+    19,
+    24,
+    57,
+    69
+   ],
+   "confidence": "medium",
+   "limits": "state after the lanterns replaced the globe lamps of 0069; post spacing, fence offsets and rosette drawing estimated"
+  },
+  {
+   "element": "lawn, path, street pavement, trees and shrubs outside",
+   "status": "INFERRED",
+   "source": [
+    57,
+    63,
+    64,
+    70
+   ],
+   "confidence": "low",
+   "limits": "lawn east of the building is photographed; tree positions, species and the pavement are invented. Sculptures and Laleh Park omitted."
+  },
+  {
+   "element": "spotlight heads, their positions, dimming and colour",
+   "status": "INFERRED",
+   "source": [
+    71,
+    97,
+    99,
+    117
+   ],
+   "confidence": "low",
+   "limits": "photographs show heads in the atrium; count and positions are estimated everywhere"
+  },
+  {
+   "element": "trees of the surrounding park",
+   "status": "INFERRED",
+   "confidence": "low",
+   "limits": "src/trees.ts; every position is invented"
+  }
+ ],
+ "inferred": [
+  {
+   "element": "court levels",
+   "status": "INFERRED",
+   "confidence": "low",
+   "values": {
+    "riser_m": 0.145,
+    "tread_m": 0.42,
+    "levels_m": [
+     0,
+     -0.58,
+     -1.015,
+     -1.595,
+     -2.175
+    ],
+    "gallery5_door_m": -1.8
+   },
+   "limits": "riser height assumed; the result agrees with the separately assumed gallery 5 level"
+  },
+  {
+   "element": "court planting, planter kerbs, closed wings and their roof lights, cafe glazing detail",
+   "status": "INFERRED",
+   "source": [
+    14,
+    82,
+    84,
+    87
+   ],
+   "confidence": "low",
+   "limits": "wings follow plan 87 but their heights are estimated and they cannot be entered; the sculptures shown in photographs are omitted"
+  },
+  {
+   "element": "gallery 3 north room at court level, screen to the crossing, and glazed slots",
+   "status": "INFERRED",
+   "source": [
+    87
+   ],
+   "confidence": "low",
+   "limits": "plan 87 shows a door to the third court terrace, a thin line towards the crossing and faint 1.1 m gaps in three walls; reading these as a lower room, a glazed overlook and windows is an interpretation"
+  },
+  {
+   "element": "absolute elevations and construction measurements",
+   "status": "UNKNOWN",
+   "confidence": "unknown"
+  },
+  {
+   "element": "all metric dimensions",
+   "status": "INFERRED",
+   "confidence": "low",
+   "values": {
+    "rectified_plan_px_per_m": 8.8,
+    "lower_level_m": -4,
+    "ramp_radii_m": [
+     5.85,
+     8.85
+    ],
+    "upper_hall_height_m": 5.8,
+    "eye_m": 1.62,
+    "body_radius_m": 0.26,
+    "atrium_centre_ceiling_m": 7.3,
+    "scoop_top_m": 12.4,
+    "gallery_centre_ceiling_m": 3.9,
+    "gallery_vault_top_m": 6.25
+   },
+   "limits": "working hypotheses, not certified scale"
+  },
+  {
+   "element": "gallery boundaries and connectors, incl. stepped lane, curvature, roof completion, structural thicknesses, finishes, furniture, lamps, signs",
+   "status": "INFERRED",
+   "confidence": "low",
+   "implementation": "src/layout.ts and src/build.ts"
+  },
+  {
+   "element": "service wing location and elevations, exterior extents, garden planting, landscape and unobserved facades",
+   "status": "INFERRED",
+   "confidence": "low",
+   "limits": "indicative. Sculptures, non-public spaces and undocumented wings excluded"
+  },
+  {
+   "element": "exhibitions",
+   "status": "UNKNOWN",
+   "limits": "paintings on the walls are invented placeholders (src/art.ts); no collection work is reproduced"
+  },
+  {
+   "element": "lawn, path, street pavement, trees and shrubs outside",
+   "status": "INFERRED",
+   "source": [
+    57,
+    63,
+    64,
+    70
+   ],
+   "confidence": "low",
+   "limits": "lawn east of the building is photographed; tree positions, species and the pavement are invented. Sculptures and Laleh Park omitted."
+  },
+  {
+   "element": "spotlight heads, their positions, dimming and colour",
+   "status": "INFERRED",
+   "source": [
+    71,
+    97,
+    99,
+    117
+   ],
+   "confidence": "low",
+   "limits": "photographs show heads in the atrium; count and positions are estimated everywhere"
+  },
+  {
+   "element": "trees of the surrounding park",
+   "status": "INFERRED",
+   "confidence": "low",
+   "limits": "src/trees.ts; every position is invented"
+  }
+ ],
+ "interpretive": [
+  {
+   "element": "lower levels −1 to −3, stair shaft and door from Gallery 9",
+   "status": "INTERPRETIVE_ARCHITECTURE",
+   "confidence": "none",
+   "source": [],
+   "code": "src/annex.ts",
+   "values": {
+    "levels_m": [
+     -4,
+     -7.6,
+     -11.2,
+     -14.8
+    ],
+    "plate_m": {
+     "x": [
+      -34,
+      -13.8
+     ],
+     "z": [
+      -20,
+      0
+     ]
+    },
+    "door_m": {
+     "x": [
+      -15.85,
+      -14.75
+     ],
+     "z": -5.568,
+     "head": -1.85
+    }
+   },
+   "limits": "invented on request; no plan, photograph or text of the museum's offices was found. Real existence, place, size and use are unknown (null). Switchable off; labelled interpretive in the page",
+   "report": "reports/LOWER_LEVEL_RECONSTRUCTION_REPORT.md"
+  },
+  {
+   "element": "artwork slot positions (107)",
+   "status": "INFERRED",
+   "confidence": "low",
+   "code": "src/art.ts",
+   "limits": "walls follow the model; slot spacing, height (centre 1.62 m) and sizes are chosen for the walkthrough, not taken from a hanging plan",
+   "register": "reports/ARTWORK_SLOTS.json"
+  }
+ ],
+ "counts": {
+  "spaces": 49,
+  "interpretive": 4,
+  "artworkSlots": 107,
+  "wallLines": 1223,
+  "walkStops": 22
+ },
+ "survey": null,
+ "photogrammetryMesh": null
+}

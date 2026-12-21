@@ -313,5 +313,56 @@
    ],
    "limits": "state after the lanterns replaced the globe lamps of 0069; post spacing, fence offsets and rosette drawing estimated"
   }
- ]
+ ],
+ "interpretive": [
+  {
+   "element": "lower levels −1 to −3, stair shaft and door from Gallery 9",
+   "status": "INTERPRETIVE_ARCHITECTURE",
+   "confidence": "none",
+   "source": [],
+   "code": "src/annex.ts",
+   "values": {
+    "levels_m": [
+     -4,
+     -7.6,
+     -11.2,
+     -14.8
+    ],
+    "plate_m": {
+     "x": [
+      -34,
+      -13.8
+     ],
+     "z": [
+      -20,
+      0
+     ]
+    },
+    "door_m": {
+     "x": [
+      -15.85,
+      -14.75
+     ],
+     "z": -5.568,
+     "head": -1.85
+    }
+   },
+   "limits": "invented on request; no plan, photograph or text of the museum's offices was found. Real existence, place, size and use are unknown (null). Switchable off; labelled interpretive in the page",
+   "report": "reports/LOWER_LEVEL_RECONSTRUCTION_REPORT.md"
+  },
+  {
+   "element": "artwork slot positions (107)",
+   "status": "INFERRED",
+   "confidence": "low",
+   "code": "src/art.ts",
+   "limits": "walls follow the model; slot spacing, height (centre 1.62 m) and sizes are chosen for the walkthrough, not taken from a hanging plan",
+   "register": "reports/ARTWORK_SLOTS.json"
+  }
+ ],
+ "real_lower_levels": {
+  "exist": null,
+  "depth_m": null,
+  "layout": null,
+  "note": "unknown"
+ }
 }

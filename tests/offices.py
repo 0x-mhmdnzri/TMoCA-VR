@@ -18,13 +18,10 @@ with sync_playwright() as pw:
   p.evaluate("""async()=>{
     const mod=n=>import(performance.getEntriesByType('resource').find(e=>e.name.includes('/src/'+n+'.ts')).name)
     window.rr=await mod('render')
-    window.works=(await mod('collection')).catalog
+    window.works=shelf.all()
     document.body.classList.add('play')
     Object.assign(environment.settings,{mode:'manual',ms:Date.UTC(2026,5,21,8,30),weather:'clear'})
     environment.wake()
-    const {center:c,normal:n}=works.find(s=>s.room==='1')
-    stops.display=[c.x+2.3*n.x,c.y-1.62,c.z+2.3*n.z,Math.atan2(n.x,n.z)]
-    stops.steps=[-11.65,-4,3.38,Math.PI]
   }""")
   assert p.evaluate("light.id")==json.load(open('src/light.json'))['bakedFor']
   assert p.evaluate("works.length===new Set(works.map(w=>w.id)).size")
@@ -41,31 +38,8 @@ with sync_playwright() as pw:
   (out/(k+'.jpg')).write_bytes(base64.b64decode(data.split(',')[1]))
   print(k,flush=True)
  load()
- for k in ['steps','admin1','office8','office17','office22','office10','1','display']:shot(k)
- p.mouse.click(420,270)
- p.wait_for_selector('#work[open]',timeout=22000)
- p.click('#work summary')
- p.fill('#workTitle','آزمون قاب')
- p.fill('#workDetails','شرح اول\nشرح دوم')
- p.set_input_files('#workFile','public/tile.jpg')
- p.click('#workSave')
- p.wait_for_function("document.querySelector('#workName').textContent==='آزمون قاب'")
- p.click('#work summary')
- with p.expect_download() as downloaded:p.click('#workExport')
- record=json.loads(downloaded.value.path().read_text())
- assert record['title']=='آزمون قاب' and record['image'].startswith('data:image/jpeg;base64,')
- p.click('#workClose')
- load()
- p.wait_for_function("works.some(w=>w.overlay)")
- shot('display')
- x,y=p.evaluate("""()=>{const v=works.find(s=>s.room==='1').tag.clone().project(camera);return [(1+v.x)*420,(1-v.y)*270]}""")
- p.mouse.click(x,y)
- p.wait_for_selector('#work[open]',timeout=22000)
- assert p.inner_text('#workName')=='آزمون قاب'
- assert 'شرح دوم' in p.inner_text('#workText')
- p.screenshot(path=str(out/'plaque.png'))
- p.click('#repro')
- assert p.evaluate("document.getElementById('repro').classList.contains('zoom')")
+ for k in ['stair','annex1','annex2','annex3','1']:shot(k)
+ assert p.evaluate("works.length>0 && !!document.querySelector('#curator')")
  assert not errors,errors[:3]
  print('PASS')
  b.close()

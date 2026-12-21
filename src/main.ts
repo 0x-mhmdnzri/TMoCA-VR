@@ -1,8 +1,10 @@
-import './collection.css'
-import {collection,inspecting} from './collection'
-import {rooms} from './offices'
 import * as T from 'three'
-import {scene,manager,build,art,light,late} from './build'
+import {scene,manager,build,art,light,late,zones} from './build'
+import {slots} from './art'
+import {repositories,ArtworkRegistry} from './artworks/data'
+import {ArtworkSlotManager,surfaces,configure} from './artworks/display'
+import {ArtworkInteractionSystem} from './artworks/interact'
+import {ArtworkUploadService} from './artworks/curator'
 import {portraits,tend} from './trees'
 import {mow,survey} from './grass'
 import {season,wind} from './nature'
@@ -10,23 +12,25 @@ import {tick,exposure as adapted,settings as sky,state as air,wake} from './envi
 import {compose,dust} from './volume'
 import {fall} from './rain'
 import {controls,words} from './controls'
-import {renderer,camera,rig,quality,grassReach,profile,start,sun,detailed,cull,adapt,simplify,invalidate,take,sharpen} from './render'
+import {desktop,renderer,camera,rig,quality,grassReach,profile,start,sun,detailed,cull,adapt,simplify,invalidate,take,sharpen} from './render'
 import {software} from './device'
 import {floor,move,clear} from './motion'
 import {stops,tour} from './layout'
 import {doors} from './door'
+import {inspect,inspection,MODES,legend,type Mode} from './inspect'
+import {annex,names as annexNames,note as annexNote,LEVELS} from './annex'
 import {sound,listen} from './sound'
 const $=(s:string)=>document.getElementById(s) as HTMLInputElement
 let eyeY=0,en=false,look=0,pitch=0,here='1',playing=false
 let leg=-1,stuck=0
 const word=(a:string,b:string)=>en?b:a
-const names:Record<string,string[]>={air:['نمای هوایی','Aerial view'],entry:['ورودی','Entrance'],garden:['باغ','Garden'],pool:['حوض روغن','Oil pool'],ramp:['رمپ','Ramp'],link:['مسیر ارتباطی','Passage'],return:['سه‌راهی پای رمپ','Lower junction'],court:['حیاط','Court'],terrace:['حیاط، تراز بالا','Court, upper terrace'],books:['کتاب‌فروشی','Bookshop'],library:['کتابخانه','Library'],cinema:['سینماتک','Cinema'],cafe:['کافه','Café'],'1':['سرسرای مرکزی','Atrium']}
+const names:Record<string,string[]>={air:['نمای هوایی','Aerial view'],entry:['ورودی','Entrance'],garden:['باغ','Garden'],pool:['حوض روغن','Oil pool'],ramp:['رمپ','Ramp'],link:['مسیر ارتباطی','Passage'],return:['تراز پایین','Lower hall'],court:['حیاط','Court'],terrace:['حیاط، تراز بالا','Court, upper terrace'],books:['کتاب‌فروشی','Bookshop'],library:['کتابخانه','Library'],cinema:['سینماتک','Cinema'],cafe:['کافه','Café'],'1':['سرسرای مرکزی','Atrium']}
 const notes:Record<string,string[]>={
  air:['نگاه کلی به حجم‌ها و نورگیرهای قوسی. برای ورود، یک مقصد یا نقطه‌ای روی پلان را انتخاب کنید.','The volumes and curved light scoops from above. Pick a destination or a point on the plan to go inside.'],
  entry:['طراحی کامران دیبا، گشایش در ۱۳۵۶. نورگیرهای قوسی پشت سردر از بادگیرهای ایرانی الهام گرفته‌اند.','Designed by Kamran Diba, opened in 1977. The curved scoops behind the portal recall Iranian windcatchers.'],
  '1':['قلب ساختمان: چهار نورگیر بر فراز رمپی حلقوی که به حوض روغن می‌رسد.','The heart of the building: four light scoops above a spiral ramp leading to the oil pool.'],
  pool:['جایگاه اثر «ماده و ذهن» نوریوکی هاراگوچی، حوضی از روغن تیره با سطحی آینه‌وار.','Home of Noriyuki Haraguchi’s “Matter and Mind”, a basin of dark oil with a mirror surface.'],
- ramp:['پای رمپ، پشت به حوض بایستید. سمت چپ به ادارات، روبه‌رو به گالری ۹ و سمت راست به سینماتک می‌رسید.','At the foot of the ramp, face away from the pool. Offices are left, Gallery 9 ahead and the cinema right.'],
+ ramp:['شیب پیوسته‌ای که سرسرا را به پایین‌ترین تراز وصل می‌کند.','A continuous slope joining the atrium to the lowest level.'],
  court:['حیاط مجسمه: پنج تراز سنگ‌فرش که بر محوری مورب از درِ سرسرا تا گالری ۵ پایین می‌رود.','The sculpture court: five paved levels stepping down a diagonal axis from the atrium door to Gallery 5.'],
  terrace:['حوض بتنی در گوشهٔ تراز بالاست و پله‌ها از دو سوی آن پایین می‌روند.','The concrete basin marks the corner of the upper terrace; steps descend on both sides of it.'],
  '5':['سقف مشبک بتنی با چهار نورگیر، و گوشه‌ای بریده که درِ شیشه‌ای آن رو به محور حیاط باز می‌شود.','A coffered concrete ceiling with four skylights, and a cut corner whose glass door opens on the court axis.'],
@@ -34,21 +38,19 @@ const notes:Record<string,string[]>={
  vault:['نور از پنجره‌های بالای دیوار بر طاق‌های کناری می‌تابد. تابلوها فرضی‌اند.','Clerestory light washes the side vaults. The paintings are invented placeholders.']
 }
 names.cinemaLink=['دالان سینماتک','Cinema passage']
-notes.return=['سه مسیر به گالری ۹، پلکان اداری و سینماتک. اتصال سینماتک و بخش اداری پیشنهادی است.','Gallery 9, office stair and cinema. Office and cinema connections are conjectural.']
-notes.cinemaLink=notes.return
-names.helix=['پلکان اداری','Office stair']
-names.admin0=['پای رمپ · ورودی ادارات','Foot of ramp · Offices']
-for(let i=1;i<=3;i++)names['admin'+i]=['اداری −'+i,'Offices B'+i]
-for(const r of rooms)names[r.id]=[r.fa+' · −'+r.storey,r.en+' · B'+r.storey]
-function note(k:string){
- if(/^(office|admin|helix)/.test(k))return word('طرح پیشنهادی بر پایهٔ فهرست واحدهای موزه. جای اتاق‌ها و پلکان تخمینی است.','Study based on the published department list. Floor assignments and stair are conjectural.')
- return notes[['2','3','4','6'].includes(k)?'vault':k]?.[+en]??''}
+notes.cinemaLink=['اتصال پیشنهادی','Interpretive connection']
+// Interpretive levels: named apart and always marked as invented.
+Object.assign(names,annexNames)
+for(const k of Object.keys(annexNames))notes[k]=annexNote
+Object.assign(stops,{stair:[-15.3,LEVELS[0],-6.8,0],annex1:[-21,LEVELS[1],-7,Math.PI/2],annex2:[-21,LEVELS[2],-7,Math.PI/2],annex3:[-21,LEVELS[3],-7,Math.PI/2]})
+function note(k:string){return notes[['2','3','4','6'].includes(k)?'vault':k]?.[+en]??''}
 function name(k:string){return names[k]?.[+en]??word('گالری ','Gallery ')+k}
 function translate(){
  document.documentElement.dir=en?'ltr':'rtl';document.documentElement.lang=en?'en':'fa'
- const strings={planToggle:['پلان','Plan'],title:['موزه هنرهای معاصر تهران','Tehran Museum of Contemporary Art'],enter:['شروع بازدید ←','Start the visit →'],tour:['تور خودکار','Guided walk'],artName:['تابلوها و پلاک‌ها','Art and labels'],audioName:['صدا','Sound'],settings:['راهنما و تنظیمات','Controls'],dest:['مقصد','Go to'],vel:['سرعت','Speed'],sens:['حساسیت','Sensitivity'],seat:['حالت نشسته','Seated VR'],turn:['چرخش پیوسته','Smooth turn'],tele:['فقط پرش در VR','Teleport only'],compare:['تطبیق عکس','Photo overlay'],gfx:['کیفیت','Quality'],guide:['بازسازی آزمایشی · ابعاد و مسیرها تخمینی‌اند','Experimental reconstruction · Estimated dimensions and routes'],help:['حرکت با WASD یا فلش، دویدن با Shift، نگاه با ماوس یا لمس، آزادسازی با Esc، پلان با P، تور با T، تنظیمات با M و مقایسه با C','WASD or arrows to walk · Shift to run · drag to look · Esc releases mouse · P plan · T tour · M menu · C compare'],note:['شماره‌گذاری و مکان خدمات قطعی نیست. برای دیدن یا ثبت تصویر، روی قاب یا پلاک کنارش بزنید. تابلوهای اولیه فرضی‌اند. VR به هدست سازگار نیاز دارد.','Room numbering and amenities are approximate. Click any picture or plaque to view or edit it. Initial works are invented. VR requires compatible hardware.']}
+ const strings={annexName:['طبقات تفسیری زیرزمین','Interpretive lower levels'],planToggle:['پلان','Plan'],title:['موزه هنرهای معاصر تهران','Tehran Museum of Contemporary Art'],enter:['شروع بازدید ←','Start the visit →'],tour:['تور خودکار','Guided walk'],artName:['تابلوهای فرضی','Placeholder art'],audioName:['صدا','Sound'],settings:['راهنما و تنظیمات','Controls'],dest:['مقصد','Go to'],vel:['سرعت','Speed'],sens:['حساسیت','Sensitivity'],seat:['حالت نشسته','Seated VR'],turn:['چرخش پیوسته','Smooth turn'],tele:['فقط پرش در VR','Teleport only'],compare:['تطبیق عکس','Photo overlay'],gfx:['کیفیت','Quality'],guide:['بازسازی آزمایشی · ابعاد و مسیرها تخمینی‌اند','Experimental reconstruction · Estimated dimensions and routes'],help:['حرکت با WASD یا فلش، دویدن با Shift، نگاه با ماوس یا لمس، آزادسازی با Esc، پلان با P، تور با T، تنظیمات با M و مقایسه با C','WASD or arrows to walk · Shift to run · drag to look · Esc releases mouse · P plan · T tour · M menu · C compare'],note:['شماره‌گذاری و مکان خدمات قطعی نیست. تابلوها ساختگی‌اند و آثار موزه را نشان نمی‌دهند. VR به هدست سازگار نیاز دارد.','Room numbering and amenities are approximate. Paintings are invented, not collection works. VR requires compatible hardware.']}
  for(const [k,v] of Object.entries(strings))$(k).textContent=v[+en]
  $('lang').textContent=en?'فا':'EN';label();words(en)
+ if(shelf){shelf.english=en;shelf.plaques();invalidate()}if(works){works.english=en;if(works.open)works.show(works.open)}
  $('where').innerHTML=['air',...Object.keys(stops)].map(k=>'<option value="'+k+'">'+name(k)+'</option>').join('')
 }
 function label(){$('loc').textContent=name(here)+word(' · تخمینی',' · estimated');$('about').textContent=note(here)}
@@ -58,7 +60,7 @@ function go(k:string){
  $('menu').hidden=true;$('ref').hidden=true;$('photo').value='0'
 }
 // Close-range views for judging materials: no walking limits, no interface.
-function view(x:number,y:number,z:number,turn:number,tilt:number){leg=-1;velocity.set(0,0,0);rig.position.set(x,y-1.62,z);eyeY=y-1.62;look=turn;pitch=tilt;here='garden';label();invalidate()}
+function view(x:number,y:number,z:number,turn:number,tilt:number){leg=-1;velocity.set(0,0,0);rig.position.set(x,y-desktop.eye,z);eyeY=y-desktop.eye;look=turn;pitch=tilt;here='garden';label();invalidate()}
 function play(){
  playing=true;sound($('audio').checked);document.body.classList.add('play');$('menu').hidden=true
  if(matchMedia('(pointer:fine)').matches)renderer.domElement.requestPointerLock()?.catch(()=>{})
@@ -68,19 +70,22 @@ $('settings').onclick=menu;$('lang').onclick=()=>{en=!en;translate()}
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
 $('where').onchange=()=>go($('where').value)
 const graphics=$('quality') as unknown as HTMLSelectElement
-graphics.selectedIndex=software?2:innerWidth<750?2:4;graphics.onchange=()=>quality(graphics.selectedIndex)
+graphics.selectedIndex=software?2:innerWidth<750?2:1;graphics.onchange=()=>quality(graphics.selectedIndex)
 $('enter').onclick=play
 $('tour').onclick=()=>{if(leg>=0){leg=-1;document.body.classList.remove('touring');return}sound($('audio').checked);go('1');leg=0;stuck=0;playing=true;document.body.classList.add('play','touring')}
 $('audio').onchange=()=>sound($('audio').checked)
 $('vr').addEventListener('click',()=>sound($('audio').checked))
 $('art').onchange=()=>{art.visible=$('art').checked;invalidate()}
+$('annexOn').onchange=()=>{annex.on=$('annexOn').checked;if(!annex.on&&(here==='stair'||here.startsWith('annex')))go('9');invalidate()}
 const keys=new Set<string>(),velocity=new T.Vector3(),stick=new T.Vector2()
 window.onkeydown=e=>{
- if(inspecting()||(e.target as HTMLElement).matches('select,input,textarea'))return
+ if((e.target as HTMLElement).matches('select,input'))return
  keys.add(e.code);if(e.repeat)return
  if(/^(Arrow|Key[WASD]$)/.test(e.code))halt()
  if(e.code==='KeyT')$('tour').click()
  if(e.code==='KeyM')menu()
+ if((e.code==='KeyE'||e.code==='Enter')&&works?.activate())document.exitPointerLock?.()
+ if(e.code==='Escape')works?.close()
  if(e.code==='KeyP')$('planToggle').click()
  if(e.code==='KeyC'){
  if(!$('ref').hidden)$('ref').hidden=true
@@ -90,13 +95,38 @@ window.onkeydown=e=>{
 window.onkeyup=e=>keys.delete(e.code)
 window.onblur=()=>{keys.clear();stick.set(0,0)}
 const halt=()=>{leg=-1;document.body.classList.remove('touring')}
+// Works on the walls: slots from the building, content from public/artworks and the curator's edits.
+let works:ArtworkInteractionSystem|null=null,shelf:ArtworkSlotManager|null=null,pointerMoved=false
+const pointer=new T.Vector2(),aimRay=new T.Raycaster()
+async function museumWorks(){
+ const r=await repositories(),registry=new ArtworkRegistry(r.served,r.edits);await registry.refresh()
+ configure(renderer);surfaces(zones)
+ shelf=new ArtworkSlotManager(registry,slots);shelf.english=en;shelf.setLight(light.map);art.add(shelf.root)
+ await shelf.build()
+ works=new ArtworkInteractionSystem(shelf,camera,scene);works.english=en
+ if(r.curator&&r.edits?.writable){const up=new ArtworkUploadService(registry,r.edits,shelf,r.remote),w=works;w.onEdit=id=>{w.close();up.edit(id)}}
+ xrPick.fn=(o,d)=>{const t=works!.cast(o,d);if(!t)return false;works!.showWorld(t.slot,camera.getWorldPosition(new T.Vector3()));return true}
+ shelf.cull(rig.position);Object.assign(window,{works,shelf,registry});invalidate()
+}
 let dragging=false
+const down={x:0,y:0,t:0}
 renderer.domElement.onpointerdown=e=>{
  if(!$('menu').hidden){$('menu').hidden=true;return}
+ down.x=e.clientX;down.y=e.clientY;down.t=performance.now()
+ // With the view locked to the mouse, a click opens whatever is in the middle of the screen.
+ if(document.pointerLockElement&&works?.focus){works.activate();document.exitPointerLock();return}
  halt();dragging=true;renderer.domElement.setPointerCapture(e.pointerId)
- if(playing&&e.pointerType==='mouse'&&!document.pointerLockElement&&e.button===2)play()
+ if(playing&&e.pointerType==='mouse'&&!document.pointerLockElement)play()
 }
-renderer.domElement.onpointerup=renderer.domElement.onpointercancel=()=>dragging=false
+renderer.domElement.onpointercancel=()=>dragging=false
+// A short tap or click without dragging selects the work or plaque under it.
+renderer.domElement.onpointerup=e=>{
+ dragging=false
+ if(!works||document.pointerLockElement||Math.hypot(e.clientX-down.x,e.clientY-down.y)>6||performance.now()-down.t>450)return
+ const b=renderer.domElement.getBoundingClientRect(),ndc=new T.Vector2((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1),r=new T.Raycaster()
+ r.setFromCamera(ndc,camera);const t=works.cast(r.ray.origin,r.ray.direction);if(t)works.activate(t)
+}
+renderer.domElement.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const b=renderer.domElement.getBoundingClientRect();pointer.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);pointerMoved=true})
 document.onpointermove=e=>{
  if(!document.pointerLockElement&&(!dragging||e.target!==renderer.domElement))return
  const gain=+$('sensitivity').value*(e.pointerType==='touch'?.005:.002)
@@ -121,9 +151,15 @@ manager.onLoad=()=>{
 }
 late.run=simplify
 let ready=false
-build();simplify()
-collection(scene,art,camera,renderer.domElement,light.map!,invalidate,()=>{halt();keys.clear();stick.set(0,0);velocity.set(0,0,0)})
-start();translate();controls(()=>{wake();invalidate()},view);go('entry');quality(graphics.selectedIndex)
+// Diagnostic views for the team, not for visitors.
+if(/[?&](inspect|curator)\b/.test(location.search)){
+ const row=document.createElement('label'),pick=document.createElement('select'),key=document.createElement('div')
+ row.innerHTML='<span>Inspection</span>';pick.innerHTML=MODES.map(m=>`<option>${m}</option>`).join('');row.append(pick);$('menu').prepend(row)
+ key.id='legend';key.style.cssText='position:fixed;left:2vw;bottom:2vh;font:12px Arial;background:#000a;padding:6px 10px;border-radius:3px;pointer-events:none';document.body.append(key)
+ pick.onchange=()=>{inspect(scene,pick.value as Mode,light.map,sun);key.innerHTML=legend().map(([n,c])=>`<div><b style="color:${c}">■</b> ${n}</div>`).join('');key.hidden=!key.innerHTML;invalidate()}
+ key.hidden=true;Object.assign(window,{inspect:(m:Mode)=>{pick.value=m;pick.dispatchEvent(new Event('change'))}})
+}
+build();void museumWorks();simplify();start();translate();controls(()=>{wake();invalidate()},view);go('entry');quality(graphics.selectedIndex)
 $('ref').src='/ref15.jpg'
 // Eyes adapt gently between daylight and the galleries.
 const outside=()=>['entry','garden','court','terrace','air'].includes(here)&&!(here==='entry'&&(rig.position.x+rig.position.z)*Math.SQRT1_2<24.2)
@@ -156,7 +192,7 @@ let pose='',restAt=0
 let again=false
 const still0=new T.Vector3(0,0,-1),trail=new T.Vector3(),trail2=new T.Vector3()
 const stats={ratio:1,frames:[] as number[],calls:0,tris:0}
-Object.assign(window,{environment:{settings:sky,state:air,wake},tune:{adapted,dust},exposureNow:()=>renderer.toneMappingExposure,camera,scene,go,rig,stats,move,floor,stops})
+Object.assign(window,{environment:{settings:sky,state:air,wake},tune:{adapted,dust},exposureNow:()=>renderer.toneMappingExposure,camera,scene,go,rig,stats,move,floor,stops,pose:(x:number,y:number,z:number,a:number,t:number)=>{leg=-1;velocity.set(0,0,0);rig.position.set(x,y,z);eyeY=y;look=a;pitch=t;const g=floor(x,z,y);if(g){here=g.id;label()}invalidate()}})
 renderer.setAnimationLoop(()=>{
  const oil=scene.getObjectByName('oil')!
  oil.visible=detailed()&&Math.hypot(rig.position.x,rig.position.z)<10.3
@@ -168,7 +204,7 @@ renderer.setAnimationLoop(()=>{
  if(leg>=0)walkTour(dt);
  velocity.lerp(dir.multiplyScalar(+$('speed').value*(keys.has('ShiftLeft')||keys.has('ShiftRight')?2.2:1)),1-Math.exp(-dt*9))
  if(here!=='air')move(rig.position,velocity.x*dt,velocity.z*dt)
- eyeY=movedFloor(eyeY,rig.position.y,dt);camera.position.set(0,1.62+eyeY-rig.position.y,0);camera.rotation.set(pitch,look,0)
+ eyeY=movedFloor(eyeY,rig.position.y,dt);camera.position.set(0,desktop.eye+eyeY-rig.position.y,0);camera.rotation.set(pitch,look,0)
  }
  if(doors(renderer.xr.isPresenting?camera.getWorldPosition(new T.Vector3()).setY(rig.position.y):rig.position,dt))invalidate()
  const news=tick(dt,detailed());if(news){if(news>1)renderer.shadowMap.needsUpdate=true;invalidate()}
@@ -193,6 +229,12 @@ renderer.setAnimationLoop(()=>{
  if(detailed()&&['court','entry','terrace','garden','air'].includes(here)&&now-wind.value.w*1000>40){
   wind.value.w=now/1000;invalidate()
  }
+ if(works&&shelf&&!renderer.xr.isPresenting&&(moved||pointerMoved)){
+  if(frame%10===0||moved)shelf.cull(rig.position)
+  rig.updateMatrixWorld(true)                                                   // after a jump the matrices still hold the last frame
+  aimRay.setFromCamera(document.pointerLockElement||!pointerMoved||!matchMedia('(pointer:fine)').matches?new T.Vector2():pointer,camera)
+  if(works.update(aimRay.ray.origin,aimRay.ray.direction))invalidate();pointerMoved=false
+ }
  if(!renderer.xr.isPresenting&&!moved&&!changed&&!take())return
  if(moved)adapt(gap)
  const open=['court','terrace','5','cafe'].includes(here)||here==='3'&&rig.position.y<-1.4||here==='1'&&rig.position.z-rig.position.x>14
@@ -202,8 +244,8 @@ renderer.setAnimationLoop(()=>{
  cull(here==='air',open)
  const wet=air.weather.snow>.05?2:air.weather.rain>.05?1:0;if(fall(scene,camera.getWorldPosition(trail2),wet&&detailed()&&outside()?wet:0,air.sky))invalidate()
  stats.ratio=renderer.getPixelRatio()
- if(detailed())[stats.calls,stats.tris]=compose(renderer,scene,camera,sun,outside(),profile!==1,here)
+ if(detailed()&&inspection.mode==='off')[stats.calls,stats.tris]=compose(renderer,scene,camera,sun,outside(),profile!==1,here)
  else{renderer.render(scene,camera);stats.calls=renderer.info.render.calls;stats.tris=renderer.info.render.triangles}
 })
-import {setupXR,updateXR} from './xr'
+import {setupXR,updateXR,xrPick} from './xr'
 setupXR()

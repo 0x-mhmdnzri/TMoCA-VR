@@ -1,0 +1,3046 @@
+{
+ "note": "Slots as built by src/art.ts with the served overrides of public/artworks/slots.json. Positions in metres (scene frame, y up); rotation is a quaternion. The walls are those of the model (VERIFIED_ARCHITECTURE where the plan shows them); the slot positions themselves are chosen for this walkthrough, not taken from a hanging plan.",
+ "count": 107,
+ "enabled": 107,
+ "slots": [
+  {
+   "id": "G2-01",
+   "galleryId": "2",
+   "levelId": "L0.00",
+   "wallId": "G2-W1",
+   "position": [
+    5.0272727272727264,
+    1.62,
+    17.784090909090907
+   ],
+   "rotation": [
+    -0.0,
+    -0.7071067811865475,
+    -0.0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.3403008260684093,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-1",
+   "plaqueId": "G2-01-P",
+   "lightIds": [],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G2-02",
+   "galleryId": "2",
+   "levelId": "L0.00",
+   "wallId": "G2-W1",
+   "position": [
+    5.0272727272727264,
+    1.62,
+    21.30681818181818
+   ],
+   "rotation": [
+    -0.0,
+    -0.7071067811865475,
+    -0.0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.7084837317529524,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-6",
+   "plaqueId": "G2-02-P",
+   "lightIds": [
+    85
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G2-03",
+   "galleryId": "2",
+   "levelId": "L0.00",
+   "wallId": "G2-W1",
+   "position": [
+    5.0272727272727264,
+    1.62,
+    24.829545454545453
+   ],
+   "rotation": [
+    -0.0,
+    -0.7071067811865475,
+    -0.0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 2.09,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-3",
+   "plaqueId": "G2-03-P",
+   "lightIds": [
+    86
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G2-04",
+   "galleryId": "2",
+   "levelId": "L0.00",
+   "wallId": "G2-W1",
+   "position": [
+    5.0272727272727264,
+    1.62,
+    28.352272727272727
+   ],
+   "rotation": [
+    -0.0,
+    -0.7071067811865475,
+    -0.0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 2.09,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-8",
+   "plaqueId": "G2-04-P",
+   "lightIds": [
+    88
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G2-05",
+   "galleryId": "2",
+   "levelId": "L0.00",
+   "wallId": "G2-W1",
+   "position": [
+    5.0272727272727264,
+    1.62,
+    31.875
+   ],
+   "rotation": [
+    -0.0,
+    -0.7071067811865475,
+    -0.0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 2.09,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-5",
+   "plaqueId": "G2-05-P",
+   "lightIds": [],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G2-06",
+   "galleryId": "2",
+   "levelId": "L0.00",
+   "wallId": "G2-W2",
+   "position": [
+    -5.4818181818181815,
+    1.62,
+    17.784090909090907
+   ],
+   "rotation": [
+    0,
+    0.7071067811865475,
+    0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 2.09,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-2",
+   "plaqueId": "G2-06-P",
+   "lightIds": [],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G2-07",
+   "galleryId": "2",
+   "levelId": "L0.00",
+   "wallId": "G2-W2",
+   "position": [
+    -5.4818181818181815,
+    1.62,
+    21.30681818181818
+   ],
+   "rotation": [
+    0,
+    0.7071067811865475,
+    0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 2.09,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-7",
+   "plaqueId": "G2-07-P",
+   "lightIds": [
+    81
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G2-08",
+   "galleryId": "2",
+   "levelId": "L0.00",
+   "wallId": "G2-W2",
+   "position": [
+    -5.4818181818181815,
+    1.62,
+    24.829545454545453
+   ],
+   "rotation": [
+    0,
+    0.7071067811865475,
+    0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 2.09,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-4",
+   "plaqueId": "G2-08-P",
+   "lightIds": [
+    82
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G2-09",
+   "galleryId": "2",
+   "levelId": "L0.00",
+   "wallId": "G2-W2",
+   "position": [
+    -5.4818181818181815,
+    1.62,
+    28.352272727272727
+   ],
+   "rotation": [
+    0,
+    0.7071067811865475,
+    0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 2.09,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-2",
+   "plaqueId": "G2-09-P",
+   "lightIds": [
+    84
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G2-10",
+   "galleryId": "2",
+   "levelId": "L0.00",
+   "wallId": "G2-W2",
+   "position": [
+    -5.4818181818181815,
+    1.62,
+    31.875
+   ],
+   "rotation": [
+    0,
+    0.7071067811865475,
+    0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.6422581877255618,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-7",
+   "plaqueId": "G2-10-P",
+   "lightIds": [],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G2-11",
+   "galleryId": "2",
+   "levelId": "L0.00",
+   "wallId": "G2-W3",
+   "position": [
+    -3.8636363636363633,
+    1.62,
+    33.43636363636363
+   ],
+   "rotation": [
+    0,
+    1,
+    0,
+    6.123233995736766e-17
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 2.018361103516473,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-4",
+   "plaqueId": "G2-11-P",
+   "lightIds": [],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G2-12",
+   "galleryId": "2",
+   "levelId": "L0.00",
+   "wallId": "G2-W7",
+   "position": [
+    2.3,
+    1.62,
+    35.397727272727266
+   ],
+   "rotation": [
+    -0.0,
+    -0.7071067811865475,
+    -0.0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.6175668013620037,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-1",
+   "plaqueId": "G2-12-P",
+   "lightIds": [
+    94
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G2-13",
+   "galleryId": "2",
+   "levelId": "L0.00",
+   "wallId": "G2-W8",
+   "position": [
+    5.0272727272727264,
+    1.62,
+    39.090909090909086
+   ],
+   "rotation": [
+    -0.0,
+    -0.7071067811865475,
+    -0.0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.4052304911940503,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-6",
+   "plaqueId": "G2-13-P",
+   "lightIds": [],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G2-14",
+   "galleryId": "2",
+   "levelId": "L0.00",
+   "wallId": "G2-W9",
+   "position": [
+    -5.4818181818181815,
+    1.62,
+    39.090909090909086
+   ],
+   "rotation": [
+    0,
+    0.7071067811865475,
+    0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.7313654983992992,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-3",
+   "plaqueId": "G2-14-P",
+   "lightIds": [],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G2-15",
+   "galleryId": "2",
+   "levelId": "L0.00",
+   "wallId": "G2-W10",
+   "position": [
+    -3.920454545454545,
+    1.62,
+    40.82272727272726
+   ],
+   "rotation": [
+    0,
+    1,
+    0,
+    6.123233995736766e-17
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.5199315970239378,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-8",
+   "plaqueId": "G2-15-P",
+   "lightIds": [
+    108
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G2-16",
+   "galleryId": "2",
+   "levelId": "L0.00",
+   "wallId": "G2-W11",
+   "position": [
+    3.2386363636363633,
+    1.62,
+    40.82272727272726
+   ],
+   "rotation": [
+    0,
+    1,
+    0,
+    6.123233995736766e-17
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 2.012851181320311,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-5",
+   "plaqueId": "G2-16-P",
+   "lightIds": [],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G3-01",
+   "galleryId": "3",
+   "levelId": "L-0.55",
+   "wallId": "G3-W1",
+   "position": [
+    -8.95,
+    1.07,
+    38.95454545454545
+   ],
+   "rotation": [
+    -0.0,
+    -0.7071067811865475,
+    -0.0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.8248044504690006,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-3",
+   "plaqueId": "G3-01-P",
+   "lightIds": [],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G3-02",
+   "galleryId": "3",
+   "levelId": "L-0.55",
+   "wallId": "G3-W1",
+   "position": [
+    -8.95,
+    1.07,
+    42.54545454545454
+   ],
+   "rotation": [
+    -0.0,
+    -0.7071067811865475,
+    -0.0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.6358990324909795,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-8",
+   "plaqueId": "G3-02-P",
+   "lightIds": [
+    113
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G3-03",
+   "galleryId": "3",
+   "levelId": "L-0.55",
+   "wallId": "G3-W1",
+   "position": [
+    -8.95,
+    1.07,
+    46.13636363636363
+   ],
+   "rotation": [
+    -0.0,
+    -0.7071067811865475,
+    -0.0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 2.0150390758912726,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-5",
+   "plaqueId": "G3-03-P",
+   "lightIds": [
+    114
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G3-04",
+   "galleryId": "3",
+   "levelId": "L-0.55",
+   "wallId": "G3-W1",
+   "position": [
+    -8.95,
+    1.07,
+    49.72727272727272
+   ],
+   "rotation": [
+    -0.0,
+    -0.7071067811865475,
+    -0.0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 2.0342485046196956,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-2",
+   "plaqueId": "G3-04-P",
+   "lightIds": [
+    116
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G3-05",
+   "galleryId": "3",
+   "levelId": "L-0.55",
+   "wallId": "G3-W1",
+   "position": [
+    -8.95,
+    1.07,
+    53.31818181818181
+   ],
+   "rotation": [
+    -0.0,
+    -0.7071067811865475,
+    -0.0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.4496171432219527,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-7",
+   "plaqueId": "G3-05-P",
+   "lightIds": [],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G3-06",
+   "galleryId": "3",
+   "levelId": "L-0.55",
+   "wallId": "G3-W2",
+   "position": [
+    -19.345454545454544,
+    1.07,
+    39.166666666666664
+   ],
+   "rotation": [
+    0,
+    0.7071067811865475,
+    0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.4878261313565664,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-4",
+   "plaqueId": "G3-06-P",
+   "lightIds": [],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G3-07",
+   "galleryId": "3",
+   "levelId": "L-0.55",
+   "wallId": "G3-W2",
+   "position": [
+    -19.345454545454544,
+    1.07,
+    43.18181818181818
+   ],
+   "rotation": [
+    0,
+    0.7071067811865475,
+    0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.478789709809371,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-1",
+   "plaqueId": "G3-07-P",
+   "lightIds": [
+    110
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G3-08",
+   "galleryId": "3",
+   "levelId": "L-0.55",
+   "wallId": "G3-W2",
+   "position": [
+    -19.345454545454544,
+    1.07,
+    47.196969696969695
+   ],
+   "rotation": [
+    0,
+    0.7071067811865475,
+    0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.4786527661006679,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-6",
+   "plaqueId": "G3-08-P",
+   "lightIds": [
+    111
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G3-09",
+   "galleryId": "3",
+   "levelId": "L-0.55",
+   "wallId": "G3-W3",
+   "position": [
+    -19.345454545454544,
+    1.07,
+    52.72727272727272
+   ],
+   "rotation": [
+    0,
+    0.7071067811865475,
+    0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.9895398539232743,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-4",
+   "plaqueId": "G3-09-P",
+   "lightIds": [
+    112
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G3-10",
+   "galleryId": "3",
+   "levelId": "L-0.55",
+   "wallId": "G3-W4",
+   "position": [
+    -17.755681818181817,
+    1.07,
+    54.91363636363636
+   ],
+   "rotation": [
+    0,
+    1,
+    0,
+    6.123233995736766e-17
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.9063248884684059,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-1",
+   "plaqueId": "G3-10-P",
+   "lightIds": [],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G3-11",
+   "galleryId": "3",
+   "levelId": "L-0.55",
+   "wallId": "G3-W5",
+   "position": [
+    -10.596590909090908,
+    1.07,
+    54.91363636363636
+   ],
+   "rotation": [
+    0,
+    1,
+    0,
+    6.123233995736766e-17
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 2.062400488493685,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-6",
+   "plaqueId": "G3-11-P",
+   "lightIds": [],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G3-12",
+   "galleryId": "3",
+   "levelId": "L-1.59",
+   "wallId": "G3-W6",
+   "position": [
+    -8.95,
+    0.025000000000000133,
+    31.818181818181813
+   ],
+   "rotation": [
+    -0.0,
+    -0.7071067811865475,
+    -0.0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 2.09,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-3",
+   "plaqueId": "G3-12-P",
+   "lightIds": [],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G4-01",
+   "galleryId": "4",
+   "levelId": "L-1.06",
+   "wallId": "G4-W1",
+   "position": [
+    -21.36363636363636,
+    0.56,
+    51.16363636363636
+   ],
+   "rotation": [
+    0,
+    1,
+    0,
+    6.123233995736766e-17
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.3924752789595982,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-8",
+   "plaqueId": "G4-01-P",
+   "lightIds": [
+    146
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G4-02",
+   "galleryId": "4",
+   "levelId": "L-1.15",
+   "wallId": "G4-W2",
+   "position": [
+    -23.38181818181818,
+    0.4700000000000002,
+    53.20454545454545
+   ],
+   "rotation": [
+    -0.0,
+    -0.7071067811865475,
+    -0.0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 2.0420134739645355,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-5",
+   "plaqueId": "G4-02-P",
+   "lightIds": [],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G4-03",
+   "galleryId": "4",
+   "levelId": "L-1.15",
+   "wallId": "G4-W2",
+   "position": [
+    -23.38181818181818,
+    0.4700000000000002,
+    56.88636363636363
+   ],
+   "rotation": [
+    -0.0,
+    -0.7071067811865475,
+    -0.0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.6429569219462377,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-2",
+   "plaqueId": "G4-03-P",
+   "lightIds": [
+    161
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G4-04",
+   "galleryId": "4",
+   "levelId": "L-1.15",
+   "wallId": "G4-W2",
+   "position": [
+    -23.38181818181818,
+    0.4700000000000002,
+    60.56818181818181
+   ],
+   "rotation": [
+    -0.0,
+    -0.7071067811865475,
+    -0.0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.5744871504101843,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-7",
+   "plaqueId": "G4-04-P",
+   "lightIds": [],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G4-05",
+   "galleryId": "4",
+   "levelId": "L-1.15",
+   "wallId": "G4-W2",
+   "position": [
+    -23.38181818181818,
+    0.4700000000000002,
+    64.25
+   ],
+   "rotation": [
+    -0.0,
+    -0.7071067811865475,
+    -0.0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 2.05303694396654,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-5",
+   "plaqueId": "G4-05-P",
+   "lightIds": [
+    164
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G4-06",
+   "galleryId": "4",
+   "levelId": "L-1.15",
+   "wallId": "G4-W2",
+   "position": [
+    -23.38181818181818,
+    0.4700000000000002,
+    67.93181818181817
+   ],
+   "rotation": [
+    -0.0,
+    -0.7071067811865475,
+    -0.0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 2.09,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-2",
+   "plaqueId": "G4-06-P",
+   "lightIds": [],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G4-07",
+   "galleryId": "4",
+   "levelId": "L-1.15",
+   "wallId": "G4-W3",
+   "position": [
+    -33.66363636363636,
+    0.4700000000000002,
+    53.20454545454545
+   ],
+   "rotation": [
+    0,
+    0.7071067811865475,
+    0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.5081474387497398,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-7",
+   "plaqueId": "G4-07-P",
+   "lightIds": [],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G4-08",
+   "galleryId": "4",
+   "levelId": "L-1.15",
+   "wallId": "G4-W3",
+   "position": [
+    -33.66363636363636,
+    0.4700000000000002,
+    56.88636363636363
+   ],
+   "rotation": [
+    0,
+    0.7071067811865475,
+    0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.7690030668741108,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-4",
+   "plaqueId": "G4-08-P",
+   "lightIds": [
+    157
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G4-09",
+   "galleryId": "4",
+   "levelId": "L-1.15",
+   "wallId": "G4-W3",
+   "position": [
+    -33.66363636363636,
+    0.4700000000000002,
+    60.56818181818181
+   ],
+   "rotation": [
+    0,
+    0.7071067811865475,
+    0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 2.09,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-1",
+   "plaqueId": "G4-09-P",
+   "lightIds": [],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G4-10",
+   "galleryId": "4",
+   "levelId": "L-1.15",
+   "wallId": "G4-W3",
+   "position": [
+    -33.66363636363636,
+    0.4700000000000002,
+    64.25
+   ],
+   "rotation": [
+    0,
+    0.7071067811865475,
+    0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.3520280537577478,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-6",
+   "plaqueId": "G4-10-P",
+   "lightIds": [
+    160
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G4-11",
+   "galleryId": "4",
+   "levelId": "L-1.15",
+   "wallId": "G4-W3",
+   "position": [
+    -33.66363636363636,
+    0.4700000000000002,
+    67.93181818181817
+   ],
+   "rotation": [
+    0,
+    0.7071067811865475,
+    0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.9329995064649264,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-3",
+   "plaqueId": "G4-11-P",
+   "lightIds": [],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G4-12",
+   "galleryId": "4",
+   "levelId": "L-1.15",
+   "wallId": "G4-W4",
+   "position": [
+    -31.98863636363636,
+    0.4700000000000002,
+    69.57272727272726
+   ],
+   "rotation": [
+    0,
+    1,
+    0,
+    6.123233995736766e-17
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 2.09,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-8",
+   "plaqueId": "G4-12-P",
+   "lightIds": [],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G4-13",
+   "galleryId": "4",
+   "levelId": "L-1.15",
+   "wallId": "G4-W6",
+   "position": [
+    -23.38181818181818,
+    0.4700000000000002,
+    46.022727272727266
+   ],
+   "rotation": [
+    -0.0,
+    -0.7071067811865475,
+    -0.0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.4605571652660412,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-6",
+   "plaqueId": "G4-13-P",
+   "lightIds": [],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G4-14",
+   "galleryId": "4",
+   "levelId": "L-1.15",
+   "wallId": "G4-W7",
+   "position": [
+    -33.66363636363636,
+    0.4700000000000002,
+    46.022727272727266
+   ],
+   "rotation": [
+    0,
+    0.7071067811865475,
+    0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.6067766263553764,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-3",
+   "plaqueId": "G4-14-P",
+   "lightIds": [],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G4-15",
+   "galleryId": "4",
+   "levelId": "L-1.15",
+   "wallId": "G4-W8",
+   "position": [
+    -32.10227272727273,
+    0.4700000000000002,
+    47.527272727272724
+   ],
+   "rotation": [
+    0,
+    1,
+    0,
+    6.123233995736766e-17
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.9297591548109239,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-8",
+   "plaqueId": "G4-15-P",
+   "lightIds": [],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G4-16",
+   "galleryId": "4",
+   "levelId": "L-1.15",
+   "wallId": "G4-W9",
+   "position": [
+    -24.886363636363633,
+    0.4700000000000002,
+    47.527272727272724
+   ],
+   "rotation": [
+    0,
+    1,
+    0,
+    6.123233995736766e-17
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 2.09,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-5",
+   "plaqueId": "G4-16-P",
+   "lightIds": [],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G5-01",
+   "galleryId": "5",
+   "levelId": "L-1.80",
+   "wallId": "G5-W1",
+   "position": [
+    -41.10909090909091,
+    -0.17999999999999994,
+    45.36931818181818
+   ],
+   "rotation": [
+    -0.0,
+    -0.7071067811865475,
+    -0.0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 2.0077452170896555,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-2",
+   "plaqueId": "G5-01-P",
+   "lightIds": [
+    186
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G5-02",
+   "galleryId": "5",
+   "levelId": "L-1.80",
+   "wallId": "G5-W2",
+   "position": [
+    -51.277272727272724,
+    -0.17999999999999994,
+    45.90909090909091
+   ],
+   "rotation": [
+    0,
+    0.7071067811865475,
+    0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 2.09,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-7",
+   "plaqueId": "G5-02-P",
+   "lightIds": [
+    182
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G5-03",
+   "galleryId": "5",
+   "levelId": "L-1.80",
+   "wallId": "G5-W3",
+   "position": [
+    -46.13636363636363,
+    -0.17999999999999994,
+    51.16363636363636
+   ],
+   "rotation": [
+    0,
+    1,
+    0,
+    6.123233995736766e-17
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 2.09,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-4",
+   "plaqueId": "G5-03-P",
+   "lightIds": [],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G5-04",
+   "galleryId": "5",
+   "levelId": "L-1.80",
+   "wallId": "G5-W4",
+   "position": [
+    -54.91363636363636,
+    -0.17999999999999994,
+    45.90909090909091
+   ],
+   "rotation": [
+    0,
+    0.7071067811865475,
+    0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.5959302546169751,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-1",
+   "plaqueId": "G5-04-P",
+   "lightIds": [
+    194
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G5-05",
+   "galleryId": "5",
+   "levelId": "L-1.80",
+   "wallId": "G5-W5",
+   "position": [
+    -53.29545454545455,
+    -0.17999999999999994,
+    47.527272727272724
+   ],
+   "rotation": [
+    0,
+    1,
+    0,
+    6.123233995736766e-17
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.5097893474983468,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-7",
+   "plaqueId": "G5-05-P",
+   "lightIds": [
+    195
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G5-06",
+   "galleryId": "5",
+   "levelId": "L-1.80",
+   "wallId": "G5-W6",
+   "position": [
+    -51.67727272727273,
+    -0.17999999999999994,
+    53.23863636363636
+   ],
+   "rotation": [
+    -0.0,
+    -0.7071067811865475,
+    -0.0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 2.09,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-4",
+   "plaqueId": "G5-06-P",
+   "lightIds": [
+    202
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G5-07",
+   "galleryId": "5",
+   "levelId": "L-1.80",
+   "wallId": "G5-W7",
+   "position": [
+    -54.91363636363636,
+    -0.17999999999999994,
+    53.23863636363636
+   ],
+   "rotation": [
+    0,
+    0.7071067811865475,
+    0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.7396430246157772,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-1",
+   "plaqueId": "G5-07-P",
+   "lightIds": [
+    203
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G5-08",
+   "galleryId": "5",
+   "levelId": "L-1.80",
+   "wallId": "G5-W8",
+   "position": [
+    -53.29545454545455,
+    -0.17999999999999994,
+    54.91363636363636
+   ],
+   "rotation": [
+    0,
+    1,
+    0,
+    6.123233995736766e-17
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.8903147173674382,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-6",
+   "plaqueId": "G5-08-P",
+   "lightIds": [
+    201
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G5-09",
+   "galleryId": "5",
+   "levelId": "L-1.80",
+   "wallId": "G5-W9",
+   "position": [
+    -44.518181818181816,
+    -0.17999999999999994,
+    53.23863636363636
+   ],
+   "rotation": [
+    -0.0,
+    -0.7071067811865475,
+    -0.0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 2.0419547945305028,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-3",
+   "plaqueId": "G5-09-P",
+   "lightIds": [
+    210
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G5-10",
+   "galleryId": "5",
+   "levelId": "L-1.80",
+   "wallId": "G5-W10",
+   "position": [
+    -46.13636363636363,
+    -0.17999999999999994,
+    54.91363636363636
+   ],
+   "rotation": [
+    0,
+    1,
+    0,
+    6.123233995736766e-17
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.5942316741620803,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-8",
+   "plaqueId": "G5-10-P",
+   "lightIds": [
+    211
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G5-11",
+   "galleryId": "5",
+   "levelId": "L-1.80",
+   "wallId": "G5-W11",
+   "position": [
+    -37.47272727272727,
+    -0.17999999999999994,
+    53.23863636363636
+   ],
+   "rotation": [
+    -0.0,
+    -0.7071067811865475,
+    -0.0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 2.024247642084606,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-5",
+   "plaqueId": "G5-11-P",
+   "lightIds": [
+    218
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G5-12",
+   "galleryId": "5",
+   "levelId": "L-1.80",
+   "wallId": "G5-W12",
+   "position": [
+    -39.090909090909086,
+    -0.17999999999999994,
+    54.91363636363636
+   ],
+   "rotation": [
+    0,
+    1,
+    0,
+    6.123233995736766e-17
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 2.09,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-2",
+   "plaqueId": "G5-12-P",
+   "lightIds": [
+    219
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G6-01",
+   "galleryId": "6",
+   "levelId": "L-2.36",
+   "wallId": "G6-W1",
+   "position": [
+    -44.518181818181816,
+    -0.7399999999999998,
+    14.034090909090908
+   ],
+   "rotation": [
+    -0.0,
+    -0.7071067811865475,
+    -0.0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 2.09,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-8",
+   "plaqueId": "G6-01-P",
+   "lightIds": [],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G6-02",
+   "galleryId": "6",
+   "levelId": "L-2.36",
+   "wallId": "G6-W1",
+   "position": [
+    -44.518181818181816,
+    -0.7399999999999998,
+    17.55681818181818
+   ],
+   "rotation": [
+    -0.0,
+    -0.7071067811865475,
+    -0.0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 2.09,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-5",
+   "plaqueId": "G6-02-P",
+   "lightIds": [
+    233
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G6-03",
+   "galleryId": "6",
+   "levelId": "L-2.36",
+   "wallId": "G6-W1",
+   "position": [
+    -44.518181818181816,
+    -0.7399999999999998,
+    21.079545454545453
+   ],
+   "rotation": [
+    -0.0,
+    -0.7071067811865475,
+    -0.0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.6001864069340221,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-2",
+   "plaqueId": "G6-03-P",
+   "lightIds": [
+    234
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G6-04",
+   "galleryId": "6",
+   "levelId": "L-2.36",
+   "wallId": "G6-W1",
+   "position": [
+    -44.518181818181816,
+    -0.7399999999999998,
+    24.602272727272723
+   ],
+   "rotation": [
+    -0.0,
+    -0.7071067811865475,
+    -0.0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.7929413401104706,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-7",
+   "plaqueId": "G6-04-P",
+   "lightIds": [
+    236
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G6-05",
+   "galleryId": "6",
+   "levelId": "L-2.36",
+   "wallId": "G6-W1",
+   "position": [
+    -44.518181818181816,
+    -0.7399999999999998,
+    28.124999999999996
+   ],
+   "rotation": [
+    -0.0,
+    -0.7071067811865475,
+    -0.0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.4251032366732153,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-4",
+   "plaqueId": "G6-05-P",
+   "lightIds": [],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G6-06",
+   "galleryId": "6",
+   "levelId": "L-2.36",
+   "wallId": "G6-W2",
+   "position": [
+    -54.68636363636363,
+    -0.7399999999999998,
+    14.034090909090908
+   ],
+   "rotation": [
+    0,
+    0.7071067811865475,
+    0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.9825987667253238,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-1",
+   "plaqueId": "G6-06-P",
+   "lightIds": [],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G6-07",
+   "galleryId": "6",
+   "levelId": "L-2.36",
+   "wallId": "G6-W2",
+   "position": [
+    -54.68636363636363,
+    -0.7399999999999998,
+    17.55681818181818
+   ],
+   "rotation": [
+    0,
+    0.7071067811865475,
+    0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.497472352512401,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-6",
+   "plaqueId": "G6-07-P",
+   "lightIds": [
+    229
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G6-08",
+   "galleryId": "6",
+   "levelId": "L-2.36",
+   "wallId": "G6-W2",
+   "position": [
+    -54.68636363636363,
+    -0.7399999999999998,
+    21.079545454545453
+   ],
+   "rotation": [
+    0,
+    0.7071067811865475,
+    0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.4153286759195984,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-3",
+   "plaqueId": "G6-08-P",
+   "lightIds": [
+    230
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G6-09",
+   "galleryId": "6",
+   "levelId": "L-2.36",
+   "wallId": "G6-W2",
+   "position": [
+    -54.68636363636363,
+    -0.7399999999999998,
+    24.602272727272723
+   ],
+   "rotation": [
+    0,
+    0.7071067811865475,
+    0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.764056180688346,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-1",
+   "plaqueId": "G6-09-P",
+   "lightIds": [
+    232
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G6-10",
+   "galleryId": "6",
+   "levelId": "L-2.36",
+   "wallId": "G6-W2",
+   "position": [
+    -54.68636363636363,
+    -0.7399999999999998,
+    28.124999999999996
+   ],
+   "rotation": [
+    0,
+    0.7071067811865475,
+    0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.5772288290293557,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-6",
+   "plaqueId": "G6-10-P",
+   "lightIds": [],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G6-11",
+   "galleryId": "6",
+   "levelId": "L-2.36",
+   "wallId": "G6-W3",
+   "position": [
+    -53.06818181818181,
+    -0.7399999999999998,
+    12.47272727272727
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 2.09,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-3",
+   "plaqueId": "G6-11-P",
+   "lightIds": [],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G6-12",
+   "galleryId": "6",
+   "levelId": "L-2.36",
+   "wallId": "G6-W4",
+   "position": [
+    -45.965909090909086,
+    -0.7399999999999998,
+    12.47272727272727
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "widthMeters": 2.2954545454545467,
+   "heightMeters": 2.015045646954116,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-8",
+   "plaqueId": "G6-12-P",
+   "lightIds": [],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G6-13",
+   "galleryId": "6",
+   "levelId": "L-2.36",
+   "wallId": "G6-W5",
+   "position": [
+    -51.277272727272724,
+    -0.7399999999999998,
+    31.761363636363633
+   ],
+   "rotation": [
+    0,
+    0.7071067811865475,
+    0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 2.09,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-5",
+   "plaqueId": "G6-13-P",
+   "lightIds": [
+    238
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G6-14",
+   "galleryId": "6",
+   "levelId": "L-2.52",
+   "wallId": "G6-W6",
+   "position": [
+    -42.44318181818181,
+    -0.895,
+    33.43636363636363
+   ],
+   "rotation": [
+    0,
+    1,
+    0,
+    6.123233995736766e-17
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.3622300784765884,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-2",
+   "plaqueId": "G6-14-P",
+   "lightIds": [
+    250
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G7-01",
+   "galleryId": "7",
+   "levelId": "L-3.35",
+   "wallId": "G7-W1",
+   "position": [
+    -40.768181818181816,
+    -1.406111111111111,
+    21.174242424242422
+   ],
+   "rotation": [
+    -0.0,
+    -0.7071067811865475,
+    -0.0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.8359289560191936,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-7",
+   "plaqueId": "G7-01-P",
+   "lightIds": [
+    254
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G7-02",
+   "galleryId": "7",
+   "levelId": "L-3.35",
+   "wallId": "G7-W1",
+   "position": [
+    -40.768181818181816,
+    -1.2016666666666667,
+    24.659090909090907
+   ],
+   "rotation": [
+    -0.0,
+    -0.7071067811865475,
+    -0.0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 2.0429638145831244,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-4",
+   "plaqueId": "G7-02-P",
+   "lightIds": [
+    255
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G7-03",
+   "galleryId": "7",
+   "levelId": "L-3.35",
+   "wallId": "G7-W1",
+   "position": [
+    -40.768181818181816,
+    -0.9972222222222222,
+    28.14393939393939
+   ],
+   "rotation": [
+    -0.0,
+    -0.7071067811865475,
+    -0.0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.677831698573582,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-2",
+   "plaqueId": "G7-03-P",
+   "lightIds": [
+    256
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G8-01",
+   "galleryId": "8",
+   "levelId": "L-3.57",
+   "wallId": "G8-W1",
+   "position": [
+    -40.36818181818181,
+    -1.948,
+    17.5
+   ],
+   "rotation": [
+    0,
+    0.7071067811865475,
+    0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.7773579261882035,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-7",
+   "plaqueId": "G8-01-P",
+   "lightIds": [
+    282
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G8-02",
+   "galleryId": "8",
+   "levelId": "L-3.57",
+   "wallId": "G8-W2",
+   "position": [
+    -38.86363636363636,
+    -1.948,
+    19.23181818181818
+   ],
+   "rotation": [
+    0,
+    1,
+    0,
+    6.123233995736766e-17
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 2.0146654451357504,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-4",
+   "plaqueId": "G8-02-P",
+   "lightIds": [
+    283
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G8-03",
+   "galleryId": "8",
+   "levelId": "L-3.57",
+   "wallId": "G8-W3",
+   "position": [
+    -30.31363636363636,
+    -1.948,
+    10.511363636363637
+   ],
+   "rotation": [
+    -0.0,
+    -0.7071067811865475,
+    -0.0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.3796363965594847,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-1",
+   "plaqueId": "G8-03-P",
+   "lightIds": [
+    290
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G8-04",
+   "galleryId": "8",
+   "levelId": "L-3.57",
+   "wallId": "G8-W4",
+   "position": [
+    -30.31363636363636,
+    -1.948,
+    17.5
+   ],
+   "rotation": [
+    -0.0,
+    -0.7071067811865475,
+    -0.0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.883916975255784,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-6",
+   "plaqueId": "G8-04-P",
+   "lightIds": [
+    294
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G8-05",
+   "galleryId": "8",
+   "levelId": "L-3.57",
+   "wallId": "G8-W5",
+   "position": [
+    -31.93181818181818,
+    -1.948,
+    19.23181818181818
+   ],
+   "rotation": [
+    0,
+    1,
+    0,
+    6.123233995736766e-17
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.390103123963393,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-3",
+   "plaqueId": "G8-05-P",
+   "lightIds": [
+    295
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G9-01",
+   "galleryId": "9",
+   "levelId": "L-3.78",
+   "wallId": "G9-W1",
+   "position": [
+    -33.95,
+    -2.161,
+    6.874999999999999
+   ],
+   "rotation": [
+    -0.0,
+    -0.7071067811865475,
+    -0.0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.295454545454545,
+   "heightMeters": 1.548204452743849,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-8",
+   "plaqueId": "G9-01-P",
+   "lightIds": [
+    306
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G9-02",
+   "galleryId": "9",
+   "levelId": "L-3.78",
+   "wallId": "G9-W2",
+   "position": [
+    -36.959090909090904,
+    -2.161,
+    6.874999999999999
+   ],
+   "rotation": [
+    0,
+    0.7071067811865475,
+    0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.295454545454545,
+   "heightMeters": 1.8822372658700857,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-5",
+   "plaqueId": "G9-02-P",
+   "lightIds": [
+    307
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G9-03",
+   "galleryId": "9",
+   "levelId": "L-4.00",
+   "wallId": "G9-W3",
+   "position": [
+    -13.836363636363634,
+    -2.38,
+    -3.527272727272727
+   ],
+   "rotation": [
+    -0.0,
+    -0.7071067811865475,
+    -0.0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 2.09,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-3",
+   "plaqueId": "G9-03-P",
+   "lightIds": [
+    369
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G9-04",
+   "galleryId": "9",
+   "levelId": "L-4.00",
+   "wallId": "G9-W4",
+   "position": [
+    -13.836363636363634,
+    -2.38,
+    3.470454545454545
+   ],
+   "rotation": [
+    -0.0,
+    -0.7071067811865475,
+    -0.0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.4712316246068717,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-8",
+   "plaqueId": "G9-04-P",
+   "lightIds": [
+    372
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G9-05",
+   "galleryId": "9",
+   "levelId": "L-4.00",
+   "wallId": "G9-W5",
+   "position": [
+    -33.55,
+    -2.38,
+    -3.7499999999999996
+   ],
+   "rotation": [
+    0,
+    0.7071067811865475,
+    0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.949914767694387,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-5",
+   "plaqueId": "G9-05-P",
+   "lightIds": [
+    317
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G9-06",
+   "galleryId": "9",
+   "levelId": "L-4.00",
+   "wallId": "G9-W6",
+   "position": [
+    -33.55,
+    -2.38,
+    3.3522727272727266
+   ],
+   "rotation": [
+    0,
+    0.7071067811865475,
+    0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.5525006395624954,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-2",
+   "plaqueId": "G9-06-P",
+   "lightIds": [
+    320
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G9-07",
+   "galleryId": "9",
+   "levelId": "L-4.00",
+   "wallId": "G9-W7",
+   "position": [
+    -31.96,
+    -2.38,
+    -5.368181818181817
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.9007491268593582,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-7",
+   "plaqueId": "G9-07-P",
+   "lightIds": [],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G9-08",
+   "galleryId": "9",
+   "levelId": "L-4.00",
+   "wallId": "G9-W7",
+   "position": [
+    -28.380000000000003,
+    -2.38,
+    -5.368181818181817
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 2.09,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-4",
+   "plaqueId": "G9-08-P",
+   "lightIds": [
+    325
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G9-09",
+   "galleryId": "9",
+   "levelId": "L-4.00",
+   "wallId": "G9-W7",
+   "position": [
+    -24.8,
+    -2.38,
+    -5.368181818181817
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.513629768768386,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-1",
+   "plaqueId": "G9-09-P",
+   "lightIds": [
+    326
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G9-10",
+   "galleryId": "9",
+   "levelId": "L-4.00",
+   "wallId": "G9-W7",
+   "position": [
+    -21.220000000000002,
+    -2.38,
+    -5.368181818181817
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 2.0355236902614235,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-6",
+   "plaqueId": "G9-10-P",
+   "lightIds": [
+    365
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G9-11",
+   "galleryId": "9",
+   "levelId": "L-4.00",
+   "wallId": "G9-W7",
+   "position": [
+    -17.64,
+    -2.38,
+    -5.368181818181817
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 2.09,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-4",
+   "plaqueId": "G9-11-P",
+   "lightIds": [
+    321
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G9-12",
+   "galleryId": "9",
+   "levelId": "L-4.00",
+   "wallId": "G9-W8",
+   "position": [
+    -37.35909090909091,
+    -2.38,
+    -3.7499999999999996
+   ],
+   "rotation": [
+    -0.0,
+    -0.7071067811865475,
+    -0.0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.744494462315689,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-1",
+   "plaqueId": "G9-12-P",
+   "lightIds": [
+    351
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G9-13",
+   "galleryId": "9",
+   "levelId": "L-4.00",
+   "wallId": "G9-W9",
+   "position": [
+    -40.709090909090904,
+    -2.38,
+    -3.7499999999999996
+   ],
+   "rotation": [
+    0,
+    0.7071067811865475,
+    0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.8659281397859697,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-6",
+   "plaqueId": "G9-13-P",
+   "lightIds": [
+    350
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G9-14",
+   "galleryId": "9",
+   "levelId": "L-4.00",
+   "wallId": "G9-W10",
+   "position": [
+    -40.709090909090904,
+    -2.38,
+    3.3522727272727266
+   ],
+   "rotation": [
+    0,
+    0.7071067811865475,
+    0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.8642453827926635,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-3",
+   "plaqueId": "G9-14-P",
+   "lightIds": [
+    354
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G9-15",
+   "galleryId": "9",
+   "levelId": "L-4.00",
+   "wallId": "G9-W11",
+   "position": [
+    -39.03409090909091,
+    -2.38,
+    5.0272727272727264
+   ],
+   "rotation": [
+    0,
+    1,
+    0,
+    6.123233995736766e-17
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.707148596294992,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-8",
+   "plaqueId": "G9-15-P",
+   "lightIds": [
+    355
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G1-01",
+   "galleryId": "1",
+   "levelId": "L0.00",
+   "wallId": "G1-W1",
+   "position": [
+    -8.25,
+    1.62,
+    12.98
+   ],
+   "rotation": [
+    0,
+    1,
+    0,
+    6.123233995736766e-17
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.381457929929699,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-5",
+   "plaqueId": "G1-01-P",
+   "lightIds": [
+    61
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G1-02",
+   "galleryId": "1",
+   "levelId": "L0.00",
+   "wallId": "G1-W1",
+   "position": [
+    -4.75,
+    1.62,
+    12.98
+   ],
+   "rotation": [
+    0,
+    1,
+    0,
+    6.123233995736766e-17
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.5609283284474762,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-2",
+   "plaqueId": "G1-02-P",
+   "lightIds": [
+    64
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G1-03",
+   "galleryId": "1",
+   "levelId": "L0.00",
+   "wallId": "G1-W2",
+   "position": [
+    6,
+    1.62,
+    12.98
+   ],
+   "rotation": [
+    0,
+    1,
+    0,
+    6.123233995736766e-17
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.9824162167321968,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-7",
+   "plaqueId": "G1-03-P",
+   "lightIds": [
+    78
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G1-04",
+   "galleryId": "1",
+   "levelId": "L0.00",
+   "wallId": "G1-W3",
+   "position": [
+    -8.25,
+    1.62,
+    -12.98
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 2.09,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-5",
+   "plaqueId": "G1-04-P",
+   "lightIds": [
+    37
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G1-05",
+   "galleryId": "1",
+   "levelId": "L0.00",
+   "wallId": "G1-W3",
+   "position": [
+    -4.75,
+    1.62,
+    -12.98
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.8105652039419236,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-2",
+   "plaqueId": "G1-05-P",
+   "lightIds": [
+    40
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G1-06",
+   "galleryId": "1",
+   "levelId": "L0.00",
+   "wallId": "G1-W4",
+   "position": [
+    4.75,
+    1.62,
+    -12.98
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.3793826519031462,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-7",
+   "plaqueId": "G1-06-P",
+   "lightIds": [
+    53
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G1-07",
+   "galleryId": "1",
+   "levelId": "L0.00",
+   "wallId": "G1-W4",
+   "position": [
+    8.25,
+    1.62,
+    -12.98
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.369230536179026,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-4",
+   "plaqueId": "G1-07-P",
+   "lightIds": [
+    56
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G1-08",
+   "galleryId": "1",
+   "levelId": "L0.00",
+   "wallId": "G1-W5",
+   "position": [
+    13.440000000000001,
+    1.62,
+    -7.75
+   ],
+   "rotation": [
+    -0.0,
+    -0.7071067811865475,
+    -0.0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.3676215608884215,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-1",
+   "plaqueId": "G1-08-P",
+   "lightIds": [
+    58
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G1-09",
+   "galleryId": "1",
+   "levelId": "L0.00",
+   "wallId": "G1-W5",
+   "position": [
+    13.440000000000001,
+    1.62,
+    -4.05
+   ],
+   "rotation": [
+    -0.0,
+    -0.7071067811865475,
+    -0.0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.513073851700441,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-6",
+   "plaqueId": "G1-09-P",
+   "lightIds": [
+    5
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G1-10",
+   "galleryId": "1",
+   "levelId": "L0.00",
+   "wallId": "G1-W6",
+   "position": [
+    13.440000000000001,
+    1.62,
+    3.9000000000000004
+   ],
+   "rotation": [
+    -0.0,
+    -0.7071067811865475,
+    -0.0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 2.0672255293103983,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-3",
+   "plaqueId": "G1-10-P",
+   "lightIds": [
+    6
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G1-11",
+   "galleryId": "1",
+   "levelId": "L0.00",
+   "wallId": "G1-W6",
+   "position": [
+    13.440000000000001,
+    1.62,
+    7.3
+   ],
+   "rotation": [
+    -0.0,
+    -0.7071067811865475,
+    -0.0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.6319711198678573,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-8",
+   "plaqueId": "G1-11-P",
+   "lightIds": [
+    75
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G1-12",
+   "galleryId": "1",
+   "levelId": "L0.00",
+   "wallId": "G1-W7",
+   "position": [
+    -13.440000000000001,
+    1.62,
+    -7.75
+   ],
+   "rotation": [
+    0,
+    0.7071067811865475,
+    0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.6236116190748808,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-6",
+   "plaqueId": "G1-12-P",
+   "lightIds": [
+    34
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G1-13",
+   "galleryId": "1",
+   "levelId": "L0.00",
+   "wallId": "G1-W7",
+   "position": [
+    -13.440000000000001,
+    1.62,
+    -4.05
+   ],
+   "rotation": [
+    0,
+    0.7071067811865475,
+    0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 1.7504817915232767,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-3",
+   "plaqueId": "G1-13-P",
+   "lightIds": [
+    0
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  },
+  {
+   "id": "G1-14",
+   "galleryId": "1",
+   "levelId": "L0.00",
+   "wallId": "G1-W8",
+   "position": [
+    -13.440000000000001,
+    1.62,
+    6.5
+   ],
+   "rotation": [
+    0,
+    0.7071067811865475,
+    0,
+    0.7071067811865476
+   ],
+   "widthMeters": 2.4,
+   "heightMeters": 2.09,
+   "frameStyle": "black-wood",
+   "fit": "frame",
+   "artworkId": "placeholder-8",
+   "plaqueId": "G1-14-P",
+   "lightIds": [
+    50
+   ],
+   "isEnabled": true,
+   "layer": "VERIFIED_ARCHITECTURE"
+  }
+ ],
+ "plaques": {
+  "G2-01": null,
+  "G2-02": null,
+  "G2-03": null,
+  "G2-04": null,
+  "G2-05": null,
+  "G2-06": null,
+  "G2-07": null,
+  "G2-08": null,
+  "G2-09": null,
+  "G2-10": null,
+  "G2-11": null,
+  "G2-12": null,
+  "G2-13": null,
+  "G2-14": null,
+  "G2-15": null,
+  "G2-16": null,
+  "G3-01": null,
+  "G3-02": null,
+  "G3-03": null,
+  "G3-04": null,
+  "G3-05": null,
+  "G3-06": null,
+  "G3-07": null,
+  "G3-08": null,
+  "G3-09": null,
+  "G3-10": null,
+  "G3-11": null,
+  "G3-12": null,
+  "G4-01": null,
+  "G4-02": null,
+  "G4-03": null,
+  "G4-04": null,
+  "G4-05": null,
+  "G4-06": null,
+  "G4-07": null,
+  "G4-08": null,
+  "G4-09": null,
+  "G4-10": null,
+  "G4-11": null,
+  "G4-12": null,
+  "G4-13": null,
+  "G4-14": null,
+  "G4-15": null,
+  "G4-16": null,
+  "G5-01": null,
+  "G5-02": null,
+  "G5-03": null,
+  "G5-04": null,
+  "G5-05": null,
+  "G5-06": null,
+  "G5-07": null,
+  "G5-08": null,
+  "G5-09": null,
+  "G5-10": null,
+  "G5-11": null,
+  "G5-12": null,
+  "G6-01": null,
+  "G6-02": null,
+  "G6-03": null,
+  "G6-04": null,
+  "G6-05": null,
+  "G6-06": null,
+  "G6-07": null,
+  "G6-08": null,
+  "G6-09": null,
+  "G6-10": null,
+  "G6-11": null,
+  "G6-12": null,
+  "G6-13": null,
+  "G6-14": null,
+  "G7-01": null,
+  "G7-02": null,
+  "G7-03": null,
+  "G8-01": null,
+  "G8-02": null,
+  "G8-03": null,
+  "G8-04": null,
+  "G8-05": null,
+  "G9-01": null,
+  "G9-02": null,
+  "G9-03": null,
+  "G9-04": null,
+  "G9-05": null,
+  "G9-06": null,
+  "G9-07": null,
+  "G9-08": null,
+  "G9-09": null,
+  "G9-10": null,
+  "G9-11": null,
+  "G9-12": null,
+  "G9-13": null,
+  "G9-14": null,
+  "G9-15": null,
+  "G1-01": null,
+  "G1-02": null,
+  "G1-03": null,
+  "G1-04": null,
+  "G1-05": null,
+  "G1-06": null,
+  "G1-07": null,
+  "G1-08": null,
+  "G1-09": null,
+  "G1-10": null,
+  "G1-11": null,
+  "G1-12": null,
+  "G1-13": null,
+  "G1-14": null
+ }
+}

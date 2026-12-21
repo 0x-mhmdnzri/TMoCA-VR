@@ -1,0 +1,26 @@
+# Reference photo against render
+
+Produced by `pipelines/matchview.py` on 2026-12-21. Chrome ran headless on SwiftShader, so this is the software path (Lambert shading, simplified planting). The renders are at 640 px wide, with the photo's aspect ratio. The camera is the hand-placed one the comparison menu of the site uses for each photo. Lighting is clear weather at a plausible daytime; the photos carry no capture time.
+
+Only renders and figures are kept here. The photos, side-by-side sheets, edge overlays and colour-difference maps are derived from photographs whose reuse status is partly unverified, so they stay in `reports/BEFORE_AFTER_COMPARISONS/` (gitignored).
+
+| Photo | Build | SSIM | PSNR dB | LPIPS (AlexNet) | Edge chamfer px | Mean ΔE76 |
+|---|---|---|---|---|---|---|
+| 15 atrium | 1fe9629 | 0.251 | 10.96 | 0.705 | 11.16 | 24.5 |
+| 15 atrium | current | 0.251 | 10.97 | 0.709 | 11.21 | 24.6 |
+| 22 entrance | 1fe9629 | 0.416 | 10.68 | 0.702 | 17.44 | 26.1 |
+| 22 entrance | current | 0.417 | 10.69 | 0.702 | 17.50 | 26.1 |
+| 114 pool | 1fe9629 | 0.358 | 13.09 | 0.766 | 13.02 | 24.4 |
+| 114 pool | current | not run | | | | |
+| 9501 gallery 5 | 1fe9629 | 0.245 | 10.69 | 0.739 | 10.02 | 26.0 |
+| 9501 gallery 5 | current | not run | | | | |
+
+## What these numbers mean
+
+- **The cameras are not registered.** The menu cameras were placed by hand, and for photo 15 the render clearly shows a different framing from the photo. An automatic search (coarse heading and field-of-view sweep, position grid, then Nelder-Mead on edge chamfer) was tried. It moved further from the true view for photos 15 and 22: it preferred views full of tree and board-mark edges. So it is off by default (`--search`). Its failed results stay only in the session's scratch notes.
+- With unregistered cameras, these figures do not measure geometric error. The pixel metrics also mix in lens, exposure, season, people, exhibits and the software renderer's simplifications.
+- The two builds score the same within 0.005 on every metric. That is expected. This round's changes (the lower levels, artwork frames and plaques, finer curves, sharper maps for Cinematic Ultra) are either outside these views or below 640 px detail. The table therefore **does not show an improvement**, and none is claimed.
+- The runs for 114 and 9501 on the current build did not complete. One page load timed out while other renders were competing for the CPU, and the local preview server was then stopped. Rerun with the site served on port 5186: `python pipelines/matchview.py 114 9501 --tag current`.
+- Photo 22 on the current build was rendered before the software shadow offset changed from 0.09 to 0.2. That change affects only the software path's sun shadows.
+
+What would make this a real geometric check: photographs with known camera data, registered by hand-picked point pairs (corners, column edges) rather than an edge score, at the resolution of the originals.

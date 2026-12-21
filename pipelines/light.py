@@ -31,7 +31,7 @@ def read():
     f=lambda s,k:np.frombuffer(base64.b64decode(s),'f4').reshape(-1,3,k)
     tris=dict(p=[],n=[],u=[],a=[],kind=[])
     for m in d['out']:
-        p=f(m['p'],3);path=f"public/{ {'stone':'tile','concrete':'interior/concrete_wall_009_diff','white':'interior/white_plaster_02_diff','oak':'interior/wood_table_001_diff','grass':'lawn'}.get(m['name'],m['name'])}.jpg";im=cv2.imread(path,cv2.IMREAD_REDUCED_COLOR_4 if "interior/" in path else cv2.IMREAD_COLOR) if os.path.exists(path) else None
+        p=f(m['p'],3);path=f"public/{ {'stone':'tile','white':'plaster','grass':'lawn'}.get(m['name'],m['name'])}.jpg";im=cv2.imread(path) if os.path.exists(path) else None
         tex=lin(im[...,::-1].reshape(-1,3)/255.).mean(0) if im is not None else np.ones(3)
         col=f(m['c'],3).mean(1) if m['c'] else np.ones((len(p),3))
         kind=dict(sky=1,terrain=4,glass=2,glow=2,leaves=3,bark=3,shrub=3).get(m['name'],0)
@@ -210,19 +210,9 @@ def mix():
     z=np.load('reports/light.npz');im=z['img'].astype('f4');good=z['good'].copy();valid=good.copy();pos=z['pos'].astype('f4');nor=z['nor'].astype('f4');used=int(str(z['id']).split('-')[0]);k=np.ones((3,3),'f4')
     # Mean light in each room, for the eye's adaptation.
     probes={}
-    office=[]
-    for i in range(1,4):
-        y=-4-3.4*i
-        office.append(dict(id='admin'+str(i),x=-28.5,r=-10,z=2.95,b=4.52,y=y))
-    for name,(x,y,depth,_) in json.load(open('reports/collision.json'))['stops'].items():
-        if name.startswith('office'):
-            a=4.52 if depth>4 else -1.495
-            office.append(dict(id=name,x=x-2.4,r=x+2.4,z=a,b=a+4.45,y=y))
-    for c in office+json.loads(str(z['cells']))+[dict(id='1',x=-13.6,r=13.6,z=-13.1,b=13.1,y=0)]:
+    for c in json.loads(str(z['cells']))+[dict(id='1',x=-13.6,r=13.6,z=-13.1,b=13.1,y=0)]:
         m=valid&(pos[...,0]>c['x'])&(pos[...,0]<c['r'])&(pos[...,2]>c['z'])&(pos[...,2]<c['b'])&(pos[...,1]>c['y']-(4.1 if c['id']=='1' else .5))&(pos[...,1]<c['y']+2.4)
-        # Underground slabs have exposed undersides. Adapt to the occupied side only.
-        if c['id'].startswith(('admin','office')):
-            m &= pos[...,1]>=c['y']-.015
+        if c['id'].startswith('annex') or c['id']=='stair':m&=~((pos[...,1]<c['y']-.05)&(nor[...,1]<-.5))   # undersides below the annex floors face away from the room (galleries keep the probes their exposure was tuned on)
         if m.sum()>20 and c['id'] not in probes:probes[c['id']]=[float(f'{v:.4g}') for v in im[m][:,:C].mean(0)]
     for _ in range(6):                                     # grow into gaps and buried texels
         w=good.astype('f4');n=cv2.filter2D(w,-1,k,borderType=cv2.BORDER_CONSTANT);f=~good&(n>0)

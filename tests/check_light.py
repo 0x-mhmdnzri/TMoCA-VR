@@ -23,7 +23,7 @@ for room in '2346789':
 
 # Compare upward facing walking surfaces at each office level, excluding slab undersides.
 for storey in range(1,4):
-    floor=(x<-14.3)&(x>-28.4)&(z>-1.4)&(z<8.8)&(abs(y+4+3.4*storey)<.08)&(up>.9)
+    floor=(x<-14.3)&(x>-28.4)&(z>-19)&(z<-.5)&(abs(y+4+3.6*storey)<.08)&(up>.9)
     assert floor.sum()>100
     escaped=np.mean((hit[floor]==-1)&(elevation[floor]<0))
     assert escaped<.02,(storey,escaped)

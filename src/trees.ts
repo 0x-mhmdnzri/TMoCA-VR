@@ -101,7 +101,8 @@ const stands:Stand[]=[],at=new T.Vector3(1e9,0,0)
 const group=new T.Group();group.name='Planting'
 let far:{mesh:T.InstancedMesh,kind:'plane'|'pine'|'broad'}[]=[]
 export const proxies=()=>garden.filter(p=>p.kind!=='hedge')
-const NEAR=26,MID=software?20:78
+// Distances for full and lighter trees; Cinematic Ultra pushes them out.
+export const reach={near:26,mid:software?20:78}
 export function grow(scene:T.Scene,manager:T.LoadingManager){
  scene.add(group)
  const [map,normals]=atlas(manager),leaf=[foliage(map,normals,false),foliage(map,normals,true)],barks=[barkOf('planebark',manager,0xd8d2c4),barkOf('pinebark',manager,0xb9aca0)],core=new T.MeshStandardMaterial({color:0x26331a,roughness:1,vertexColors:true})
@@ -129,7 +130,7 @@ export function tend(eye:T.Vector3,view?:T.Vector3,spread=0){
  for(const s of stands)s.mesh.count=0
  for(const f of far)f.mesh.count=0
  for(const p of garden){
- const d=Math.hypot(p.x-eye.x,p.y-eye.y,p.z-eye.z),small=p.kind==='bush'||p.kind==='hedge',level=d<NEAR?0:d<MID||small?1:2
+ const d=Math.hypot(p.x-eye.x,p.y-eye.y,p.z-eye.z),small=p.kind==='bush'||p.kind==='hedge',level=d<reach.near?0:d<reach.mid||small?1:2
  if(view&&d>9&&flatView>.5&&((p.x-eye.x)*vx+(p.z-eye.z)*vz)/flatView<limit*Math.hypot(p.x-eye.x,p.z-eye.z)-4.5)continue
  M.compose(O.set(p.x,p.y,p.z),Q.setFromAxisAngle(UP,p.turn),S.setScalar(p.scale).multiply(O.set(1,small?1:.92+.2*p.tone,1)));M.setPosition(p.x,p.y,p.z)
  tint.setRGB(.86+.3*p.tone,.9+.16*p.tone,.82+.2*((p.tone*7)%1))

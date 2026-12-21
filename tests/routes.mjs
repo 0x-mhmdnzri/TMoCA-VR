@@ -42,25 +42,16 @@ result.push(check(plan(three),-.55),check(plan(three.toReversed()),-1.06),check(
 for(const [level,r] of [[0,[[800,460],[800,562],[796,594],[796,620],[796,594],[835,594],[796,594],[765,594]]],[-2.36,[[366,430],[365,347],[366,430],[366,530],[427,530],[452,531]]],
  [-3.568,[[488,372],[488,430],[488,404],[458,404],[488,404],[488,372],[519,372],[545,372],[519,372],[519,340],[519,372],[519,405]]],
  [-4,[[560,248],[488,248],[488,190],[488,248],[430,248],[456,248],[456,215],[456,248],[456,282]]],[0,[[640,248],[610,248],[575,248],[545,248]]]])result.push(check(plan([...r,...r.toReversed()]),level))
+// Interpretive lower levels: through the door in Gallery 9, down the stair to level −3, along its corridor, and back up.
+const flights=[[-15.3,-7.0],[-16.7,-7.4],[-16.7,-12.7],[-14.7,-12.7],[-14.7,-7.0]],twice=[...flights,...flights.slice(1),...flights.slice(1)]
+{const r=check([[-15.3,-3.0],[-15.3,-5.0],...twice,[-15.7,-7.0],[-27,-7]],-4);result.push(r.end&&Math.abs(r.end[1]+14.8)>.05?{fail:'annex depth',...r}:r)}
+{const up=twice.toReversed(),r=check([[-14.7,-7.0],...up,[-15.3,-6.5],[-15.3,-3.0]],-14.8);result.push(r.end&&Math.abs(r.end[1]+4)>.05?{fail:'annex return',...r}:r)}
 // The guided walk, plus the gallery circuit in the opposite direction.
 result.push(check([[7.35,7.35],...tour],0))
-// The entrance is in the return hall. Walk the full stair in both directions and enter all 18 rooms.
-const spiral=[[-9.55,1.42],[-11.65,1.42],[-11.65,3.72]]
-for(let floor=1;floor<=3;floor++){
- for(let j=0;j<=80;j++){
-  const t=-Math.PI/3+5*Math.PI*j/240
-  spiral.push([-11.65+1.36*Math.cos(t),6.48+1.36*Math.sin(t)])
- }
- spiral.push([-12.33,3.72],[-11.65,3.72])
- for(const [id,[x,y,z]] of Object.entries(collision.stops)){
-  if(id.startsWith('office')&&Math.abs(y+4+3.4*floor)<.01)result.push(check([[-12.33,3.72],[x,3.72],[x,z],[x,3.72],[-12.33,3.72]],y))
- }
-}
-result.push(check(spiral,-4),check(spiral.toReversed(),-14.2))
 // Walk from the top of the original ramp through each branch and all the way back.
 const descent=[[-10,-1.4],...Array.from({length:161},(_,i)=>[-7.4*Math.cos(.18+i*.0372),-7.4*Math.sin(.18+i*.0372)]),[-7.45,.04],[-11.65,.04]]
 const toCinema=[[-11.65,-4.5],[-11.65,-13.7],[-11.65,-21.45],[-9.35,-21.45],[-9.35,-14.5],[0,-14.5]]
-for(const [route,y] of [[toCinema,0],[[[-15,.04],[-22,.04]],-4],[spiral.slice(2),-14.2]]){
+for(const [route,y] of [[toCinema,0],[[[-15,.04],[-22,.04]],-4]]){
  const path=[...descent,...route]
  result.push(check(path,0),check(path.toReversed(),y))
 }

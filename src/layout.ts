@@ -1,4 +1,3 @@
-import {rooms,level} from './offices'
 // Plan 87 rectified by prepare.py. Local X,Z in metres, origin at the oil pool.
 export const unit=8.8,X=(u:number)=>(u-800)/unit,Z=(v:number)=>(v-250)/unit
 export type Cell={id:string,x:number,z:number,r:number,b:number,y:number,dy:number,dx:number}
@@ -118,7 +117,7 @@ for(const c of cells)for(const vertical of [true,false])for(const end of [true,f
  if(c.id==='bay2-e'&&!vertical&&!end)cut(X(778),X(822))
  if(c.id==='cinema'&&!vertical&&end)cut(-2,2)
  if(c.id==='cafe'&&vertical&&end)cut(-1.7,1.7)
- if(c.id==='return'&&!vertical&&end)cut(-12.65,-10.65)
+
  if(c.id==='return'&&vertical&&end)cut(c.z,c.b)
  if(c.id==='return'&&!vertical&&!end)cut(passage.left,passage.right)
  // Court side: gallery 5 corner and the glazed café front.
@@ -127,6 +126,8 @@ for(const c of cells)for(const vertical of [true,false])for(const end of [true,f
  // The vaulted hall is taller than its rounded end.
  if(vaulted(c))openings.push([+vertical,fixed,m-e.r,m+e.r,cells.indexOf(c),cells.findIndex(o=>o.id==='bay'+c.id+'-h')])
  }
+ // Staff door to the interpretive levels (src/annex.ts) at the east end of Gallery 9's north wall.
+ if(c.id==='9'&&!vertical&&!end)cut(-15.85,-14.75)
  if(c.id==='5'&&vertical&&end)cut(Z(gate[0][1]),Z(gate[1][1]))
  if(c.id==='5'&&!vertical&&!end)cut(X(gate[0][0]),X(gate[1][0]))
  // Gallery 3 north room door, and the window slots of the ramp to gallery 2.
@@ -157,6 +158,3 @@ export const tour:[number,number][]=[
  // Out through the court portal, past the basin and down to the lowest terrace.
  [692,356],[640,409],[584,409],[584,462],[542,506],[508,540],[466,582]] as const).map(([u,v]):[number,number]=>[X(u),Z(v)])
 ]
-
-for(let i=0;i<4;i++)stops['admin'+i]=[-11.65,level(i),3.7,i?Math.PI/2:Math.PI]
-for(const r of rooms)stops[r.id]=[r.x,r.y,r.z+r.side*.61,r.side>0?Math.PI:0]

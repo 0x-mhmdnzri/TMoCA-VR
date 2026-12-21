@@ -1,4 +1,3 @@
-import {core,rooms,landing,edge,level as adminLevel} from './offices'
 import {chart,flat,sheets,spots,used} from './light'
 import {mineralDetail} from './mineral'
 import {city} from './context'
@@ -8,6 +7,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {passage,cells,ends,gate,room,edgeWalls,openings,skins,vaulted,ceiling,wallTop,elevation,X,Z,type Cell} from './layout'
 import {at,basin,flights,level,mirror,parapets,terraces,tread,type Flight} from './court'
 import {hang} from './art'
+import {raise,probes,DOOR,LEVELS,annex} from './annex'
 import {entrance,SCREEN} from './door'
 import {fixtures,lamp,KIND} from './fixtures'
 import {grow,plant,planted,type Kind} from './trees'
@@ -23,6 +23,8 @@ export const manager=new T.LoadingManager(),loader=new T.TextureLoader(manager)
 const P=Math.PI,tau=2*P,H=X(916),W=X(920),D=Z(366)
 // Leg of the chamfered atrium corner that opens to the court.
 const PORTAL=3.1
+// Curved surfaces: three times the earlier number of facets, so chords stay within about 1.3 mm of the true arc.
+const ARC=3
 const pores=mineralDetail()
 function surface(n:string){
  function tex(end:string){
@@ -76,6 +78,8 @@ const dark=mat(0x302d28,.48),oak=surface('oak'),zinc=mat(0xa3a8a5,.4,.55),brass=
 export const pane=mat(0x8fa3ad,.85,.1)
 const opal=mat(0xe4e7e0,0,.45),copper=mat(0x8a5638,.35,.5),plaque=mat(0x93ab9a,0,.25),steel=mat(0xb9bcbc,.9,.3),red=mat(0xb3201c,0,.5)
 const kerb=mat(0xb9b1a1,0,.9)
+// Interpretive levels: laminate desk tops, glazed partitions (charted, so they take the light of the room, not of the sky).
+const board=surface('board'),partition=new T.MeshStandardMaterial({color:0xc9d6d4,transparent:true,opacity:.16,roughness:.05,metalness:0,depthWrite:false,side:T.DoubleSide})
 // Step edges lie flush with the paving they border.
 kerb.polygonOffset=true;kerb.polygonOffsetFactor=kerb.polygonOffsetUnits=-2
 const water=mat(0x2d4a46,.3,.06)
@@ -153,7 +157,7 @@ function quad(m:T.Material,...a:number[]){
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(a,3));g.setAttribute('uv',new T.Float32BufferAttribute(new Float32Array(8),2));g.setIndex([0,1,2,2,3,0]);g.computeVertexNormals();submit(g,m)
 }
 function cyl(x:number,y:number,z:number,r:number,h:number,m:T.Material,top=r){
- submit(new T.CylinderGeometry(top,r,h,20).translate(x,y+h/2,z),m)
+ submit(new T.CylinderGeometry(top,r,h,Math.min(256,Math.max(20,Math.ceil(2*P*Math.max(r,top)/.05)))).translate(x,y+h/2,z),m)
 }
 function pillar(x:number,z:number,y:number,top:number,w=.6,d=.6,rot=0){
  submit(new RoundedBoxGeometry(w,top-y,d,1,.016).rotateY(-rot).translate(x,(top+y)/2,z),concrete);box(x,y+.045,z,w+.02,.09,d+.02,oak,rot)
@@ -270,9 +274,9 @@ function atriumRoof(){
  hole.forEach((a,i)=>{const b=hole[(i+1)%hole.length];beam(...a,...b,5.3,2.1,.3,concrete)})
  slab([0,1,2,3].flatMap(i=>[arm(i,T0,-A),arm(i,T0,A)]),7.3,.3,concrete)
  for(let i=0;i<4;i++){
- const at=(k:number,out=0)=>{const a=k*P/96;return [T0+(T1-T0)*(1-Math.cos(a))-out*Math.cos(a),7.3+RISE*Math.sin(a)+out*Math.sin(a)]}
+ const at=(k:number,out=0)=>{const a=k*P/(36*ARC);return [T0+(T1-T0)*(1-Math.cos(a))-out*Math.cos(a),7.3+RISE*Math.sin(a)+out*Math.sin(a)]}
  const p=(r:number,w:number,y:number)=>{const [x,z]=arm(i,r,w);return [x,y,z]}
- for(let k=0;k<48;k++){
+ for(let k=0;k<18*ARC;k++){
  const [r,y]=at(k),[t,v]=at(k+1),[ro,yo]=at(k,.16),[to,vo]=at(k+1,.16)
  quad(concrete,...p(r,-A,y),...p(r,A,y),...p(t,A,v),...p(t,-A,v))
  quad(zinc,...p(ro,-A,yo),...p(ro,A,yo),...p(to,A,vo),...p(to,-A,vo))
@@ -312,8 +316,8 @@ function vaults({id,x,z,r,b,y}:Cell){
  // curved zinc falling east. So the west vault is glazed over the outer wall, the east one over the inner beam.
  const rx=Math.abs((s<0?x:r)-u)-ci,foot=s<0?u-ci:r,e=foot-rx
  box(u+s*ci,base-.2,v,.3,1.1,d,concrete)
- const at=(k:number,out=0)=>{const a=k*P/28;return [foot-rx*(1-Math.cos(a))+out*Math.cos(a),base+ry*Math.sin(a)+out*Math.sin(a)]}
- for(let k=0;k<14;k++){
+ const at=(k:number,out=0)=>{const a=k*P/(28*ARC);return [foot-rx*(1-Math.cos(a))+out*Math.cos(a),base+ry*Math.sin(a)+out*Math.sin(a)]}
+ for(let k=0;k<14*ARC;k++){
  const [p,h]=at(k),[t,w]=at(k+1),[po,ho]=at(k,.14),[to,wo]=at(k+1,.14)
  quad(white,p,h,z,p,h,b,t,w,b,t,w,z);quad(zinc,po,ho,z,po,ho,b,to,wo,b,to,wo,z)
  // Standing seams of the zinc.
@@ -328,8 +332,8 @@ function vaults({id,x,z,r,b,y}:Cell){
 }
 // Rounded stone bay closing a gallery axis, as drawn on plan 87.
 function apse(u:number,z:number,sign:number,r:number,top:number,solid=false,side=false){
- for(let k=0;k<14;k++){
- const a=k*P/14,b=(k+1)*P/14,p=(t:number)=>side?[u+sign*r*Math.sin(t),z-r*Math.cos(t)] as const:[u-r*Math.cos(t),z+sign*r*Math.sin(t)] as const
+ for(let k=0;k<14*ARC;k++){
+ const a=k*P/(14*ARC),b=(k+1)*P/(14*ARC),p=(t:number)=>side?[u+sign*r*Math.sin(t),z-r*Math.cos(t)] as const:[u-r*Math.cos(t),z+sign*r*Math.sin(t)] as const
  const [x,v]=p(a),[t,w]=p(b)
  quad(rubble,x,-4.25,v,t,-4.25,w,t,top-.5,w,x,top-.5,v);toned(()=>{quad(concrete,x,top-.5,v,t,top-.5,w,t,top,w,x,top,v);quad(concrete,u,top,z,x,top,v,t,top,w,u,top,z)})
  if(solid)wallLines.push([x,v,t,w,-4.2,top,.06])
@@ -337,8 +341,8 @@ function apse(u:number,z:number,sign:number,r:number,top:number,solid=false,side
 }
 // Enterable half-round end: plaster inside, rubble outside, with floor and ceiling.
 function niche({id,x,z,r,dx,dz,y}:(typeof ends)[number]){
- const own=cells.find(c=>c.id===id)!,hall=vaulted(own),top=hall?y+3.45:ceiling(own),p=(k:number,s=r)=>{const a=k*P/16,c=s*Math.cos(a),n=s*Math.sin(a);return [x+dx*n-dz*c,z+dz*n-dx*c] as const}
- for(let k=0;k<16;k++){
+ const own=cells.find(c=>c.id===id)!,hall=vaulted(own),top=hall?y+3.45:ceiling(own),p=(k:number,s=r)=>{const a=k*P/(16*ARC),c=s*Math.cos(a),n=s*Math.sin(a);return [x+dx*n-dz*c,z+dz*n-dx*c] as const}
+ for(let k=0;k<16*ARC;k++){
  const [a,b]=p(k),[c,d]=p(k+1),[e,f]=p(k,r-.03),[g,h]=p(k+1,r-.03)
  quad(white,a,y,b,c,y,d,c,top,d,a,top,b);quad(oak,e,y,f,g,y,h,g,y+.11,h,e,y+.11,f)
  quad(hall?carpet:stone,x,y,z,a,y,b,c,y,d,x,y,z);quad(dark,x,top,z,a,top,b,c,top,d,x,top,z)
@@ -400,7 +404,7 @@ function lowerHall(){
  beam(-W,-1.49,-W,1.72,-1.67,1.34,.31,concrete)
  sign(-W+.18,.115,P/2,'گالری ۹','GALLERY  09')
  sign(x,door+.19,0,'سینماتک','CINEMATHEQUE')
- sign(x,landing-.19,P,'بخش اداری','OFFICES')
+
  // Approach below the atrium and a side stair into the rear aisle of the cinema.
  const mid=(door+foot)/2
  box(x,-4.12,mid,span,.24,door-foot,stone)
@@ -576,8 +580,8 @@ function wing(u:number,v:number,r:number,b:number,top:number){
 }
 // Quarter-round roof light: tall glazed face on the side given by sign, zinc back.
 function scoop(u:number,v:number,w:number,d:number,y:number,h:number,sign:number){
- const [x,z]=at([u,v]),p=(k:number)=>[x+sign*(w/2-w*Math.sin(k*P/24)),y+h*Math.cos(k*P/24)] as const
- for(let k=0;k<12;k++){
+ const [x,z]=at([u,v]),p=(k:number)=>[x+sign*(w/2-w*Math.sin(k*P/(24*ARC))),y+h*Math.cos(k*P/(24*ARC))] as const
+ for(let k=0;k<12*ARC;k++){
  const [a,e]=p(k),[f,g]=p(k+1)
  quad(zinc,a,e,z-d/2,a,e,z+d/2,f,g,z+d/2,f,g,z-d/2)
  for(const s of [-1,1])quad(concrete,a,y,z+s*d/2,f,y,z+s*d/2,f,g,z+s*d/2,a,e,z+s*d/2)
@@ -794,7 +798,7 @@ function sign([x,z]:readonly [number,number],lines:[number,number,number,number,
  }
 }
 // Every still material shares the baked light. The file name carries the layout it was made for.
-const named={concrete,rubble,carpet,paving,stone,white,sett,rubber,dark,oak,zinc,brass,cloth,grass,opal,copper,plaque,steel,red,kerb,water,pane,glass,sky}
+const named={concrete,rubble,carpet,paving,stone,white,sett,rubber,dark,oak,zinc,brass,cloth,grass,opal,copper,plaque,steel,red,kerb,water,pane,glass,sky,board,partition}
 const names=new Map<T.Material,string>(Object.entries(named).map(([k,m])=>[m,k]))
 export const light={id:'',map:null as T.Texture|null}
 function illuminate(){
@@ -802,7 +806,7 @@ function illuminate(){
  const map=light.map=target.texture
  scene.traverse(o=>{const m=(o as T.Mesh).material as T.MeshStandardMaterial;if(m?.isMeshStandardMaterial){m.lightMap=map;m.lightMapIntensity=1}})
  if(light.id!==bakedFor)console.warn('the light pages were baked for another layout: run pipelines/light.py',light.id,bakedFor)
- Object.assign(window,{light,spots,sheets,cells,planted})
+ Object.assign(window,{light,spots,sheets,cells:[...cells,...probes],planted})
 }
 // Night photographs (Commons, 2009 and 2015) show warm light from the ground on the rubble walls, the portal and the scoops, and lit
 // lanterns along the forecourt. Places between those seen in the photographs are estimates.
@@ -824,168 +828,6 @@ function dress(root?:T.Object3D){root?.traverse(o=>{
  if(!mesh.geometry.getAttribute('uv1'))flat(mesh.geometry);mesh.material.lightMap=light.map;mesh.material.lightMapIntensity=1
 })}
 // The modeled lower hall is at -4. The following three storeys are explicitly hypothetical.
-function offices(){
- const {x:cx,z:cz,inner,outer,start,arc,steps}=core
- const polar=(a:number,r:number)=>[cx+r*Math.cos(a),cz+r*Math.sin(a)] as const
- const left=-14.1,right=-9.25
- const rail=(a:number,b:number,r:number,y:number,h:number,m:T.Material)=>{
-  const [x,z]=polar(a,r),[u,v]=polar(b,r)
-  beam(x,z,u,v,y,h,.075,m)
- }
- // Cut through the end wall of the return hall. Each landing spans the missing 60 degrees.
- beam(-12.65,landing,-10.65,landing,-1.62,1.3,.28,concrete)
- for(let i=0;i<=3;i++){
-  const y=adminLevel(i),x0=i?-28.5:left
-  box((left+right)/2,y-.1,(landing+edge)/2,right-left,.2,edge-landing,stone)
-  for(let n=0;n<6;n++){
-   const a=start-(n+1)*P/18,b=a+P/18
-   const end=(t:number)=>polar(t,(edge-cz)/Math.sin(t))
-   slab([polar(a,inner),polar(b,inner),end(b),end(a)],y-.17,.17,stone)
-   rail(a,b,inner,y,.89,concrete);rail(a,b,inner,y+.89,.065,oak)
-  }
-  for(const s of [-1,1]){
-   const x=cx+s*outer*Math.cos(start)
-   const z=cz+outer*Math.sin(start)
-   beam(x,z,s<0?left:right,edge,y-.21,3.61,.15,white)
-   const far=cx+s*(cz-edge)*Math.tan(P/6)
-   slab([[x,z],[far,edge],[s<0?left:right,edge]],y-.18,.18,stone)
-   wallLines.push([x,z,s<0?left:right,edge,y,y+.9,.06])
-  }
-  beam(right,landing,right,edge,y,3.4,.15,white,true)
-  if(!i){
-   beam(left,landing,left,edge,y,3.4,.15,white,true)
-   beam(...polar(start+arc,inner),...polar(start+arc,outer),y,.92,.11,concrete,true)
-   beam(...polar(start+arc,inner),...polar(start+arc,outer),y+.92,.07,.13,oak)
-   box(cx,y+3.26,5.86,5,.18,6.1,concrete)
-  }else{
-   beam(left,landing,right,landing,y,3.4,.16,white,true)
-   box((left+x0)/2,y-.1,3.74,left-x0,.2,1.57,stone)
-   box((left+x0)/2,y+3.18,3.74,left-x0,.17,10.48,concrete)
-   for(let j=0;j<=3;j++)beam(left-j*4.8,landing-4.45,left-j*4.8,j===3?edge+4.45:landing,y,3.18,.16,white,true)
-   for(let j=0;j<=2;j++)beam(left-j*4.8,edge,left-j*4.8,edge+4.45,y,3.18,.16,white,true)
-   for(let j=0;j<5;j++)head(-15.15-j*3,y+2.86,3.73)
-   for(const room of rooms.filter(r=>r.storey===i))office(room)
-  }
-  head(cx,y+2.84,3.76)
-  if(i<3)for(let k=0;k<steps;k++){
-   const a=start+k*arc/steps,b=a+arc/steps,h=adminLevel(i+(k+1)/steps)
-   slab([polar(a,inner),polar(b,inner),polar(b,outer),polar(a,outer)],h-.21,.21,stone)
-   rail(a,b,inner,h,.92,concrete)
-   rail(a,b,outer,h-.22,i?3.4:y+3.6-h,white)
-   for(const r of [inner,outer-.087]){
-    const [x,z]=polar(a,r),[u,v]=polar(b,r)
-    const from=new T.Vector3(x,h+1.11,z),to=new T.Vector3(u,h+.94,v)
-    const d=to.clone().sub(from),mid=from.lerp(to,.5)
-    submit(new T.CylinderGeometry(.047,.047,d.length()+.018,10).applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),d.normalize())).translate(mid.x,mid.y,mid.z),oak)
-   }
-   const [x,z]=polar(a,inner),[u,v]=polar(a,outer)
-   beam(x,z,u,v,h,.004,.03,brass)
-   if(k%5===2){const [x,z]=polar(a,1.52);head(x,h+2.75,z)}
-  }
-  if(i===3){
-   box(cx,y-.35,cz,4.7,.26,4.7,stone)
-   beam(cx+1.05,edge,cx+1.05,cz-1.42,y,.94,.13,white,true)
-   beam(cx+1.05,cz-1.42,cx+.39,cz-.68,y,.94,.13,white,true)
-  }
-  flush()
- }
-}
-function office({x,y,z,side:s,key}:typeof rooms[number]){
- const at=(d:number)=>z+d*s
- const item=(u:number,v:number,d:number,w:number,h:number,b:number,m:T.Material)=>box(x+u,y+v,at(d),w,h,b,m)
- const wall=(a:number,b:number,d:number)=>beam(x+a,at(d),x+b,at(d),y,3.18,.15,white,true)
- wall(-2.4,-.64,0);wall(.64,2.4,0);wall(-2.4,2.4,4.45)
- item(0,2.72,0,1.28,.92,.16,white)
- for(const j of [-1,1]){
-  item(j*.64,1.13,0,.074,2.26,.205,oak)
-  item(j*2.29,.056,2.2,.045,.112,4.32,oak)
- }
- item(0,2.26,0,1.36,.08,.2,oak)
- item(0,-.093,2.225,4.8,.186,4.45,key===10?stone:carpet)
- for(const j of [-1,1]){
-  item(j*1.08,3,2.14,.085,.09,3.48,dark)
-  for(const v of [1.32,3.12])head(x+j*1.08,y+2.83,at(v))
- }
- // Pinboards, framed prints, cabinets and meeting furniture vary by department.
- const artDept=[16,19,24,18].includes(key)
- if(artDept||key===17||key===13){
-  item(-.79,1.61,4.347,2.14,1.23,.048,oak)
-  item(-.79,1.61,4.318,2.05,1.14,.02,artDept?cloth:dark)
-  for(let n=0;n<6;n++){
-   const u=-1.52+.49*(n%4),h=n<4?1.86:1.415
-   item(u,h,4.299,.32,.383,.017,white)
-   item(u,h+.025,4.288,.265,.249,.008,[oak,cloth,dark,steel][(n+key)%4])
-  }
- }
- if([6,8,11,14,15,21].includes(key)){
-  item(-.96,.415,4,1.93,.83,.62,oak)
-  for(let j=0;j<3;j++){
-   item(-1.6+j*.64,.435,3.68,.623,.735,.04,oak)
-   item(-1.6+j*.64,.68,3.644,.18,.018,.05,brass)
-  }
-  wallLines.push([x-1.92,at(4),x,at(4),y,y+.85,.32])
-  item(-1.1,.895,4,.36,.13,.26,white)
-  item(-.6,.885,4,.32,.1,.24,cloth)
-  if(key===8||key===11){
-   item(-.99,1.97,4.32,1.62,1.24,.07,dark)
-   item(-.99,1.97,4.27,1.55,1.17,.05,white)
-   item(-.99,1.97,4.23,1.22,.91,.04,cloth)
-   item(-.99,1.97,4.2,.26,.91,.03,oak)
-  }
- }
- // Shelves and bound volumes. Cabinet widths follow the 4.8 m bays.
- for(const j of key===22||key===23?[-1,0,1]:[1]){
-  const u=j*1.35
-  item(u,1.08,4.13,1.31,2.16,.36,oak)
-  for(let k=0;k<5;k++){
-   item(u,.16+k*.397,3.89,1.31,.042,.25,oak)
-   for(let n=0;n<10-(key+k)%3;n++){
-    const h=.215+.134*Math.sin(n*17+key+k)**2
-    item(u-.545+n*.119,.184+k*.397+h/2,3.844+.017*Math.sin(n),.105,h,.19,[cloth,dark,white,oak,steel][(key+n*3+k)%5])
-   }
-  }
-  wallLines.push([x+u-.65,at(4),x+u+.65,at(4),y,y+2.16,.22])
- }
- if(key===22)return
- if(key===10||key===7){
-  for(const j of [-1,1]){
-   item(1.81,1.05,2+j*.64,.65,2.1,1.12,dark)
-   for(let n=0;n<12;n++)item(1.47,.18+n*.15,2+j*.64,.028,.05,.97,steel)
-  }
-  wallLines.push([x+1.81,at(.82),x+1.81,at(3.2),y,y+2.1,.33])
- }
- const wide=key===8||key===23||key===11
- const top=key===11?.44:.76
- item(-.38,top,2.36,wide?2.36:1.76,.062,.84,oak)
- for(const j of [-1,1])item(-.38+j*(wide?1.03:.78),top/2,2.36,.072,top,.76,dark)
- wallLines.push([x-(wide?1.55:1.25),at(2.36),x+(wide?.79:.49),at(2.36),y,y+top,.41])
- if(key!==11&&key!==23){
-  item(-.52,1,2.45,.065,.42,.09,steel)
-  item(-.52,1.18,2.45,.71,.42,.06,dark)
-  item(-.52,1.18,2.49,.665,.37,.025,pane)
-  item(-.52,.802,2.44,.32,.023,.24,steel)
-  item(.09,.827,2.62,.067,.039,.127,dark)
-  for(let j=0;j<4;j++)item(-.52,.825,2.595+j*.03,.384,.012,.021,steel)
-  item(-.52,.807,2.64,.42,.026,.13,dark)
- }
- item(.13,top+.052,2.14,.29,.038,.34,white)
- for(const j of wide?[-1,1]:[1]){
-  const d=2.36+j*.89
-  item(-.39,.45,d,.58,.114,.54,cloth);item(-.39,.72,d+j*.235,.56,.52,.094,cloth)
-  item(-.39,.21,d,.096,.42,.096,steel)
-  for(let n=0;n<5;n++){
-   const a=n*tau/5,u=x-.39+.31*Math.cos(a),v=at(d)+.31*Math.sin(a)
-   beam(x-.39,at(d),u,v,y+.079,.041,.046,dark)
-   cyl(u,y,v,.034,.09,dark)
-  }
-  for(const a of [-.3,.3]){
-   item(-.39+a,.536,d,.032,.245,.042,steel)
-   item(-.39+a,.666,d,.063,.043,.33,dark)
-  }
-  obstacles.push([x-.39,at(d),.32,y,y+.99])
- }
-}
-
 function terrain(){
  // Site 6048 and garden photos. Keep the public walk surface and court levels intact.
  const g=new T.PlaneGeometry(700,700,70,70).rotateX(-P/2),p=g.getAttribute('position')
@@ -998,10 +840,39 @@ function terrain(){
  ground.onBeforeCompile=grass.onBeforeCompile;ground.customProgramCacheKey=grass.customProgramCacheKey
  free.add(ground)
  names.set(ground,'terrain')
- g.computeVertexNormals();submit(g,ground)
+ g.computeVertexNormals()
+ // The interpretive levels pass below the ground sheet; it stops above them.
+ const flatG=g.toNonIndexed(),q=flatG.getAttribute('position'),keep:number[]=[],nn=flatG.getAttribute('normal'),kn:number[]=[],uv=flatG.getAttribute('uv'),ku:number[]=[]
+ for(let i=0;i<q.count;i+=3){
+  const cx=(q.getX(i)+q.getX(i+1)+q.getX(i+2))/3,cz=(q.getZ(i)+q.getZ(i+1)+q.getZ(i+2))/3
+  if(annex.on&&cx>-40&&cx<-10&&cz>-21&&cz<1)continue
+  for(let k=i;k<i+3;k++){keep.push(q.getX(k),q.getY(k),q.getZ(k));kn.push(nn.getX(k),nn.getY(k),nn.getZ(k));ku.push(uv.getX(k),uv.getY(k))}
+ }
+ const cut=new T.BufferGeometry();cut.setAttribute('position',new T.Float32BufferAttribute(keep,3));cut.setAttribute('normal',new T.Float32BufferAttribute(kn,3));cut.setAttribute('uv',new T.Float32BufferAttribute(ku,2))
+ submit(cut,ground)
+}
+// Small printed notice on a wall, charted like the wall so it takes the same light.
+const notices=new Map<string,T.MeshStandardMaterial>()
+function label(x:number,y:number,z:number,rot:number,lines:string[],w:number,h:number){
+ const key=lines.join('|');let m=notices.get(key)
+ if(!m){
+  const c=document.createElement('canvas');c.width=1024;c.height=Math.round(1024*h/w);const g=c.getContext('2d')!
+  g.fillStyle='#efece4';g.fillRect(0,0,c.width,c.height);g.fillStyle='#2a2824';g.textAlign='center';g.textBaseline='middle'
+  lines.forEach((t,i)=>{g.direction=i?'ltr':'rtl';let size=44;do{g.font=`${size}px Tahoma, sans-serif`;size-=2}while(g.measureText(t).width>980&&size>14);g.fillText(t,512,(i+.5)*c.height/lines.length)})
+  const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;map.anisotropy=software?1:8
+  m=new T.MeshStandardMaterial({map,roughness:.8});notices.set(key,m)
+ }
+ const g=new T.PlaneGeometry(w,h).rotateY(rot).translate(x,y,z).toNonIndexed();g.setAttribute('color',new T.Float32BufferAttribute(new Float32Array(g.getAttribute('position').count*3).fill(1),3));chart(g)
+ if(!batch.has(m))batch.set(m,[]);batch.get(m)!.push(g)
+}
+function annexLevels(){
+ const groups=raise({box,beam,submit,quad,flush:()=>{flush();return zones.at(-1)!},lamp,toned,label,walls:wallLines,mats:{concrete,white,carpet,stone,oak,steel,dark,cloth,partition,brass,board}})
+ // A closed leaf stands in the doorway when the interpretive layer is switched off.
+ box((DOOR.x0+DOOR.x1)/2,(LEVELS[0]+DOOR.top)/2,DOOR.z,DOOR.x1-DOOR.x0,DOOR.top-LEVELS[0],.05,oak);flush();zones.at(-1)!.userData.closed=true
+ return groups
 }
 export function build(){
- atrium();lowerHall();galleries();court();offices();exterior();hang(art);scene.add(art);nightLights();fixtures(scene,dark)
+ atrium();lowerHall();galleries();annexLevels();court();exterior();hang();scene.add(art);nightLights();fixtures(scene,dark)
  // The quarter and everything planted arrive after the museum. Their own materials take open-air light from the reserved patch.
  new T.FileLoader(manager).load('/context.json',raw=>{
   scene.add(city(JSON.parse(String(raw)),manager));grow(scene,manager);if(!software)sow(scene)

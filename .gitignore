@@ -9,3 +9,4 @@ reports/*.npz
 graphify-out
 reports/BEFORE_AFTER_COMPARISONS/
 masters/
+public/terrain/

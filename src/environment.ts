@@ -12,13 +12,13 @@ import {software} from './device'
 // only read from here. Levels are display units. Below .05 the range is compressed so that a night stays readable on a screen; the
 // compression, the opening hours and every lamp output are scene settings (reports/ENVIRONMENT_LIGHTING_ARCHITECTURE.md).
 export type Mode='live'|'manual'|'fast'
-export const settings={mode:'live' as Mode,ms:Date.now(),rate:600,weather:'live',lights:'auto' as 'auto'|'on'|'off',showcase:false}
+export const settings={mode:'live' as Mode,ms:Date.now(),rate:600,weather:'crystal',lights:'auto' as 'auto'|'on'|'off',showcase:false}
 export const state={sun:solar(settings.ms),moon:moon(settings.ms),day:events(settings.ms),direct:new T.Color(),direction:new T.Vector3(0,1,0),sky:new T.Color(),haze:new T.Color(),fog:332,open:true,lamps:1,outside:0,night:0,weather:{...presets.clear} as Weather,report:stored() as Report|null,asked:0,blocked:1}
 const LUM=(c:readonly number[])=>c[0]*.3+c[1]*.55+c[2]*.15,clamp=T.MathUtils.clamp,step=T.MathUtils.smoothstep
 export const press=(l:number)=>l<=0?1:l<.05?(l/.05)**-.6:1
 // Sky tables every two degrees of sun height and for four levels of haze, filled in the background.
 type Node={sky:C,horizon:C,sun:C,high:C,table:Float32Array}
-const STEP=2,LOW=-18,AODS=[.08,.2,.4,.8],nodes=new Map<string,Node>(),asked=new Set<string>()
+const STEP=2,LOW=-18,AODS=[.04,.08,.2,.4,.8],nodes=new Map<string,Node>(),asked=new Set<string>()
 let worker:Worker|null=null
 try{worker=new Worker(new URL('./sky.worker.ts',import.meta.url),{type:'module'});worker.onmessage=({data})=>nodes.set(data.id,data);worker.onerror=()=>{worker=null}}catch{worker=null}
 const key=(a:number,i:number)=>a+':'+i,angle=(i:number)=>(LOW+i*STEP)*Math.PI/180
@@ -99,8 +99,10 @@ function refresh(s:ReturnType<typeof solar>,dir:T.Vector3,lively:boolean){
  const high=a.high.map(v=>v*step(s.el,-2.5,1)) as C;sky.sunlight.value.setRGB(...high).multiplyScalar(.5);if(useMoon)sky.sunlight.value.setRGB(.7,.83,1).multiplyScalar(moonshine*.5)
  sky.bounce.value.setRGB(...open).multiplyScalar(1.2);sky.rock.value.setRGB(open[0]*.62,open[1]*.72,open[2]*.92);sky.rockSun.value.setRGB(...sunE).multiplyScalar(.3)
  const cold=step(day0,335,366)+1-step(day0,60,110);sky.snowline.value=Math.min(1,Math.max(0,cold))
- state.fog=332*clamp(w.visibility/11000,.42,1)
- const fog=scene.fog as T.Fog;fog.far=state.fog;fog.near=54*clamp(w.visibility/11000,.3,1);state.haze.copy(sky.haze.value).add(C1.copy(sky.glow.value).multiplyScalar(1.2));fog.color.copy(state.haze)
+ // Fog follows the visibility (Koschmieder, 2 % contrast): a linear ramp through 1-exp(-βd) at 400 m. With the measured terrain
+ // beyond the model there is no edge left to hide, so the fog no longer closes at 332 m.
+ const beta=3.912/Math.max(500,w.visibility);state.fog=400/(1-Math.exp(-beta*400));sky.clarity.value=clamp((w.visibility-16000)/80000,0,1)
+ const fog=scene.fog as T.Fog;fog.far=state.fog;fog.near=0;state.haze.copy(sky.haze.value).add(C1.copy(sky.glow.value).multiplyScalar(1.2));fog.color.copy(state.haze)
  // Stars: a city sky shows those brighter than about magnitude 3.4; the astronomy view shows the whole list.
  const seen=step(-s.el,show?7:8,show?15:14)*(1-c3)*(show?1:1-.45*m.fraction*Math.max(0,m.direction[1]));stars.visible=seen>.01;stars.material.uniforms.gain.value=seen*(show?.14:.075);stars.material.uniforms.limit.value=show?5.6:3.4;stars.material.uniforms.ratio.value=renderer.getPixelRatio()
  ;(stars.material.uniforms.turn.value as T.Matrix3).fromArray(celestial(ms)).transpose()
@@ -122,7 +124,7 @@ function refresh(s:ReturnType<typeof solar>,dir:T.Vector3,lively:boolean){
 }
 // Reflections follow the sky, at most twice a second.
 function reflect(live:boolean){
- const k=[Math.round(state.weather.cloud*10),settings.showcase,mapped].join(),far=reflected.distanceTo(shown)>.02||k!==key0
+ const k=[Math.round(state.weather.cloud*10),settings.showcase,mapped,sky.land.value,Math.round(sky.clarity.value*8)].join(),far=reflected.distanceTo(shown)>.02||k!==key0
  drawClouds(renderer);if(!live||far)drawPanorama(renderer)
  if(software||!far||performance.now()-reflectedAt<500&&gloss)return
  reflected.copy(shown);reflectedAt=performance.now();key0=k

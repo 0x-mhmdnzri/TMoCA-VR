@@ -20,6 +20,7 @@ import {doors} from './door'
 import {inspect,inspection,MODES,legend,type Mode} from './inspect'
 import {annex,names as annexNames,note as annexNote,LEVELS} from './annex'
 import {sound,listen} from './sound'
+import {load as terrain,update as terrainLight} from './terrain'
 const $=(s:string)=>document.getElementById(s) as HTMLInputElement
 let eyeY=0,en=false,look=0,pitch=0,here='1',playing=false
 let leg=-1,stuck=0
@@ -159,7 +160,7 @@ if(/[?&](inspect|curator)\b/.test(location.search)){
  pick.onchange=()=>{inspect(scene,pick.value as Mode,light.map,sun);key.innerHTML=legend().map(([n,c])=>`<div><b style="color:${c}">■</b> ${n}</div>`).join('');key.hidden=!key.innerHTML;invalidate()}
  key.hidden=true;Object.assign(window,{inspect:(m:Mode)=>{pick.value=m;pick.dispatchEvent(new Event('change'))}})
 }
-build();void museumWorks();simplify();start();translate();controls(()=>{wake();invalidate()},view);go('entry');quality(graphics.selectedIndex)
+build();void terrain(scene,()=>{wake();invalidate()});void museumWorks();simplify();start();translate();controls(()=>{wake();invalidate()},view);go('entry');quality(graphics.selectedIndex)
 $('ref').src='/ref15.jpg'
 // Eyes adapt gently between daylight and the galleries.
 const outside=()=>['entry','garden','court','terrace','air'].includes(here)&&!(here==='entry'&&(rig.position.x+rig.position.z)*Math.SQRT1_2<24.2)
@@ -207,7 +208,7 @@ renderer.setAnimationLoop(()=>{
  eyeY=movedFloor(eyeY,rig.position.y,dt);camera.position.set(0,desktop.eye+eyeY-rig.position.y,0);camera.rotation.set(pitch,look,0)
  }
  if(doors(renderer.xr.isPresenting?camera.getWorldPosition(new T.Vector3()).setY(rig.position.y):rig.position,dt))invalidate()
- const news=tick(dt,detailed());if(news){if(news>1)renderer.shadowMap.needsUpdate=true;invalidate()}
+ const news=tick(dt,detailed());if(news){terrainLight();if(news>1)renderer.shadowMap.needsUpdate=true;invalidate()}
  const leafy=season.value.toArray().slice(0,2).map(v=>Math.round(v*8)).join();if(ready&&leafy!==drawnIn){drawnIn=leafy;portraits(renderer,light)}
  // Dilating takes longer than closing. The first frame starts adapted.
  const goal=Math.log(adapted(here,outside())),held=Math.log(renderer.toneMappingExposure),drift=goal-held

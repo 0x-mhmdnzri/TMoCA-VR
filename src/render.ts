@@ -6,6 +6,7 @@ import {sky as air} from './daylight'
 import {begin} from './environment'
 import {scene,pane,sky,zones,manager} from './build'
 import {software} from './device'
+import {detail,land,mountains} from './terrain'
 export const renderer=new T.WebGLRenderer({antialias:!software,powerPreference:'high-performance'})
 renderer.xr.enabled=true;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.02
 renderer.shadowMap.type=software?T.BasicShadowMap:T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false
@@ -61,6 +62,7 @@ export function quality(i:number){
  renderer.shadowMap.needsUpdate=true
  scene.getObjectByName('oil')!.visible=detailed()
  reach.near=i===4&&!software?44:26;reach.mid=software?20:i===4?140:78
+ detail(i)
  void hd(scene,i===4&&!software,renderer.capabilities.getMaxAnisotropy(),invalidate)
  resize()
 }
@@ -78,6 +80,7 @@ const bounds=new Map<T.Group,T.Box3>()
 export function cull(all=false,open=false){
  const context=scene.getObjectByName('Mapped context')
  if(context)context.visible=all||open||rig.position.x>13||rig.position.z>72
+ mountains.visible=land.ready&&(all||open||rig.position.x>13||rig.position.z>72||rig.position.y>8)
  for(const g of zones){
  if(!bounds.has(g))bounds.set(g,new T.Box3().setFromObject(g))
  const d=bounds.get(g)!.distanceToPoint(rig.position)

@@ -9,7 +9,8 @@ import {roomLight} from './relight'
 const GAIN=3,MAX=10,half=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,depthBuffer:false}),soft=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,depthBuffer:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter})
 let full:T.WebGLRenderTarget|null=null
 const eye=new T.Camera(),quad=new T.Mesh(new T.PlaneGeometry(2,2)),vs='varying vec2 st;void main(){st=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}';quad.frustumCulled=false
-const u={cones:{value:cones},clock:{value:0},depthScale:{value:1},colour:{value:null as T.Texture|null},depth:{value:null as T.Texture|null},shadow:{value:null as T.Texture|null},shadowMatrix:{value:new T.Matrix4()},inverse:{value:new T.Matrix4()},eyeAt:{value:new T.Vector3()},toSun:{value:new T.Vector3()},sunlight:{value:new T.Color()},ambient:{value:new T.Color()},density:{value:new T.Vector2(.006,.0)},steps:{value:20},n:{value:0},
+export const cinematic={value:false}
+const u={cinematic,cones:{value:cones},clock:{value:0},depthScale:{value:1},colour:{value:null as T.Texture|null},depth:{value:null as T.Texture|null},shadow:{value:null as T.Texture|null},shadowMatrix:{value:new T.Matrix4()},inverse:{value:new T.Matrix4()},eyeAt:{value:new T.Vector3()},toSun:{value:new T.Vector3()},sunlight:{value:new T.Color()},ambient:{value:new T.Color()},density:{value:new T.Vector2(.006,.0)},steps:{value:20},n:{value:0},
  at:{value:Array.from({length:MAX},()=>new T.Vector4())},aim:{value:Array.from({length:MAX},()=>new T.Vector4())},room:{value:Array.from({length:MAX},()=>new T.Vector4())},lampColour:{value:new T.Color()},air:{value:half.texture},soft:{value:soft.texture},texel:{value:new T.Vector2()}}
 const march=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:u,vertexShader:vs,fragmentShader:`
  #include <packing>
@@ -46,6 +47,8 @@ const march=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:u,ve
 const halve=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:u,vertexShader:vs,fragmentShader:'varying vec2 st;uniform sampler2D colour;void main(){vec3 c=min(texture2D(colour,st).rgb,vec3(24.));gl_FragColor=vec4(c,1.);}'})
 const finish=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:u,vertexShader:vs,fragmentShader:`
  varying vec2 st;uniform sampler2D colour,air,soft,depth;uniform vec2 texel;uniform float depthScale;
+ uniform bool cinematic;
+ uniform float clock;
  float metres(vec2 uv){return exp2(texture2D(depth,uv).r*depthScale)-1.;}
  float contact(float z){
   if(z>25.)return 1.;
@@ -60,11 +63,25 @@ const finish=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:u,v
  }
  void main(){
  vec4 a=vec4(0.);for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)a+=texture2D(air,st+vec2(float(i),float(j))*texel)/9.;
- vec3 c=texture2D(colour,st).rgb*contact(metres(st))*a.a+a.rgb,b=vec3(0.);
+ float z=metres(st);
+ vec3 imageColour=texture2D(colour,st).rgb;
+ if(cinematic){
+  float focus=metres(vec2(.5));
+  float radius=min(5.,6.*abs(1./max(z,.3)-1./max(focus,.3)));
+  vec2 shift=(st-.5)*texel*.4;
+  for(int i=0;i<12;i++){
+   float phi=float(i)*2.39996;
+   vec2 uv=st+texel*.5*radius*sqrt((float(i)+.5)/12.)*vec2(cos(phi),sin(phi));
+   imageColour+=vec3(texture2D(colour,uv+shift).r,texture2D(colour,uv).g,texture2D(colour,uv-shift).b);
+  }
+  imageColour*=(1.-.29*dot(st-.5,st-.5))/13.;
+ }
+ vec3 c=imageColour*contact(z)*a.a+a.rgb,b=vec3(0.);
  for(int i=0;i<4;i++){float l=2.+float(i);vec2 o=texel*exp2(l)*.5;b+=(textureLod(soft,st+o*vec2(1,.4),l).rgb+textureLod(soft,st+o*vec2(-.4,1),l).rgb+textureLod(soft,st-o*vec2(1,.4),l).rgb+textureLod(soft,st-o*vec2(-.4,1),l).rgb)*.0625;}
  gl_FragColor=vec4(mix(c,b,.017),1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
+ if(cinematic)gl_FragColor.rgb+=.009*(fract(sin(dot(gl_FragCoord.xy,vec2(12.,35.))+floor(clock*24.))*471.)-.5);
  }`})
 for(const m of [finish])m.toneMapped=true
 export const dust={scale:1}

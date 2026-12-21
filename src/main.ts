@@ -11,7 +11,7 @@ import {season,wind} from './nature'
 import {tick,exposure as adapted,settings as sky,state as air,wake} from './environment'
 import {flock} from './birds'
 import {rainRate} from './liquids'
-import {compose,dust} from './volume'
+import {compose,dust,cinematic} from './volume'
 import {fall} from './rain'
 import {controls,words} from './controls'
 import {desktop,renderer,camera,rig,quality,grassReach,profile,start,sun,detailed,cull,adapt,simplify,invalidate,take,sharpen} from './render'
@@ -72,6 +72,9 @@ $('settings').onclick=menu;$('lang').onclick=()=>{en=!en;translate()}
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
 $('where').onchange=()=>go($('where').value)
 const graphics=$('quality') as unknown as HTMLSelectElement
+const cinema=$('cinematic') as HTMLInputElement
+cinema.disabled=software
+cinema.onchange=()=>{cinematic.value=cinema.checked&&!software;invalidate()}
 graphics.selectedIndex=software?2:innerWidth<750?2:1;graphics.onchange=()=>quality(graphics.selectedIndex)
 $('enter').onclick=play
 $('tour').onclick=()=>{if(leg>=0){leg=-1;document.body.classList.remove('touring');return}sound($('audio').checked);go('1');leg=0;stuck=0;playing=true;document.body.classList.add('play','touring')}

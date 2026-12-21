@@ -125,6 +125,24 @@
    ],
    "source": "https://open-meteo.com",
    "licence": "CC BY 4.0, non-commercial terms of the free service"
+  },
+  {
+   "files": [
+    "public/tehran-30.bin",
+    "public/tehran-120.bin"
+   ],
+   "source": "https://registry.opendata.aws/copernicus-dem/ (Copernicus DEM GLO-30, tiles N34-N36 x E050-E052)",
+   "licence": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+   "notice": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+   "changes": "reprojected to local 30 m and 120 m grids, urban smoothing, eased near ring (pipelines/geography.py); generated locally, not in git"
+  },
+  {
+   "files": [
+    "public/skyline.bin"
+   ],
+   "source": "https://download.bbbike.org/osm/bbbike/Tehran/Tehran.osm.pbf",
+   "licence": "ODbL 1.0, © OpenStreetMap contributors",
+   "changes": "building footprints reduced to oriented rectangles with tagged or estimated heights (pipelines/skyline.py); generated locally, not in git"
   }
  ]
 }

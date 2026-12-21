@@ -19,7 +19,8 @@ with sync_playwright() as pw:
   const {zones}=await mod('build')
   const T=await import(performance.getEntriesByType('resource').find(e=>e.name.includes('/three.js?')).name)
   const ray=new T.Raycaster(),errors=[]
-  const meshes=zones.flatMap(z=>z.children)
+  // The closed leaf only stands in the annex doorway while the annex is switched off (render.ts); the annex is on here.
+  const meshes=zones.filter(z=>!z.userData.closed).flatMap(z=>z.children)
   scene.updateMatrixWorld(true)
   function check(path){
    for(let j=1;j<path.length;j++){

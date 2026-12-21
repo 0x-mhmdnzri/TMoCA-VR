@@ -39,7 +39,8 @@ const march=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:u,ve
   float halo=smoothstep(limits.x-.055,limits.y,down);
   float scallop=1.+.055*cos(6.*atan(d.z,d.x+.00001))*(1.-core);
   float mote=step(.994,fract(sin(dot(floor(p*32.+vec3(0.,clock,0.)),vec3(12.1,37.4,78.2)))*417.3));
-  L+=lampColour*at[k].w*(.83*core+.17*halo)*scallop*(1.+mote*3.)*hg(dot(ray,-d/r),.45)/r2*(1.-r/7.);
+  // The flat core and halo carry far more energy than the old squared falloff; .25 keeps the room from fogging (tests/volume.py).
+  L+=lampColour*at[k].w*.25*(.83*core+.17*halo)*scallop*(1.+mote*3.)*hg(dot(ray,-d/r),.45)/r2*(1.-r/7.);
  }
  got+=tr*L*(1.-step0);tr*=step0;
  }

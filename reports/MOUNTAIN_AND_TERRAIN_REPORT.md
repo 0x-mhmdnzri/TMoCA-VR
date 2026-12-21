@@ -1,5 +1,28 @@
 # Terrain and horizon
 
+## Current system (December 2026): measured terrain, src/geography.ts
+
+The Alborz and the Tehran plain are real 3D terrain from the Copernicus GLO-30 DSM (nine tiles, N34–N36 × E050–E052, from the AWS open-data bucket). They are no longer a sky backdrop. pipelines/geography.py reprojects the mosaic to two 2049 × 2049 grids in an azimuthal equidistant projection about the site: 30 m spacing to ±30.7 km and 120 m spacing to ±122.9 km. The shader draws them as clipmap rings with a d²/2R curvature drop. Heights are not scaled. Inside 5 km the 30 m grid is smoothed (Gaussian, 3 cells), fading out by 9 km, so rooftop clutter in the DSM does not turn into spikes. Mountains keep the unsmoothed data. Between 450 and 1100 m the heights ease from the site datum so the measured surface meets the modelled ground.
+
+The camera keeps 0.045 m near, moves its far plane to 180 km and uses a logarithmic depth buffer, so nothing is clipped up to the horizon and the near geometry keeps its precision. Building massing from 500 m to 15 km comes from OpenStreetMap (BBBike Tehran extract, pipelines/skyline.py). The run on 21 December 2026 gave 44,577 envelopes, 6,077 of them with a tagged height or level count. The rest are estimated at 2–6 storeys and are oriented rectangles, not building models.
+
+Checks run on the generated grids (21 December 2026). The summit heights were also read independently from the same tiles through an exact WGS84 → ENU transform:
+
+| Summit | Distance | Elevation angle from 1.65 m | Grid | Source DSM, 30 m |
+|---|---|---|---|---|
+| Tochal | 19.37 km, bearing 7.9° | 7.87° | 3953.2 m (30 m grid) | 3952.9 m |
+| Damavand | 70.4 km, bearing 67.3° | 3.21° | 5588.0 m (120 m grid, box-resampled) | 5596.9 m |
+
+The curvature drop is 29 m at Tochal and 389 m at Damavand. The site cell reads 1242 m after the near-ring easing; the DSM itself gives 1244 m there. Published summit heights (Tochal about 3,964 m, Damavand about 5,610 m) sit a little above the 30 m DSM, as expected for a cell average. The DSM is a surface model. Inside the city it includes buildings and tree canopy, which the smoothing suppresses.
+
+Shading: normals from the height grid, a sun self-shadow march (14 steps, 4 on software), and snow by elevation, slope, sunlit side, hollowness and aspect for four modes: seasonal, clear summer, clear winter and showcase. Sediment banding changes reflectance only and is procedural. Snow lines, rock and soil colours, visibility and cloud are settings, not observations. reports/TEHRAN_CRYSTAL_CLEAR_ULTRA.json lists them.
+
+Data credits and licences: public/geography.txt and reports/ASSET_LICENSE_REGISTRY.json. The DEM tiles, the OSM extract and the generated public/tehran-*.bin and public/skyline.bin stay out of git. Rebuild them with the two pipelines (README, Geographic data).
+
+Not done: no photograph has a registered camera, so the silhouettes have been compared with Commons photos by eye only (references/geography/metadata/photos.json). No GPU frame times were measured. The checks above ran on SwiftShader.
+
+## Earlier versions (superseded)
+
 The input is [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) in Terrarium format from elevation-tiles-prod, zoom 9, x 328–329, y 201. See [source attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md). The [site coordinates](https://mapcarta.com/W641200650) are approximate. Plan north assumes the main entrance faces west. Verify that bearing against a survey before claiming geographic alignment.
 
 pipelines/horizon.py uses bilinear terrain sampling, earth curvature and 1024 bearings from 1.8 to 27.5 km. It saves the maximum apparent slope per distance band. Raster spacing is roughly 248 m here. The bands approximate depth without distant parallax or urban occlusion. The site perimeter uses inferred gentle relief beyond 85 m. The existing east lawn remains flat. No invented landmark buildings were added. Missing streets and surrounding city blocks are especially visible from above.

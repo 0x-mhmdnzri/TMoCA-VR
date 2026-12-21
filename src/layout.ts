@@ -73,6 +73,9 @@ export const elevation=(c:Cell,x:number,z:number)=>c.y+c.dy*(z-c.z)/(c.b-c.z)+c.
 export const gate:[number,number][]=[[419.9,608.4],[440,628.5]]
 export const beyond=(c:Cell,x:number,z:number)=>c.id==='5'&&z-x<Z(gate[0][1])-X(gate[0][0])
 // Neighbours separated by a wall although they share an edge. The first one named builds it.
+// Proposed passage to the cinema. Both surfaces and navigation use these limits.
+const run=.285,steps=24,foot=-13.85
+export const passage={x:-11.65,left:-12.65,right:-10.65,door:Z(226),foot,steps,run,top:foot-steps*run}
 const shut=new Set(['5/bay5-wa','5/bay5-sa','bay5-wa/bay5-w2','bay5-wb/bay5-s1','bay5-sa/bay5-s2','link/bay5-sb','4/link','bay4-n/link','3/link','link/bay3-n','2/link','link/bay2-s',
  '6/link','6/7','6/bay7-l','bay8-w/7','link/bay8-w','link/bay8-a','8/bay8-b','bay9-a/bay9-n','link/bay9-b','9/bay9-n','9/link'])
 // Openings narrower than the shared edge, in plan pixels. The first one named builds the remaining wall.
@@ -116,7 +119,8 @@ for(const c of cells)for(const vertical of [true,false])for(const end of [true,f
  if(c.id==='cinema'&&!vertical&&end)cut(-2,2)
  if(c.id==='cafe'&&vertical&&end)cut(-1.7,1.7)
  if(c.id==='return'&&!vertical&&end)cut(-12.65,-10.65)
- if(c.id==='return'&&vertical&&end)cut(0,2.95)
+ if(c.id==='return'&&vertical&&end)cut(c.z,c.b)
+ if(c.id==='return'&&!vertical&&!end)cut(passage.left,passage.right)
  // Court side: gallery 5 corner and the glazed café front.
  for(const e of ends)if(e.id===c.id&&vertical===!!e.dx&&end===(e.dx+e.dz>0)){
  const m=vertical?e.z:e.x;cut(m-e.r,m+e.r)
@@ -139,7 +143,7 @@ for(const c of cells)for(const vertical of [true,false])for(const end of [true,f
  for(const [a,b] of spans)if(b-a>.05&&wallSpans.length)skins.push([+vertical,fixed,a,b,cells.indexOf(c),end?1:-1])
 }
 export const stops:Record<string,[number,number,number,number]>={
- '1':[7.35,0,7.35,.785],entry:[27.6,0,30,.684],pool:[-7.5,-3.94,.72,-1.66],
+ '1':[7.35,0,7.35,.785],entry:[27.6,0,30,.684],pool:[-7.5,-3.94,.72,-1.66],return:[-7.48,-4,-.23,Math.PI/2],cinemaLink:[passage.x,-4,-4.5,0],
  garden:[37,0,4,1.5],terrace:[X(668),0,Z(380),Math.PI*.75],court:[X(462),-2.175,Z(586),-Math.PI/4],
  cafe:[-16,0,0,1.57],books:[-16.6,0,-9,.12],library:[-22,0,-7.6,.35],cinema:[0,0,-15,0]
 }

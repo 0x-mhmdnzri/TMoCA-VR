@@ -15,3 +15,9 @@ The public atrium retains the previous radius estimates. Its ramp now has 320 se
 The 4K base colour, tangent-space OpenGL normal and roughness sets in public/interior are [Concrete Wall 009](https://polyhaven.com/a/concrete_wall_009), [White Plaster 02](https://polyhaven.com/a/white_plaster_02) and [Wood Table 001](https://polyhaven.com/a/wood_table_001), from [Poly Haven under CC0](https://polyhaven.com/license). They are material analogues. Source files follow https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/{asset}/{asset}_{diff,nor_gl,rough}_4k.jpg.
 
 The wall label ID uses the gallery, position and facing of its frame. Moving a frame requires migrating its ID. Files exported by the editor include the image bytes and should be treated as private. The source image is available in the zoom view. The in-scene rendition is fitted to the frame with a neutral mat.
+
+## Lower junction revision
+
+The [architect's project description](https://kamrandiba.com/projects/tehran-museum-of-contemporary-art/) establishes that the gallery circuit reaches the lower hall. The [view across the pool](https://saharchitects.lu/2019/05/27/iconic-tehran-museum-of-contemporary-art/) and local photograph 0114 show an opening in the curved parapet, with a cord and a small plinth at the viewing edge. [Additional references](LOWER_HALL_REFERENCES.json) record the comparison set. The site photos were inspected separately from the rendered scene.
+
+Three departures were specified by the visitor. The shared landing, signed wayfinding, the widening under the upper ramp, the office connection and the cinema passage with 24 steps are model decisions. No photograph reviewed establishes the exact bearing or length of all three passages. The pool remains protected. The cinema connection is a proposed route into the existing auditorium. For validation run tests/lower.py against Vite and tests/routes.mjs after updating the collision data.

@@ -5,7 +5,7 @@ import {city} from './context'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
-import {cells,ends,gate,room,edgeWalls,openings,skins,vaulted,ceiling,wallTop,elevation,X,Z,type Cell} from './layout'
+import {passage,cells,ends,gate,room,edgeWalls,openings,skins,vaulted,ceiling,wallTop,elevation,X,Z,type Cell} from './layout'
 import {at,basin,flights,level,mirror,parapets,terraces,tread,type Flight} from './court'
 import {hang} from './art'
 import {entrance,SCREEN} from './door'
@@ -194,22 +194,28 @@ function atrium(){
  }
  // Photos 0015, 0066, 0121 and 0130: studded rubber on the ramp and the upper ring, slate round the basin.
  strip(5.85,8.85,0,0,rubber);
- if(i/segments<181/192){
+ if(i>=17&&i/segments<181/192){
  quad(concrete,...p(a,8.85,-4.2),...p(b,8.85,-4.2),...p(b,8.85,v),...p(a,8.85,y))
  }
  quad(stone,...p(a,5.9,-4.03),...p(b,5.9,-4.03),...p(b,9,-4.03),...p(a,9,-4.03))
  strip(5.85,8.85,-.22,-.22,concrete)
+ if(i<segments-15){
  for(const r of [5.82,6.04])strip(r,r,-.22,.92,concrete)
  strip(5.8,6.07,.929,.929,oak);strip(6.07,6.07,.865,.93,oak);strip(5.8,5.8,.865,.93,oak)
+ }
+ if(i>=15&&i<=26){
+  for(const r of [5.82,6.04])quad(concrete,...p(a,r,-4.12),...p(b,r,-4.12),...p(b,r,-3.11),...p(a,r,-3.11))
+  quad(oak,...p(a,5.8,-3.1),...p(a,6.07,-3.1),...p(b,6.07,-3.1),...p(b,5.8,-3.1))
+ }
  function border(t:number){return Math.min(W/Math.abs(Math.cos(t)),D/Math.abs(Math.sin(t)))}
  quad(rubber,...p(a,8.84,0),...p(b,8.84,0),...p(b,border(b),0),...p(a,border(a),0))
  if(i/segments>=11/192){
- quad(concrete,...p(a,8.84,y-.16),...p(b,8.84,v-.16),...p(b,8.84,.93),...p(a,8.84,.93))
+ quad(concrete,...p(a,8.84,i>=segments-18?-.34:y-.16),...p(b,8.84,i>=segments-18?-.34:v-.16),...p(b,8.84,.93),...p(a,8.84,.93))
  quad(concrete,...p(a,9.04,0),...p(b,9.04,0),...p(b,9.04,.93),...p(a,9.04,.93))
  quad(oak,...p(a,8.81,.94),...p(b,8.81,.94),...p(b,9.07,.94),...p(a,9.07,.94))
  }
  }
- box(0,-.17,-13.3,4,.34,.3,stone);box(-7.35,-1.56,0,3.1,4.95,.16,concrete);box(-7.35,.93,0,3.12,.06,.18,oak)
+ box(0,-.17,-13.3,4,.34,.3,stone);box(-7.35,.29,0,3.1,1.25,.16,concrete);box(-7.35,.93,0,3.12,.06,.18,oak)
  cyl(0,-4.32,0,5.93,.32,stone)
  box(-9,-4.17,1.49,.5,.34,3,stone);box(0,-3.93,0,6.16,.22,6.16,dark)
  for(let i=0;i<8;i++){
@@ -363,12 +369,74 @@ function coffer(x:number,z:number,top:number,len:number,alongZ:boolean){
  if(!alongZ)g.rotateY(P/2)
  submit(g.translate(x,top-.12,z),concrete)
 }
+// The three-way connection is inferred. View 0114 and the Saharchitects
+// photograph show a break in the inner rail and a cord facing the oil pool.
+function lowerHall(){
+ const {x,left,right,foot,steps,run,top,door}=passage
+ const span=right-left
+ box(-7.47,-4.126,-1.37,2.95,.19,2.75,stone)
+ box(-7.45,-2.16,door,2.98,3.8,.18,concrete)
+ for(let i=0;i<16;i++){
+  const a=i/16,b=(i+1)/16
+  const p=(u:number)=>[-5.72,-3.18-.23*Math.sin(P*u),3.37*(u-.5)] as const
+  const [u,h,v]=p(a),[j,k,l]=p(b)
+  const d=new T.Vector3(j-u,k-h,l-v)
+  submit(new T.CylinderGeometry(.019,.019,d.length()+.003,8).applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),d.normalize())).translate(u,(h+k)/2,(l+v)/2),dark)
+ }
+ box(-5.3,-3.81,0,.26,.42,.29,concrete);box(-5.3,-3.58,0,.27,.046,.31,white)
+ head(-5.36,-.63,0);head(-7.46,-.68,-1.42)
+ // Each portal is readable from the shared landing. Signs are interpretive.
+ function sign(u:number,v:number,rot:number,fa:string,en:string,w=1.65){
+  const c=document.createElement('canvas');c.width=768;c.height=192
+  const g=c.getContext('2d')!
+  g.fillStyle='#302920';g.fillRect(0,0,768,192)
+  g.textAlign='center';g.fillStyle='#fff4d8';g.font='bold 76px Tahoma';g.fillText(fa,384,89,720)
+  g.font='38px Arial';g.fillStyle='#e6c797';g.fillText(en,384,156,720)
+  const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;map.anisotropy=8
+  const m=new T.Mesh(new T.PlaneGeometry(w,w/4),new T.MeshBasicMaterial({map}))
+  m.position.set(u,-1.36,v);m.rotation.y=rot;scene.add(m)
+ }
+ beam(left,door,right,door,-1.67,1.34,.31,concrete)
+ beam(-W,-1.49,-W,1.72,-1.67,1.34,.31,concrete)
+ sign(-W+.18,.115,P/2,'گالری ۹','GALLERY  09')
+ sign(x,door+.19,0,'سینماتک','CINEMATHEQUE')
+ sign(x,landing-.19,P,'بخش اداری','OFFICES')
+ // Approach below the atrium and a side stair into the rear aisle of the cinema.
+ const mid=(door+foot)/2
+ box(x,-4.12,mid,span,.24,door-foot,stone)
+ box(x,-.25,mid,span,.22,door-foot,concrete)
+ for(const u of [left,right]){
+  beam(u,door,u,foot,-4.15,3.92,.17,white,true)
+  beam(u,foot,u,top,-4.15,5.08,.17,concrete,true)
+  beam(u,foot,u,top,.93,.055,.195,oak)
+  beam(u,door,u,foot,-4,.102,.21,oak)
+  for(let i=1;i<5;i++)beam(u,door-i*2.15,u,door-i*2.15-.08,-4,3.6,.245,concrete)
+ }
+ for(let i=0;i<5;i++)head(x,-.67,door-1.08-2.15*i)
+ for(let i=0;i<steps;i++){
+  const z=foot-(i+.5)*run,h=-4+4*(i+1)/steps
+  box(x,h-.115,z,span,.23,run,stone)
+  box(x,h+.002,z+run*.39,span,.004,.033,brass)
+ }
+ for(const u of [left+.11,right-.11]){
+  const rail=new T.Vector3(0,4,top-foot)
+  submit(new T.CylinderGeometry(.045,.045,rail.length(),12).applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),rail.normalize())).translate(u,-1,(foot+top)/2),oak)
+ }
+ head(x,2.15,(foot+top)/2)
+ beam(left,foot,right,foot,0,.94,.13,concrete,true)
+ beam(left,foot,right,foot,.94,.045,.15,oak)
+ flush()
+}
+
 function galleries(){
  for(const [idx,c] of cells.entries()){
  const {x,z,r,b,y,id}=c,w=r-x,d=b-z,u=x+w/2,v=z+d/2,top=ceiling(c)
  const pt=(a:number,t:number)=>[a,elevation(c,a,t),t]
  if(id==='5')slab([[x,z],at(gate[0]),at(gate[1]),[r,b],[x,b]],y-.1,.1,stone)
- else quad(vaulted(c)||/^7$|cinema|library/.test(id)?carpet:stone,...pt(x,z),...pt(x,b),...pt(r,b),...pt(r,z))
+ else if(id==='cinema'){
+  const {left,right,foot,top}=passage
+  slab([[x,z],[r,z],[r,b],[x,b]],-.12,.12,carpet,[[left,foot],[right,foot],[right,top],[left,top]])
+ }else quad(vaulted(c)||/^7$|library/.test(id)?carpet:stone,...pt(x,z),...pt(x,b),...pt(r,b),...pt(r,z))
  for(const [vert,f,l,h,low,j,high] of edgeWalls)if(j===idx){
  const coords:[number,number,number,number]=vert?[f,l,f,h]:[l,f,h,f]
  wall(...coords,low-.05,high-low+.05,id==='link'?concrete:white)
@@ -933,7 +1001,7 @@ function terrain(){
  g.computeVertexNormals();submit(g,ground)
 }
 export function build(){
- atrium();galleries();court();offices();exterior();hang(art);scene.add(art);nightLights();fixtures(scene,dark)
+ atrium();lowerHall();galleries();court();offices();exterior();hang(art);scene.add(art);nightLights();fixtures(scene,dark)
  // The quarter and everything planted arrive after the museum. Their own materials take open-air light from the reserved patch.
  new T.FileLoader(manager).load('/context.json',raw=>{
   scene.add(city(JSON.parse(String(raw)),manager));grow(scene,manager);if(!software)sow(scene)

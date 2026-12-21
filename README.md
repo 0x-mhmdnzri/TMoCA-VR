@@ -41,7 +41,7 @@ tests/astro.py compares the sky with PyEphem, tests/day.py runs whole days, test
 
 ## Office study and artwork labels
 
-Use the destination menu for Foot of ramp or Offices B1–B3. At the foot of the central ramp follow the lower hall to the stair. Each flight descends from the east side of the landing, returning on the west. The 18 departmental spaces are a proposed arrangement. See [evidence and limits](reports/OFFICE_STUDY.md).
+Use the destination menu for Foot of ramp or Offices B1–B3. Select Lower junction or walk down the central ramp. With your back to the oil pool, take the left passage for the office stair, the central passage for Gallery 9 or the right passage for the cinema. The side connections are estimated. Each flight descends from the east side of the landing, returning on the west. The 18 departmental spaces are a proposed arrangement. See [evidence and limits](reports/OFFICE_STUDY.md).
 
 Enter the visit and click or tap a painting or its small numbered plaque from within five metres. With the pointer captured, aim the centre dot. Click the image to zoom. Edit the title, a short label and an optional JPEG, PNG or WebP. Saving writes to IndexedDB on the current browser and origin. Closing the page preserves that draft, clearing site data removes it. To curate the private build use [the exhibition directory](exhibition/README.md). In XR point a controller and select to read a label, select again to dismiss.
 

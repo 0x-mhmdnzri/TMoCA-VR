@@ -57,6 +57,13 @@ for(let floor=1;floor<=3;floor++){
  }
 }
 result.push(check(spiral,-4),check(spiral.toReversed(),-14.2))
+// Walk from the top of the original ramp through each branch and all the way back.
+const descent=[[-10,-1.4],...Array.from({length:161},(_,i)=>[-7.4*Math.cos(.18+i*.0372),-7.4*Math.sin(.18+i*.0372)]),[-7.45,.04],[-11.65,.04]]
+const toCinema=[[-11.65,-4.5],[-11.65,-13.7],[-11.65,-21.45],[-9.35,-21.45],[-9.35,-14.5],[0,-14.5]]
+for(const [route,y] of [[toCinema,0],[[[-15,.04],[-22,.04]],-4],[spiral.slice(2),-14.2]]){
+ const path=[...descent,...route]
+ result.push(check(path,0),check(path.toReversed(),y))
+}
 for(const [id,[x,y,z]] of Object.entries(collision.stops))if(!floor(x,z,y)||!clear(x,z,y))result.push({fail:id})
 console.log(result);writeFileSync('reports/routes.json',JSON.stringify(result))
 if(result.some(r=>r.fail))process.exitCode=1

@@ -2,7 +2,7 @@ import {rooms} from './offices'
 import * as T from 'three'
 import {spots} from './light'
 import {state} from './environment'
-import {cells} from './layout'
+import {cells,passage} from './layout'
 import {roomLight} from './relight'
 // Light scattered by the air, marched along every line of sight at half resolution: the sun through its shadow map, and the nearest
 // heads by their own cone. Beer-Lambert extinction, Henyey-Greenstein phase. Then a restrained bloom and the tone curve. Desktop only.
@@ -60,7 +60,8 @@ export function compose(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Perspect
  u.density.value.x=dust.scale*(outside?.0007+.0035*state.weather.aod*(state.weather.humidity>.8?1.6:1):.008);u.ambient.value.setRGB(1,.93,.82).multiplyScalar(outside?0:(roomLight(id)??roomLight('1')??0)*.04);if(outside)u.ambient.value.copy(state.sky).multiplyScalar(.8);u.steps.value=fine?24:14;u.lampColour.value.setRGB(13,10.6,7.8).multiplyScalar(state.lamps*GAIN)
  const e=u.eyeAt.value,near=(outside?[]:spots.filter(s=>s[6]<2&&Math.abs(s[1]-e.y)<5)).map(s=>({s,d:P.set(s[0],s[1],s[2]).distanceTo(e)})).filter(x=>x.d<15).sort((a,b)=>a.d-b.d).slice(0,MAX)
  u.n.value=near.length;near.forEach(({s},i)=>{const office=rooms.find(r=>s[1]>r.y&&s[1]<r.y+3.4&&Math.abs(s[0]-r.x)<2.4&&(s[2]-r.z)*r.side>0&&(s[2]-r.z)*r.side<4.45)
- const c=office?{x:office.x-2.4,r:office.x+2.4,z:Math.min(office.z,office.z+office.side*4.45),b:Math.max(office.z,office.z+office.side*4.45)}:s[1]<-4?{x:-28.5,r:-9.25,z:2.95,b:s[0]>-14.1?8.6:4.52}:cells.find(c=>s[0]>c.x&&s[0]<c.r&&s[2]>c.z&&s[2]<c.b)??{x:-13.6,r:13.6,z:-13.1,b:13.1};u.at.value[i].set(s[0],s[1],s[2],s[6]?1:.45);u.aim.value[i].set(s[3],s[4],s[5],s[6]?.913:.45);u.room.value[i].set(c.x,c.r,c.z,c.b)})
+ const inPassage=s[0]>passage.left&&s[0]<passage.right&&s[2]>passage.top&&s[2]<passage.door&&s[1]<0
+ const c=inPassage?{x:passage.left,r:passage.right,z:passage.top,b:passage.door}:office?{x:office.x-2.4,r:office.x+2.4,z:Math.min(office.z,office.z+office.side*4.45),b:Math.max(office.z,office.z+office.side*4.45)}:s[1]<-4?{x:-28.5,r:-9.25,z:2.95,b:s[0]>-14.1?8.6:4.52}:cells.find(c=>s[0]>c.x&&s[0]<c.r&&s[2]>c.z&&s[2]<c.b)??{x:-13.6,r:13.6,z:-13.1,b:13.1};u.at.value[i].set(s[0],s[1],s[2],s[6]?1:.45);u.aim.value[i].set(s[3],s[4],s[5],s[6]?.913:.45);u.room.value[i].set(c.x,c.r,c.z,c.b)})
  if(u.shadow.value)draw(half,march);else{renderer.setRenderTarget(half);renderer.setClearColor(0,1);renderer.clear()}
  draw(soft,halve);draw(null,finish);return [calls,tris]
 }

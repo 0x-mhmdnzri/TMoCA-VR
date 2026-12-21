@@ -20,19 +20,22 @@ const $=(s:string)=>document.getElementById(s) as HTMLInputElement
 let eyeY=0,en=false,look=0,pitch=0,here='1',playing=false
 let leg=-1,stuck=0
 const word=(a:string,b:string)=>en?b:a
-const names:Record<string,string[]>={air:['نمای هوایی','Aerial view'],entry:['ورودی','Entrance'],garden:['باغ','Garden'],pool:['حوض روغن','Oil pool'],ramp:['رمپ','Ramp'],link:['مسیر ارتباطی','Passage'],return:['تراز پایین','Lower hall'],court:['حیاط','Court'],terrace:['حیاط، تراز بالا','Court, upper terrace'],books:['کتاب‌فروشی','Bookshop'],library:['کتابخانه','Library'],cinema:['سینماتک','Cinema'],cafe:['کافه','Café'],'1':['سرسرای مرکزی','Atrium']}
+const names:Record<string,string[]>={air:['نمای هوایی','Aerial view'],entry:['ورودی','Entrance'],garden:['باغ','Garden'],pool:['حوض روغن','Oil pool'],ramp:['رمپ','Ramp'],link:['مسیر ارتباطی','Passage'],return:['سه‌راهی پای رمپ','Lower junction'],court:['حیاط','Court'],terrace:['حیاط، تراز بالا','Court, upper terrace'],books:['کتاب‌فروشی','Bookshop'],library:['کتابخانه','Library'],cinema:['سینماتک','Cinema'],cafe:['کافه','Café'],'1':['سرسرای مرکزی','Atrium']}
 const notes:Record<string,string[]>={
  air:['نگاه کلی به حجم‌ها و نورگیرهای قوسی. برای ورود، یک مقصد یا نقطه‌ای روی پلان را انتخاب کنید.','The volumes and curved light scoops from above. Pick a destination or a point on the plan to go inside.'],
  entry:['طراحی کامران دیبا، گشایش در ۱۳۵۶. نورگیرهای قوسی پشت سردر از بادگیرهای ایرانی الهام گرفته‌اند.','Designed by Kamran Diba, opened in 1977. The curved scoops behind the portal recall Iranian windcatchers.'],
  '1':['قلب ساختمان: چهار نورگیر بر فراز رمپی حلقوی که به حوض روغن می‌رسد.','The heart of the building: four light scoops above a spiral ramp leading to the oil pool.'],
  pool:['جایگاه اثر «ماده و ذهن» نوریوکی هاراگوچی، حوضی از روغن تیره با سطحی آینه‌وار.','Home of Noriyuki Haraguchi’s “Matter and Mind”, a basin of dark oil with a mirror surface.'],
- ramp:['شیب پیوسته‌ای که سرسرا را به پایین‌ترین تراز وصل می‌کند.','A continuous slope joining the atrium to the lowest level.'],
+ ramp:['پای رمپ، پشت به حوض بایستید. سمت چپ به ادارات، روبه‌رو به گالری ۹ و سمت راست به سینماتک می‌رسید.','At the foot of the ramp, face away from the pool. Offices are left, Gallery 9 ahead and the cinema right.'],
  court:['حیاط مجسمه: پنج تراز سنگ‌فرش که بر محوری مورب از درِ سرسرا تا گالری ۵ پایین می‌رود.','The sculpture court: five paved levels stepping down a diagonal axis from the atrium door to Gallery 5.'],
  terrace:['حوض بتنی در گوشهٔ تراز بالاست و پله‌ها از دو سوی آن پایین می‌روند.','The concrete basin marks the corner of the upper terrace; steps descend on both sides of it.'],
  '5':['سقف مشبک بتنی با چهار نورگیر، و گوشه‌ای بریده که درِ شیشه‌ای آن رو به محور حیاط باز می‌شود.','A coffered concrete ceiling with four skylights, and a cut corner whose glass door opens on the court axis.'],
  '7':['رمپ بلندی در امتداد حیاط که گالری ۶ را به گالری ۸ می‌رساند.','A long ramp beside the court, from Gallery 6 down to Gallery 8.'],
  vault:['نور از پنجره‌های بالای دیوار بر طاق‌های کناری می‌تابد. تابلوها فرضی‌اند.','Clerestory light washes the side vaults. The paintings are invented placeholders.']
 }
+names.cinemaLink=['دالان سینماتک','Cinema passage']
+notes.return=['سه مسیر به گالری ۹، پلکان اداری و سینماتک. اتصال سینماتک و بخش اداری پیشنهادی است.','Gallery 9, office stair and cinema. Office and cinema connections are conjectural.']
+notes.cinemaLink=notes.return
 names.helix=['پلکان اداری','Office stair']
 names.admin0=['پای رمپ · ورودی ادارات','Foot of ramp · Offices']
 for(let i=1;i<=3;i++)names['admin'+i]=['اداری −'+i,'Offices B'+i]

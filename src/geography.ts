@@ -18,6 +18,14 @@ const relief=`
  vec3 world(vec2 p,float h){
    return east*p.x-north*p.y+vec3(0.,h-${site.altitude_m}.0-dot(p,p)/12742000.,0.);
  }`
+// Integrate a falling density along the sight line. Same extinction for
+// structures and the ground beneath them, including below the site datum.
+const aerial=`
+ vec3 transmission(float d,float rise){
+   float x=rise/6500.;
+   float column=abs(x)<.001?1.-.5*x:(1.-exp(-x))/x;
+   return exp(-vec3(.75,1.,1.43)*3.912*d*column/max(visibility,100.));
+ }`
 const material=new T.ShaderMaterial({
  uniforms:{...sky,localGrid:grids[0],regional:grids[1],visibility},
  side:T.DoubleSide,
@@ -38,6 +46,7 @@ const material=new T.ShaderMaterial({
  ${relief}
  uniform vec3 rock,rockSun,haze,glow,toSun;
  uniform float visibility,snowline;
+ ${aerial}
  varying vec2 ground;
  varying vec3 point;
  void main(){
@@ -54,19 +63,26 @@ const material=new T.ShaderMaterial({
    if(lit>0. && toSun.y>0.){
      float t=stepM;
      for(int i=0;i<${software?4:14};i++){
-       float slope=(elevation(p+t*sun)-h-2.)/t;
+       vec2 sampleAt=p+t*sun;
+       if(max(abs(sampleAt.x),abs(sampleAt.y))>122880.)break;
+       float drop=dot(sampleAt-p,sampleAt+p)/12742000.;
+       float slope=(elevation(sampleAt)-drop-h-2.)/t;
        shadow=min(shadow,smoothstep(slope-.014,slope+.014,toSun.y));
        t*=1.53;
      }
    }
    // Procedural sediment bands affect reflectance only. No added elevation.
-   float bedding=sin(.019*p.x+.007*p.y+h*.17)*sin(.008*p.y-.009*p.x);
-   float strata=.5+.5*sin(h*.067+p.x*.004+p.y*.008+.6*bedding);
+   float phase=.019*p.x+.007*p.y+h*.17;
+   float bedding=sin(phase)*sin(.008*p.y-.009*p.x)*(1.-smoothstep(1.,3.14,fwidth(phase)));
+   float layer=h*.067+p.x*.004+p.y*.008+.6*bedding;
+   float strata=.5+.5*sin(layer)*(1.-smoothstep(1.,3.14,fwidth(layer)));
    vec3 mineral=mix(vec3(.39,.31,.25),vec3(.26,.26,.28),strata);
    vec3 soil=mix(vec3(.44,.35,.26),vec3(.19,.22,.115),smoothstep(.0,.45,hollow));
    vec3 albedo=mix(mineral,soil,smoothstep(.72,.98,N.y));
    albedo*=1.+.09*bedding*(1.-smoothstep(25.,90.,fwidth(h)));
-   float line=mix(5100.,2180.,snowline)+250.*lit*shadow-380.*hollow-210.*dot(N,north);
+   // Seasonal cover responds to aspect and shelter, not the moving sun.
+   float exposure=max(0.,dot(N,normalize(vec3(0.,1.,0.)-north)));
+   float line=mix(5100.,2180.,snowline)+250.*exposure-380.*hollow-210.*dot(N,north);
    float snow=smoothstep(line-150.,line+180.,h)*smoothstep(.48,.88,N.y);
    albedo=mix(albedo,vec3(.94,.97,1.),snow);
    float ao=1.-.44*max(hollow,0.);
@@ -74,7 +90,7 @@ const material=new T.ShaderMaterial({
    float rough=mix(.89,.52,snow);
    float spec=pow(max(0.,dot(N,normalize(toSun+V))),2./pow(rough,4.));
    vec3 colour=albedo*rock*ao*(.65+.35*N.y)+(albedo+.035*spec)*rockSun*lit*shadow;
-   vec3 trans=exp(-vec3(.75,1.,1.43)*3.912*d/max(visibility,100.)*exp(-max(0.,point.y)/6500.));
+   vec3 trans=transmission(d,point.y-cameraPosition.y);
    gl_FragColor=vec4(mix(haze+glow*1.2,colour,trans),1.);
    #include <tonemapping_fragment>
    #include <colorspace_fragment>
@@ -152,6 +168,7 @@ function skyline(group:T.Group,bytes:ArrayBuffer){
   #include <logdepthbuf_pars_fragment>
   uniform vec3 rock,rockSun,toSun,haze,glow;
   uniform float visibility;
+  ${aerial}
   varying vec3 normalW,point,tint; varying vec2 facade;
   void main(){
     #include <logdepthbuf_fragment>
@@ -161,8 +178,13 @@ function skyline(group:T.Group,bytes:ArrayBuffer){
     vec2 bay=abs(fract(facade/vec2(2.6,3.15))-.5);
     float footprint=max(fwidth(facade.x),fwidth(facade.y));
     float glass=(1.-smoothstep(.19,.31,max(bay.x,bay.y)))*(1.-smoothstep(.5,2.,footprint));
-    base*=1.-.52*glass*(1.-abs(normalW.y));
-    gl_FragColor=vec4(mix(haze+glow*1.2,base,exp(-3.912*d/max(visibility,100.))),1.);
+    float wall=1.-abs(normalW.y);
+    float facing=abs(dot(normalW,normalize(cameraPosition-point)));
+    vec3 glazing=mix(.24*base,.38*haze,pow(1.-clamp(facing,0.,1.),5.));
+    base=mix(base,glazing,glass*wall);
+    // Keep average window coverage when bays become subpixel.
+    base*=1.-.18*wall*smoothstep(.5,2.,footprint);
+    gl_FragColor=vec4(mix(haze+glow*1.2,base,transmission(d,point.y-cameraPosition.y)),1.);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
   }`

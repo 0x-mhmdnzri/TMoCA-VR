@@ -9,7 +9,7 @@ const GAIN=3,MAX=10,half=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,depth
 let full:T.WebGLRenderTarget|null=null
 const eye=new T.Camera(),quad=new T.Mesh(new T.PlaneGeometry(2,2)),vs='varying vec2 st;void main(){st=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}';quad.frustumCulled=false
 const u={colour:{value:null as T.Texture|null},depth:{value:null as T.Texture|null},shadow:{value:null as T.Texture|null},shadowMatrix:{value:new T.Matrix4()},inverse:{value:new T.Matrix4()},eyeAt:{value:new T.Vector3()},toSun:{value:new T.Vector3()},sunlight:{value:new T.Color()},ambient:{value:new T.Color()},density:{value:new T.Vector2(.006,.0)},steps:{value:20},n:{value:0},
- at:{value:Array.from({length:MAX},()=>new T.Vector4())},aim:{value:Array.from({length:MAX},()=>new T.Vector4())},room:{value:Array.from({length:MAX},()=>new T.Vector4())},lampColour:{value:new T.Color()},air:{value:half.texture},soft:{value:soft.texture},texel:{value:new T.Vector2()}}
+ at:{value:Array.from({length:MAX},()=>new T.Vector4())},aim:{value:Array.from({length:MAX},()=>new T.Vector4())},room:{value:Array.from({length:MAX},()=>new T.Vector4())},lampColour:{value:new T.Color()},grade:{value:0},seed:{value:0},air:{value:half.texture},soft:{value:soft.texture},texel:{value:new T.Vector2()}}
 const march=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:u,vertexShader:vs,fragmentShader:`
  #include <packing>
  varying vec2 st;uniform sampler2D depth,shadow;uniform mat4 shadowMatrix,inverse;uniform vec3 eyeAt,toSun,sunlight,ambient,lampColour;uniform vec2 density;uniform int steps,n;uniform vec4 at[${MAX}],aim[${MAX}],room[${MAX}];
@@ -32,17 +32,23 @@ const march=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:u,ve
  gl_FragColor=vec4(got,tr);}`})
 const halve=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:u,vertexShader:vs,fragmentShader:'varying vec2 st;uniform sampler2D colour;void main(){vec3 c=min(texture2D(colour,st).rgb,vec3(24.));gl_FragColor=vec4(c,1.);}'})
 const finish=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:u,vertexShader:vs,fragmentShader:`
- varying vec2 st;uniform sampler2D colour,air,soft;uniform vec2 texel;
+ varying vec2 st;uniform sampler2D colour,air,soft;uniform vec2 texel;uniform float grade,seed;
  void main(){
  vec4 a=vec4(0.);for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)a+=texture2D(air,st+vec2(float(i),float(j))*texel)/9.;
- vec3 c=texture2D(colour,st).rgb*a.a+a.rgb,b=vec3(0.);
+ // Cinematic grade (grade 0..1): a lens's faint lateral colour towards the corners, natural vignetting and film grain. No blur: depth is kept sharp.
+ vec2 off=(st-.5)*grade*.0016;vec3 base=vec3(texture2D(colour,st+off).r,texture2D(colour,st).g,texture2D(colour,st-off).b);
+ vec3 c=base*a.a+a.rgb,b=vec3(0.);
+ vec2 e=(st-.5)*vec2(1.,.72);c*=mix(1.,smoothstep(.98,.18,dot(e,e)*2.1)*.32+.68,grade);
  for(int i=0;i<4;i++){float l=2.+float(i);vec2 o=texel*exp2(l)*.5;b+=(textureLod(soft,st+o*vec2(1,.4),l).rgb+textureLod(soft,st+o*vec2(-.4,1),l).rgb+textureLod(soft,st-o*vec2(1,.4),l).rgb+textureLod(soft,st-o*vec2(-.4,1),l).rgb)*.0625;}
  gl_FragColor=vec4(mix(c,b,.045),1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
+ float n=fract(sin(dot(gl_FragCoord.xy+seed,vec2(12.9898,78.233)))*43758.5453);gl_FragColor.rgb+=(n-.5)*.022*grade*(1.2-dot(gl_FragColor.rgb,vec3(.33)));
  }`})
 for(const m of [finish])m.toneMapped=true
 export const dust={scale:1}
+// Strength of the cinematic grade, set by the cinematic view in src/main.ts.
+export const grade=u.grade
 const size=new T.Vector2(),P=new T.Vector3()
 export function compose(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.PerspectiveCamera,sun:T.DirectionalLight,outside:boolean,fine:boolean,id:string){
  renderer.getDrawingBufferSize(size)
@@ -60,5 +66,5 @@ export function compose(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Perspect
  const e=u.eyeAt.value,near=(outside?[]:spots.filter(s=>s[6]<2&&Math.abs(s[1]-e.y)<5)).map(s=>({s,d:P.set(s[0],s[1],s[2]).distanceTo(e)})).filter(x=>x.d<15).sort((a,b)=>a.d-b.d).slice(0,MAX)
  u.n.value=near.length;near.forEach(({s},i)=>{const c=cells.find(c=>s[0]>c.x&&s[0]<c.r&&s[2]>c.z&&s[2]<c.b)??{x:-13.6,r:13.6,z:-13.1,b:13.1};u.at.value[i].set(s[0],s[1],s[2],s[6]?1:.45);u.aim.value[i].set(s[3],s[4],s[5],s[6]?.913:.45);u.room.value[i].set(c.x,c.r,c.z,c.b)})
  if(u.shadow.value)draw(half,march);else{renderer.setRenderTarget(half);renderer.setClearColor(0,1);renderer.clear()}
- draw(soft,halve);draw(null,finish);return [calls,tris]
+ u.seed.value=(u.seed.value+17.3)%997;draw(soft,halve);draw(null,finish);return [calls,tris]
 }

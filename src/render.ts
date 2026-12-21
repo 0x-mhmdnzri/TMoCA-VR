@@ -26,7 +26,9 @@ export function simplify(){
  const mesh=o as T.Mesh,m=mesh.material as T.MeshStandardMaterial
  if(!mesh.isMesh||!m.isMeshStandardMaterial)return
  if(!swapped.has(m)){
- const l=new T.MeshLambertMaterial({map:m.map,color:m.color,vertexColors:m.vertexColors,side:m.side,transparent:m.transparent,opacity:m.opacity,depthWrite:m.depthWrite,alphaTest:m.alphaTest,alphaMap:m.alphaMap,lightMap:m.lightMap,lightMapIntensity:m.lightMapIntensity,polygonOffset:m.polygonOffset,polygonOffsetFactor:m.polygonOffsetFactor,polygonOffsetUnits:m.polygonOffsetUnits,emissive:m.emissive,emissiveMap:m.emissiveMap,emissiveIntensity:m.emissiveIntensity})
+ // Transmissive glass and water need a GPU; here they become a tinted transparent sheet.
+ const clear=(m as T.MeshPhysicalMaterial).transmission>0
+ const l=new T.MeshLambertMaterial({map:m.map,color:clear?new T.Color(0x9dbabd):m.color,vertexColors:m.vertexColors,side:m.side,transparent:m.transparent||clear,opacity:m.opacity,depthWrite:m.depthWrite&&!clear,alphaTest:m.alphaTest,alphaMap:m.alphaMap,lightMap:m.lightMap,lightMapIntensity:m.lightMapIntensity,polygonOffset:m.polygonOffset,polygonOffsetFactor:m.polygonOffsetFactor,polygonOffsetUnits:m.polygonOffsetUnits,emissive:m.emissive,emissiveMap:m.emissiveMap,emissiveIntensity:m.emissiveIntensity})
  l.onBeforeCompile=m.onBeforeCompile as typeof l.onBeforeCompile;l.customProgramCacheKey=m.customProgramCacheKey
  swapped.set(m,l)
  }
@@ -59,6 +61,8 @@ export function quality(i:number){
  sun.shadow.mapSize.set(size,size);sun.shadow.map?.dispose();sun.shadow.map=null
  renderer.shadowMap.needsUpdate=true
  scene.getObjectByName('oil')!.visible=detailed()
+ // The oil mirror sharpens with Cinematic Ultra.
+ const oil=scene.getObjectByName('oil') as T.Mesh&{getRenderTarget?:()=>T.WebGLRenderTarget},r=i===4&&!software?1024:512;oil.getRenderTarget?.().setSize(r,r)
  reach.near=i===4&&!software?44:26;reach.mid=software?20:i===4?140:78
  void hd(scene,i===4&&!software,renderer.capabilities.getMaxAnisotropy(),invalidate)
  resize()

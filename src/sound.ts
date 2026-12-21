@@ -50,3 +50,12 @@ export function listen(id:string,moved:number,dt:number){
  const stride=.62+.1*speed
  if(walked>stride){walked=0;strike(id,Math.max(1,speed/1.4))}
 }
+// A bird call: a few rapid frequency sweeps, panned towards the bird and fading with distance. Synthesized, not a recording.
+export function chirp(pitch:number,level:number,side:number){
+ if(!ctx||!on||ctx.state!=='running'||level<.03)return
+ const t=ctx.currentTime,pan=ctx.createStereoPanner(),g=ctx.createGain(),o=ctx.createOscillator()
+ pan.pan.value=Math.max(-1,Math.min(1,side*.6));g.gain.value=0;o.type='sine';o.connect(g);g.connect(pan);pan.connect(dry)
+ const notes=2+Math.floor(Math.random()*4)
+ for(let i=0;i<notes;i++){const s=t+i*.085,f=pitch*(1+(Math.random()-.5)*.25);o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(f*1.45,s+.05);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.05*level,s+.008);g.gain.exponentialRampToValueAtTime(.0005,s+.06)}
+ o.start(t);o.stop(t+notes*.085+.05)
+}

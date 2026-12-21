@@ -4,7 +4,7 @@
  "implemented_in": ["src/weather.ts (CRYSTAL preset)", "src/environment.ts (default, fog off, cloud sheet off, snow modes)", "src/daylight.ts (narrow horizon band, no angular ridge band)", "src/geography.ts (DEM terrain, OSM massing, transmittance)", "src/volume.ts (outdoor dust off above 80 km visibility)", "src/render.ts (log depth, far plane)"],
  "atmosphere": {
   "visibility_m": 120000,
-  "visibility_meaning": "Koschmieder range: transmittance exp(-3.912 d / visibility), scaled per channel by [0.75, 1, 1.43] and by exp(-height/6500 m) for the terrain",
+  "visibility_meaning": "Koschmieder range: transmittance exp(-3.912 d / visibility), scaled per channel by [0.75, 1, 1.43] and by the average of exp(-rise/6500 m) along each terrain and skyline ray",
   "aerosol_optical_depth": 0.035,
   "cloud_cover": 0.02,
   "low_cloud": 0,
@@ -14,10 +14,10 @@
   "sky_tables": "precomputed scattering nodes at AOD 0.035, 0.08, 0.2, 0.4, 0.8",
   "horizon_band": "haze blend from the horizon to 0.045 in direction height (about 2.6 degrees)"
  },
- "disabled_in_profile": {"scene_fog": "scene.fog is null", "outdoor_volumetric_dust": "density 0 when visibility exceeds 80 km", "depth_of_field_grain_lens": "only with the desktop 'cinematic' opt-in checkbox, off by default", "vignette": "not present", "chromatic_aberration": "not present", "artificial_sharpening": "not added"},
+ "disabled_in_profile": {"scene_fog": "scene.fog is null", "outdoor_volumetric_dust": "density 0 when visibility exceeds 80 km", "depth_of_field_grain_lens": "only with the desktop 'cinematic' opt-in checkbox, off by default", "vignette": "desktop cinematic modes only", "chromatic_aberration": "desktop cinematic modes only", "artificial_sharpening": "not added"},
  "camera": {"desktop_eye_height_m": 1.65, "vertical_fov_deg": 60, "horizontal_fov": "from the window aspect", "near_m": 0.045, "far_m": 180000, "depth": "logarithmic depth buffer", "xr": "headset projection and eye height untouched"},
  "terrain": {"source": "Copernicus GLO-30 DSM, N34-N36 x E050-E052, pipelines/geography.py", "grids": [{"spacing_m": 30, "size": 2049, "half_extent_m": 30735}, {"spacing_m": 120, "size": 2049, "half_extent_m": 122940}], "projection": "azimuthal equidistant about the site (WGS84)", "curvature": "d^2 / 2R drop in the vertex shader", "refraction": "not applied", "vertical_exaggeration": 1.0, "urban_smoothing": "Gaussian (3 cells) on the 30 m grid, full inside 5 km and fading out by 9 km; mountains untouched", "near_ring": "heights eased from the site datum between 450 and 1100 m to meet the modelled ground", "shading": "normals from the height grid, sun self-shadow march (14 steps, 4 in software), procedural sediment bands affect reflectance only"},
  "urban_massing": {"source": "BBBike Tehran OpenStreetMap extract, pipelines/skyline.py", "range_m": [500, 15000], "heights": "tagged height or levels x 3.2 m where present, otherwise estimated 2 to 6 storeys", "status": "envelopes from oriented rectangles, not building models"},
- "snow_modes": {"seasonal": "date-based factor plus falling snow", "summer": "line about 5100 m", "winter": "line about 2180 m", "showcase": "line about 1450 m", "local_shift": "sunlit, convex and south faces higher; north faces lower", "status": "scene settings, not observations"},
+ "snow_modes": {"seasonal": "date-based factor plus falling snow", "summer": "line about 5100 m", "winter": "line about 2180 m", "showcase": "line about 1450 m", "local_shift": "exposed, convex and south faces higher; north faces lower", "status": "scene settings, not observations"},
  "measured_vs_estimated": {"measured": ["DEM heights", "OSM footprints and tagged heights"], "estimated_or_set": ["visibility, aerosol and cloud targets", "snow line", "rock and soil albedo", "untagged building heights", "sediment banding"]}
 }

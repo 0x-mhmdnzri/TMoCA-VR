@@ -30,6 +30,8 @@ with sync_playwright() as pw:
     if(k==='alborz'){
      rig.position.set(17,19,17)
      camera.rotation.set(.05,Math.PI*.75,0)
+     const trees=await import(performance.getEntriesByType('resource').find(e=>e.name.includes('/src/trees.ts')).name)
+     trees.tend(rig.position)
      r.cull(true)
     }
     r.sharpen(true)

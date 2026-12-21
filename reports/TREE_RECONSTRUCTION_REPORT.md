@@ -17,3 +17,5 @@ src/trees.ts grows each tree from a trunk through limbs, boughs and twigs, with 
 - Without a GPU the lighter tree reaches 20 m and wind stands still.
 
 Still visible: cards can be told apart at arm's length; the change between levels is a jump; trees repeat from eight base shapes. Pine crowns in photographs are fuller and start lower than these.
+
+Detailed desktop profiles now add folded, two-sided leaf geometry at generated deciduous tips within 3 m of the trunk. Its coverage fades to zero at 5 m. These leaves share the seasonal and wind animation of the cards. Existing cards still provide most crown volume. A procedural subset of lawn tufts uses three radial clover leaflets. Plant distribution and species are approximations.

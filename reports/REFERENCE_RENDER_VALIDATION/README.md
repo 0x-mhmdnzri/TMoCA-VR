@@ -36,3 +36,18 @@ What would make this a real geometric check: photographs with known camera data,
 - **Why it is rejected:** both solutions put the eye about 6 m above the upper floor (7.6 m world). No floor exists there; the photo was taken standing on the upper ring.
 
 **Conclusion:** the modelled atrium does not fit this photograph at any physically possible camera. The pier pairs (0.52 × 1.04 m at r 4.64, either side of the axes) and the ring radius together don't reproduce what the photo shows. In the photo, the two middle piers read about 13 px wide against about 50 px for the outer ones, which suggests a different pier orientation or spacing. This is a finding about the model, not a registered camera. No camera was stored and the metrics table above is unchanged. Photos 22, 114 and 9501 were not attempted.
+
+## Integrated GPU check
+
+Run `python pipelines/landmarks.py` to regenerate the diagnostic point sets and poses in pnp-diagnostics.json. The solver scans vertical fields of view from 30° to 100.5° at 0.5° intervals with a centred principal point and no distortion. The candidate vector is eye x, y, z in metres, yaw and pitch in radians and vertical FOV in degrees. None was accepted as a registered camera. The computed eye offsets from the expected standing height are +5.43 m for 15, +2.30 m for 22, −1.03 m for 114 and +8.91 m for 9501. The panorama violates the pinhole assumption. Several oil-pool corners are occluded. A good reprojection of inferred points alone does not establish camera location.
+
+Chrome reported ANGLE Metal on AMD Radeon Pro 560X. The two runs of `pipelines/matchview.py 15 22 114 9501 --gpu --skip-lpips` used the same hand-placed views before and after the combined changes through P8. Output stays in reports/comparisons/gpu.
+
+|Photo|SSIM before|SSIM after|Mean CIE76 before|Mean CIE76 after|
+|---|---:|---:|---:|---:|
+|15|0.275|0.277|23.0|23.3|
+|22|0.449|0.449|24.4|24.4|
+|114|0.318|0.317|31.8|31.9|
+|9501|0.268|0.268|22.7|22.7|
+
+Changes are small and mixed. These comparisons cannot isolate an individual priority or show an improvement in geometric accuracy. LPIPS was omitted. The separate 4K captures use the crystal preset and winter date. Their short frame samples include transitions and concurrent work, so they are unsuitable for steady-state FPS claims.

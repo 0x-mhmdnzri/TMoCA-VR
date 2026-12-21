@@ -15,3 +15,5 @@ Colours were matched to photographs by eye. The photographs are not colour calib
 | Glass | flat colour, no refraction | 57, 60 | .13, .6 |
 
 Weak points: wood, zinc, steel and frames have no surface texture; glass metalness is a trick to get a visible reflection, not a physical value.
+
+The study bake now unhides the packed floor receiver before selecting it and reads camera stops from the browser collision fixture. The runtime uses that AO mask on tile, carpet and rubber. A second procedural mask draws the guided path in the same coordinates and reduces roughness by up to 17 percent within the receiver area. This is an estimate of foot traffic. The route report contains endpoints, so the mask follows the actual walk polyline in src/layout.ts. Software skips both masks.

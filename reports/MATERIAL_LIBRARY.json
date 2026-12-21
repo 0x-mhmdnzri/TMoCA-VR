@@ -1,6 +1,6 @@
 {
  "note": "Every material in the built scene with its parameters and maps. The scene builds its materials per batch without names, so label is the colour map, else the base colour. Values are chosen by eye against photographs and are not measured reflectances. No reference photograph is used as a texture (AGENT.md).",
- "count": 193,
+ "count": 198,
  "materials": [
   {
    "label": "#000000",
@@ -18,22 +18,6 @@
    "maps": {
     "alphaMap": "canvas (generated in the page)"
    },
-   "repeat": null
-  },
-  {
-   "label": "#000000",
-   "name": null,
-   "type": "MeshBasicMaterial",
-   "meshes": 1,
-   "groups": [
-    "Fixtures"
-   ],
-   "color": "000000",
-   "roughness": null,
-   "metalness": null,
-   "opacity": 1,
-   "emissive": null,
-   "maps": {},
    "repeat": null
   },
   {
@@ -55,6 +39,22 @@
    "repeat": null
   },
   {
+   "label": "#1e1d1d",
+   "name": null,
+   "type": "MeshBasicMaterial",
+   "meshes": 13,
+   "groups": [
+    "Group"
+   ],
+   "color": "1e1d1d",
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {},
+   "repeat": null
+  },
+  {
    "label": "#26331a",
    "name": null,
    "type": "MeshStandardMaterial",
@@ -65,24 +65,6 @@
    "color": "26331a",
    "roughness": 1,
    "metalness": 0,
-   "opacity": 1,
-   "emissive": null,
-   "maps": {
-    "lightMap": "other"
-   },
-   "repeat": null
-  },
-  {
-   "label": "#2d4a46",
-   "name": null,
-   "type": "MeshStandardMaterial",
-   "meshes": 1,
-   "groups": [
-    "Group"
-   ],
-   "color": "2d4a46",
-   "roughness": 0.06,
-   "metalness": 0.3,
    "opacity": 1,
    "emissive": null,
    "maps": {
@@ -107,6 +89,7 @@
    "opacity": 1,
    "emissive": null,
    "maps": {
+    "roughnessMap": "frame-finish.webp",
     "lightMap": "other"
    },
    "repeat": null
@@ -283,6 +266,24 @@
    "repeat": null
   },
   {
+   "label": "#739043",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 16,
+   "groups": [
+    "Planting"
+   ],
+   "color": "739043",
+   "roughness": 0.64,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "lightMap": "other"
+   },
+   "repeat": null
+  },
+  {
    "label": "#79ffcc",
    "name": null,
    "type": "MeshBasicMaterial",
@@ -354,24 +355,6 @@
    "repeat": null
   },
   {
-   "label": "#9dbabd",
-   "name": null,
-   "type": "MeshStandardMaterial",
-   "meshes": 5,
-   "groups": [
-    "Group"
-   ],
-   "color": "9dbabd",
-   "roughness": 0.075,
-   "metalness": 0,
-   "opacity": 0.22,
-   "emissive": null,
-   "maps": {
-    "lightMap": "other"
-   },
-   "repeat": null
-  },
-  {
    "label": "#a3a8a5",
    "name": null,
    "type": "MeshStandardMaterial",
@@ -385,24 +368,9 @@
    "opacity": 1,
    "emissive": null,
    "maps": {
+    "roughnessMap": "zinc-finish.webp",
     "lightMap": "other"
    },
-   "repeat": null
-  },
-  {
-   "label": "#ae9d9a",
-   "name": null,
-   "type": "MeshBasicMaterial",
-   "meshes": 13,
-   "groups": [
-    "Group"
-   ],
-   "color": "ae9d9a",
-   "roughness": null,
-   "metalness": null,
-   "opacity": 1,
-   "emissive": null,
-   "maps": {},
    "repeat": null
   },
   {
@@ -456,6 +424,7 @@
    "opacity": 1,
    "emissive": null,
    "maps": {
+    "roughnessMap": "steel-finish.webp",
     "lightMap": "other"
    },
    "repeat": null
@@ -590,6 +559,22 @@
    "repeat": null
   },
   {
+   "label": "#fff9da",
+   "name": null,
+   "type": "MeshBasicMaterial",
+   "meshes": 1,
+   "groups": [
+    "Fixtures"
+   ],
+   "color": "fff9da",
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {},
+   "repeat": null
+  },
+  {
    "label": "#ffffff",
    "name": null,
    "type": "MeshBasicMaterial",
@@ -619,6 +604,30 @@
    "opacity": 0.07,
    "emissive": null,
    "maps": {
+    "lightMap": "other"
+   },
+   "repeat": null
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshPhysicalMaterial",
+   "meshes": 5,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.044,
+   "metalness": 0,
+   "transmission": 1,
+   "ior": 1.52,
+   "thickness": 0.009,
+   "attenuationDistance": 0.24,
+   "attenuationColor": "9bd9b3",
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "roughnessMap": "data (generated in the page)",
     "lightMap": "other"
    },
    "repeat": null
@@ -872,6 +881,27 @@
     1,
     1
    ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshPhysicalMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.065,
+   "metalness": 0,
+   "transmission": 0.92,
+   "ior": 1.333,
+   "thickness": 0.96,
+   "attenuationDistance": 1.45,
+   "attenuationColor": "538f89",
+   "opacity": 1,
+   "emissive": null,
+   "maps": {},
+   "repeat": null
   },
   {
    "label": "#ffffff",
@@ -3397,6 +3427,54 @@
    "label": "ShaderMaterial",
    "name": null,
    "type": "ShaderMaterial",
+   "meshes": 519,
+   "groups": [
+    "Group"
+   ],
+   "color": null,
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {},
+   "repeat": null
+  },
+  {
+   "label": "ShaderMaterial",
+   "name": null,
+   "type": "ShaderMaterial",
+   "meshes": 108,
+   "groups": [
+    "Alborz DEM"
+   ],
+   "color": null,
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {},
+   "repeat": null
+  },
+  {
+   "label": "ShaderMaterial",
+   "name": null,
+   "type": "ShaderMaterial",
+   "meshes": 1,
+   "groups": [
+    "caustics"
+   ],
+   "color": null,
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {},
+   "repeat": null
+  },
+  {
+   "label": "ShaderMaterial",
+   "name": null,
+   "type": "ShaderMaterial",
    "meshes": 1,
    "groups": [
     "Mesh"
@@ -3556,6 +3634,30 @@
    ]
   },
   {
+   "label": "concrete_wall_009_diff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "c4bfb6",
+   "roughness": 1,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "concrete_wall_009_diff.jpg",
+    "normalMap": "concrete_wall_009_nor_gl.jpg",
+    "roughnessMap": "concrete_wall_009_rough.jpg",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
    "label": "facebrick",
    "name": null,
    "type": "MeshStandardMaterial",
@@ -3679,7 +3781,7 @@
    "label": "foliage",
    "name": null,
    "type": "MeshStandardMaterial",
-   "meshes": 10,
+   "meshes": 32,
    "groups": [
     "Planting"
    ],
@@ -3701,7 +3803,7 @@
    "label": "foliage",
    "name": null,
    "type": "MeshStandardMaterial",
-   "meshes": 10,
+   "meshes": 20,
    "groups": [
     "Planting"
    ],
@@ -3861,7 +3963,7 @@
    "label": "pinebark",
    "name": null,
    "type": "MeshStandardMaterial",
-   "meshes": 10,
+   "meshes": 32,
    "groups": [
     "Planting"
    ],
@@ -3885,7 +3987,7 @@
    "label": "planebark",
    "name": null,
    "type": "MeshStandardMaterial",
-   "meshes": 6,
+   "meshes": 16,
    "groups": [
     "Planting"
    ],
@@ -4092,7 +4194,7 @@
    "maps": {
     "map": "wood_table_001_diff.jpg",
     "normalMap": "wood_table_001_nor_gl.jpg",
-    "roughnessMap": "wood_table_001_rough.jpg",
+    "roughnessMap": "wood-finish.webp",
     "lightMap": "other"
    },
    "repeat": [

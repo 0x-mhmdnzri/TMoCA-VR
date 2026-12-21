@@ -1,13 +1,13 @@
 """Write the artwork and material registers from the running build (site on 127.0.0.1:5186), so they never drift from the scene.
 
-python pipelines/registers.py   reports/ARTWORK_SLOTS.json, ARTWORK_METADATA.json, MATERIAL_LIBRARY.json, TEXTURE_SOURCE_MAPPING.json"""
-import json
+python pipelines/registers.py [--gpu]   reports/ARTWORK_SLOTS.json, ARTWORK_METADATA.json, MATERIAL_LIBRARY.json, TEXTURE_SOURCE_MAPPING.json"""
+import json,sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 with sync_playwright() as pw:
-    b=pw.chromium.launch(channel='chrome',headless=True,args=['--enable-unsafe-swiftshader','--use-angle=swiftshader']);p=b.new_page(viewport=dict(width=800,height=500));p.set_default_timeout(400000)
+    b=pw.chromium.launch(channel='chrome',headless=True,args=[] if '--gpu' in sys.argv else ['--enable-unsafe-swiftshader','--use-angle=swiftshader']);p=b.new_page(viewport=dict(width=800,height=500));p.set_default_timeout(400000)
     # Without a GPU the page takes its simplified software path; report the materials of the normal path.
-    p.add_init_script("for(const C of [WebGLRenderingContext,WebGL2RenderingContext]){const g=C.prototype.getParameter;C.prototype.getParameter=function(x){return x===0x9246?'ANGLE (generic GPU)':g.call(this,x)}}")
+    if '--gpu' not in sys.argv:p.add_init_script("for(const C of [WebGLRenderingContext,WebGL2RenderingContext]){const g=C.prototype.getParameter;C.prototype.getParameter=function(x){return x===0x9246?'ANGLE (generic GPU)':g.call(this,x)}}")
     p.route('**/*open-meteo*/**',lambda r:r.abort());p.goto('http://127.0.0.1:5186',wait_until='domcontentloaded')
     p.wait_for_function("window.stats&&document.querySelector('#meter').hidden&&window.shelf&&shelf.shown.size>0")
     d=p.evaluate("""()=>{
@@ -15,6 +15,7 @@ with sync_playwright() as pw:
      const mats=new Map()
      scene.traverse(o=>{const ms=[o.material].flat().filter(Boolean);for(const m of ms){
       const e=mats.get(m.uuid)??{name:m.name||null,type:m.type,meshes:0,groups:new Set(),color:m.color?.getHexString?.()??null,roughness:m.roughness??null,metalness:m.metalness??null,
+       ...(m.isMeshPhysicalMaterial?{transmission:m.transmission,ior:m.ior,thickness:m.thickness,attenuationDistance:Number.isFinite(m.attenuationDistance)?m.attenuationDistance:null,attenuationColor:m.attenuationColor.getHexString()}:{}),
        opacity:m.transparent?m.opacity:1,emissive:m.emissive&&m.emissive.getHex()?m.emissive.getHexString():null,
        maps:Object.fromEntries(['map','normalMap','roughnessMap','alphaMap','lightMap','envMap'].filter(k=>m[k]).map(k=>[k,m[k].image?.src?decodeURIComponent(m[k].image.src.split('/').pop()):(m[k].isCanvasTexture||m[k].image instanceof HTMLCanvasElement?'canvas (generated in the page)':m[k].isDataTexture?'data (generated in the page)':'other')])),
        repeat:m.map?[+m.map.repeat.x.toFixed(4),+m.map.repeat.y.toFixed(4)]:null}
@@ -32,6 +33,9 @@ dump(dict(note='Every record served now is a placeholder made in the page (place
 procedural=['board','carpet','concrete','lawn','paving','plaster','rubber','rubble','sett','tile']
 def source(f):
     base=f.rsplit('.',1)[0].removesuffix('-n').removesuffix('-r')
+    if f.endswith('-finish.webp'):return dict(kind='procedural roughness',by='pipelines/finishes.py')
+    if f.startswith(('concrete_wall_009_','white_plaster_02_','wood_table_001_')):return dict(kind='surface scan, Poly Haven CC0',by='reports/OFFICE_STUDY.md')
+    if f.endswith('(generated in the page)'):return dict(kind='runtime generated',by='Three.js')
     if f.startswith('light-'):return dict(kind='baked light atlas',by='pipelines/light.py (trace, mix)')
     if base in procedural:return dict(kind='procedural',by='pipelines/textures.py' if base not in ('board','plaster','tile') else 'pipelines/prepare.py: synthesised, with the detail band (high-pass grey levels) of a small patch of reference photo 9501 as input; no photo pixels are copied',hd='public/hd/'+f if Path('public/hd/'+f).exists() else None)
     if f.endswith('.webp'):return dict(kind='surface scan, Poly Haven CC0',by='pipelines/scans.py',hd='public/hd/'+f if Path('public/hd/'+f).exists() else None)

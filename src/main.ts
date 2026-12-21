@@ -1,12 +1,13 @@
+import {reflectGlass} from './glazing'
 import * as T from 'three'
-import {scene,manager,build,art,light,late,zones,caustic} from './build'
+import {scene,manager,build,art,light,late,zones,physicalGlass,caustic} from './build'
 import {at,basin} from './court'
 import {slots} from './art'
 import {repositories,ArtworkRegistry} from './artworks/data'
 import {ArtworkSlotManager,surfaces,configure} from './artworks/display'
 import {ArtworkInteractionSystem} from './artworks/interact'
 import {ArtworkUploadService} from './artworks/curator'
-import {portraits,tend} from './trees'
+import {portraits,tend,perches} from './trees'
 import {mow,survey} from './grass'
 import {season,wind} from './nature'
 import {tick,exposure as adapted,settings as sky,state as air,wake} from './environment'
@@ -15,7 +16,7 @@ import {rainRate} from './liquids'
 import {compose,dust,cinematic,grade} from './volume'
 import {fall} from './rain'
 import {controls,words} from './controls'
-import {desktop,renderer,camera,rig,quality,grassReach,profile,start,sun,detailed,cull,adapt,simplify,invalidate,take,sharpen} from './render'
+import {desktop,renderer,camera,rig,quality,grassReach,profile,localReflections,start,sun,detailed,cull,adapt,simplify,invalidate,take,sharpen} from './render'
 import {software} from './device'
 import {floor,move,clear} from './motion'
 import {stops,tour} from './layout'
@@ -57,7 +58,9 @@ function translate(){
  $('where').innerHTML=['air',...Object.keys(stops)].map(k=>'<option value="'+k+'">'+name(k)+'</option>').join('')
 }
 function label(){$('loc').textContent=name(here)+word(' · تخمینی',' · estimated');$('about').textContent=note(here)}
+const cinema={on:false,t:0,shot:0,hold:false}
 function go(k:string){
+ if(cinema.on)cut(false)
  leg=-1;invalidate();document.body.classList.remove('touring')
  const [x,y,z,a]=k==='air'?[38,27,41,.82]:stops[k];velocity.set(0,0,0);rig.position.set(x,y,z);eyeY=y;look=a;pitch=k==='1'?.02:k==='air'?-.5:k==='entry'?.05:0;here=k;label()
  $('menu').hidden=true;$('ref').hidden=true;$('photo').value='0'
@@ -202,28 +205,39 @@ let again=false
 const still0=new T.Vector3(0,0,-1),trail=new T.Vector3(),trail2=new T.Vector3()
 const stats={ratio:1,frames:[] as number[],calls:0,tris:0}
 Object.assign(window,{environment:{settings:sky,state:air,wake},tune:{adapted,dust},exposureNow:()=>renderer.toneMappingExposure,camera,scene,go,rig,stats,move,floor,stops,pose:(x:number,y:number,z:number,a:number,t:number)=>{leg=-1;velocity.set(0,0,0);rig.position.set(x,y,z);eyeY=y;look=a;pitch=t;const g=floor(x,z,y);if(g){here=g.id;label()}invalidate()}})
-// Cinematic view: six slow shots through the places the photographs return to most, with a fade between them, 2.39:1 bars and the
+// Cinematic view: eight slow shots through the places the photographs return to most, with a fade between them, 2.39:1 bars and the
 // grade of src/volume.ts. Camera positions are chosen for the picture, not taken from any photograph; any input hands control back.
-type Shot={id:string,from:number[],to:number[],aim:number[],aimTo:number[],s:number}
+type Shot={id:string,path?:(k:number)=>number[][],from:number[],to:number[],aim:number[],aimTo:number[],s:number}
 const [bx,bz]=at([basin.u,basin.v])
 const shots:Shot[]=[
  {id:'entry',from:[62,15,64],to:[36,4.5,39],aim:[2,5,2],aimTo:[10,4,10],s:12},
  {id:'entry',from:[31,1.05,27.5],to:[26.2,1.45,23.4],aim:[16,2.2,13.5],aimTo:[14,2.6,11],s:9},
  {id:'1',from:[-11,1.62,-2.5],to:[-10.4,1.7,-.8],aim:[0,-.4,-.6],aimTo:[0,5.5,.4],s:11},
+ {id:'ramp',s:17,from:[],to:[],aim:[],aimTo:[],path:k=>{
+  const theta=.18+5.9*k,y=desktop.eye-4*theta/(2*Math.PI)
+  return [[-7.4*Math.cos(theta),y,-7.4*Math.sin(theta)],[-5*Math.cos(theta+.7),y-.7,-5*Math.sin(theta+.7)]]
+ }},
  {id:'pool',from:[-4.6,-1.95,6.1],to:[-7.2,-2.3,2.6],aim:[.3,-3.8,-.2],aimTo:[-.2,-3.8,.3],s:10},
  {id:'terrace',from:[bx-2.3,1.8,bz-1.9],to:[bx-1.7,1.8,bz+2.1],aim:[bx+.3,.1,bz+.1],aimTo:[bx+.6,.1,bz-.3],s:10},
- {id:'garden',from:[31,1.4,12],to:[38,1.9,1],aim:[42,9,6],aimTo:[46,11,-2],s:12}
+ {id:'garden',from:[31,1.4,12],to:[38,1.9,1],aim:[42,9,6],aimTo:[46,11,-2],s:12},
+ {id:'garden',s:8,from:[38,2,1],to:[39,2,0],aim:[46,11,-2],aimTo:[46,10,-2],path:k=>{
+  if(!perches.length)return []
+  const {point:tip,outward}=perches[3%perches.length]
+  const side=.84-.26*k
+  return [[tip.x+outward.x*1.75-outward.z*side,tip.y+.55,tip.z+outward.z*1.75+outward.x*side],
+   [tip.x,tip.y+.18,tip.z]]
+ }}
 ]
 // Space holds the frame: the film, wind and birds stop and nothing is redrawn.
-const cinema={on:false,t:0,shot:0,hold:false}
 const ease=(t:number)=>t*t*(3-2*t),mixed=(a:number[],b:number[],t:number)=>a.map((v,i)=>v+(b[i]-v)*t)
 const fade=document.createElement('div');fade.id='fade';document.body.append(fade)
 function action(){if(renderer.xr.isPresenting)return;halt();sound($('audio').checked);playing=true;cinema.on=true;cinema.t=0;cinema.shot=0;grade.value=1;document.body.classList.add('play','cinema');$('menu').hidden=true}
-function cut(){cinema.on=cinema.hold=false;grade.value=0;document.body.classList.remove('cinema');fade.style.opacity='0';go('entry')}
+function cut(reset=true){cinema.on=cinema.hold=false;grade.value=0;document.body.classList.remove('cinema');fade.style.opacity='0';if(reset)go('entry')}
 function film(dt:number){
  const s=shots[cinema.shot];cinema.t+=dt
  if(cinema.t>s.s){cinema.t=0;cinema.shot=(cinema.shot+1)%shots.length;return film(0)}
- const k=ease(Math.min(1,cinema.t/s.s)),p=mixed(s.from,s.to,k),a=mixed(s.aim,s.aimTo,k),dx=a[0]-p[0],dy=a[1]-p[1],dz=a[2]-p[2]
+ const k=ease(Math.min(1,cinema.t/s.s)),path=s.path?.(k)
+ const p=path?.[0]??mixed(s.from,s.to,k),a=path?.[1]??mixed(s.aim,s.aimTo,k),dx=a[0]-p[0],dy=a[1]-p[1],dz=a[2]-p[2]
  fade.style.opacity=String(Math.max(0,1-cinema.t/.9,1-(s.s-cinema.t)/.9))
  if(here!==s.id){here=s.id;label()}
  rig.position.set(p[0],p[1]-desktop.eye,p[2]);eyeY=rig.position.y;look=Math.atan2(-dx,-dz);pitch=Math.atan2(dy,Math.hypot(dx,dz))
@@ -232,12 +246,13 @@ function film(dt:number){
 renderer.xr.addEventListener('sessionstart',()=>{if(cinema.on)cut()})
 Object.assign(window,{cinema,shots})
 renderer.setAnimationLoop(()=>{
+ if(cinema.hold&&!renderer.xr.isPresenting){last=performance.now();return}
  const oil=scene.getObjectByName('oil')!
  oil.visible=detailed()&&Math.hypot(rig.position.x,rig.position.z)<10.3
  const now=performance.now(),dt=Math.min(.2,(now-last)/1000)
  if(frame>4){stats.frames.push(now-last);if(stats.frames.length>600)stats.frames.shift()}
  const gap=now-last;last=now
- if(cinema.on&&!renderer.xr.isPresenting){if(!cinema.hold){film(dt);invalidate()}}else if(renderer.xr.isPresenting)updateXR(dt);else{
+ if(cinema.on&&!renderer.xr.isPresenting){film(dt);invalidate()}else if(renderer.xr.isPresenting)updateXR(dt);else{
  const dir=new T.Vector3(step('KeyD','ArrowRight')-step('KeyA','ArrowLeft')+stick.x,0,step('KeyS','ArrowDown')-step('KeyW','ArrowUp')+stick.y).clampLength(0,1).applyAxisAngle(new T.Vector3(0,1,0),look)
  if(leg>=0)walkTour(dt);
  velocity.lerp(dir.multiplyScalar(+$('speed').value*(keys.has('ShiftLeft')||keys.has('ShiftRight')?2.2:1)),1-Math.exp(-dt*9))
@@ -264,9 +279,9 @@ renderer.setAnimationLoop(()=>{
  const next=[...rig.position.toArray(),eyeY,look,pitch].map(v=>v.toFixed(4)).join(),moved=next!==pose
  if(moved){pose=next;restAt=now}
  const changed=sharpen(!moved&&now-restAt>350)
- if(ready&&!cinema.hold&&flock(scene,camera,dt,detailed(),outside()))invalidate()
+ if(ready&&flock(scene,camera,dt,detailed(),outside(),cinema.on&&cinema.shot===shots.length-1))invalidate()
  rainRate.value=Math.min(1,air.weather.rain*.5)
- if(detailed()&&!cinema.hold&&['pool','1','ramp','court','entry','terrace','garden','air'].includes(here)&&now-wind.value.w*1000>40){
+ if(detailed()&&['pool','1','ramp','court','entry','terrace','garden','air'].includes(here)&&now-wind.value.w*1000>40){
   wind.value.w=now/1000;invalidate()
  }
  caustic.value=(1-air.night)*air.blocked*Math.sqrt(Math.max(0,air.direction.y))
@@ -282,6 +297,7 @@ renderer.setAnimationLoop(()=>{
  const planting=scene.getObjectByName('Planting');if(planting)planting.visible=open||['entry','garden','air'].includes(here)
  if(ready){if(renderer.shadowMap.needsUpdate){tend(rig.position);again=true}else if(renderer.xr.isPresenting)tend(rig.position,still0,Math.PI);else{tend(rig.position,camera.getWorldDirection(trail2),Math.atan(Math.tan(camera.fov*Math.PI/360)*Math.hypot(1,camera.aspect)));if(again){again=false;invalidate()}}
  if(!software)mow(rig.position.x,rig.position.z,grassReach())}
+ if(ready)reflectGlass(renderer,scene,physicalGlass,localReflections()?(outside()?'entry':'atrium'):'')
  cull(here==='air',open)
  const wet=air.weather.snow>.05?2:air.weather.rain>.05?1:0;if(fall(scene,camera.getWorldPosition(trail2),wet&&detailed()&&outside()?wet:0,air.sky))invalidate()
  stats.ratio=renderer.getPixelRatio()

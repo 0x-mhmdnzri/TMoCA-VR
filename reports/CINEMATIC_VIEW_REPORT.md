@@ -13,3 +13,7 @@ Round of 2026-12-21, branch feat/cinematic-realism. Checked on this machine's CP
 | Cinematic view | six shots, fades, bars, Space to hold | every shot rendered; three first placements were inside walls and were moved |
 
 Not done or not verified: branches do not bend when a bird lands; perched birds inside dense crowns can be hidden; the basin water reads dark when the basin is in shadow; caustics do not reach the walls; the light atlas was not rebaked (no charted geometry changed: the basin bed uses an uncharted material). Bird species, numbers, water depth and tint, glass tint and the oil tint are settings, not observations.
+
+## Integrated route
+
+Two additional shots follow the 7.4 m spiral and the first generated bird perch. When there is no detailed perch the latter falls back to a garden view. A bird is not guaranteed in all weather. Space stops the animation loop before weather, exposure and shader time advance. A destination jump exits the film without changing its target. Standard walking keeps the separate lens checkbox off by default.

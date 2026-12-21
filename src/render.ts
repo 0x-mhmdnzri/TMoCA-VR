@@ -10,7 +10,8 @@ export const renderer=new T.WebGLRenderer({antialias:!software,powerPreference:'
 renderer.xr.enabled=true;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.02
 renderer.shadowMap.type=software?T.BasicShadowMap:T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false
 document.body.prepend(renderer.domElement)
-export const camera=new T.PerspectiveCamera(68,1,.045,800),rig=new T.Group()
+export const desktop={eye:1.65,verticalFov:60}
+export const camera=new T.PerspectiveCamera(desktop.verticalFov,1,.045,800),rig=new T.Group()
 camera.rotation.order='YXZ';rig.add(camera);scene.add(rig)
 // Sun by day, moon by night: src/environment.ts moves and colours it.
 export const sun=new T.DirectionalLight(0xffffff,1)
@@ -67,7 +68,7 @@ export function resize(){
  if(renderer.xr.isPresenting)return
  low=Math.min(cap(),software?.6:9);renderer.setPixelRatio(low);invalidate()
  renderer.setSize(innerWidth,innerHeight)
- camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()
+ camera.fov=desktop.verticalFov;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()
 }
 const cap=()=>Math.min(profile===4&&!software?Math.max(1.5,devicePixelRatio):devicePixelRatio,budgets[profile].ratio)
 let low=1

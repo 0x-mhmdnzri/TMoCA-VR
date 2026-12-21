@@ -12,7 +12,7 @@ import {tick,exposure as adapted,settings as sky,state as air,wake} from './envi
 import {compose,dust} from './volume'
 import {fall} from './rain'
 import {controls,words} from './controls'
-import {renderer,camera,rig,quality,grassReach,profile,start,sun,detailed,cull,adapt,simplify,invalidate,take,sharpen} from './render'
+import {desktop,renderer,camera,rig,quality,grassReach,profile,start,sun,detailed,cull,adapt,simplify,invalidate,take,sharpen} from './render'
 import {software} from './device'
 import {floor,move,clear} from './motion'
 import {stops,tour} from './layout'
@@ -58,7 +58,7 @@ function go(k:string){
  $('menu').hidden=true;$('ref').hidden=true;$('photo').value='0'
 }
 // Close-range views for judging materials: no walking limits, no interface.
-function view(x:number,y:number,z:number,turn:number,tilt:number){leg=-1;velocity.set(0,0,0);rig.position.set(x,y-1.62,z);eyeY=y-1.62;look=turn;pitch=tilt;here='garden';label();invalidate()}
+function view(x:number,y:number,z:number,turn:number,tilt:number){leg=-1;velocity.set(0,0,0);rig.position.set(x,y-desktop.eye,z);eyeY=y-desktop.eye;look=turn;pitch=tilt;here='garden';label();invalidate()}
 function play(){
  playing=true;sound($('audio').checked);document.body.classList.add('play');$('menu').hidden=true
  if(matchMedia('(pointer:fine)').matches)renderer.domElement.requestPointerLock()?.catch(()=>{})
@@ -202,7 +202,7 @@ renderer.setAnimationLoop(()=>{
  if(leg>=0)walkTour(dt);
  velocity.lerp(dir.multiplyScalar(+$('speed').value*(keys.has('ShiftLeft')||keys.has('ShiftRight')?2.2:1)),1-Math.exp(-dt*9))
  if(here!=='air')move(rig.position,velocity.x*dt,velocity.z*dt)
- eyeY=movedFloor(eyeY,rig.position.y,dt);camera.position.set(0,1.62+eyeY-rig.position.y,0);camera.rotation.set(pitch,look,0)
+ eyeY=movedFloor(eyeY,rig.position.y,dt);camera.position.set(0,desktop.eye+eyeY-rig.position.y,0);camera.rotation.set(pitch,look,0)
  }
  if(doors(renderer.xr.isPresenting?camera.getWorldPosition(new T.Vector3()).setY(rig.position.y):rig.position,dt))invalidate()
  const news=tick(dt,detailed());if(news){if(news>1)renderer.shadowMap.needsUpdate=true;invalidate()}

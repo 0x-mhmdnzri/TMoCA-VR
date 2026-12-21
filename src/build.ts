@@ -1,3 +1,4 @@
+import {sky as daylight} from './daylight'
 import {chart,flat,sheets,spots,used} from './light'
 import {basinSurface,oilFilm} from './liquids'
 import {glazing} from './glazing'
@@ -6,14 +7,14 @@ import {city} from './context'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
-import {passage,cells,ends,gate,room,edgeWalls,openings,skins,vaulted,ceiling,wallTop,elevation,X,Z,type Cell} from './layout'
+import {tour,passage,cells,ends,gate,room,edgeWalls,openings,skins,vaulted,ceiling,wallTop,elevation,X,Z,type Cell} from './layout'
 import {at,basin,flights,level,mirror,parapets,terraces,tread,type Flight} from './court'
 import {hang} from './art'
 import {raise,probes,DOOR,LEVELS,annex} from './annex'
 import {entrance,SCREEN} from './door'
 import {fixtures,lamp,KIND} from './fixtures'
 import {grow,plant,planted,type Kind} from './trees'
-import {season,snow} from './nature'
+import {season,snow,wind} from './nature'
 import {street} from './street'
 import {sow} from './grass'
 import {bakedFor} from './light.json'
@@ -29,6 +30,19 @@ const PORTAL=3.1
 const ARC=3
 const pores=mineralDetail()
 const floorAO=software?null:loader.load('/floor-ao.png')
+// Procedural polish along the guided walk. Same 88 m square as the Cycles receivers.
+function footfall(){
+ const canvas=document.createElement('canvas')
+ canvas.width=canvas.height=704
+ const c=canvas.getContext('2d')!
+ c.lineCap=c.lineJoin='round'
+ for(const [x,z] of tour)c.lineTo((x+60)*8,(76-z)*8)
+ for(let i=14;i>=2;i-=2){
+  c.strokeStyle='rgba(255,255,255,.22)';c.lineWidth=i;c.stroke()
+ }
+ return new T.CanvasTexture(canvas)
+}
+const wear=software?null:footfall()
 function surface(n:string){
  function tex(end:string){
  const source=n==='concrete'?'concrete_wall_009':n==='oak'?'wood_table_001':n==='plaster'?'white_plaster_02':''
@@ -75,14 +89,18 @@ function surface(n:string){
     #endif`)
  }
  }
- if(floorAO&&['tile','carpet'].includes(n))m.onBeforeCompile=s=>{
-  s.uniforms.floorAO={value:floorAO}
-  s.vertexShader='varying vec3 floorPoint;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n floorPoint=position;')
-  s.fragmentShader='uniform sampler2D floorAO;varying vec3 floorPoint;\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+ if(floorAO&&['tile','carpet','rubber'].includes(n))m.onBeforeCompile=s=>{
+  s.uniforms.floorAO={value:floorAO};s.uniforms.wear={value:wear}
+  s.vertexShader='varying vec3 floorPoint;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n floorPoint=(modelMatrix*vec4(transformed,1.)).xyz;')
+  s.fragmentShader='uniform sampler2D floorAO,wear;varying vec3 floorPoint;\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
    vec2 lookup=(floorPoint.xz+vec2(60.,12.))/88.;
    vec4 cavity=texture2D(floorAO,lookup);
-   if(all(greaterThan(lookup,vec2(0.)))&&all(lessThan(lookup,vec2(1.)))&&abs((vec4(vNormal,0.)*viewMatrix).y)>.94)
-    diffuseColor.rgb*=1.-.16*cavity.a*(1.-cavity.r);`)
+   float polish=0.;
+   if(all(greaterThan(lookup,vec2(0.)))&&all(lessThan(lookup,vec2(1.)))&&abs((vec4(vNormal,0.)*viewMatrix).y)>.94){
+    polish=texture2D(wear,lookup).a*cavity.a;
+    diffuseColor.rgb*=1.-.16*cavity.a*(1.-cavity.r)+.035*polish;
+   }`).replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
+    roughnessFactor*=1.-.17*polish;`)
  }
  return m
 }
@@ -106,10 +124,12 @@ if(!software)for(const [m,name] of [[dark,'frame'],[steel,'steel'],[zinc,'zinc']
 const water=mat(0x2d4a46,.3,.06)
 export const sky=new T.MeshBasicMaterial({color:new T.Color(2.6,3.8,5.5),side:T.DoubleSide})
 const glassFallback=new T.MeshStandardMaterial({transparent:true,opacity:.22,color:0x9dbabd,metalness:0,roughness:.075,depthWrite:false,side:T.DoubleSide})
-const physicalGlass=software?null:glazing(pores)
+export const physicalGlass=software?null:glazing(pores)
 const glass=physicalGlass??glassFallback
 export function optics(high:boolean){
  if(!physicalGlass)return
+ const pattern=scene.getObjectByName('caustics')
+ if(pattern)pattern.visible=high
  scene.traverse(o=>{
   const mesh=o as T.Mesh
   if(liquid&&(mesh.material===liquid||mesh.material===water))mesh.material=high?liquid:water
@@ -138,6 +158,39 @@ glassFallback.onBeforeCompile=shader=>{
   #include <opaque_fragment>`)
 }
 export const zones:T.Group[]=[],nightLamps:number[][]=[]
+// Sunlight focused by the ripples onto the basin floor: a moving web added on top of the floor, scaled by the sun reaching it.
+// A screen-free approximation (two warped cell patterns), not a traced caustic. Desktop only. Kept in the opaque list so the
+// transmission pass behind the water sees it.
+export const caustic={value:0}
+function caustics(x:number,y:number,z:number,size:number,depth:number){
+ if(software)return
+ const m=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,blending:T.AdditiveBlending,
+  uniforms:{wind,strength:caustic,sun:daylight.toSun,surface:{value:y+depth}},
+  vertexShader:`
+   #include <common>
+   #include <logdepthbuf_pars_vertex>
+   varying vec3 spot;
+   void main(){
+    spot=(modelMatrix*vec4(position,1.)).xyz;
+    gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+    #include <logdepthbuf_vertex>
+   }`,
+  fragmentShader:`
+   #include <logdepthbuf_pars_fragment>
+   varying vec3 spot;uniform vec4 wind;uniform vec3 sun;uniform float strength,surface;
+  float web(vec2 p){vec2 i=floor(p),f=fract(p);float a=8.,b=8.;for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 o=vec2(x,y),h=fract(sin(vec2(dot(i+o,vec2(127.1,311.7)),dot(i+o,vec2(269.5,183.3))))*43758.5453);h=.5+.45*sin(wind.w*.9+6.2831*h);float d=length(o+h-f);if(d<a){b=a;a=d;}else if(d<b)b=d;}return b-a;}
+  void main(){
+    #include <logdepthbuf_fragment>
+    float depth=surface-spot.y;
+    if(depth<.001||strength<=0.)discard;
+    vec3 ray=refract(-sun,vec3(0.,1.,0.),1./1.333);
+    vec2 p=(spot.xz+depth*ray.xz/min(-.01,ray.y))*2.4;
+    float c=pow(1.-smoothstep(0.,.1,web(p+vec2(.13*sin(wind.w*.4),0.))),4.)*.6+pow(1.-smoothstep(0.,.08,web(p*1.7+3.1)),4.)*.4;
+  gl_FragColor=vec4(vec3(1.,.97,.88)*c*strength*exp(-depth*.8)*.28,1.);}`})
+ // Uncharted light overlay just inside the concrete shell.
+ const shell=new T.Mesh(new T.BoxGeometry(size,depth,size),m)
+ shell.position.set(x,y+depth/2,z);shell.name='caustics';shell.renderOrder=1;scene.add(shell)
+}
 function flush(){
  const group=new T.Group()
  for(const [m,gs] of batch){
@@ -262,7 +315,7 @@ function atrium(){
  }
  atriumRoof()
  box(0,-4.04,0,6.1,.42,6.1,dark)
- const reflector=new Reflector(new T.PlaneGeometry(6.08,6.08),{color:0x382e26,textureWidth:software?512:2048,textureHeight:software?512:2048,clipBias:.003})
+ const reflector=new Reflector(new T.PlaneGeometry(6.08,6.08),{color:0x8f8478,textureWidth:software?512:2048,textureHeight:software?512:2048,clipBias:.003})
  if(!software)oilFilm(reflector.material as T.ShaderMaterial)
  reflector.rotation.x=-P/2;reflector.position.y=-3.818;scene.add(reflector);reflector.name='oil'
  box(0,-3.824,0,6.08,.005,6.08,dark)
@@ -679,6 +732,10 @@ function court(){
  wallLines.push([bx+s*(b-.2),bz-b+.2,bx+s*(b-.2),bz+b-.2,low,rim+.1,.2],[bx-b+.2,bz+s*(b-.2),bx+b-.2,bz+s*(b-.2),low,rim+.1,.2])
  }
  box(bx,rim-.3,bz,2*b-.8,.04,2*b-.8,water)
+ // The basin bed under the water, for the refraction to show. Its own uncharted material keeps the light atlas and its layout unchanged.
+ const bed=concrete.clone();bed.onBeforeCompile=concrete.onBeforeCompile;bed.customProgramCacheKey=concrete.customProgramCacheKey;bed.color.setRGB(.55,.52,.47);free.add(bed);names.set(bed,'basin bed')
+ box(bx,low+.005,bz,2*b-.8,.01,2*b-.8,bed)
+ caustics(bx,low+.012,bz,2*b-.82,rim-.3-low-.012)
  wing(503,297,535,326,1.1)
  scoop(426,530,3.2,3,1.2,1.7,1);scoop(609,562,3.4,3,3,1.9,1);scoop(650,530,4.6,3.2,3.1,2,-1)
  // Head of the court door to gallery 3's north room.

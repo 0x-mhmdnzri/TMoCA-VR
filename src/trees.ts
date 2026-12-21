@@ -2,7 +2,7 @@ import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {flat} from './light'
 import {software} from './device'
-import {atlas,barkOf,foliage} from './nature'
+import {atlas,barkOf,foliage,closeLeaves} from './nature'
 // Branching trees. Forms follow photographs (reports/TREE_RECONSTRUCTION_REPORT.md): oriental plane, Tehran pine, a dense broadleaf of
 // unnamed species, clipped bushes and the street hedge. Sizes are estimates against the building.
 export type Kind='plane'|'pine'|'broad'|'bush'|'hedge'
@@ -14,7 +14,7 @@ const forms:Record<'plane'|'pine'|'broad',Form>={
 }
 type Plant={kind:Kind,x:number,y:number,z:number,scale:number,turn:number,tone:number,variant:number}
 const garden:Plant[]=[]
-export const perches:T.Vector3[]=[]
+export const perches:{point:T.Vector3,direction:T.Vector3,outward:T.Vector3}[]=[]
 let count=0
 export function plant(kind:Kind,x:number,y:number,z:number,scale=1,turn?:number){
  const h=(k:number)=>{const v=Math.sin(count*12.9898+k*78.233)*43758.5453;return v-Math.floor(v)}
@@ -30,6 +30,7 @@ class Soup{
 function shape(f:Form,seed:number,detail:number){
  let state=seed
  const rand=()=>(state=state*16807%2147483647)/2147483647,wood=new Soup(),green=new Soup(),tips:{p:T.Vector3,d:T.Vector3,phase:number,flex:number}[]=[]
+ const blades=new Soup()
  const middle=new V(0,f.cell===1?f.height*.72:f.bole+(f.height-f.bole)*.48,0)
  function tube(path:T.Vector3[],r0:number,r1:number,level:number,phase:number){
  const sides=Math.max(4,Math.round([11,7,5,4][level]*(detail>.6?1:.6))),rings:{o:T.Vector3,n:T.Vector3}[][]=[]
@@ -76,20 +77,29 @@ function shape(f:Form,seed:number,detail:number){
  for(const t of tips)for(let i=0;i<each;i++){
  const e=new V(rand()-.5,rand()-.5,rand()-.5),d=t.d.clone().multiplyScalar(pine?.8:.55).add(e.clone().multiplyScalar(pine?1.5:2)).addScaledVector(UP,pine?.45:-.12).normalize(),w=d.clone().cross(new V(rand()-.5,rand()-.5,rand()-.5)).normalize()
  const o=t.p.clone().addScaledVector(e,pine?.34:.62),s=size*(.75+.5*rand()),out=o.clone().sub(middle),depth=Math.min(1,out.length()/reach),n=out.normalize().addScaledVector(UP,.35).normalize(),shade=.42+.58*depth**1.5,key=rand()
+ // Separate folded blades at the ends of deciduous twigs.
+ if(detail>.6&&f.deciduous&&i===0){
+  const stem=t.p,mid=stem.clone().addScaledVector(d,.07),end=stem.clone().addScaledVector(d,.14)
+  for(const side of [-1,1]){
+   const edge=mid.clone().addScaledVector(w,.044*side).addScaledVector(n,-.017)
+   for(const point of [stem,edge,end])blades.push(point,n,0,0,shade,[(stem.y/f.height)**2,t.flex,t.phase,point===stem?0:1])
+  }
+ }
  // A card bends along its middle so that it never vanishes edge-on.
  const fold=w.clone().cross(d).multiplyScalar(s*.16)
  const at=(x:number,y:number)=>o.clone().addScaledVector(w,(x-.5)*s).addScaledVector(d,y*s).addScaledVector(fold,Math.abs(x-.5)*2+y*y*.8)
  for(const [x0,x1] of [[0,.5],[.5,1]])for(const [x,y] of [[x0,0],[x1,0],[x1,1],[x0,0],[x1,1],[x0,1]])green.push(at(x,y),n,cx+.5*x,cy+.5*(1-y),shade,[(o.y/f.height)**2,t.flex,(t.phase+key*.13)%1,y])
  }
  if(detail>.6){
-  const tip=tips.reduce((a,b)=>a.p.x>b.p.x?a:b).p
+  const tip=tips.reduce((a,b)=>a.p.x>b.p.x?a:b)
   for(const p of garden){
    if(p.kind==='hedge'||p.kind==='bush'||forms[p.kind]!==f||91+p.variant%f.variants*977+f.cell*31!==seed)continue
    if(p.x>17&&p.x<90&&Math.abs(p.z)<70)
-    perches.push(tip.clone().multiply(new V(1,.92+.2*p.tone,1)).multiplyScalar(p.scale).applyAxisAngle(UP,p.turn).add(new V(p.x,p.y,p.z)))
+    perches.push({outward:new V(tip.p.x,0,tip.p.z).normalize().applyAxisAngle(UP,p.turn),direction:tip.d.clone().multiply(new V(1,.92+.2*p.tone,1)).applyAxisAngle(UP,p.turn).normalize(),
+     point:tip.p.clone().multiply(new V(1,.92+.2*p.tone,1)).multiplyScalar(p.scale).applyAxisAngle(UP,p.turn).add(new V(p.x,p.y,p.z))})
   }
  }
- return [wood.geometry(),green.geometry()]
+ return [wood.geometry(),green.geometry(),blades.p.length?blades.geometry():null] as const
 }
 // Clipped plants: leaves standing on the surface of a ball or of a one-metre run of hedge.
 function clipped(kind:'bush'|'hedge',detail:number){
@@ -129,10 +139,10 @@ const group=new T.Group();group.name='Planting'
 let far:{mesh:T.InstancedMesh,kind:'plane'|'pine'|'broad'}[]=[]
 export const proxies=()=>garden.filter(p=>p.kind!=='hedge')
 // Distances for full and lighter trees; Cinematic Ultra pushes them out.
-export const reach={near:26,mid:software?20:78}
+export const reach={blades:false,near:26,mid:software?20:78}
 export function grow(scene:T.Scene,manager:T.LoadingManager){
  scene.add(group)
- const [map,normals]=atlas(manager),leaf=[foliage(map,normals,false),foliage(map,normals,true)],barks=[barkOf('planebark',manager,0xd8d2c4),barkOf('pinebark',manager,0xb9aca0)],core=new T.MeshStandardMaterial({color:0x26331a,roughness:1,vertexColors:true})
+ const close=closeLeaves(),[map,normals]=atlas(manager),leaf=[foliage(map,normals,false),foliage(map,normals,true)],barks=[barkOf('planebark',manager,0xd8d2c4),barkOf('pinebark',manager,0xb9aca0)],core=new T.MeshStandardMaterial({color:0x26331a,roughness:1,vertexColors:true})
  const add=(g:T.BufferGeometry,m:T.Material,kind:Kind,variant:number,level:number,depth?:T.Material)=>{
  const n=garden.filter(p=>p.kind===kind&&p.variant%variants(kind)===variant).length;if(!n)return
  const mesh=new T.InstancedMesh(g,m,n);mesh.count=0;mesh.frustumCulled=false;mesh.castShadow=mesh.receiveShadow=true;mesh.name='grown';if(depth)mesh.customDepthMaterial=depth
@@ -140,7 +150,8 @@ export function grow(scene:T.Scene,manager:T.LoadingManager){
  }
  for(const [kind,f] of Object.entries(forms) as ['plane'|'pine'|'broad',Form][]){
  for(let v=0;v<f.variants;v++)for(const level of software?[1]:[0,1]){
- const [wood,green]=shape(f,91+v*977+f.cell*31,software?.12:level?.3:1);add(wood,barks[f.bark],kind,v,level);add(green,leaf[+f.deciduous].m,kind,v,level,leaf[+f.deciduous].depth)
+ const [wood,green,blades]=shape(f,91+v*977+f.cell*31,software?.12:level?.3:1);add(wood,barks[f.bark],kind,v,level);add(green,leaf[+f.deciduous].m,kind,v,level,leaf[+f.deciduous].depth)
+ if(blades)add(blades,close.m,kind,v,3,close.depth)
  }
  }
  for(const kind of ['bush','hedge'] as const)for(const level of software?[1]:[0,1]){const [inner,green]=clipped(kind,software?(kind==='bush'?.16:.1):level?.4:1);add(inner,core,kind,0,level);add(green,leaf[0].m,kind,0,level,leaf[0].depth)}
@@ -164,8 +175,8 @@ export function tend(eye:T.Vector3,view?:T.Vector3,spread=0){
  if(small&&d>(software?45:125))continue
  const first=software?0:1-T.MathUtils.smoothstep(d,reach.near-3,reach.near+3)
  const last=small||!far.length?0:software?+(level===2):T.MathUtils.smoothstep(d,reach.mid-6,reach.mid+6)
- for(const lod of [0,1,2]){
- const fraction=lod===0?first:lod===2?-last:first>0?first-1:1-last
+ for(const lod of [0,1,2,3]){
+ const fraction=lod===3?(reach.blades?1-T.MathUtils.smoothstep(d,3,5):0):lod===0?first:lod===2?-last:first>0?first-1:1-last
  if(!fraction)continue
  for(const s of lod===2?far as unknown as Stand[]:stands){
  if(s.kind!==p.kind||s.level!==undefined&&(s.level!==lod||s.variant!==p.variant%variants(p.kind)))continue

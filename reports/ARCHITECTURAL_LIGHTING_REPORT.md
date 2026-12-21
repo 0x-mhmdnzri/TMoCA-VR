@@ -22,3 +22,11 @@ Static museum surfaces share one lightmap traced offline by pipelines/light.py. 
 ## Integration with 03a9e8b
 
 The 2048² atlas supersedes the earlier probes and Cycles floor texture for live rendering. The earlier floor bake is retained as a diagnostic only. The uncharted outer terrain uses the reserved outdoor sample and blocks rays heading below the museum. Without this occlusion, the reverse side of a thin floor could receive more light than the visible side. Run `python tests/check_light.py` after tracing to check the lightmap ID and lower hemisphere on seven gallery floors. The check covers sampled floor patches only.
+
+The desktop volumetric pass now takes the penumbra width and scattering weight from each fixture profile. Visible dust is weighted by the beam core. These are authored display settings. Ground lamps and globes stay outside the indoor march. No fixtures moved and the baked lamp contributions are unchanged.
+
+The warm shaft contribution now fades with the distance to the actual depth sample. Previously it also appeared at the arbitrary 46 m integration limit on long rays. Shadow samples outside the sun camera depth interval are excluded. The six paired contact samples use the projection matrix and render height to approximate a 55 mm footprint, clamped to 1–18 half-resolution pixels. This is a screen-space estimate. It cannot resolve missing lightmap detail on curved walls.
+
+The Radeon run of tests/volume.py with --gpu passed at 800 × 512. In the winter-noon atrium, 9.06 percent of pixels brightened by more than two display levels. In gallery 2 at night the share was 43.41 percent. Both fractions increased at eightfold dust density. Mean change in the atrium was −3.884 levels, near the test limit of four. The check exercises the scattering pass. It does not verify a measured photometric contrast ratio or establish alignment of every scoop.
+
+The additional forced-desktop SwiftShader run was stopped after more than 13 minutes without a result. The ordinary software path was checked separately by tests/test.py. It omits the desktop scattering pass.

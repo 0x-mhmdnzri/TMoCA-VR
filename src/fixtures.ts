@@ -5,9 +5,9 @@ import {software} from './device'
 // fixtures, the beams in the air (src/volume.ts) and reports/INTERIOR_LIGHT_FIXTURE_REGISTRY.json all read this one list.
 export const KIND={wide:0,accent:1,ground:2,globe:3}
 // Directions follow photographs; colour temperature, beam and output are scene settings, not readings of the museum's equipment.
-export const beams=[{inner:50,outer:74,kelvin:3000},{inner:12,outer:24,kelvin:3000},{inner:16,outer:38,kelvin:2700},{inner:180,outer:180,kelvin:2700}]
+export const beams=[{inner:50,outer:74,halo:.055,scatter:.45,kelvin:3000},{inner:12,outer:24,halo:.035,scatter:1,kelvin:3000},{inner:16,outer:38,halo:.05,scatter:0,kelvin:2700},{inner:180,outer:180,halo:0,scatter:0,kelvin:2700}]
 // Cosines of outer and inner radii for the volumetric core and penumbra.
-export const cones=beams.map(b=>new T.Vector2(Math.cos(b.outer*Math.PI/180),Math.cos(b.inner*Math.PI/180)))
+export const cones=beams.map(b=>new T.Vector4(Math.cos(b.outer*Math.PI/180),Math.cos(b.inner*Math.PI/180),b.halo,b.scatter))
 export const lamp=(x:number,y:number,z:number,dx=0,dy=-1,dz=0,kind=KIND.wide)=>{const l=Math.hypot(dx,dy,dz);spots.push([x,y,z,dx/l,dy/l,dz/l,kind])}
 // Turn the nearest free head on the ceiling towards a work; works without one in reach keep the general light.
 const taken=new Set<number>()

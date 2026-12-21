@@ -1,0 +1,158 @@
+{
+ "baseline-4k": {
+  "renderer": "ANGLE (AMD, ANGLE Metal Renderer: AMD Radeon Pro 560X, Unspecified Version)",
+  "frameMedianMs": {
+   "alborz": 210.1,
+   "air": 347.3,
+   "entry": 426.2,
+   "garden": 427.3,
+   "court": 425.4,
+   "1": 560.2,
+   "pool": 202.2,
+   "5": 520.5,
+   "9": 590.8
+  },
+  "alborz": {
+   "lumaMean": 133.69,
+   "clippedFraction": 0.0,
+   "ridgeBandStdDev": 13.91,
+   "ridgeBandMeanAbsSobelX": 2.81
+  },
+  "air": {
+   "lumaMean": 93.12,
+   "clippedFraction": 0.0
+  },
+  "entry": {
+   "lumaMean": 60.39,
+   "clippedFraction": 0.0
+  },
+  "garden": {
+   "lumaMean": 88.95,
+   "clippedFraction": 0.0
+  },
+  "court": {
+   "lumaMean": 114.86,
+   "clippedFraction": 0.0
+  },
+  "1": {
+   "lumaMean": 78.25,
+   "clippedFraction": 0.0
+  },
+  "pool": {
+   "lumaMean": 99.9,
+   "clippedFraction": 0.0
+  },
+  "5": {
+   "lumaMean": 73.31,
+   "clippedFraction": 0.0
+  },
+  "9": {
+   "lumaMean": 87.89,
+   "clippedFraction": 0.0
+  }
+ },
+ "integrated-4k": {
+  "renderer": "ANGLE (AMD, ANGLE Metal Renderer: AMD Radeon Pro 560X, Unspecified Version)",
+  "frameMedianMs": {
+   "alborz": 228.2,
+   "air": 359.1,
+   "entry": 443.2,
+   "garden": 461.4,
+   "court": 428.9,
+   "1": 557.6,
+   "pool": 481.7,
+   "5": 593.0,
+   "9": 604.5
+  },
+  "alborz": {
+   "lumaMean": 131.32,
+   "clippedFraction": 0.0,
+   "ridgeBandStdDev": 13.71,
+   "ridgeBandMeanAbsSobelX": 2.75
+  },
+  "air": {
+   "lumaMean": 92.74,
+   "clippedFraction": 0.0
+  },
+  "entry": {
+   "lumaMean": 60.3,
+   "clippedFraction": 0.0
+  },
+  "garden": {
+   "lumaMean": 88.81,
+   "clippedFraction": 0.0
+  },
+  "court": {
+   "lumaMean": 114.68,
+   "clippedFraction": 0.0
+  },
+  "1": {
+   "lumaMean": 78.19,
+   "clippedFraction": 0.0
+  },
+  "pool": {
+   "lumaMean": 99.82,
+   "clippedFraction": 0.0
+  },
+  "5": {
+   "lumaMean": 73.09,
+   "clippedFraction": 0.0
+  },
+  "9": {
+   "lumaMean": 87.8,
+   "clippedFraction": 0.0
+  }
+ },
+ "ridge-4k": {
+  "renderer": "ANGLE (AMD, ANGLE Metal Renderer: AMD Radeon Pro 560X, Unspecified Version)",
+  "frameMedianMs": {
+   "alborz": 302.1,
+   "air": 604.8,
+   "entry": 759.9,
+   "garden": 665.2,
+   "court": 483.8,
+   "1": 785.5,
+   "pool": 522.1,
+   "5": 665.0,
+   "9": 931.3
+  },
+  "alborz": {
+   "lumaMean": 130.31,
+   "clippedFraction": 0.0,
+   "ridgeBandStdDev": 10.92,
+   "ridgeBandMeanAbsSobelX": 2.85
+  },
+  "air": {
+   "lumaMean": 92.1,
+   "clippedFraction": 0.0
+  },
+  "entry": {
+   "lumaMean": 60.29,
+   "clippedFraction": 0.0
+  },
+  "garden": {
+   "lumaMean": 88.81,
+   "clippedFraction": 0.0
+  },
+  "court": {
+   "lumaMean": 114.68,
+   "clippedFraction": 0.0
+  },
+  "1": {
+   "lumaMean": 78.19,
+   "clippedFraction": 0.0
+  },
+  "pool": {
+   "lumaMean": 99.83,
+   "clippedFraction": 0.0
+  },
+  "5": {
+   "lumaMean": 73.1,
+   "clippedFraction": 0.0
+  },
+  "9": {
+   "lumaMean": 87.79,
+   "clippedFraction": 0.0
+  }
+ }
+}

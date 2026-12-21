@@ -32,6 +32,9 @@ A door in the north wall of Gallery 9 leads down to three invented office levels
 ## Inspection and Cinematic Ultra
 `?inspect` adds a menu of diagnostic views: live or baked light only, albedo, normals, roughness, baked irradiance, depth, wireframe, UVs, material ids and geometry confidence (src/inspect.ts). The Cinematic Ultra profile raises shadow, volume and planting detail and swaps in 2048 px maps from public/hd/ (src/hd.ts, reports/CINEMATIC_ULTRA_CONFIGURATION.json). Make them with `python pipelines/textures.py 4096 masters/textures`, `python pipelines/scans.py 2k hd`, then `python pipelines/hd.py`. masters/ stays out of git.
 
+## Cinematic view
+Press V or the header button for eight slow shots (forecourt from above, the glass doors, the atrium, the spiral descent, the oil pool, the court basin, the garden and a branch tip) with fades, 2.39:1 bars, vignetting, faint lateral colour and grain (src/volume.ts, `grade`). Space holds the frame; V exits and movement returns control. Camera places are chosen for the picture, not taken from photographs. Glass and water are transmissive (src/build.ts), birds fly, perch and call (src/birds.ts, src/sound.ts). See reports/CINEMATIC_VIEW_REPORT.md. `?gpu` forces the full path on a machine without a GPU, for stills only.
+
 ## Surroundings
 src/context.ts draws the mapped quarter, src/street.ts the avenue, src/trees.ts and src/grass.ts the planting. Evidence, guesses and licences: reports/EXTERIOR_REFINEMENT_CHANGELOG.md and reports/ASSET_LICENSE_REGISTRY.json. `python pipelines/scans.py`, `flora.py`, `stars.py` and `context.py` rebuild the assets.
 
@@ -60,3 +63,9 @@ The foot of the ramp connects to Gallery 9 and the proposed cinema passage. The 
 Before starting a fresh checkout, run `python pipelines/geography.py` and `python pipelines/skyline.py` with numpy, scipy, rasterio, opencv-python, osmium and curl. These create the three local binary files required under public/. Keep raw and processed datasets out of Git. See public/geography.txt for credits. Elevations use little endian unsigned quarter metres with a 128 m offset, including below sea level. Run `python tests/geography.py depth` against Vite on 5186. If ../TMoCA-Dataset/geography/dem/glo30/ holds the nine GLO-30 tiles, copy them into references/geography/terrain-elevation/source-dem/ first and the pipeline skips the download. Without the three files the scene still loads, with no terrain or city massing, and the console names the missing file.
 
 Reference stills: `still(width,height)` in the browser console returns a PNG of the current view at any size, for example 3840×2160, 5120×2880 or 7680×4320. Above the GPU viewport limit (4096 px a side here) the frame is cut into setViewOffset tiles of one frustum. Nothing is upscaled or sharpened. Bloom and the volume pass run per tile, so a multi-tile frame can show seams in them. `python tests/still.py all` checks that a tiled frame matches a single tile and writes the three sizes of the Alborz view to reports/BEFORE_AFTER_COMPARISONS/still/, which is gitignored.
+
+### Local review
+
+Run `python tests/cinema.py` on port 5186 to check the film controls. `python tests/depth_views.py review --width 1920 --motion` records local images and frame intervals during a short pan at each stop. The default width is 3840. Use `--base` for an isolated production preview.
+
+For the private study cut, open the packed study in background Blender with `blender -b reports/OFFLINE_REFERENCE_RENDERS/TMoCA-study.blend --python-exit-code 1 -P pipelines/study.py`. Build the site again, serve it on loopback and run `python pipelines/film.py http://127.0.0.1:5186`. This uses Chrome, Playwright, Pillow, the macOS Arial fonts and FFmpeg with libx264. `--edit` reuses the local frames. Rendered video, credits, comparison frames and Cycles stills remain in the ignored reports/BEFORE_AFTER_COMPARISONS/film-integration directory. Keep them private pending rights review.

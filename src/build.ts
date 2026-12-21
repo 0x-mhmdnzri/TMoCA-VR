@@ -1,4 +1,5 @@
 import {chart,flat,sheets,spots,used} from './light'
+import {basinSurface,oilFilm} from './liquids'
 import {glazing} from './glazing'
 import {mineralDetail} from './mineral'
 import {city} from './context'
@@ -83,6 +84,7 @@ const kerb=mat(0xb9b1a1,0,.9)
 const board=surface('board'),partition=new T.MeshStandardMaterial({color:0xc9d6d4,transparent:true,opacity:.16,roughness:.05,metalness:0,depthWrite:false,side:T.DoubleSide})
 // Step edges lie flush with the paving they border.
 kerb.polygonOffset=true;kerb.polygonOffsetFactor=kerb.polygonOffsetUnits=-2
+const liquid=software?null:basinSurface(new T.Vector2(...at([basin.u,basin.v])),basin.half-.4)
 const water=mat(0x2d4a46,.3,.06)
 export const sky=new T.MeshBasicMaterial({color:new T.Color(2.6,3.8,5.5),side:T.DoubleSide})
 const glassFallback=new T.MeshStandardMaterial({transparent:true,opacity:.22,color:0x9dbabd,metalness:0,roughness:.075,depthWrite:false,side:T.DoubleSide})
@@ -92,6 +94,7 @@ export function optics(high:boolean){
  if(!physicalGlass)return
  scene.traverse(o=>{
   const mesh=o as T.Mesh
+  if(liquid&&(mesh.material===liquid||mesh.material===water))mesh.material=high?liquid:water
   if(mesh.material===physicalGlass||mesh.material===glassFallback)mesh.material=high?physicalGlass:glassFallback
  })
 }
@@ -242,6 +245,7 @@ function atrium(){
  atriumRoof()
  box(0,-4.04,0,6.1,.42,6.1,dark)
  const reflector=new Reflector(new T.PlaneGeometry(6.08,6.08),{color:0x382e26,textureWidth:software?512:2048,textureHeight:software?512:2048,clipBias:.003})
+ if(!software)oilFilm(reflector.material as T.ShaderMaterial)
  reflector.rotation.x=-P/2;reflector.position.y=-3.818;scene.add(reflector);reflector.name='oil'
  box(0,-3.824,0,6.08,.005,6.08,dark)
  for(const s of [-1,1]){

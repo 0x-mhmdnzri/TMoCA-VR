@@ -1,0 +1,23 @@
+<!doctype html><title>Left · alpha   Right · 9 mm transmission</title>
+<script type="module">
+import * as T from 'three'
+import {glazing} from '../src/glazing'
+import {mineralDetail} from '../src/mineral'
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(42,2,.05,30),r=new T.WebGLRenderer({antialias:true})
+r.setSize(800,400)
+document.body.append(r.domElement)
+scene.background=new T.Color(0xaccfee)
+camera.position.z=4
+const sun=new T.DirectionalLight(0xffefd2,3)
+sun.position.set(3,3,2)
+scene.add(sun,new T.HemisphereLight(0xffffff,0x444444,1))
+for(const x of [-1.4,1.4]){
+ const ball=new T.Mesh(new T.SphereGeometry(.83,64,32),new T.MeshStandardMaterial({color:0x99381c}))
+ ball.position.set(x,0,-.8)
+ const pane=new T.Mesh(new T.BoxGeometry(2.4,2.4,.009),x<0?new T.MeshStandardMaterial({transparent:true,opacity:.22,color:0x9dbabd}):glazing(mineralDetail()))
+ pane.position.x=x
+ pane.rotation.y=.35
+ scene.add(ball,pane)
+}
+r.render(scene,camera)
+</script>

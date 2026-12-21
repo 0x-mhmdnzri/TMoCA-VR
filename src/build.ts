@@ -1,4 +1,5 @@
 import {chart,flat,sheets,spots,used} from './light'
+import {glazing} from './glazing'
 import {mineralDetail} from './mineral'
 import {city} from './context'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
@@ -84,7 +85,16 @@ const board=surface('board'),partition=new T.MeshStandardMaterial({color:0xc9d6d
 kerb.polygonOffset=true;kerb.polygonOffsetFactor=kerb.polygonOffsetUnits=-2
 const water=mat(0x2d4a46,.3,.06)
 export const sky=new T.MeshBasicMaterial({color:new T.Color(2.6,3.8,5.5),side:T.DoubleSide})
-const glass=new T.MeshStandardMaterial({transparent:true,opacity:.22,color:0x9dbabd,metalness:0,roughness:.075,depthWrite:false,side:T.DoubleSide})
+const glassFallback=new T.MeshStandardMaterial({transparent:true,opacity:.22,color:0x9dbabd,metalness:0,roughness:.075,depthWrite:false,side:T.DoubleSide})
+const physicalGlass=software?null:glazing(pores)
+const glass=physicalGlass??glassFallback
+export function optics(high:boolean){
+ if(!physicalGlass)return
+ scene.traverse(o=>{
+  const mesh=o as T.Mesh
+  if(mesh.material===physicalGlass||mesh.material===glassFallback)mesh.material=high?physicalGlass:glassFallback
+ })
+}
 const free=new Set<T.Material>([glass,sky])
 // Unwrap the curved face continuously in metres. Avoid world-axis seams at each octant.
 function roundFace(g:T.BufferGeometry,r:number,scale:number){
@@ -100,7 +110,7 @@ function roundFace(g:T.BufferGeometry,r:number,scale:number){
  }
 }
 let batch=new Map<T.Material,T.BufferGeometry[]>()
-glass.onBeforeCompile=shader=>{
+glassFallback.onBeforeCompile=shader=>{
  shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
   float edge=pow(1.-clamp(abs(dot(normal,normalize(vViewPosition))),0.,1.),5.);
   diffuseColor.a=mix(diffuseColor.a,.86,edge);

@@ -4,7 +4,7 @@ import {reach} from './trees'
 import {sharpen as hd} from './hd'
 import {sky as air} from './daylight'
 import {begin} from './environment'
-import {scene,pane,sky,zones,manager} from './build'
+import {scene,pane,sky,zones,manager,optics} from './build'
 import {software} from './device'
 export const renderer=new T.WebGLRenderer({logarithmicDepthBuffer:true,antialias:!software,powerPreference:'high-performance'})
 renderer.xr.enabled=true;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.02
@@ -51,7 +51,7 @@ const budgets=[
 export const grassReach=()=>renderer.xr.isPresenting?3.5:[8,6.5,5,0,12,6.5][profile]
 export const detailed=()=>!software&&(profile<2||profile===4)&&!renderer.xr.isPresenting
 export function quality(i:number){
- profile=i;renderer.shadowMap.enabled=true
+ profile=i;optics(detailed());renderer.shadowMap.enabled=true
  air.steps.value=software?10:budgets[i].steps
  sampleTime=count=0
  const size=Math.min(renderer.capabilities.maxTextureSize,software?2048:budgets[i].shadow)

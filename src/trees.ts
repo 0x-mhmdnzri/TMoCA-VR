@@ -14,7 +14,7 @@ const forms:Record<'plane'|'pine'|'broad',Form>={
 }
 type Plant={kind:Kind,x:number,y:number,z:number,scale:number,turn:number,tone:number,variant:number}
 const garden:Plant[]=[]
-export const perches:{point:T.Vector3,direction:T.Vector3}[]=[]
+export const perches:{point:T.Vector3,direction:T.Vector3,outward:T.Vector3}[]=[]
 let count=0
 export function plant(kind:Kind,x:number,y:number,z:number,scale=1,turn?:number){
  const h=(k:number)=>{const v=Math.sin(count*12.9898+k*78.233)*43758.5453;return v-Math.floor(v)}
@@ -95,7 +95,7 @@ function shape(f:Form,seed:number,detail:number){
   for(const p of garden){
    if(p.kind==='hedge'||p.kind==='bush'||forms[p.kind]!==f||91+p.variant%f.variants*977+f.cell*31!==seed)continue
    if(p.x>17&&p.x<90&&Math.abs(p.z)<70)
-    perches.push({direction:tip.d.clone().multiply(new V(1,.92+.2*p.tone,1)).applyAxisAngle(UP,p.turn).normalize(),
+    perches.push({outward:new V(tip.p.x,0,tip.p.z).normalize().applyAxisAngle(UP,p.turn),direction:tip.d.clone().multiply(new V(1,.92+.2*p.tone,1)).applyAxisAngle(UP,p.turn).normalize(),
      point:tip.p.clone().multiply(new V(1,.92+.2*p.tone,1)).multiplyScalar(p.scale).applyAxisAngle(UP,p.turn).add(new V(p.x,p.y,p.z))})
   }
  }

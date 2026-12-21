@@ -41,11 +41,20 @@ function make(i:number){
 }
 let impact=0
 let birds:ReturnType<typeof make>=[]
-export function flock(scene:T.Scene,camera:T.Camera,dt:number,enabled:boolean,open:boolean){
+// The virtual film camera is not a visitor. Cue one approach at the cut.
+let filming=false
+export function flock(scene:T.Scene,camera:T.Camera,dt:number,enabled:boolean,open:boolean,closeUp=false){
  const w=state.weather
  group.visible=enabled&&state.sun.el>2&&!w.rain&&!w.snow&&w.wind<9&&perches.length>0
  if(!group.visible){twig.value.w=0;return false}
  if(!birds.length){group.name='Park birds';scene.add(group);birds=species.flatMap((_,i)=>make(i))}
+ if(closeUp&&!filming){
+  const bird=birds[3*2]
+  bird.mode='approach';bird.time=0;bird.v.set(0,0,0)
+  bird.p.copy(bird.home).addScaledVector(perches[3%perches.length].outward,2.2)
+  bird.p.y+=1.1
+ }
+ filming=closeUp
  clock.value+=dt;camera.getWorldPosition(eye)
  impact+=dt
  twig.value.w=.045*Math.exp(-impact*6)*Math.cos(impact*17)
@@ -54,7 +63,7 @@ export function flock(scene:T.Scene,camera:T.Camera,dt:number,enabled:boolean,op
   mesh.count=season.value.x<.4?1:2
   if(j>=mesh.count)continue
   b.time+=dt
-  const rest=b.mode==='perch',near=p.distanceTo(eye)<(stomp&&performance.now()-stomp<350?8:4)
+  const rest=b.mode==='perch',near=!closeUp&&p.distanceTo(eye)<(stomp&&performance.now()-stomp<350?8:4)
   const change=(mode:string)=>{
    b.time=0;b.mode=mode
    if(mode==='perch'||mode==='depart'){

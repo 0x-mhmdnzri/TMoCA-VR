@@ -17,3 +17,9 @@ Not done or not verified: branches do not bend when a bird lands; perched birds 
 ## Integrated route
 
 Two additional shots follow the 7.4 m spiral and the first generated bird perch. When there is no detailed perch the latter falls back to a garden view. A bird is not guaranteed in all weather. Space stops the animation loop before weather, exposure and shader time advance. A destination jump exits the film without changing its target. Standard walking keeps the separate lens checkbox off by default.
+
+## Private study cut
+
+The final perch camera faces the outer edge of a generated crown. At the cut the flock cues an approach by the hooded crow, with visitor disturbance disabled for this virtual camera. Leaves still partly hide the landed bird. The oil shot looks over the rail. These cameras are authored and unregistered.
+
+The private cut uses seven two-second excerpts of the WebGL sequence and three 1280 × 720 Cycles studies. The garden close-up was recaptured after moving the camera out of the foliage. The other six clips precede the last ridge shading adjustment. A filtered synthetic noise bed stands in for ambience. There is no field recording or narration. The local FFmpeg encode has H.264 video, AAC audio, 888 frames at 24 fps and a duration of 37 seconds. Credits come from the asset licence registry and public/geography.txt. The registry records unresolved terms. The cut stays private.

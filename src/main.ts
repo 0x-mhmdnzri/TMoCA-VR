@@ -221,8 +221,11 @@ const shots:Shot[]=[
  {id:'terrace',from:[bx-2.3,1.8,bz-1.9],to:[bx-1.7,1.8,bz+2.1],aim:[bx+.3,.1,bz+.1],aimTo:[bx+.6,.1,bz-.3],s:10},
  {id:'garden',from:[31,1.4,12],to:[38,1.9,1],aim:[42,9,6],aimTo:[46,11,-2],s:12},
  {id:'garden',s:8,from:[38,2,1],to:[39,2,0],aim:[46,11,-2],aimTo:[46,10,-2],path:k=>{
-  const tip=perches[0]?.point
-  return tip?[[tip.x+4.9-.45*k,tip.y+.32,tip.z+1.5-k],tip.toArray()]:[]
+  if(!perches.length)return []
+  const {point:tip,outward}=perches[3%perches.length]
+  const side=.84-.26*k
+  return [[tip.x+outward.x*1.75-outward.z*side,tip.y+.55,tip.z+outward.z*1.75+outward.x*side],
+   [tip.x,tip.y+.18,tip.z]]
  }}
 ]
 // Space holds the frame: the film, wind and birds stop and nothing is redrawn.
@@ -276,7 +279,7 @@ renderer.setAnimationLoop(()=>{
  const next=[...rig.position.toArray(),eyeY,look,pitch].map(v=>v.toFixed(4)).join(),moved=next!==pose
  if(moved){pose=next;restAt=now}
  const changed=sharpen(!moved&&now-restAt>350)
- if(ready&&flock(scene,camera,dt,detailed(),outside()))invalidate()
+ if(ready&&flock(scene,camera,dt,detailed(),outside(),cinema.on&&cinema.shot===shots.length-1))invalidate()
  rainRate.value=Math.min(1,air.weather.rain*.5)
  if(detailed()&&['pool','1','ramp','court','entry','terrace','garden','air'].includes(here)&&now-wind.value.w*1000>40){
   wind.value.w=now/1000;invalidate()

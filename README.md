@@ -61,3 +61,9 @@ The foot of the ramp connects to Gallery 9 and the proposed cinema passage. The 
 
 ## Geographic data
 Before starting a fresh checkout, run `python pipelines/geography.py` and `python pipelines/skyline.py` with numpy, scipy, rasterio, opencv-python, osmium and curl. These create the three local binary files required under public/. Keep raw and processed datasets out of Git. See public/geography.txt for credits. Elevations use little endian unsigned quarter metres with a 128 m offset, including below sea level. Run `python tests/geography.py depth` against Vite on 5186.
+
+### Local review
+
+Run `python tests/cinema.py` on port 5186 to check the film controls. `python tests/depth_views.py review --width 1920 --motion` records local images and frame intervals during a short pan at each stop. The default width is 3840. Use `--base` for an isolated production preview.
+
+For the private study cut, open the packed study in background Blender with `blender -b reports/OFFLINE_REFERENCE_RENDERS/TMoCA-study.blend --python-exit-code 1 -P pipelines/study.py`. Build the site again, serve it on loopback and run `python pipelines/film.py http://127.0.0.1:5186`. This uses Chrome, Playwright, Pillow, the macOS Arial fonts and FFmpeg with libx264. `--edit` reuses the local frames. Rendered video, credits, comparison frames and Cycles stills remain in the ignored reports/BEFORE_AFTER_COMPARISONS/film-integration directory. Keep them private pending rights review.

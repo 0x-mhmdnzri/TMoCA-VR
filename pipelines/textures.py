@@ -1,8 +1,9 @@
 """Procedural, seamless material maps (no photo content): concrete, rubble, carpet, paving.
-Run from the project root with numpy and opencv-python-headless.
+Run from the project root with numpy, scipy and opencv-python-headless.
   python pipelines/textures.py              1024 px runtime maps in public/
   python pipelines/textures.py 4096 DIR     masters at another size; pixel measures scale with it, so the pattern stays the same"""
 import numpy as np, cv2, sys, os
+from scipy.spatial import cKDTree
 N=int(sys.argv[1]) if len(sys.argv)>1 else 1024;K=N/1024;OUT=sys.argv[2] if len(sys.argv)>2 else 'public';os.makedirs(OUT,exist_ok=True)
 rng=np.random.default_rng(7)
 def noise(fx,fy,seed):
@@ -33,11 +34,14 @@ g=9;pts=(np.stack(np.meshgrid(np.arange(g),np.arange(g+3)),-1).reshape(-1,2)+.5+
 tiles=np.concatenate([pts+[i*N,j*N] for i in (-1,0,1) for j in (-1,0,1)])
 x=u+9*K*noise(14,14,4);y=v+9*K*noise(14,14,5)
 f1=np.empty((N,N));f2=f1.copy();cell=np.empty((N,N),int)
-B=max(1,int(32/K))
-for r in range(0,N,B):
-    d=np.hypot(x[r:r+B,:,None]-tiles[:,0],(y[r:r+B,:,None]-tiles[:,1])*1.15)
-    o=np.argpartition(d,1,2)[...,:2];e=np.take_along_axis(d,o,2);k=e.argmin(2)
-    f1[r:r+B]=e.min(2);f2[r:r+B]=e.max(2);cell[r:r+B]=np.take_along_axis(o,k[...,None],2)[...,0]%len(pts)
+# Find the same two nearest centres in stretched coordinates without
+# materializing a distance for every pixel and every periodic tile copy.
+tree=cKDTree(tiles*[1.,1.15])
+for r in range(0,N,64):
+    rows=slice(r,r+64)
+    samples=np.stack((x[rows],y[rows]*1.15),axis=-1)
+    d,idx=tree.query(samples,k=2)
+    f1[rows]=d[:,:,0];f2[rows]=d[:,:,1];cell[rows]=idx[:,:,0]%len(pts)
 gap=(f2-f1)/K;s=np.clip((gap-4)/15,0,1);s=s*s*(3-2*s)
 palette=np.array([[200,170,132],[184,150,116],[212,186,150],[172,146,122],[196,163,120],[206,178,144]])
 stone=palette[rng.integers(0,6,len(pts))]*rng.normal(1,.07,(len(pts),1))

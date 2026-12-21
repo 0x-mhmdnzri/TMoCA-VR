@@ -32,8 +32,8 @@
    "hd": null
   },
   "canvas (generated in the page)": {
-   "kind": "unknown",
-   "by": null
+   "kind": "runtime generated",
+   "by": "Three.js"
   },
   "carpet-n.jpg": {
    "kind": "procedural",
@@ -51,16 +51,20 @@
    "hd": "public/hd/carpet.jpg"
   },
   "concrete_wall_009_diff.jpg": {
-   "kind": "unknown",
-   "by": null
+   "kind": "surface scan, Poly Haven CC0",
+   "by": "reports/OFFICE_STUDY.md"
   },
   "concrete_wall_009_nor_gl.jpg": {
-   "kind": "unknown",
-   "by": null
+   "kind": "surface scan, Poly Haven CC0",
+   "by": "reports/OFFICE_STUDY.md"
   },
   "concrete_wall_009_rough.jpg": {
-   "kind": "unknown",
-   "by": null
+   "kind": "surface scan, Poly Haven CC0",
+   "by": "reports/OFFICE_STUDY.md"
+  },
+  "data (generated in the page)": {
+   "kind": "runtime generated",
+   "by": "Three.js"
   },
   "facebrick-n.webp": {
    "kind": "surface scan, Poly Haven CC0",
@@ -111,6 +115,10 @@
    "kind": "surface scan, Poly Haven CC0",
    "by": "pipelines/scans.py",
    "hd": null
+  },
+  "frame-finish.webp": {
+   "kind": "procedural roughness",
+   "by": "pipelines/finishes.py"
   },
   "lawn-n.jpg": {
    "kind": "procedural",
@@ -251,6 +259,10 @@
    "by": "pipelines/scans.py",
    "hd": "public/hd/soil.webp"
   },
+  "steel-finish.webp": {
+   "kind": "procedural roughness",
+   "by": "pipelines/finishes.py"
+  },
   "tile-n.jpg": {
    "kind": "procedural",
    "by": "pipelines/prepare.py: synthesised, with the detail band (high-pass grey levels) of a small patch of reference photo 9501 as input; no photo pixels are copied",
@@ -267,28 +279,32 @@
    "hd": null
   },
   "white_plaster_02_diff.jpg": {
-   "kind": "unknown",
-   "by": null
+   "kind": "surface scan, Poly Haven CC0",
+   "by": "reports/OFFICE_STUDY.md"
   },
   "white_plaster_02_nor_gl.jpg": {
-   "kind": "unknown",
-   "by": null
+   "kind": "surface scan, Poly Haven CC0",
+   "by": "reports/OFFICE_STUDY.md"
   },
   "white_plaster_02_rough.jpg": {
-   "kind": "unknown",
-   "by": null
+   "kind": "surface scan, Poly Haven CC0",
+   "by": "reports/OFFICE_STUDY.md"
+  },
+  "wood-finish.webp": {
+   "kind": "procedural roughness",
+   "by": "pipelines/finishes.py"
   },
   "wood_table_001_diff.jpg": {
-   "kind": "unknown",
-   "by": null
+   "kind": "surface scan, Poly Haven CC0",
+   "by": "reports/OFFICE_STUDY.md"
   },
   "wood_table_001_nor_gl.jpg": {
-   "kind": "unknown",
-   "by": null
+   "kind": "surface scan, Poly Haven CC0",
+   "by": "reports/OFFICE_STUDY.md"
   },
-  "wood_table_001_rough.jpg": {
-   "kind": "unknown",
-   "by": null
+  "zinc-finish.webp": {
+   "kind": "procedural roughness",
+   "by": "pipelines/finishes.py"
   }
  }
 }

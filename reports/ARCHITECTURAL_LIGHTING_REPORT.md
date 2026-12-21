@@ -22,3 +22,5 @@ Static museum surfaces share one lightmap traced offline by pipelines/light.py. 
 ## Integration with 03a9e8b
 
 The 2048² atlas supersedes the earlier probes and Cycles floor texture for live rendering. The earlier floor bake is retained as a diagnostic only. The uncharted outer terrain uses the reserved outdoor sample and blocks rays heading below the museum. Without this occlusion, the reverse side of a thin floor could receive more light than the visible side. Run `python tests/check_light.py` after tracing to check the lightmap ID and lower hemisphere on seven gallery floors. The check covers sampled floor patches only.
+
+The desktop volumetric pass now takes the penumbra width and scattering weight from each fixture profile. Visible dust is weighted by the beam core. These are authored display settings. Ground lamps and globes stay outside the indoor march. No fixtures moved and the baked lamp contributions are unchanged.

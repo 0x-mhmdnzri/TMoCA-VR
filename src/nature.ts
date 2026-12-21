@@ -37,6 +37,8 @@ export function foliage(map:T.Texture,normals:T.Texture,deciduous:boolean){
  if(!lit)return
  shader.fragmentShader='uniform vec4 season;uniform sampler2D leafNormals;varying vec3 leafy;\n'+shader.fragmentShader
  .replace('#include <map_fragment>',`#include <map_fragment>
+ if(!gl_FrontFacing)diffuseColor.rgb*=vec3(1.13,1.08,.94);
+ if(leafy.z>.5&&fract(leafy.x*17.)>.967)diffuseColor.rgb*=vec3(1.6,.79,.43);
  float green=dot(diffuseColor.rgb,vec3(.3,.55,.15)),key=fract(leafy.x*3.7);
  diffuseColor.rgb=mix(diffuseColor.rgb,green*mix(vec3(2.3,1.45,.28),vec3(1.5,.72,.3),key),leafy.z*season.y*smoothstep(-.2,.6,season.y*1.4-key*.6));`)
  // Crown-shaped normals, kept even on the back of a card, with the tilt of each drawn leaf added.

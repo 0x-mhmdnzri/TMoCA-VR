@@ -28,6 +28,7 @@ const PORTAL=3.1
 // Curved surfaces: three times the earlier number of facets, so chords stay within about 1.3 mm of the true arc.
 const ARC=3
 const pores=mineralDetail()
+const floorAO=software?null:loader.load('/floor-ao.png')
 function surface(n:string){
  function tex(end:string){
  const source=n==='concrete'?'concrete_wall_009':n==='oak'?'wood_table_001':n==='plaster'?'white_plaster_02':''
@@ -51,6 +52,9 @@ function surface(n:string){
   Object.assign(shader.uniforms,{season,snow})
   shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
    vec2 broad=mat2(.13,.21,-.21,.13)*vMapUv;
+   ${n==='lawn'||n==='rubble'?'diffuseColor.rgb=mix(diffuseColor.rgb,texture2D(map,mat2(.81,.63,-.63,.81)*vMapUv).rgb,.36);':''}
+   ${n==='concrete'?`float streak=texture2D(map,vMapUv*vec2(4.,.23)).r;
+   diffuseColor.rgb*=.94+.08*fract(sin(dot(floor(vMapUv*2.),vec2(47.,31.)))*37.)+.08*streak;`:''}
    float tone=dot(texture2D(map,broad).rgb,vec3(.3,.55,.15));
    diffuseColor.rgb*=clamp(.85+.6*tone,.85,1.18);${n==='lawn'?'float straw=dot(diffuseColor.rgb,vec3(.3,.55,.15));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(2.9,2.15,1.12)*straw,clamp(season.z*(.65+.9*tone*3.),0.,.95));':''}
    ${n==='concrete'||n==='rubble'?'':'diffuseColor.rgb=mix(diffuseColor.rgb*(1.-.4*season.w),vec3(.78,.8,.84),snow*smoothstep(.02,.16,tone+.08));'}`)
@@ -71,6 +75,15 @@ function surface(n:string){
     #endif`)
  }
  }
+ if(floorAO&&['tile','carpet'].includes(n))m.onBeforeCompile=s=>{
+  s.uniforms.floorAO={value:floorAO}
+  s.vertexShader='varying vec3 floorPoint;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n floorPoint=position;')
+  s.fragmentShader='uniform sampler2D floorAO;varying vec3 floorPoint;\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+   vec2 lookup=(floorPoint.xz+vec2(60.,12.))/88.;
+   vec4 cavity=texture2D(floorAO,lookup);
+   if(all(greaterThan(lookup,vec2(0.)))&&all(lessThan(lookup,vec2(1.)))&&abs((vec4(vNormal,0.)*viewMatrix).y)>.94)
+    diffuseColor.rgb*=1.-.16*cavity.a*(1.-cavity.r);`)
+ }
  return m
 }
 const concrete=surface('concrete'),rubble=surface('rubble'),carpet=surface('carpet'),paving=surface('paving'),stone=surface('tile'),white=surface('plaster'),sett=surface('sett'),rubber=surface('rubber')
@@ -85,6 +98,11 @@ const board=surface('board'),partition=new T.MeshStandardMaterial({color:0xc9d6d
 // Step edges lie flush with the paving they border.
 kerb.polygonOffset=true;kerb.polygonOffsetFactor=kerb.polygonOffsetUnits=-2
 const liquid=software?null:basinSurface(new T.Vector2(...at([basin.u,basin.v])),basin.half-.4)
+if(!software)for(const [m,name] of [[dark,'frame'],[steel,'steel'],[zinc,'zinc'],[oak,'wood']] as const){
+ const t=loader.load('/'+name+'-finish.webp')
+ t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8
+ m.roughnessMap=t
+}
 const water=mat(0x2d4a46,.3,.06)
 export const sky=new T.MeshBasicMaterial({color:new T.Color(2.6,3.8,5.5),side:T.DoubleSide})
 const glassFallback=new T.MeshStandardMaterial({transparent:true,opacity:.22,color:0x9dbabd,metalness:0,roughness:.075,depthWrite:false,side:T.DoubleSide})

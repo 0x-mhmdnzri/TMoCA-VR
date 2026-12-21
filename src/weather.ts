@@ -27,5 +27,5 @@ export async function current(provider:Provider=openMeteo):Promise<Report|null>{
 }
 // Simulated states for the manual mode. These are scene settings, not observations.
 const base:Weather={cloud:.25,low:.1,high:.2,humidity:.35,visibility:16000,rain:0,snow:0,wind:2,from:270,temperature:18,aod:.2}
-// TEHRAN_CRYSTAL_CLEAR_ULTRA (reports/TEHRAN_CRYSTAL_CLEAR_ULTRA.json): a configured target, such as after a winter front, not a reading.
-export const presets:Record<string,Weather>={crystal:{...base,cloud:.015,low:0,high:.04,humidity:.28,visibility:120000,wind:3.5,from:300,temperature:9,aod:.04},clear:{...base,cloud:0,low:0,high:0},scattered:{...base,cloud:.4,low:.3},overcast:{...base,cloud:1,low:1,high:1,humidity:.6,visibility:11000},haze:{...base,cloud:.05,low:0,visibility:3500,aod:.75,wind:.6},rain:{...base,cloud:1,low:1,high:1,humidity:.9,visibility:7000,rain:2.5,wind:3.5,temperature:9},snow:{...base,cloud:1,low:1,high:1,humidity:.9,visibility:4500,snow:1,wind:2,temperature:-1}}
+export const CRYSTAL='TEHRAN_CRYSTAL_CLEAR_ULTRA'
+export const presets:Record<string,Weather>={[CRYSTAL]:{...base,cloud:.02,low:0,high:.02,visibility:120000,humidity:.15,aod:.035},clear:{...base,cloud:0,low:0,high:0},scattered:{...base,cloud:.4,low:.3},overcast:{...base,cloud:1,low:1,high:1,humidity:.6,visibility:11000},haze:{...base,cloud:.05,low:0,visibility:3500,aod:.75,wind:.6},rain:{...base,cloud:1,low:1,high:1,humidity:.9,visibility:7000,rain:2.5,wind:3.5,temperature:9},snow:{...base,cloud:1,low:1,high:1,humidity:.9,visibility:4500,snow:1,wind:2,temperature:-1}}

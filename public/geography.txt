@@ -1,0 +1,8 @@
+tehran-30.bin and tehran-120.bin
+produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf
+These modified surfaces carry no endorsement by the provider or the European Union. Retain the notice and licence with redistribution.
+Source https://registry.opendata.aws/copernicus-dem/
+OpenStreetMap data © OpenStreetMap contributors, ODbL https://www.openstreetmap.org/copyright
+skyline.bin is an ODbL derivative of the BBBike Tehran OSM extract https://download.bbbike.org/osm/bbbike/Tehran/Tehran.osm.pbf
+Six little endian float32 values per envelope (east, south, width, depth, angle degrees, tagged or levels-based height, zero if unknown). Rebuild with pipelines/skyline.py.

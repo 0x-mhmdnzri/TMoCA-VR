@@ -208,6 +208,16 @@ def trace():
     np.savez('reports/light.npz',img=img.astype('f2'),good=good,own=own,id=ident,cells=json.dumps(cells),nor=(nor).astype('f2'),spots=spots,power=power,pos=pos.astype('f2'));print('done',round(time.time()-t0),flush=True)
 def mix():
     z=np.load('reports/light.npz');im=z['img'].astype('f4');good=z['good'].copy();valid=good.copy();pos=z['pos'].astype('f4');nor=z['nor'].astype('f4');used=int(str(z['id']).split('-')[0]);k=np.ones((3,3),'f4')
+    # Narrow atrium facets have few samples along a row. Filter indirect
+    # channels along each cylinder separately to avoid crossing thin walls.
+    radius=np.hypot(pos[...,0],pos[...,2])
+    for r in (5.82,6.04,5.8,6.07,8.84,8.85,9.04):
+        mask=valid&(np.abs(radius-r)<.0048)&(np.abs(nor[...,1])<.08)
+        if mask.sum()<32:continue
+        samples=im[mask]
+        filtered=smooth(samples,np.zeros(len(samples),bool),pos[mask],nor[mask],r=.58,k=48)
+        filtered[:,2:5]=samples[:,2:5]
+        im[mask]=filtered
     # Mean light in each room, for the eye's adaptation.
     probes={}
     for c in json.loads(str(z['cells']))+[dict(id='1',x=-13.6,r=13.6,z=-13.1,b=13.1,y=0)]:

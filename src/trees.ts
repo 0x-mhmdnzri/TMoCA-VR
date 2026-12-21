@@ -8,12 +8,13 @@ import {atlas,barkOf,foliage} from './nature'
 export type Kind='plane'|'pine'|'broad'|'bush'|'hedge'
 type Form={cell:number,bole:number,r:number,limbs:number,limb:number,tilt:number,kids:number,twigs:number,cards:number,card:number,up:number,height:number,bark:number,deciduous:boolean,variants:number}
 const forms:Record<'plane'|'pine'|'broad',Form>={
- plane:{cell:0,bole:3.6,r:.2,limbs:6,limb:4.5,tilt:.62,kids:5,twigs:4,cards:13,card:.68,up:.2,height:10.5,bark:0,deciduous:true,variants:3},
- pine:{cell:1,bole:6.2,r:.17,limbs:25,limb:2.15,tilt:1.25,kids:4,twigs:0,cards:13,card:.62,up:.34,height:10.2,bark:1,deciduous:false,variants:3},
- broad:{cell:2,bole:1.9,r:.17,limbs:7,limb:3.1,tilt:.75,kids:6,twigs:4,cards:13,card:.5,up:.16,height:6.6,bark:1,deciduous:true,variants:2}
+ plane:{cell:0,bole:3.6,r:.2,limbs:6,limb:4.5,tilt:.62,kids:5,twigs:4,cards:13,card:.68,up:.2,height:10.5,bark:0,deciduous:true,variants:software?3:8},
+ pine:{cell:1,bole:6.2,r:.17,limbs:software?25:32,limb:2.15,tilt:1.25,kids:4,twigs:0,cards:13,card:.62,up:.34,height:10.2,bark:1,deciduous:false,variants:software?3:8},
+ broad:{cell:2,bole:1.9,r:.17,limbs:7,limb:3.1,tilt:.75,kids:6,twigs:4,cards:13,card:.5,up:.16,height:6.6,bark:1,deciduous:true,variants:software?2:8}
 }
 type Plant={kind:Kind,x:number,y:number,z:number,scale:number,turn:number,tone:number,variant:number}
 const garden:Plant[]=[]
+export const perches:T.Vector3[]=[]
 let count=0
 export function plant(kind:Kind,x:number,y:number,z:number,scale=1,turn?:number){
  const h=(k:number)=>{const v=Math.sin(count*12.9898+k*78.233)*43758.5453;return v-Math.floor(v)}
@@ -55,8 +56,8 @@ function shape(f:Form,seed:number,detail:number){
  const pine=f.cell===1,trunk=walk(new V(0,-.25,0),new V((rand()-.5)*.14,1,(rand()-.5)*.14),pine?f.height*.93:f.bole+1.1,9,pine?.1:.12,.08)
  tube(trunk,f.r,pine?.05:f.r*.72,0,0)
  for(let i=0;i<f.limbs;i++){
- const t=pine?.46+.54*(i/f.limbs)**.9:.7+.3*i/(f.limbs-1),{p,d}=along(trunk,t),turn=i*2.39996+rand()*.6,phase=rand(),shrink=pine?(.75+.25*Math.min(1,(t-.46)/.16))*(1-.74*(Math.max(0,t-.6)/.4)**1.5):1
- const tilt=f.tilt*(pine?1.15-.45*(t-.46)/.54:i===f.limbs-1?.25:.75+.5*rand()),len=f.limb*shrink*(.8+.4*rand()),limb=walk(p,aside(d,tilt,turn),len,6,.26,f.up*1.6)
+ const t=pine?.36+.64*(i/f.limbs)**.9:.7+.3*i/(f.limbs-1),{p,d}=along(trunk,t),turn=i*2.39996+rand()*.6,phase=rand(),shrink=pine?(.75+.25*Math.min(1,(t-.36)/.16))*(1-.74*(Math.max(0,t-.6)/.4)**1.5):1
+ const tilt=f.tilt*(pine?1.15-.45*(t-.36)/.64:i===f.limbs-1?.25:.75+.5*rand()),len=f.limb*shrink*(.8+.4*rand()),limb=walk(p,aside(d,tilt,turn),len,6,.26,f.up*1.6)
  tube(limb,f.r*(pine?.24:.46),f.r*(pine?.08:.13),1,phase)
  if(pine)tips.push({p:limb[5],d:limb[6].clone().sub(limb[5]).normalize(),phase,flex:.8})
  for(let j=0;j<f.kids;j++){
@@ -80,6 +81,14 @@ function shape(f:Form,seed:number,detail:number){
  const at=(x:number,y:number)=>o.clone().addScaledVector(w,(x-.5)*s).addScaledVector(d,y*s).addScaledVector(fold,Math.abs(x-.5)*2+y*y*.8)
  for(const [x0,x1] of [[0,.5],[.5,1]])for(const [x,y] of [[x0,0],[x1,0],[x1,1],[x0,0],[x1,1],[x0,1]])green.push(at(x,y),n,cx+.5*x,cy+.5*(1-y),shade,[(o.y/f.height)**2,t.flex,(t.phase+key*.13)%1,y])
  }
+ if(detail>.6){
+  const tip=tips.reduce((a,b)=>a.p.x>b.p.x?a:b).p
+  for(const p of garden){
+   if(p.kind==='hedge'||p.kind==='bush'||forms[p.kind]!==f||91+p.variant%f.variants*977+f.cell*31!==seed)continue
+   if(p.x>17&&p.x<90&&Math.abs(p.z)<70)
+    perches.push(tip.clone().multiply(new V(1,.92+.2*p.tone,1)).multiplyScalar(p.scale).applyAxisAngle(UP,p.turn).add(new V(p.x,p.y,p.z)))
+  }
+ }
  return [wood.geometry(),green.geometry()]
 }
 // Clipped plants: leaves standing on the surface of a ball or of a one-metre run of hedge.
@@ -96,6 +105,24 @@ function clipped(kind:'bush'|'hedge',detail:number){
  const core=(kind==='bush'?new T.IcosahedronGeometry(.83,2):new T.BoxGeometry(1.02,1.06,.46).translate(0,.53,0).toNonIndexed()),p=core.getAttribute('position').count
  core.setAttribute('color',new T.Float32BufferAttribute(new Float32Array(p*3).fill(.55),3));core.setAttribute('sway',new T.Float32BufferAttribute(new Float32Array(p*4),4));return [flat(core),g.geometry()]
 }
+// Complementary screen-door masks on the two meshes in a transition.
+function fadeMesh(mesh:T.InstancedMesh){
+ if(software)return
+ mesh.geometry.setAttribute('lodFade',new T.InstancedBufferAttribute(new Float32Array(mesh.instanceMatrix.count),1))
+ const m=mesh.material as T.Material
+ if(m.userData.fade)return
+ m.userData.fade=true
+ const patch=m.onBeforeCompile.bind(m),key=m.customProgramCacheKey()
+ m.customProgramCacheKey=()=>key+' fade'
+ m.onBeforeCompile=(s,r)=>{
+  patch(s,r)
+  s.vertexShader='attribute float lodFade;varying float coverage;\n'+s.vertexShader.replace('#include <project_vertex>','\n#ifdef USE_INSTANCING\ncoverage=lodFade;\n#else\ncoverage=1.;\n#endif\n#include <project_vertex>')
+  s.fragmentShader='varying float coverage;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
+   float mask=fract(dot(floor(gl_FragCoord.xy),vec2(.75487766,.56984029)));
+   if(coverage>=0.?mask>=coverage:mask<1.+coverage)discard;
+   #include <opaque_fragment>`)
+ }
+}
 type Stand={mesh:T.InstancedMesh,kind:Kind,variant:number,level:number}
 const stands:Stand[]=[],at=new T.Vector3(1e9,0,0)
 const group=new T.Group();group.name='Planting'
@@ -109,7 +136,7 @@ export function grow(scene:T.Scene,manager:T.LoadingManager){
  const add=(g:T.BufferGeometry,m:T.Material,kind:Kind,variant:number,level:number,depth?:T.Material)=>{
  const n=garden.filter(p=>p.kind===kind&&p.variant%variants(kind)===variant).length;if(!n)return
  const mesh=new T.InstancedMesh(g,m,n);mesh.count=0;mesh.frustumCulled=false;mesh.castShadow=mesh.receiveShadow=true;mesh.name='grown';if(depth)mesh.customDepthMaterial=depth
- mesh.setColorAt(0,new T.Color(1,1,1));group.add(mesh);stands.push({mesh,kind,variant,level})
+ mesh.setColorAt(0,new T.Color(1,1,1));fadeMesh(mesh);group.add(mesh);stands.push({mesh,kind,variant,level})
  }
  for(const [kind,f] of Object.entries(forms) as ['plane'|'pine'|'broad',Form][]){
  for(let v=0;v<f.variants;v++)for(const level of software?[1]:[0,1]){
@@ -135,12 +162,19 @@ export function tend(eye:T.Vector3,view?:T.Vector3,spread=0){
  M.compose(O.set(p.x,p.y,p.z),Q.setFromAxisAngle(UP,p.turn),S.setScalar(p.scale).multiply(O.set(1,small?1:.92+.2*p.tone,1)));M.setPosition(p.x,p.y,p.z)
  tint.setRGB(.86+.3*p.tone,.9+.16*p.tone,.82+.2*((p.tone*7)%1))
  if(small&&d>(software?45:125))continue
- for(const s of level===2&&far.length?far as unknown as Stand[]:stands){
- if(s.kind!==p.kind||s.level!==undefined&&(s.level!==(software?1:Math.min(1,level))||s.variant!==p.variant%variants(p.kind)))continue
+ const first=software?0:1-T.MathUtils.smoothstep(d,reach.near-3,reach.near+3)
+ const last=small||!far.length?0:software?+(level===2):T.MathUtils.smoothstep(d,reach.mid-6,reach.mid+6)
+ for(const lod of [0,1,2]){
+ const fraction=lod===0?first:lod===2?-last:first>0?first-1:1-last
+ if(!fraction)continue
+ for(const s of lod===2?far as unknown as Stand[]:stands){
+ if(s.kind!==p.kind||s.level!==undefined&&(s.level!==lod||s.variant!==p.variant%variants(p.kind)))continue
+ if(!software)s.mesh.geometry.getAttribute("lodFade").setX(s.mesh.count,fraction)
  s.mesh.setMatrixAt(s.mesh.count,M);s.mesh.setColorAt(s.mesh.count++,tint)
  }
  }
- for(const {mesh} of [...stands,...far]){mesh.visible=mesh.count>0;mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true}
+ }
+ for(const {mesh} of [...stands,...far]){if(!software)mesh.geometry.getAttribute("lodFade").needsUpdate=true;mesh.visible=mesh.count>0;mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true}
  return true
 }
 // Draw one tree of each kind from the side and from above; distant trees are crossed cards cut from that picture.
@@ -166,7 +200,7 @@ export function portraits(renderer:T.WebGLRenderer,light:{map:T.Texture|null}){
  }
  const n=garden.filter(p=>p.kind===kind).length,mesh=new T.InstancedMesh(mergeGeometries(cards),new T.MeshLambertMaterial({map:target.texture,alphaTest:.3,side:T.DoubleSide,lightMap:light.map,lightMapIntensity:1}),n)
  ;(mesh.material as T.MeshLambertMaterial).onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\n normal=normalize(vNormal);')}
- flat(mesh.geometry);mesh.frustumCulled=false;mesh.userData.target=target;mesh.setColorAt(0,new T.Color(1,1,1));group.add(mesh);far.push({mesh,kind})
+ flat(mesh.geometry);mesh.frustumCulled=false;mesh.userData.target=target;mesh.setColorAt(0,new T.Color(1,1,1));fadeMesh(mesh);group.add(mesh);far.push({mesh,kind})
  }
  tend(at.clone());return made
 }

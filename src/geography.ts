@@ -1,0 +1,183 @@
+import * as T from 'three'
+import {sky} from './daylight'
+import {site} from './astro'
+import {software} from './device'
+
+// Local east and south in metres. The two grids share a centre and exact sample positions.
+const grids=[30,120].map(()=>({value:null as T.DataTexture|null}))
+export const visibility={value:120000}
+const relief=`
+ uniform sampler2D localGrid,regional;
+ uniform vec3 east,north;
+ float elevation(vec2 p){
+   float edge=max(abs(p.x),abs(p.y));
+   vec2 packedHeight=texture2D(regional,.5+p/(120.*2049.)).rg;
+   if(edge<30720.)packedHeight=mix(texture2D(localGrid,.5+p/(30.*2049.)).rg,packedHeight,smoothstep(29000.,30720.,edge));
+   return dot(packedHeight,vec2(63.75,16320.))-128.;
+ }
+ vec3 world(vec2 p,float h){
+   return east*p.x-north*p.y+vec3(0.,h-${site.altitude_m}.0-dot(p,p)/12742000.,0.);
+ }`
+const material=new T.ShaderMaterial({
+ uniforms:{...sky,localGrid:grids[0],regional:grids[1],visibility},
+ side:T.DoubleSide,
+ vertexShader:`
+ #include <common>
+ #include <logdepthbuf_pars_vertex>
+ ${relief}
+ varying vec2 ground;
+ varying vec3 point;
+ void main(){
+   ground=position.xy;
+   point=world(ground,elevation(ground));
+   gl_Position=projectionMatrix*viewMatrix*vec4(point,1.);
+   #include <logdepthbuf_vertex>
+ }`,
+ fragmentShader:`
+ #include <logdepthbuf_pars_fragment>
+ ${relief}
+ uniform vec3 rock,rockSun,haze,glow,toSun;
+ uniform float visibility,snowline;
+ varying vec2 ground;
+ varying vec3 point;
+ void main(){
+   #include <logdepthbuf_fragment>
+   vec2 p=ground;
+   float d=distance(cameraPosition,point), h=elevation(p);
+   float stepM=mix(30.,120.,smoothstep(29000.,31000.,max(abs(p.x),abs(p.y))));
+   vec2 dx=vec2(stepM,0.),dz=dx.yx;
+   float l=elevation(p-dx),r=elevation(p+dx),u=elevation(p-dz),b=elevation(p+dz);
+   vec3 N=normalize(vec3(0.,2.*stepM,0.)+east*(l-r)+north*(b-u));
+   float hollow=clamp((l+r+u+b-4.*h)/stepM,-1.,1.);
+   float lit=max(dot(N,toSun),0.),shadow=1.;
+   vec2 sun=vec2(dot(east,toSun),-dot(north,toSun));
+   if(lit>0. && toSun.y>0.){
+     float t=stepM;
+     for(int i=0;i<${software?4:14};i++){
+       float slope=(elevation(p+t*sun)-h-2.)/t;
+       shadow=min(shadow,smoothstep(slope-.014,slope+.014,toSun.y));
+       t*=1.53;
+     }
+   }
+   // Procedural sediment bands affect reflectance only. No added elevation.
+   float bedding=sin(.019*p.x+.007*p.y+h*.17)*sin(.008*p.y-.009*p.x);
+   float strata=.5+.5*sin(h*.067+p.x*.004+p.y*.008+.6*bedding);
+   vec3 mineral=mix(vec3(.39,.31,.25),vec3(.26,.26,.28),strata);
+   vec3 soil=mix(vec3(.44,.35,.26),vec3(.19,.22,.115),smoothstep(.0,.45,hollow));
+   vec3 albedo=mix(mineral,soil,smoothstep(.72,.98,N.y));
+   albedo*=1.+.09*bedding*(1.-smoothstep(25.,90.,fwidth(h)));
+   float line=mix(5100.,2180.,snowline)+250.*lit*shadow-380.*hollow-210.*dot(N,north);
+   float snow=smoothstep(line-150.,line+180.,h)*smoothstep(.48,.88,N.y);
+   albedo=mix(albedo,vec3(.94,.97,1.),snow);
+   float ao=1.-.44*max(hollow,0.);
+   vec3 V=normalize(cameraPosition-point);
+   float rough=mix(.89,.52,snow);
+   float spec=pow(max(0.,dot(N,normalize(toSun+V))),2./pow(rough,4.));
+   vec3 colour=albedo*rock*ao*(.65+.35*N.y)+(albedo+.035*spec)*rockSun*lit*shadow;
+   vec3 trans=exp(-vec3(.75,1.,1.43)*3.912*d/max(visibility,100.)*exp(-max(0.,point.y)/6500.));
+   gl_FragColor=vec4(mix(haze+glow*1.2,colour,trans),1.);
+   #include <tonemapping_fragment>
+   #include <colorspace_fragment>
+ }`
+})
+// Concentric clipmap tiles. Collapse alternate boundary vertices onto the next grid.
+// The entire walkable site fits inside the innermost ring, so its origin never moves.
+export function geography(scene:T.Scene,manager:T.LoadingManager){
+ const group=new T.Group()
+ group.name='Alborz DEM'
+ const loader=new T.FileLoader(manager).setResponseType('arraybuffer')
+ grids.forEach((g,i)=>loader.load('/tehran-'+[30,120][i]+'.bin',bytes=>{
+   const t=new T.DataTexture(new Uint8Array(bytes as ArrayBuffer),2049,2049,T.RGFormat)
+   t.minFilter=t.magFilter=T.LinearFilter;t.needsUpdate=true;g.value=t
+   if(grids.every(g=>g.value))scene.add(group,city)
+ }))
+ const city=new T.Group()
+ loader.load('/skyline.bin',bytes=>skyline(city,bytes as ArrayBuffer))
+ let last=0
+ function tessellate(){
+   const focal=innerHeight*devicePixelRatio/(2*Math.tan(Math.PI/6))
+   const segments=software?64:2**Math.ceil(Math.log2(Math.max(64,focal/5)))
+   if(last===segments)return
+   last=segments
+   for(const tile of group.children)(tile as T.Mesh).geometry.dispose()
+   group.clear()
+   for(let size=240;size<=61440;size*=2){
+     const n=Math.max(8,Math.min(segments,size/30))
+     const pitch=size/n
+     for(let i=-2;i<2;i++)for(let j=-2;j<2;j++){
+       if((i===-1||i===0)&&(j===-1||j===0))continue
+       const g=new T.PlaneGeometry(size,size,n,n).translate((i+.5)*size,(j+.5)*size,0)
+       const a=g.attributes.position
+       if(n===segments&&size<61440)for(let k=0;k<a.count;k++){
+         const x=a.getX(k),z=a.getY(k)
+         if(Math.abs(x)===2*size)a.setY(k,Math.round(z/(2*pitch))*2*pitch)
+         if(Math.abs(z)===2*size)a.setX(k,Math.round(x/(2*pitch))*2*pitch)
+       }
+       const centre=new T.Vector3().addScaledVector(sky.east.value,(i+.5)*size).addScaledVector(sky.north.value,-(j+.5)*size)
+       g.boundingSphere=new T.Sphere(centre,Math.hypot(size*.71,size<3840?700:5000))
+       group.add(new T.Mesh(g,material))
+     }
+   }
+ }
+ tessellate();window.addEventListener('resize',tessellate)
+}
+
+// Oriented footprint envelopes, batched by kilometre for frustum culling.
+function skyline(group:T.Group,bytes:ArrayBuffer){
+ const data=new Float32Array(bytes),tiles=new Map<string,number[]>()
+ for(let i=0;i<data.length;i+=6){
+   const key=Math.floor(data[i]/1000)+','+Math.floor(data[i+1]/1000)
+   if(!tiles.has(key))tiles.set(key,[])
+   tiles.get(key)!.push(i)
+ }
+ const blocks=new T.ShaderMaterial({
+  uniforms:material.uniforms,
+  vertexShader:`
+  #include <common>
+  #include <logdepthbuf_pars_vertex>
+  ${relief}
+  varying vec3 normalW,point,tint; varying vec2 facade;
+  void main(){
+    vec3 local=(instanceMatrix*vec4(position,1.)).xyz;
+    vec2 p=instanceMatrix[3].xz;
+    point=world(local.xz,elevation(p)+local.y);
+    vec3 n=normalize(mat3(instanceMatrix)*normal);
+    normalW=n.x*east-n.z*north+vec3(0.,n.y,0.);
+    tint=instanceColor;
+    facade=vec2(dot(local.xz-p,vec2(-n.z,n.x)),local.y);
+    gl_Position=projectionMatrix*viewMatrix*vec4(point,1.);
+    #include <logdepthbuf_vertex>
+  }`,
+  fragmentShader:`
+  #include <logdepthbuf_pars_fragment>
+  uniform vec3 rock,rockSun,toSun,haze,glow;
+  uniform float visibility;
+  varying vec3 normalW,point,tint; varying vec2 facade;
+  void main(){
+    #include <logdepthbuf_fragment>
+    float d=distance(cameraPosition,point);
+    vec3 base=tint*(rock+rockSun*max(0.,dot(normalW,toSun)));
+    // Inferred window bays fade as the pixel footprint approaches a storey.
+    vec2 bay=abs(fract(facade/vec2(2.6,3.15))-.5);
+    float footprint=max(fwidth(facade.x),fwidth(facade.y));
+    float glass=(1.-smoothstep(.19,.31,max(bay.x,bay.y)))*(1.-smoothstep(.5,2.,footprint));
+    base*=1.-.52*glass*(1.-abs(normalW.y));
+    gl_FragColor=vec4(mix(haze+glow*1.2,base,exp(-3.912*d/max(visibility,100.))),1.);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
+  }`
+ })
+ const box=new T.BoxGeometry(),m=new T.Matrix4(),colour=new T.Color()
+ for(const entries of tiles.values()){
+   const mesh=new T.InstancedMesh(box,blocks,entries.length)
+   entries.forEach((i,j)=>{
+     const x=data[i],z=data[i+1],w=data[i+2],d=data[i+3],t=Math.abs(Math.sin(x*13+z*17))
+     const h=data[i+5]||3.15*(Math.min(w,d)<8?2:3+Math.floor(3*t))
+     m.makeRotationY(-data[i+4]*Math.PI/180).scale(new T.Vector3(w,h+5,d)).setPosition(x,(h-5)/2,z)
+     mesh.setMatrixAt(j,m);mesh.setColorAt(j,colour.setRGB(.42+.21*t,.38+.2*t,.33+.17*t))
+   })
+   const i=entries[0],centre=sky.east.value.clone().multiplyScalar(data[i]).addScaledVector(sky.north.value,-data[i+1])
+   mesh.boundingSphere=new T.Sphere(centre,2500)
+   mesh.name='OSM massing';group.add(mesh)
+ }
+}

@@ -9,7 +9,9 @@ import {portraits,tend} from './trees'
 import {mow,survey} from './grass'
 import {season,wind} from './nature'
 import {tick,exposure as adapted,settings as sky,state as air,wake} from './environment'
-import {compose,dust} from './volume'
+import {flock} from './birds'
+import {rainRate} from './liquids'
+import {compose,dust,cinematic} from './volume'
 import {fall} from './rain'
 import {controls,words} from './controls'
 import {desktop,renderer,camera,rig,quality,grassReach,profile,start,sun,detailed,cull,adapt,simplify,invalidate,take,sharpen} from './render'
@@ -20,7 +22,6 @@ import {doors} from './door'
 import {inspect,inspection,MODES,legend,type Mode} from './inspect'
 import {annex,names as annexNames,note as annexNote,LEVELS} from './annex'
 import {sound,listen} from './sound'
-import {load as terrain,update as terrainLight} from './terrain'
 const $=(s:string)=>document.getElementById(s) as HTMLInputElement
 let eyeY=0,en=false,look=0,pitch=0,here='1',playing=false
 let leg=-1,stuck=0
@@ -71,6 +72,9 @@ $('settings').onclick=menu;$('lang').onclick=()=>{en=!en;translate()}
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
 $('where').onchange=()=>go($('where').value)
 const graphics=$('quality') as unknown as HTMLSelectElement
+const cinema=$('cinematic') as HTMLInputElement
+cinema.disabled=software
+cinema.onchange=()=>{cinematic.value=cinema.checked&&!software;invalidate()}
 graphics.selectedIndex=software?2:innerWidth<750?2:1;graphics.onchange=()=>quality(graphics.selectedIndex)
 $('enter').onclick=play
 $('tour').onclick=()=>{if(leg>=0){leg=-1;document.body.classList.remove('touring');return}sound($('audio').checked);go('1');leg=0;stuck=0;playing=true;document.body.classList.add('play','touring')}
@@ -160,7 +164,7 @@ if(/[?&](inspect|curator)\b/.test(location.search)){
  pick.onchange=()=>{inspect(scene,pick.value as Mode,light.map,sun);key.innerHTML=legend().map(([n,c])=>`<div><b style="color:${c}">■</b> ${n}</div>`).join('');key.hidden=!key.innerHTML;invalidate()}
  key.hidden=true;Object.assign(window,{inspect:(m:Mode)=>{pick.value=m;pick.dispatchEvent(new Event('change'))}})
 }
-build();void terrain(scene,()=>{wake();invalidate()});void museumWorks();simplify();start();translate();controls(()=>{wake();invalidate()},view);go('entry');quality(graphics.selectedIndex)
+build();void museumWorks();simplify();start();translate();controls(()=>{wake();invalidate()},view);go('entry');quality(graphics.selectedIndex)
 $('ref').src='/ref15.jpg'
 // Eyes adapt gently between daylight and the galleries.
 const outside=()=>['entry','garden','court','terrace','air'].includes(here)&&!(here==='entry'&&(rig.position.x+rig.position.z)*Math.SQRT1_2<24.2)
@@ -208,7 +212,7 @@ renderer.setAnimationLoop(()=>{
  eyeY=movedFloor(eyeY,rig.position.y,dt);camera.position.set(0,desktop.eye+eyeY-rig.position.y,0);camera.rotation.set(pitch,look,0)
  }
  if(doors(renderer.xr.isPresenting?camera.getWorldPosition(new T.Vector3()).setY(rig.position.y):rig.position,dt))invalidate()
- const news=tick(dt,detailed());if(news){terrainLight();if(news>1)renderer.shadowMap.needsUpdate=true;invalidate()}
+ const news=tick(dt,detailed());if(news){if(news>1)renderer.shadowMap.needsUpdate=true;invalidate()}
  const leafy=season.value.toArray().slice(0,2).map(v=>Math.round(v*8)).join();if(ready&&leafy!==drawnIn){drawnIn=leafy;portraits(renderer,light)}
  // Dilating takes longer than closing. The first frame starts adapted.
  const goal=Math.log(adapted(here,outside())),held=Math.log(renderer.toneMappingExposure),drift=goal-held
@@ -227,7 +231,9 @@ renderer.setAnimationLoop(()=>{
  const next=[...rig.position.toArray(),eyeY,look,pitch].map(v=>v.toFixed(4)).join(),moved=next!==pose
  if(moved){pose=next;restAt=now}
  const changed=sharpen(!moved&&now-restAt>350)
- if(detailed()&&['court','entry','terrace','garden','air'].includes(here)&&now-wind.value.w*1000>40){
+ if(ready&&flock(scene,camera,dt,detailed(),outside()))invalidate()
+ rainRate.value=Math.min(1,air.weather.rain*.5)
+ if(detailed()&&['pool','1','ramp','court','entry','terrace','garden','air'].includes(here)&&now-wind.value.w*1000>40){
   wind.value.w=now/1000;invalidate()
  }
  if(works&&shelf&&!renderer.xr.isPresenting&&(moved||pointerMoved)){

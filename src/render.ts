@@ -4,15 +4,14 @@ import {reach} from './trees'
 import {sharpen as hd} from './hd'
 import {sky as air} from './daylight'
 import {begin} from './environment'
-import {scene,pane,sky,zones,manager} from './build'
+import {scene,pane,sky,zones,manager,optics} from './build'
 import {software} from './device'
-import {detail,land,mountains} from './terrain'
-export const renderer=new T.WebGLRenderer({antialias:!software,powerPreference:'high-performance'})
+export const renderer=new T.WebGLRenderer({logarithmicDepthBuffer:true,antialias:!software,powerPreference:'high-performance'})
 renderer.xr.enabled=true;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.02
 renderer.shadowMap.type=software?T.BasicShadowMap:T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false
 document.body.prepend(renderer.domElement)
 export const desktop={eye:1.65,verticalFov:60}
-export const camera=new T.PerspectiveCamera(desktop.verticalFov,1,.045,800),rig=new T.Group()
+export const camera=new T.PerspectiveCamera(desktop.verticalFov,1,.045,180000),rig=new T.Group()
 camera.rotation.order='YXZ';rig.add(camera);scene.add(rig)
 // Sun by day, moon by night: src/environment.ts moves and colours it.
 export const sun=new T.DirectionalLight(0xffffff,1)
@@ -52,7 +51,7 @@ const budgets=[
 export const grassReach=()=>renderer.xr.isPresenting?3.5:[8,6.5,5,0,12,6.5][profile]
 export const detailed=()=>!software&&(profile<2||profile===4)&&!renderer.xr.isPresenting
 export function quality(i:number){
- profile=i;renderer.shadowMap.enabled=true
+ profile=i;optics(detailed());renderer.shadowMap.enabled=true
  air.steps.value=software?10:budgets[i].steps
  sampleTime=count=0
  const size=Math.min(renderer.capabilities.maxTextureSize,software?2048:budgets[i].shadow)
@@ -62,7 +61,6 @@ export function quality(i:number){
  renderer.shadowMap.needsUpdate=true
  scene.getObjectByName('oil')!.visible=detailed()
  reach.near=i===4&&!software?44:26;reach.mid=software?20:i===4?140:78
- detail(i)
  void hd(scene,i===4&&!software,renderer.capabilities.getMaxAnisotropy(),invalidate)
  resize()
 }
@@ -72,7 +70,7 @@ export function resize(){
  renderer.setSize(innerWidth,innerHeight)
  camera.fov=desktop.verticalFov;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()
 }
-const cap=()=>Math.min(profile===4&&!software?Math.max(1.5,devicePixelRatio):devicePixelRatio,budgets[profile].ratio)
+const cap=()=>!software&&profile!==3?devicePixelRatio:Math.min(devicePixelRatio,budgets[profile].ratio)
 let low=1
 window.onresize=resize
 // Retain adjacent zones in a buffer around the visitor. The shadow pass sees all zones.
@@ -80,7 +78,6 @@ const bounds=new Map<T.Group,T.Box3>()
 export function cull(all=false,open=false){
  const context=scene.getObjectByName('Mapped context')
  if(context)context.visible=all||open||rig.position.x>13||rig.position.z>72
- mountains.visible=land.ready&&(all||open||rig.position.x>13||rig.position.z>72||rig.position.y>8)
  for(const g of zones){
  if(!bounds.has(g))bounds.set(g,new T.Box3().setFromObject(g))
  const d=bounds.get(g)!.distanceToPoint(rig.position)
@@ -92,7 +89,7 @@ export function cull(all=false,open=false){
 }
 let sampleTime=0,count=0
 export function adapt(ms:number){
- if(renderer.xr.isPresenting||(profile===0||profile===4)&&!software||document.hidden||ms>3000)return
+ if(renderer.xr.isPresenting||!software&&profile!==3||document.hidden||ms>3000)return
  sampleTime+=ms;count++
  if(count<(software?4:12))return
  const mean=sampleTime/count

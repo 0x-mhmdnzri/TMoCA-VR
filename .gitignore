@@ -9,4 +9,8 @@ reports/*.npz
 graphify-out
 reports/BEFORE_AFTER_COMPARISONS/
 masters/
-public/terrain/
+references/geography/**/*.jpg
+references/geography/**/*.tif
+references/geography/urban-horizon/city.json
+public/tehran-*.bin
+public/skyline.bin

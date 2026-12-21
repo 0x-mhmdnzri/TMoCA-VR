@@ -1,35 +1,23 @@
 {
  "profile": "TEHRAN_CRYSTAL_CLEAR_ULTRA",
- "status": "configured target, default view; not measured weather. The live weather mode stays in the menu.",
- "implemented_in": ["src/weather.ts presets.crystal", "src/environment.ts (fog, clarity, AOD nodes)", "src/daylight.ts (horizon band, ridge band off once terrain loads)", "src/terrain.ts"],
+ "status": "configured simulation target and the default view; not measured weather. Live weather and the other presets stay in the menu.",
+ "implemented_in": ["src/weather.ts (CRYSTAL preset)", "src/environment.ts (default, fog off, cloud sheet off, snow modes)", "src/daylight.ts (narrow horizon band, no angular ridge band)", "src/geography.ts (DEM terrain, OSM massing, transmittance)", "src/volume.ts (outdoor dust off above 80 km visibility)", "src/render.ts (log depth, far plane)"],
  "atmosphere": {
   "visibility_m": 120000,
-  "visibility_meaning": "Koschmieder meteorological range (2 % contrast). Extinction at the site: beta = 3.912 / visibility.",
-  "aerosol_optical_depth": 0.04,
-  "cloud_cover": 0.015,
+  "visibility_meaning": "Koschmieder range: transmittance exp(-3.912 d / visibility), scaled per channel by [0.75, 1, 1.43] and by exp(-height/6500 m) for the terrain",
+  "aerosol_optical_depth": 0.035,
+  "cloud_cover": 0.02,
   "low_cloud": 0,
-  "high_cloud_cirrus": 0.04,
-  "humidity": 0.28,
-  "rayleigh_sea_level_per_m": [5.802e-6, 13.558e-6, 33.1e-6],
-  "rayleigh_scale_height_m": 8000,
-  "aerosol_scale_height_m": 1200,
-  "aerosol_extinction_at_site_per_m": "3.912/visibility minus Rayleigh green, at least 1.5e-6",
-  "aerial_perspective": "transmittance exp(-tau) along the slant path between eye and terrain point, density integrated for both scale heights; in-scatter taken from the same sky panorama the dome shows, in the view direction",
-  "scene_fog": "linear, near 0, far chosen so the fog equals 1-exp(-beta*400 m) at 400 m (about 30.7 km at 120 km visibility)"
+  "high_cloud_cirrus": 0.02,
+  "volumetric_cloud_sheet": "off in this profile (cover forced to 0); cirrus only",
+  "humidity": 0.15,
+  "sky_tables": "precomputed scattering nodes at AOD 0.035, 0.08, 0.2, 0.4, 0.8",
+  "horizon_band": "haze blend from the horizon to 0.045 in direction height (about 2.6 degrees)"
  },
- "disabled_in_profile": {"global_fog_wall": true, "depth_of_field": "not present in the renderer", "vignette": "not present", "film_grain": "not present", "chromatic_aberration": "not present", "artificial_sharpening": "not added"},
- "camera": {"desktop_eye_height_m": 1.65, "vertical_fov_deg": 60, "horizontal_fov": "from the window aspect", "near_m": 0.045, "far_m": 800, "xr": "headset projection and eye height untouched", "set_by": "commit 78a0aeb (owner)"},
- "depth_strategy": "scene objects use the 0.045-800 m frustum. The terrain mesh is written at a fixed clip depth just short of the far plane (z = 0.99999 w), far rings first (painter's order), after the opaque scene and before the sky. Every modelled object stays in front of it and no terrain is clipped up to 150 km; works per eye in XR.",
- "depth_layers": [
-  {"range": "0-10 m", "content": "modelled architecture, materials, lightmaps"},
-  {"range": "10-100 m", "content": "museum volumes, court, park trees"},
-  {"range": "100-510 m", "content": "OpenStreetMap footprints with estimated heights (src/context.ts); previously cut at 320 m"},
-  {"range": "0.3-2 km", "content": "terrain ground estimate (DSM minus opened massing), blending into the model ground from 330 to 700 m"},
-  {"range": "2-20 km", "content": "Copernicus GLO-30 DSM at 24 m ENU spacing, urban massing included, procedural urban albedo"},
-  {"range": "20-150 km", "content": "Copernicus DEM at 150 m ENU spacing (GLO-30 where present, GLO-90 elsewhere), 4-sample box filter"},
-  {"range": "beyond 150 km", "content": "sky only"}
- ],
- "terrain": {"source": "public/terrain/terrain.json", "vertical_exaggeration": 1.0, "curvature": "exact WGS84 ENU positions", "refraction_k": 0.13, "refraction_note": "standard terrestrial refraction coefficient; a display setting"},
- "snow_modes_m": {"seasonal": "3350 - 1250 cos(2 pi (day - 30) / 365.25), i.e. about 2100 m at the end of January and 4600 m at the start of August", "summer": 4700, "winter": 2100, "showcase": 1750, "falling_snow_in_weather": 1350, "aspect_shift_m": "north faces 280 m lower, south faces 280 m higher", "slope": "no snow above about 50 % of the slope term", "status": "settings after the usual seasonal pattern, not observations"},
- "quality_tiers": {"columns_and_ring_ratio": [[2048, 0.006], [1536, 0.008], [1024, 0.012], [768, 0.018], [3072, 0.0045], [1024, 0.012]], "software": [768, 0.02], "shadow_march_steps": [24, 16, 10, 0, 32, 10]}
+ "disabled_in_profile": {"scene_fog": "scene.fog is null", "outdoor_volumetric_dust": "density 0 when visibility exceeds 80 km", "depth_of_field_grain_lens": "only with the desktop 'cinematic' opt-in checkbox, off by default", "vignette": "not present", "chromatic_aberration": "not present", "artificial_sharpening": "not added"},
+ "camera": {"desktop_eye_height_m": 1.65, "vertical_fov_deg": 60, "horizontal_fov": "from the window aspect", "near_m": 0.045, "far_m": 180000, "depth": "logarithmic depth buffer", "xr": "headset projection and eye height untouched"},
+ "terrain": {"source": "Copernicus GLO-30 DSM, N34-N36 x E050-E052, pipelines/geography.py", "grids": [{"spacing_m": 30, "size": 2049, "half_extent_m": 30735}, {"spacing_m": 120, "size": 2049, "half_extent_m": 122940}], "projection": "azimuthal equidistant about the site (WGS84)", "curvature": "d^2 / 2R drop in the vertex shader", "refraction": "not applied", "vertical_exaggeration": 1.0, "urban_smoothing": "Gaussian (3 cells) on the 30 m grid, full inside 5 km and fading out by 9 km; mountains untouched", "near_ring": "heights eased from the site datum between 450 and 1100 m to meet the modelled ground", "shading": "normals from the height grid, sun self-shadow march (14 steps, 4 in software), procedural sediment bands affect reflectance only"},
+ "urban_massing": {"source": "BBBike Tehran OpenStreetMap extract, pipelines/skyline.py", "range_m": [500, 15000], "heights": "tagged height or levels x 3.2 m where present, otherwise estimated 2 to 6 storeys", "status": "envelopes from oriented rectangles, not building models"},
+ "snow_modes": {"seasonal": "date-based factor plus falling snow", "summer": "line about 5100 m", "winter": "line about 2180 m", "showcase": "line about 1450 m", "local_shift": "sunlit, convex and south faces higher; north faces lower", "status": "scene settings, not observations"},
+ "measured_vs_estimated": {"measured": ["DEM heights", "OSM footprints and tagged heights"], "estimated_or_set": ["visibility, aerosol and cloud targets", "snow line", "rock and soil albedo", "untagged building heights", "sediment banding"]}
 }

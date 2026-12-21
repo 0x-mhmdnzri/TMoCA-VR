@@ -6,6 +6,8 @@ import {software} from './device'
 export const KIND={wide:0,accent:1,ground:2,globe:3}
 // Directions follow photographs; colour temperature, beam and output are scene settings, not readings of the museum's equipment.
 export const beams=[{inner:50,outer:74,kelvin:3000},{inner:12,outer:24,kelvin:3000},{inner:16,outer:38,kelvin:2700},{inner:180,outer:180,kelvin:2700}]
+// Cosines of outer and inner radii for the volumetric core and penumbra.
+export const cones=beams.map(b=>new T.Vector2(Math.cos(b.outer*Math.PI/180),Math.cos(b.inner*Math.PI/180)))
 export const lamp=(x:number,y:number,z:number,dx=0,dy=-1,dz=0,kind=KIND.wide)=>{const l=Math.hypot(dx,dy,dz);spots.push([x,y,z,dx/l,dy/l,dz/l,kind])}
 // Turn the nearest free head on the ceiling towards a work; works without one in reach keep the general light.
 const taken=new Set<number>()

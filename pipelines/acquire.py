@@ -52,13 +52,23 @@ def get(url,**kw):
             return r
         except requests.RequestException:time.sleep(5*(attempt+1))
     return None
-def fetch(url,limit=300):
-    """Download in full within `limit` seconds; a stalled or trickling transfer counts as a failure, not a hang."""
-    wait=1-(time.time()-last[0])
-    if wait>0:time.sleep(wait)
-    last[0]=time.time()
+PACE=4.0                                              # seconds between original-file downloads (upload.wikimedia.org throttles)
+def fetch(url,limit=300,tries=4):
+    """Download in full within `limit` seconds; a stalled or trickling transfer counts as a failure, not a hang.
+    HTTP 429 waits for Retry-After (or a growing pause) and tries again."""
+    for attempt in range(tries):
+        wait=PACE-(time.time()-last[0])
+        if wait>0:time.sleep(wait)
+        last[0]=time.time()
+        code,data=_fetch(url,limit)
+        if code!=429:return code,data
+        time.sleep(min(300,max(30*(attempt+1),float(_retry[0] or 0))))
+    return 429,None
+_retry=[None]
+def _fetch(url,limit):
     try:
         with s.get(url,timeout=(15,60),stream=True) as r:
+            _retry[0]=r.headers.get('Retry-After') if r.status_code==429 and (r.headers.get('Retry-After') or '').isdigit() else None
             if r.status_code!=200:return r.status_code,None
             buf=io.BytesIO();t0=time.time()
             for chunk in r.iter_content(1<<16):
@@ -80,6 +90,7 @@ def commons(params):
         params.pop('_tries',None);yield d
         if 'continue' not in d:return
         params={**params,**d['continue']}
+COLLECTION=re.compile(r'Shahnama|Shahnameh|Folio \d|Sohrab and Rostam',re.I)
 def dhash(im):
     g=im.convert('L').resize((17,16),Image.LANCZOS);p=list(g.tobytes());return ''.join('1' if p[r*17+c]>p[r*17+c+1] else '0' for r in range(16) for c in range(16))
 def known():
@@ -174,6 +185,7 @@ def main():
         tied=found[title]['via']=='category' or TIE.search(text)
         if not tied:
             st['leads'].append({'page':m['descriptionurl'],'status':'search hit not tied to the museum by its title, description or categories; not downloaded'});continue
+        if COLLECTION.search(title):st['leads'].append({'page':m['descriptionurl'],'status':'work in the museum collection, not a view of the building; not downloaded'});st['failed'].pop('commons:'+title,None);continue
         if m['size']>60e6:st['leads'].append({'page':m['descriptionurl'],'status':'larger than 60 MB; not downloaded'});continue
         lic=v('LicenseShortName');free=bool(lic) and not re.search(r'fair use|non-free',lic,re.I)
         if not free:st['leads'].append({'page':m['descriptionurl'],'status':f'licence "{lic}" not free; not downloaded'});continue

@@ -1,0 +1,288 @@
+{
+ "note": "Source of each texture file the scene loads. \"hd\" is the Cinematic Ultra map that replaces it when that profile is on.",
+ "maps": {
+  "asphalt-n.webp": {
+   "kind": "surface scan, Poly Haven CC0",
+   "by": "pipelines/scans.py",
+   "hd": "public/hd/asphalt-n.webp"
+  },
+  "asphalt-r.webp": {
+   "kind": "surface scan, Poly Haven CC0",
+   "by": "pipelines/scans.py",
+   "hd": "public/hd/asphalt-r.webp"
+  },
+  "asphalt.webp": {
+   "kind": "surface scan, Poly Haven CC0",
+   "by": "pipelines/scans.py",
+   "hd": "public/hd/asphalt.webp"
+  },
+  "board-n.jpg": {
+   "kind": "procedural",
+   "by": "pipelines/prepare.py: synthesised, with the detail band (high-pass grey levels) of a small patch of reference photo 9501 as input; no photo pixels are copied",
+   "hd": null
+  },
+  "board-r.jpg": {
+   "kind": "procedural",
+   "by": "pipelines/prepare.py: synthesised, with the detail band (high-pass grey levels) of a small patch of reference photo 9501 as input; no photo pixels are copied",
+   "hd": null
+  },
+  "board.jpg": {
+   "kind": "procedural",
+   "by": "pipelines/prepare.py: synthesised, with the detail band (high-pass grey levels) of a small patch of reference photo 9501 as input; no photo pixels are copied",
+   "hd": null
+  },
+  "canvas (generated in the page)": {
+   "kind": "unknown",
+   "by": null
+  },
+  "carpet-n.jpg": {
+   "kind": "procedural",
+   "by": "pipelines/textures.py",
+   "hd": "public/hd/carpet-n.jpg"
+  },
+  "carpet-r.jpg": {
+   "kind": "procedural",
+   "by": "pipelines/textures.py",
+   "hd": "public/hd/carpet-r.jpg"
+  },
+  "carpet.jpg": {
+   "kind": "procedural",
+   "by": "pipelines/textures.py",
+   "hd": "public/hd/carpet.jpg"
+  },
+  "concrete-n.jpg": {
+   "kind": "procedural",
+   "by": "pipelines/textures.py",
+   "hd": "public/hd/concrete-n.jpg"
+  },
+  "concrete-r.jpg": {
+   "kind": "procedural",
+   "by": "pipelines/textures.py",
+   "hd": "public/hd/concrete-r.jpg"
+  },
+  "concrete.jpg": {
+   "kind": "procedural",
+   "by": "pipelines/textures.py",
+   "hd": "public/hd/concrete.jpg"
+  },
+  "facebrick-n.webp": {
+   "kind": "surface scan, Poly Haven CC0",
+   "by": "pipelines/scans.py",
+   "hd": "public/hd/facebrick-n.webp"
+  },
+  "facebrick-r.webp": {
+   "kind": "surface scan, Poly Haven CC0",
+   "by": "pipelines/scans.py",
+   "hd": "public/hd/facebrick-r.webp"
+  },
+  "facebrick.webp": {
+   "kind": "surface scan, Poly Haven CC0",
+   "by": "pipelines/scans.py",
+   "hd": "public/hd/facebrick.webp"
+  },
+  "faceplaster-n.webp": {
+   "kind": "surface scan, Poly Haven CC0",
+   "by": "pipelines/scans.py",
+   "hd": "public/hd/faceplaster-n.webp"
+  },
+  "faceplaster-r.webp": {
+   "kind": "surface scan, Poly Haven CC0",
+   "by": "pipelines/scans.py",
+   "hd": "public/hd/faceplaster-r.webp"
+  },
+  "faceplaster.webp": {
+   "kind": "surface scan, Poly Haven CC0",
+   "by": "pipelines/scans.py",
+   "hd": "public/hd/faceplaster.webp"
+  },
+  "facestone-n.webp": {
+   "kind": "surface scan, Poly Haven CC0",
+   "by": "pipelines/scans.py",
+   "hd": "public/hd/facestone-n.webp"
+  },
+  "facestone-r.webp": {
+   "kind": "surface scan, Poly Haven CC0",
+   "by": "pipelines/scans.py",
+   "hd": "public/hd/facestone-r.webp"
+  },
+  "facestone.webp": {
+   "kind": "surface scan, Poly Haven CC0",
+   "by": "pipelines/scans.py",
+   "hd": "public/hd/facestone.webp"
+  },
+  "foliage.webp": {
+   "kind": "surface scan, Poly Haven CC0",
+   "by": "pipelines/scans.py",
+   "hd": null
+  },
+  "lawn-n.jpg": {
+   "kind": "procedural",
+   "by": "pipelines/textures.py",
+   "hd": "public/hd/lawn-n.jpg"
+  },
+  "lawn-r.jpg": {
+   "kind": "procedural",
+   "by": "pipelines/textures.py",
+   "hd": "public/hd/lawn-r.jpg"
+  },
+  "lawn.jpg": {
+   "kind": "procedural",
+   "by": "pipelines/textures.py",
+   "hd": "public/hd/lawn.jpg"
+  },
+  "other": {
+   "kind": "unknown",
+   "by": null
+  },
+  "paving-n.jpg": {
+   "kind": "procedural",
+   "by": "pipelines/textures.py",
+   "hd": "public/hd/paving-n.jpg"
+  },
+  "paving-r.jpg": {
+   "kind": "procedural",
+   "by": "pipelines/textures.py",
+   "hd": "public/hd/paving-r.jpg"
+  },
+  "paving.jpg": {
+   "kind": "procedural",
+   "by": "pipelines/textures.py",
+   "hd": "public/hd/paving.jpg"
+  },
+  "pinebark-n.webp": {
+   "kind": "surface scan, Poly Haven CC0",
+   "by": "pipelines/scans.py",
+   "hd": "public/hd/pinebark-n.webp"
+  },
+  "pinebark-r.webp": {
+   "kind": "surface scan, Poly Haven CC0",
+   "by": "pipelines/scans.py",
+   "hd": "public/hd/pinebark-r.webp"
+  },
+  "pinebark.webp": {
+   "kind": "surface scan, Poly Haven CC0",
+   "by": "pipelines/scans.py",
+   "hd": "public/hd/pinebark.webp"
+  },
+  "planebark-n.webp": {
+   "kind": "surface scan, Poly Haven CC0",
+   "by": "pipelines/scans.py",
+   "hd": "public/hd/planebark-n.webp"
+  },
+  "planebark-r.webp": {
+   "kind": "surface scan, Poly Haven CC0",
+   "by": "pipelines/scans.py",
+   "hd": "public/hd/planebark-r.webp"
+  },
+  "planebark.webp": {
+   "kind": "surface scan, Poly Haven CC0",
+   "by": "pipelines/scans.py",
+   "hd": "public/hd/planebark.webp"
+  },
+  "plaster-n.jpg": {
+   "kind": "procedural",
+   "by": "pipelines/prepare.py: synthesised, with the detail band (high-pass grey levels) of a small patch of reference photo 9501 as input; no photo pixels are copied",
+   "hd": null
+  },
+  "plaster-r.jpg": {
+   "kind": "procedural",
+   "by": "pipelines/prepare.py: synthesised, with the detail band (high-pass grey levels) of a small patch of reference photo 9501 as input; no photo pixels are copied",
+   "hd": null
+  },
+  "plaster.jpg": {
+   "kind": "procedural",
+   "by": "pipelines/prepare.py: synthesised, with the detail band (high-pass grey levels) of a small patch of reference photo 9501 as input; no photo pixels are copied",
+   "hd": null
+  },
+  "rubber-n.jpg": {
+   "kind": "procedural",
+   "by": "pipelines/textures.py",
+   "hd": "public/hd/rubber-n.jpg"
+  },
+  "rubber-r.jpg": {
+   "kind": "procedural",
+   "by": "pipelines/textures.py",
+   "hd": "public/hd/rubber-r.jpg"
+  },
+  "rubber.jpg": {
+   "kind": "procedural",
+   "by": "pipelines/textures.py",
+   "hd": "public/hd/rubber.jpg"
+  },
+  "rubble-n.jpg": {
+   "kind": "procedural",
+   "by": "pipelines/textures.py",
+   "hd": "public/hd/rubble-n.jpg"
+  },
+  "rubble-r.jpg": {
+   "kind": "procedural",
+   "by": "pipelines/textures.py",
+   "hd": "public/hd/rubble-r.jpg"
+  },
+  "rubble.jpg": {
+   "kind": "procedural",
+   "by": "pipelines/textures.py",
+   "hd": "public/hd/rubble.jpg"
+  },
+  "sett-n.jpg": {
+   "kind": "procedural",
+   "by": "pipelines/textures.py",
+   "hd": "public/hd/sett-n.jpg"
+  },
+  "sett-r.jpg": {
+   "kind": "procedural",
+   "by": "pipelines/textures.py",
+   "hd": "public/hd/sett-r.jpg"
+  },
+  "sett.jpg": {
+   "kind": "procedural",
+   "by": "pipelines/textures.py",
+   "hd": "public/hd/sett.jpg"
+  },
+  "slabs-n.webp": {
+   "kind": "surface scan, Poly Haven CC0",
+   "by": "pipelines/scans.py",
+   "hd": "public/hd/slabs-n.webp"
+  },
+  "slabs-r.webp": {
+   "kind": "surface scan, Poly Haven CC0",
+   "by": "pipelines/scans.py",
+   "hd": "public/hd/slabs-r.webp"
+  },
+  "slabs.webp": {
+   "kind": "surface scan, Poly Haven CC0",
+   "by": "pipelines/scans.py",
+   "hd": "public/hd/slabs.webp"
+  },
+  "soil-n.webp": {
+   "kind": "surface scan, Poly Haven CC0",
+   "by": "pipelines/scans.py",
+   "hd": "public/hd/soil-n.webp"
+  },
+  "soil-r.webp": {
+   "kind": "surface scan, Poly Haven CC0",
+   "by": "pipelines/scans.py",
+   "hd": "public/hd/soil-r.webp"
+  },
+  "soil.webp": {
+   "kind": "surface scan, Poly Haven CC0",
+   "by": "pipelines/scans.py",
+   "hd": "public/hd/soil.webp"
+  },
+  "tile-n.jpg": {
+   "kind": "procedural",
+   "by": "pipelines/prepare.py: synthesised, with the detail band (high-pass grey levels) of a small patch of reference photo 9501 as input; no photo pixels are copied",
+   "hd": null
+  },
+  "tile-r.jpg": {
+   "kind": "procedural",
+   "by": "pipelines/prepare.py: synthesised, with the detail band (high-pass grey levels) of a small patch of reference photo 9501 as input; no photo pixels are copied",
+   "hd": null
+  },
+  "tile.jpg": {
+   "kind": "procedural",
+   "by": "pipelines/prepare.py: synthesised, with the detail band (high-pass grey levels) of a small patch of reference photo 9501 as input; no photo pixels are copied",
+   "hd": null
+  }
+ }
+}

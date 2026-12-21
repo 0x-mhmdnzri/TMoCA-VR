@@ -1,0 +1,4038 @@
+{
+ "note": "Every material in the built scene with its parameters and maps. The scene builds its materials per batch without names, so label is the colour map, else the base colour. Values are chosen by eye against photographs and are not measured reflectances. No reference photograph is used as a texture (AGENT.md).",
+ "count": 190,
+ "materials": [
+  {
+   "label": "#000000",
+   "name": null,
+   "type": "MeshBasicMaterial",
+   "meshes": 107,
+   "groups": [
+    "Group"
+   ],
+   "color": "000000",
+   "roughness": null,
+   "metalness": null,
+   "opacity": 0.42,
+   "emissive": null,
+   "maps": {
+    "alphaMap": "canvas (generated in the page)"
+   },
+   "repeat": null
+  },
+  {
+   "label": "#000000",
+   "name": null,
+   "type": "MeshBasicMaterial",
+   "meshes": 1,
+   "groups": [
+    "Fixtures"
+   ],
+   "color": "000000",
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {},
+   "repeat": null
+  },
+  {
+   "label": "#17140f",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 107,
+   "groups": [
+    "Group"
+   ],
+   "color": "17140f",
+   "roughness": 0.42,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "lightMap": "other"
+   },
+   "repeat": null
+  },
+  {
+   "label": "#26331a",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 4,
+   "groups": [
+    "Planting"
+   ],
+   "color": "26331a",
+   "roughness": 1,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "lightMap": "other"
+   },
+   "repeat": null
+  },
+  {
+   "label": "#2d4a46",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "2d4a46",
+   "roughness": 0.06,
+   "metalness": 0.3,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "lightMap": "other"
+   },
+   "repeat": null
+  },
+  {
+   "label": "#302d28",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 29,
+   "groups": [
+    "Fixtures",
+    "Group",
+    "Interpretive level",
+    "Street"
+   ],
+   "color": "302d28",
+   "roughness": 0.65,
+   "metalness": 0.48,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "lightMap": "other"
+   },
+   "repeat": null
+  },
+  {
+   "label": "#342920",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Mesh"
+   ],
+   "color": "342920",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "alphaMap": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": null
+  },
+  {
+   "label": "#342920",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Mesh"
+   ],
+   "color": "342920",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "alphaMap": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": null
+  },
+  {
+   "label": "#342920",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Mesh"
+   ],
+   "color": "342920",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "alphaMap": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": null
+  },
+  {
+   "label": "#342920",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Mesh"
+   ],
+   "color": "342920",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "alphaMap": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": null
+  },
+  {
+   "label": "#342920",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Mesh"
+   ],
+   "color": "342920",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "alphaMap": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": null
+  },
+  {
+   "label": "#342920",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Mesh"
+   ],
+   "color": "342920",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "alphaMap": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": null
+  },
+  {
+   "label": "#4a3b2f",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Mesh"
+   ],
+   "color": "4a3b2f",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "alphaMap": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": null
+  },
+  {
+   "label": "#4a3b2f",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Mesh"
+   ],
+   "color": "4a3b2f",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "alphaMap": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": null
+  },
+  {
+   "label": "#64382d",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 7,
+   "groups": [
+    "Group",
+    "Interpretive level"
+   ],
+   "color": "64382d",
+   "roughness": 0.65,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "lightMap": "other"
+   },
+   "repeat": null
+  },
+  {
+   "label": "#79ffcc",
+   "name": null,
+   "type": "MeshBasicMaterial",
+   "meshes": 1,
+   "groups": [
+    "Mesh"
+   ],
+   "color": "79ffcc",
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {},
+   "repeat": null
+  },
+  {
+   "label": "#8a5638",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "8a5638",
+   "roughness": 0.5,
+   "metalness": 0.35,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "lightMap": "other"
+   },
+   "repeat": null
+  },
+  {
+   "label": "#8fa3ad",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 6,
+   "groups": [
+    "Group"
+   ],
+   "color": "8fa3ad",
+   "roughness": 0.1,
+   "metalness": 0.85,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "lightMap": "other",
+    "envMap": "other"
+   },
+   "repeat": null
+  },
+  {
+   "label": "#93ab9a",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "93ab9a",
+   "roughness": 0.25,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "lightMap": "other"
+   },
+   "repeat": null
+  },
+  {
+   "label": "#96481f",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 25,
+   "groups": [
+    "Group",
+    "Interpretive level"
+   ],
+   "color": "96481f",
+   "roughness": 0.58,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "lightMap": "other"
+   },
+   "repeat": null
+  },
+  {
+   "label": "#9dbabd",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 5,
+   "groups": [
+    "Group"
+   ],
+   "color": "9dbabd",
+   "roughness": 0.075,
+   "metalness": 0,
+   "opacity": 0.22,
+   "emissive": null,
+   "maps": {
+    "lightMap": "other"
+   },
+   "repeat": null
+  },
+  {
+   "label": "#a3a8a5",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 6,
+   "groups": [
+    "Group"
+   ],
+   "color": "a3a8a5",
+   "roughness": 0.55,
+   "metalness": 0.4,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "lightMap": "other"
+   },
+   "repeat": null
+  },
+  {
+   "label": "#b3201c",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 2,
+   "groups": [
+    "Group"
+   ],
+   "color": "b3201c",
+   "roughness": 0.5,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "lightMap": "other"
+   },
+   "repeat": null
+  },
+  {
+   "label": "#b9b1a1",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "b9b1a1",
+   "roughness": 0.9,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "lightMap": "other"
+   },
+   "repeat": null
+  },
+  {
+   "label": "#b9bcbc",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 23,
+   "groups": [
+    "Group",
+    "Interpretive level"
+   ],
+   "color": "b9bcbc",
+   "roughness": 0.3,
+   "metalness": 0.9,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "lightMap": "other"
+   },
+   "repeat": null
+  },
+  {
+   "label": "#c9d6d4",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 3,
+   "groups": [
+    "Interpretive level"
+   ],
+   "color": "c9d6d4",
+   "roughness": 0.05,
+   "metalness": 0,
+   "opacity": 0.16,
+   "emissive": null,
+   "maps": {
+    "lightMap": "other"
+   },
+   "repeat": null
+  },
+  {
+   "label": "#d8c377",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Mesh"
+   ],
+   "color": "d8c377",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "alphaMap": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": null
+  },
+  {
+   "label": "#d8c377",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Mesh"
+   ],
+   "color": "d8c377",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "alphaMap": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": null
+  },
+  {
+   "label": "#e4e7e0",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 2,
+   "groups": [
+    "Group",
+    "Street"
+   ],
+   "color": "e4e7e0",
+   "roughness": 0.45,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "lightMap": "other"
+   },
+   "repeat": null
+  },
+  {
+   "label": "#f2efe6",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 107,
+   "groups": [
+    "Group"
+   ],
+   "color": "f2efe6",
+   "roughness": 0.9,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "lightMap": "other"
+   },
+   "repeat": null
+  },
+  {
+   "label": "#f3f0e8",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "f3f0e8",
+   "roughness": 0.88,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "lightMap": "other"
+   },
+   "repeat": null
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshBasicMaterial",
+   "meshes": 214,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {},
+   "repeat": null
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 107,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.04,
+   "metalness": 0,
+   "opacity": 0.07,
+   "emissive": null,
+   "maps": {
+    "lightMap": "other"
+   },
+   "repeat": null
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshBasicMaterial",
+   "meshes": 13,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {},
+   "repeat": null
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 4,
+   "groups": [
+    "Interpretive level"
+   ],
+   "color": "ffffff",
+   "roughness": 0.8,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 2,
+   "groups": [
+    "Mapped context"
+   ],
+   "color": "ffffff",
+   "roughness": 0.08,
+   "metalness": 0.55,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "lightMap": "other"
+   },
+   "repeat": null
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshBasicMaterial",
+   "meshes": 1,
+   "groups": [
+    "Mesh"
+   ],
+   "color": "ffffff",
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshBasicMaterial",
+   "meshes": 1,
+   "groups": [
+    "Mesh"
+   ],
+   "color": "ffffff",
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshBasicMaterial",
+   "meshes": 1,
+   "groups": [
+    "Mesh"
+   ],
+   "color": "ffffff",
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshBasicMaterial",
+   "meshes": 1,
+   "groups": [
+    "Mesh"
+   ],
+   "color": "ffffff",
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshBasicMaterial",
+   "meshes": 1,
+   "groups": [
+    "Mesh"
+   ],
+   "color": "ffffff",
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshBasicMaterial",
+   "meshes": 1,
+   "groups": [
+    "Mesh"
+   ],
+   "color": "ffffff",
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshBasicMaterial",
+   "meshes": 1,
+   "groups": [
+    "Mesh"
+   ],
+   "color": "ffffff",
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshBasicMaterial",
+   "meshes": 1,
+   "groups": [
+    "Mesh"
+   ],
+   "color": "ffffff",
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.85,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.85,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshBasicMaterial",
+   "meshes": 1,
+   "groups": [
+    "Fixtures"
+   ],
+   "color": "ffffff",
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {},
+   "repeat": null
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshLambertMaterial",
+   "meshes": 1,
+   "groups": [
+    "Mapped context"
+   ],
+   "color": "ffffff",
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "lightMap": "other"
+   },
+   "repeat": null
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshLambertMaterial",
+   "meshes": 1,
+   "groups": [
+    "Mapped context"
+   ],
+   "color": "ffffff",
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "lightMap": "other"
+   },
+   "repeat": null
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshLambertMaterial",
+   "meshes": 1,
+   "groups": [
+    "Mapped context"
+   ],
+   "color": "ffffff",
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "lightMap": "other"
+   },
+   "repeat": null
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshLambertMaterial",
+   "meshes": 1,
+   "groups": [
+    "Mapped context"
+   ],
+   "color": "ffffff",
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "lightMap": "other"
+   },
+   "repeat": null
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Grass blades"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "lightMap": "other"
+   },
+   "repeat": null
+  },
+  {
+   "label": "ReflectorShader",
+   "name": "ReflectorShader",
+   "type": "ShaderMaterial",
+   "meshes": 1,
+   "groups": [
+    "oil"
+   ],
+   "color": null,
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {},
+   "repeat": null
+  },
+  {
+   "label": "ShaderMaterial",
+   "name": null,
+   "type": "ShaderMaterial",
+   "meshes": 1,
+   "groups": [
+    "Mesh"
+   ],
+   "color": null,
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {},
+   "repeat": null
+  },
+  {
+   "label": "ShaderMaterial",
+   "name": null,
+   "type": "ShaderMaterial",
+   "meshes": 1,
+   "groups": [
+    "Mesh"
+   ],
+   "color": null,
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {},
+   "repeat": null
+  },
+  {
+   "label": "ShaderMaterial",
+   "name": null,
+   "type": "ShaderMaterial",
+   "meshes": 1,
+   "groups": [
+    "Points"
+   ],
+   "color": null,
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {},
+   "repeat": null
+  },
+  {
+   "label": "ShaderMaterial",
+   "name": null,
+   "type": "ShaderMaterial",
+   "meshes": 1,
+   "groups": [
+    "Precipitation"
+   ],
+   "color": null,
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {},
+   "repeat": null
+  },
+  {
+   "label": "asphalt",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Street"
+   ],
+   "color": "ffffff",
+   "roughness": 1,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "asphalt.webp",
+    "normalMap": "asphalt-n.webp",
+    "roughnessMap": "asphalt-r.webp",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "board",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 3,
+   "groups": [
+    "Interpretive level"
+   ],
+   "color": "ffffff",
+   "roughness": 1,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "board.jpg",
+    "normalMap": "board-n.jpg",
+    "roughnessMap": "board-r.jpg",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "carpet",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 11,
+   "groups": [
+    "Group",
+    "Interpretive level"
+   ],
+   "color": "ffffff",
+   "roughness": 1,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "carpet.jpg",
+    "normalMap": "carpet-n.jpg",
+    "roughnessMap": "carpet-r.jpg",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "concrete",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 25,
+   "groups": [
+    "Group",
+    "Interpretive level"
+   ],
+   "color": "ffffff",
+   "roughness": 1,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "concrete.jpg",
+    "normalMap": "concrete-n.jpg",
+    "roughnessMap": "concrete-r.jpg",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "facebrick",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 3,
+   "groups": [
+    "Mapped context"
+   ],
+   "color": "ffffff",
+   "roughness": 1,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "facebrick.webp",
+    "normalMap": "facebrick-n.webp",
+    "roughnessMap": "facebrick-r.webp",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "facebrick",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Street"
+   ],
+   "color": "ffffff",
+   "roughness": 1,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "facebrick.webp",
+    "normalMap": "facebrick-n.webp",
+    "roughnessMap": "facebrick-r.webp",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "faceplaster",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 3,
+   "groups": [
+    "Mapped context"
+   ],
+   "color": "ffffff",
+   "roughness": 1,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "faceplaster.webp",
+    "normalMap": "faceplaster-n.webp",
+    "roughnessMap": "faceplaster-r.webp",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "faceplaster",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Street"
+   ],
+   "color": "ffffff",
+   "roughness": 1,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "faceplaster.webp",
+    "normalMap": "faceplaster-n.webp",
+    "roughnessMap": "faceplaster-r.webp",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "facestone",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 3,
+   "groups": [
+    "Mapped context"
+   ],
+   "color": "ffffff",
+   "roughness": 1,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "facestone.webp",
+    "normalMap": "facestone-n.webp",
+    "roughnessMap": "facestone-r.webp",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "foliage",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 10,
+   "groups": [
+    "Planting"
+   ],
+   "color": "ffffff",
+   "roughness": 0.62,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "foliage.webp",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "foliage",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 10,
+   "groups": [
+    "Planting"
+   ],
+   "color": "ffffff",
+   "roughness": 0.62,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "foliage.webp",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "lawn",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 3,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 1,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "lawn.jpg",
+    "normalMap": "lawn-n.jpg",
+    "roughnessMap": "lawn-r.jpg",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "lawn",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 1,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "lawn.jpg",
+    "normalMap": "lawn-n.jpg",
+    "roughnessMap": "lawn-r.jpg",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "other",
+   "name": null,
+   "type": "MeshLambertMaterial",
+   "meshes": 1,
+   "groups": [
+    "Planting"
+   ],
+   "color": "ffffff",
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "other",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "other",
+   "name": null,
+   "type": "MeshLambertMaterial",
+   "meshes": 1,
+   "groups": [
+    "Planting"
+   ],
+   "color": "ffffff",
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "other",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "other",
+   "name": null,
+   "type": "MeshLambertMaterial",
+   "meshes": 1,
+   "groups": [
+    "Planting"
+   ],
+   "color": "ffffff",
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "other",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "paving",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 2,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 1,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "paving.jpg",
+    "normalMap": "paving-n.jpg",
+    "roughnessMap": "paving-r.jpg",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "pinebark",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 10,
+   "groups": [
+    "Planting"
+   ],
+   "color": "b9aca0",
+   "roughness": 1,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "pinebark.webp",
+    "normalMap": "pinebark-n.webp",
+    "roughnessMap": "pinebark-r.webp",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "planebark",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 6,
+   "groups": [
+    "Planting"
+   ],
+   "color": "d8d2c4",
+   "roughness": 1,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "planebark.webp",
+    "normalMap": "planebark-n.webp",
+    "roughnessMap": "planebark-r.webp",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "plaster",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 23,
+   "groups": [
+    "Group",
+    "Interpretive level"
+   ],
+   "color": "ffffff",
+   "roughness": 1,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "plaster.jpg",
+    "normalMap": "plaster-n.jpg",
+    "roughnessMap": "plaster-r.jpg",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "rubber",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 1,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "rubber.jpg",
+    "normalMap": "rubber-n.jpg",
+    "roughnessMap": "rubber-r.jpg",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "rubble",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 20,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 1,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "rubble.jpg",
+    "normalMap": "rubble-n.jpg",
+    "roughnessMap": "rubble-r.jpg",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "sett",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 1,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "sett.jpg",
+    "normalMap": "sett-n.jpg",
+    "roughnessMap": "sett-r.jpg",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "slabs",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 3,
+   "groups": [
+    "Street"
+   ],
+   "color": "ffffff",
+   "roughness": 1,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "slabs.webp",
+    "normalMap": "slabs-n.webp",
+    "roughnessMap": "slabs-r.webp",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "soil",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 3,
+   "groups": [
+    "Street"
+   ],
+   "color": "ffffff",
+   "roughness": 1,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "soil.webp",
+    "normalMap": "soil-n.webp",
+    "roughnessMap": "soil-r.webp",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "tile",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 23,
+   "groups": [
+    "Group",
+    "Interpretive level"
+   ],
+   "color": "ffffff",
+   "roughness": 0.64,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "tile.jpg",
+    "normalMap": "tile-n.jpg",
+    "roughnessMap": "tile-r.jpg",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  }
+ ]
+}

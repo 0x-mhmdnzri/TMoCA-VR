@@ -1,0 +1,60 @@
+{
+ "note": "Index of the lighting settings. No value here was measured: no lux, luminance, fixture data sheet or colour temperature of the real museum is available. Photographs alone cannot give them, so they are not derived from the photographs either.",
+ "measured": null,
+ "sources": {
+  "lamps": "reports/INTERIOR_LIGHT_FIXTURE_REGISTRY.json",
+  "lampSettings": "reports/PHOTOMETRIC_LIGHTING_CONFIGURATION.json",
+  "bake": "reports/LIGHTING_CONFIGURATION.json",
+  "sun": "reports/SOLAR_LIGHTING_CONFIGURATION.json",
+  "site": "reports/TEHRAN_GEOGRAPHIC_CONFIGURATION.json"
+ },
+ "lamps": {
+  "accent": 74,
+  "wide": 466,
+  "ground": 24,
+  "globe": 15
+ },
+ "bake": {
+  "layout": "1984-994243",
+  "size_px": 2048,
+  "samples_per_texel": 96,
+  "bounces": 6
+ },
+ "lampSettings": {
+  "strength": {
+   "interior": 13,
+   "exterior": 3.6
+  },
+  "colour": {
+   "interior_rgb": [
+    1,
+    0.82,
+    0.6
+   ],
+   "exterior_rgb": [
+    1,
+    0.6,
+    0.3
+   ],
+   "target": "3000 K inside and 2700 K outside as seen by an eye adapted towards them; not a literal black body against a D65 white"
+  },
+  "dimmers": {
+   "min": 0.25,
+   "median": 1.0,
+   "max": 2.6
+  },
+  "schedule": {
+   "source": "travel guides, see the final report; not confirmed by the museum",
+   "open": "10:00 to 18:00, to 19:00 from 21 March to 21 September",
+   "closed_level": 0.16,
+   "closed_note": "assumed"
+  }
+ },
+ "verified": {
+  "sun and moon positions": "tests/astro.py against PyEphem 4.2.1 (reports/astronomy-check.json)",
+  "day cycle": "tests/day.py, 224 states",
+  "air light": "tests/volume.py",
+  "bake orientation": "tests/check_light.py: no floor sees sky from below"
+ },
+ "units": "scene-relative; the renderer's exposure adapts per room from the baked probes in src/light.json"
+}

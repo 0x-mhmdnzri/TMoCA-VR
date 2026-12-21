@@ -15,5 +15,11 @@ Photo 0012 was held out. Scaled by the 6.2 m opening, the centre scoop should ap
 
 The front is 4.3 m high. Width ratios in 0019 give 4.2 m; people in 0069, taken as 1.72 m, give 3.9 m at least.
 
-## Not computed
-SSIM, PSNR, LPIPS and reprojection error. The photographs differ in date, season, lens and crop, and no calibrated pose exists. Any figure would describe those differences, not the model.
+## Photo against render (2026-12-21)
+SSIM, PSNR, LPIPS, edge chamfer and colour difference are now computed for four photos from the comparison cameras (reports/REFERENCE_RENDER_VALIDATION/README.md). Those cameras are not registered, and an automatic edge-based search failed to register them. So the figures describe framing, lens, light and season as much as the model. They are not a geometric error. Reprojection error remains uncomputed, because no calibrated pose exists.
+
+## Curves
+Chord error of every curved element is in reports/CURVATURE_VALIDATION_REPORT.md: at most 1.6 mm from the model's own arcs since this round. The arcs themselves are estimates from plan 87.
+
+## Interpretive geometry
+The lower office levels are invented (reports/LOWER_LEVEL_RECONSTRUCTION_REPORT.md) and carry no accuracy at all.

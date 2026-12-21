@@ -7,6 +7,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {cells,ends,gate,room,edgeWalls,openings,skins,vaulted,ceiling,wallTop,elevation,X,Z,type Cell} from './layout'
 import {at,basin,flights,level,mirror,parapets,terraces,tread,type Flight} from './court'
 import {hang} from './art'
+import {raise,probes,DOOR,LEVELS,annex} from './annex'
 import {entrance,SCREEN} from './door'
 import {fixtures,lamp,KIND} from './fixtures'
 import {grow,plant,planted,type Kind} from './trees'
@@ -22,6 +23,8 @@ export const manager=new T.LoadingManager(),loader=new T.TextureLoader(manager)
 const P=Math.PI,tau=2*P,H=X(916),W=X(920),D=Z(366)
 // Leg of the chamfered atrium corner that opens to the court.
 const PORTAL=3.1
+// Curved surfaces: three times the earlier number of facets, so chords stay within about 1.3 mm of the true arc.
+const ARC=3
 const pores=mineralDetail()
 function surface(n:string){
  function tex(end:string){
@@ -69,6 +72,8 @@ const dark=mat(0x302d28,.48),oak=mat(0x96481f,0,.58),zinc=mat(0xa3a8a5,.4,.55),b
 export const pane=mat(0x8fa3ad,.85,.1)
 const opal=mat(0xe4e7e0,0,.45),copper=mat(0x8a5638,.35,.5),plaque=mat(0x93ab9a,0,.25),steel=mat(0xb9bcbc,.9,.3),red=mat(0xb3201c,0,.5)
 const kerb=mat(0xb9b1a1,0,.9)
+// Interpretive levels: laminate desk tops, glazed partitions (charted, so they take the light of the room, not of the sky).
+const board=surface('board'),partition=new T.MeshStandardMaterial({color:0xc9d6d4,transparent:true,opacity:.16,roughness:.05,metalness:0,depthWrite:false,side:T.DoubleSide})
 // Step edges lie flush with the paving they border.
 kerb.polygonOffset=true;kerb.polygonOffsetFactor=kerb.polygonOffsetUnits=-2
 const water=mat(0x2d4a46,.3,.06)
@@ -129,7 +134,7 @@ function quad(m:T.Material,...a:number[]){
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(a,3));g.setAttribute('uv',new T.Float32BufferAttribute(new Float32Array(8),2));g.setIndex([0,1,2,2,3,0]);g.computeVertexNormals();submit(g,m)
 }
 function cyl(x:number,y:number,z:number,r:number,h:number,m:T.Material,top=r){
- submit(new T.CylinderGeometry(top,r,h,20).translate(x,y+h/2,z),m)
+ submit(new T.CylinderGeometry(top,r,h,Math.min(256,Math.max(20,Math.ceil(2*P*Math.max(r,top)/.05)))).translate(x,y+h/2,z),m)
 }
 function pillar(x:number,z:number,y:number,top:number,w=.6,d=.6,rot=0){
  submit(new RoundedBoxGeometry(w,top-y,d,1,.016).rotateY(-rot).translate(x,(top+y)/2,z),concrete);box(x,y+.045,z,w+.02,.09,d+.02,oak,rot)
@@ -239,9 +244,9 @@ function atriumRoof(){
  hole.forEach((a,i)=>{const b=hole[(i+1)%hole.length];beam(...a,...b,5.3,2.1,.3,concrete)})
  slab([0,1,2,3].flatMap(i=>[arm(i,T0,-A),arm(i,T0,A)]),7.3,.3,concrete)
  for(let i=0;i<4;i++){
- const at=(k:number,out=0)=>{const a=k*P/36;return [T0+(T1-T0)*(1-Math.cos(a))-out*Math.cos(a),7.3+RISE*Math.sin(a)+out*Math.sin(a)]}
+ const at=(k:number,out=0)=>{const a=k*P/(36*ARC);return [T0+(T1-T0)*(1-Math.cos(a))-out*Math.cos(a),7.3+RISE*Math.sin(a)+out*Math.sin(a)]}
  const p=(r:number,w:number,y:number)=>{const [x,z]=arm(i,r,w);return [x,y,z]}
- for(let k=0;k<18;k++){
+ for(let k=0;k<18*ARC;k++){
  const [r,y]=at(k),[t,v]=at(k+1),[ro,yo]=at(k,.16),[to,vo]=at(k+1,.16)
  quad(concrete,...p(r,-A,y),...p(r,A,y),...p(t,A,v),...p(t,-A,v))
  quad(zinc,...p(ro,-A,yo),...p(ro,A,yo),...p(to,A,vo),...p(to,-A,vo))
@@ -281,8 +286,8 @@ function vaults({id,x,z,r,b,y}:Cell){
  // curved zinc falling east. So the west vault is glazed over the outer wall, the east one over the inner beam.
  const rx=Math.abs((s<0?x:r)-u)-ci,foot=s<0?u-ci:r,e=foot-rx
  box(u+s*ci,base-.2,v,.3,1.1,d,concrete)
- const at=(k:number,out=0)=>{const a=k*P/28;return [foot-rx*(1-Math.cos(a))+out*Math.cos(a),base+ry*Math.sin(a)+out*Math.sin(a)]}
- for(let k=0;k<14;k++){
+ const at=(k:number,out=0)=>{const a=k*P/(28*ARC);return [foot-rx*(1-Math.cos(a))+out*Math.cos(a),base+ry*Math.sin(a)+out*Math.sin(a)]}
+ for(let k=0;k<14*ARC;k++){
  const [p,h]=at(k),[t,w]=at(k+1),[po,ho]=at(k,.14),[to,wo]=at(k+1,.14)
  quad(white,p,h,z,p,h,b,t,w,b,t,w,z);quad(zinc,po,ho,z,po,ho,b,to,wo,b,to,wo,z)
  // Standing seams of the zinc.
@@ -297,8 +302,8 @@ function vaults({id,x,z,r,b,y}:Cell){
 }
 // Rounded stone bay closing a gallery axis, as drawn on plan 87.
 function apse(u:number,z:number,sign:number,r:number,top:number,solid=false,side=false){
- for(let k=0;k<14;k++){
- const a=k*P/14,b=(k+1)*P/14,p=(t:number)=>side?[u+sign*r*Math.sin(t),z-r*Math.cos(t)] as const:[u-r*Math.cos(t),z+sign*r*Math.sin(t)] as const
+ for(let k=0;k<14*ARC;k++){
+ const a=k*P/(14*ARC),b=(k+1)*P/(14*ARC),p=(t:number)=>side?[u+sign*r*Math.sin(t),z-r*Math.cos(t)] as const:[u-r*Math.cos(t),z+sign*r*Math.sin(t)] as const
  const [x,v]=p(a),[t,w]=p(b)
  quad(rubble,x,-4.25,v,t,-4.25,w,t,top-.5,w,x,top-.5,v);toned(()=>{quad(concrete,x,top-.5,v,t,top-.5,w,t,top,w,x,top,v);quad(concrete,u,top,z,x,top,v,t,top,w,u,top,z)})
  if(solid)wallLines.push([x,v,t,w,-4.2,top,.06])
@@ -306,8 +311,8 @@ function apse(u:number,z:number,sign:number,r:number,top:number,solid=false,side
 }
 // Enterable half-round end: plaster inside, rubble outside, with floor and ceiling.
 function niche({id,x,z,r,dx,dz,y}:(typeof ends)[number]){
- const own=cells.find(c=>c.id===id)!,hall=vaulted(own),top=hall?y+3.45:ceiling(own),p=(k:number,s=r)=>{const a=k*P/16,c=s*Math.cos(a),n=s*Math.sin(a);return [x+dx*n-dz*c,z+dz*n-dx*c] as const}
- for(let k=0;k<16;k++){
+ const own=cells.find(c=>c.id===id)!,hall=vaulted(own),top=hall?y+3.45:ceiling(own),p=(k:number,s=r)=>{const a=k*P/(16*ARC),c=s*Math.cos(a),n=s*Math.sin(a);return [x+dx*n-dz*c,z+dz*n-dx*c] as const}
+ for(let k=0;k<16*ARC;k++){
  const [a,b]=p(k),[c,d]=p(k+1),[e,f]=p(k,r-.03),[g,h]=p(k+1,r-.03)
  quad(white,a,y,b,c,y,d,c,top,d,a,top,b);quad(oak,e,y,f,g,y,h,g,y+.11,h,e,y+.11,f)
  quad(hall?carpet:stone,x,y,z,a,y,b,c,y,d,x,y,z);quad(dark,x,top,z,a,top,b,c,top,d,x,top,z)
@@ -483,8 +488,8 @@ function wing(u:number,v:number,r:number,b:number,top:number){
 }
 // Quarter-round roof light: tall glazed face on the side given by sign, zinc back.
 function scoop(u:number,v:number,w:number,d:number,y:number,h:number,sign:number){
- const [x,z]=at([u,v]),p=(k:number)=>[x+sign*(w/2-w*Math.sin(k*P/24)),y+h*Math.cos(k*P/24)] as const
- for(let k=0;k<12;k++){
+ const [x,z]=at([u,v]),p=(k:number)=>[x+sign*(w/2-w*Math.sin(k*P/(24*ARC))),y+h*Math.cos(k*P/(24*ARC))] as const
+ for(let k=0;k<12*ARC;k++){
  const [a,e]=p(k),[f,g]=p(k+1)
  quad(zinc,a,e,z-d/2,a,e,z+d/2,f,g,z+d/2,f,g,z-d/2)
  for(const s of [-1,1])quad(concrete,a,y,z+s*d/2,f,y,z+s*d/2,f,g,z+s*d/2,a,e,z+s*d/2)
@@ -701,7 +706,7 @@ function sign([x,z]:readonly [number,number],lines:[number,number,number,number,
  }
 }
 // Every still material shares the baked light. The file name carries the layout it was made for.
-const named={concrete,rubble,carpet,paving,stone,white,sett,rubber,dark,oak,zinc,brass,cloth,grass,opal,copper,plaque,steel,red,kerb,water,pane,glass,sky}
+const named={concrete,rubble,carpet,paving,stone,white,sett,rubber,dark,oak,zinc,brass,cloth,grass,opal,copper,plaque,steel,red,kerb,water,pane,glass,sky,board,partition}
 const names=new Map<T.Material,string>(Object.entries(named).map(([k,m])=>[m,k]))
 export const light={id:'',map:null as T.Texture|null}
 function illuminate(){
@@ -709,7 +714,7 @@ function illuminate(){
  const map=light.map=target.texture
  scene.traverse(o=>{const m=(o as T.Mesh).material as T.MeshStandardMaterial;if(m?.isMeshStandardMaterial){m.lightMap=map;m.lightMapIntensity=1}})
  if(light.id!==bakedFor)console.warn('the light pages were baked for another layout: run pipelines/light.py',light.id,bakedFor)
- Object.assign(window,{light,spots,sheets,cells,planted})
+ Object.assign(window,{light,spots,sheets,cells:[...cells,...probes],planted})
 }
 // Night photographs (Commons, 2009 and 2015) show warm light from the ground on the rubble walls, the portal and the scoops, and lit
 // lanterns along the forecourt. Places between those seen in the photographs are estimates.
@@ -742,10 +747,39 @@ function terrain(){
  ground.onBeforeCompile=grass.onBeforeCompile;ground.customProgramCacheKey=grass.customProgramCacheKey
  free.add(ground)
  names.set(ground,'terrain')
- g.computeVertexNormals();submit(g,ground)
+ g.computeVertexNormals()
+ // The interpretive levels pass below the ground sheet; it stops above them.
+ const flatG=g.toNonIndexed(),q=flatG.getAttribute('position'),keep:number[]=[],nn=flatG.getAttribute('normal'),kn:number[]=[],uv=flatG.getAttribute('uv'),ku:number[]=[]
+ for(let i=0;i<q.count;i+=3){
+  const cx=(q.getX(i)+q.getX(i+1)+q.getX(i+2))/3,cz=(q.getZ(i)+q.getZ(i+1)+q.getZ(i+2))/3
+  if(annex.on&&cx>-40&&cx<-10&&cz>-21&&cz<1)continue
+  for(let k=i;k<i+3;k++){keep.push(q.getX(k),q.getY(k),q.getZ(k));kn.push(nn.getX(k),nn.getY(k),nn.getZ(k));ku.push(uv.getX(k),uv.getY(k))}
+ }
+ const cut=new T.BufferGeometry();cut.setAttribute('position',new T.Float32BufferAttribute(keep,3));cut.setAttribute('normal',new T.Float32BufferAttribute(kn,3));cut.setAttribute('uv',new T.Float32BufferAttribute(ku,2))
+ submit(cut,ground)
+}
+// Small printed notice on a wall, charted like the wall so it takes the same light.
+const notices=new Map<string,T.MeshStandardMaterial>()
+function label(x:number,y:number,z:number,rot:number,lines:string[],w:number,h:number){
+ const key=lines.join('|');let m=notices.get(key)
+ if(!m){
+  const c=document.createElement('canvas');c.width=1024;c.height=Math.round(1024*h/w);const g=c.getContext('2d')!
+  g.fillStyle='#efece4';g.fillRect(0,0,c.width,c.height);g.fillStyle='#2a2824';g.textAlign='center';g.textBaseline='middle'
+  lines.forEach((t,i)=>{g.direction=i?'ltr':'rtl';let size=44;do{g.font=`${size}px Tahoma, sans-serif`;size-=2}while(g.measureText(t).width>980&&size>14);g.fillText(t,512,(i+.5)*c.height/lines.length)})
+  const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;map.anisotropy=software?1:8
+  m=new T.MeshStandardMaterial({map,roughness:.8});notices.set(key,m)
+ }
+ const g=new T.PlaneGeometry(w,h).rotateY(rot).translate(x,y,z).toNonIndexed();g.setAttribute('color',new T.Float32BufferAttribute(new Float32Array(g.getAttribute('position').count*3).fill(1),3));chart(g)
+ if(!batch.has(m))batch.set(m,[]);batch.get(m)!.push(g)
+}
+function annexLevels(){
+ const groups=raise({box,beam,submit,quad,flush:()=>{flush();return zones.at(-1)!},lamp,toned,label,walls:wallLines,mats:{concrete,white,carpet,stone,oak,steel,dark,cloth,partition,brass,board}})
+ // A closed leaf stands in the doorway when the interpretive layer is switched off.
+ box((DOOR.x0+DOOR.x1)/2,(LEVELS[0]+DOOR.top)/2,DOOR.z,DOOR.x1-DOOR.x0,DOOR.top-LEVELS[0],.05,oak);flush();zones.at(-1)!.userData.closed=true
+ return groups
 }
 export function build(){
- atrium();galleries();court();exterior();hang(art);scene.add(art);nightLights();fixtures(scene,dark)
+ atrium();galleries();annexLevels();court();exterior();hang();scene.add(art);nightLights();fixtures(scene,dark)
  // The quarter and everything planted arrive after the museum. Their own materials take open-air light from the reserved patch.
  new T.FileLoader(manager).load('/context.json',raw=>{
   scene.add(city(JSON.parse(String(raw)),manager));grow(scene,manager);if(!software)sow(scene)

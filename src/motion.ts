@@ -3,8 +3,10 @@ import {ground} from './court'
 import {wallLines,obstacles} from './build'
 import {gates} from './door'
 import {Vector3} from 'three'
+import {annexFloor} from './annex'
 const W=X(920),D=Z(366),q=Math.SQRT1_2
 export function floor(x:number,z:number,y:number){
+ const under=annexFloor(x,z,y);if(under)return under
  const r=Math.hypot(x,z),a=(Math.atan2(-z,-x)+Math.PI*2)%(Math.PI*2)
  const t=(x+z)*q,s=Math.abs(x-z)*q
  if(Math.abs(x)<=W&&Math.abs(z)<=D){

@@ -8,3 +8,4 @@ reports/*.npz
 .agents
 graphify-out
 reports/BEFORE_AFTER_COMPARISONS/
+masters/

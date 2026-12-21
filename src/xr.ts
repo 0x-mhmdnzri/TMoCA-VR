@@ -3,6 +3,8 @@ import {renderer,rig,camera,quality,profile,resize} from './render'
 import {scene} from './build'
 import {move,floor,clear} from './motion'
 import {XRHandModelFactory} from 'three/addons/webxr/XRHandModelFactory.js'
+// A work under the controller ray takes the trigger instead of teleporting.
+export const xrPick={fn:null as null|((origin:T.Vector3,dir:T.Vector3)=>boolean)}
 const el=(s:string)=>document.getElementById(s) as HTMLInputElement
 let old=1,lock=false,aim=-1,ready=false,offset=0
 const reticle=new T.Mesh(new T.RingGeometry(.17,.24,36),new T.MeshBasicMaterial({color:0x79ffcc,side:T.DoubleSide}))
@@ -11,7 +13,10 @@ const up=new T.Vector3(0,1,0),handFactory=new XRHandModelFactory()
 const controllers=[0,1].map(i=>{
  const ctrl=renderer.xr.getController(i),hand=renderer.xr.getHand(i)
  hand.add(handFactory.createHandModel(hand,'spheres'));rig.add(ctrl,hand)
- ctrl.addEventListener('selectstart',()=>{aim=i;ready=false})
+ ctrl.addEventListener('selectstart',()=>{
+ const origin=ctrl.getWorldPosition(new T.Vector3()),dir=new T.Vector3(0,0,-1).transformDirection(ctrl.matrixWorld)
+ if(xrPick.fn?.(origin,dir))return
+ aim=i;ready=false})
  ctrl.addEventListener('selectend',()=>{
  if(aim===i&&ready){
  const head=camera.getWorldPosition(new T.Vector3())

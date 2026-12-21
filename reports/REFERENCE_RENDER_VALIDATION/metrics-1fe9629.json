@@ -1,0 +1,118 @@
+{
+ "15": {
+  "startCamera": [
+   -10.8,
+   0.0,
+   -1.65,
+   -1.72,
+   -0.18,
+   68.0
+  ],
+  "startEdgeChamferPx": 11.16,
+  "camera": [
+   -10.8,
+   0.0,
+   -1.65,
+   -1.72,
+   -0.18,
+   68.0
+  ],
+  "evaluations": 1,
+  "ssim": 0.251,
+  "psnr": 10.96,
+  "lpips": 0.705,
+  "edgeChamferPx": 11.16,
+  "meanDeltaE76": 24.5,
+  "size": [
+   640,
+   427
+  ]
+ },
+ "22": {
+  "startCamera": [
+   24.4,
+   0.0,
+   24.4,
+   0.785,
+   0.2,
+   68.0
+  ],
+  "startEdgeChamferPx": 17.39,
+  "camera": [
+   24.4,
+   0.0,
+   24.4,
+   0.785,
+   0.2,
+   68.0
+  ],
+  "evaluations": 1,
+  "ssim": 0.416,
+  "psnr": 10.68,
+  "lpips": 0.702,
+  "edgeChamferPx": 17.44,
+  "meanDeltaE76": 26.1,
+  "size": [
+   640,
+   407
+  ]
+ },
+ "114": {
+  "startCamera": [
+   -7.5,
+   -3.939,
+   0.72,
+   -1.66,
+   0.0,
+   68.0
+  ],
+  "startEdgeChamferPx": 13.02,
+  "camera": [
+   -7.5,
+   -3.939,
+   0.72,
+   -1.66,
+   0.0,
+   68.0
+  ],
+  "evaluations": 1,
+  "ssim": 0.358,
+  "psnr": 13.09,
+  "lpips": 0.766,
+  "edgeChamferPx": 13.02,
+  "meanDeltaE76": 24.4,
+  "size": [
+   640,
+   480
+  ]
+ },
+ "9501": {
+  "startCamera": [
+   -46.193,
+   -1.8,
+   49.573,
+   -0.6,
+   0.0,
+   68.0
+  ],
+  "startEdgeChamferPx": 10.02,
+  "camera": [
+   -46.193,
+   -1.8,
+   49.573,
+   -0.6,
+   0.0,
+   68.0
+  ],
+  "evaluations": 1,
+  "ssim": 0.245,
+  "psnr": 10.69,
+  "lpips": 0.739,
+  "edgeChamferPx": 10.02,
+  "meanDeltaE76": 26.0,
+  "size": [
+   640,
+   380
+  ]
+ }
+}

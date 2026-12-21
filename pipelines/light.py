@@ -212,6 +212,7 @@ def mix():
     probes={}
     for c in json.loads(str(z['cells']))+[dict(id='1',x=-13.6,r=13.6,z=-13.1,b=13.1,y=0)]:
         m=valid&(pos[...,0]>c['x'])&(pos[...,0]<c['r'])&(pos[...,2]>c['z'])&(pos[...,2]<c['b'])&(pos[...,1]>c['y']-(4.1 if c['id']=='1' else .5))&(pos[...,1]<c['y']+2.4)
+        if c['id'].startswith('annex') or c['id']=='stair':m&=~((pos[...,1]<c['y']-.05)&(nor[...,1]<-.5))   # undersides below the annex floors face away from the room (galleries keep the probes their exposure was tuned on)
         if m.sum()>20 and c['id'] not in probes:probes[c['id']]=[float(f'{v:.4g}') for v in im[m][:,:C].mean(0)]
     for _ in range(6):                                     # grow into gaps and buried texels
         w=good.astype('f4');n=cv2.filter2D(w,-1,k,borderType=cv2.BORDER_CONSTANT);f=~good&(n>0)

@@ -1,0 +1,5 @@
+{
+ "note": "Changes to the built display slots, by slot id (see reports/ARTWORK_SLOTS.json): artworkId, frameStyle, fit, widthMeters, heightMeters, isEnabled. Plaques by slot id: placement, localPosition, interactive.",
+ "slots": {},
+ "plaques": {}
+}

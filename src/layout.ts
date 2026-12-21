@@ -121,6 +121,8 @@ for(const c of cells)for(const vertical of [true,false])for(const end of [true,f
  // The vaulted hall is taller than its rounded end.
  if(vaulted(c))openings.push([+vertical,fixed,m-e.r,m+e.r,cells.indexOf(c),cells.findIndex(o=>o.id==='bay'+c.id+'-h')])
  }
+ // Staff door to the interpretive levels (src/annex.ts) at the east end of Gallery 9's north wall.
+ if(c.id==='9'&&!vertical&&!end)cut(-15.85,-14.75)
  if(c.id==='5'&&vertical&&end)cut(Z(gate[0][1]),Z(gate[1][1]))
  if(c.id==='5'&&!vertical&&!end)cut(X(gate[0][0]),X(gate[1][0]))
  // Gallery 3 north room door, and the window slots of the ramp to gallery 2.

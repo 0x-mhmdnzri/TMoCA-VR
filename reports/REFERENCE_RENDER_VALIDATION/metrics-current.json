@@ -1,0 +1,62 @@
+{
+ "15": {
+  "startCamera": [
+   -10.8,
+   0.0,
+   -1.65,
+   -1.72,
+   -0.18,
+   68.0
+  ],
+  "startEdgeChamferPx": 11.21,
+  "camera": [
+   -10.8,
+   0.0,
+   -1.65,
+   -1.72,
+   -0.18,
+   68.0
+  ],
+  "evaluations": 1,
+  "ssim": 0.251,
+  "psnr": 10.97,
+  "lpips": 0.709,
+  "edgeChamferPx": 11.21,
+  "meanDeltaE76": 24.6,
+  "size": [
+   640,
+   427
+  ],
+  "build": "final working tree (software shadow normalBias .2)"
+ },
+ "22": {
+  "startCamera": [
+   24.4,
+   0.0,
+   24.4,
+   0.785,
+   0.2,
+   68.0
+  ],
+  "startEdgeChamferPx": 17.5,
+  "camera": [
+   24.4,
+   0.0,
+   24.4,
+   0.785,
+   0.2,
+   68.0
+  ],
+  "evaluations": 1,
+  "ssim": 0.417,
+  "psnr": 10.69,
+  "lpips": 0.702,
+  "edgeChamferPx": 17.5,
+  "meanDeltaE76": 26.1,
+  "size": [
+   640,
+   407
+  ],
+  "build": "working tree before the software shadow-bias change (.09); otherwise final"
+ }
+}

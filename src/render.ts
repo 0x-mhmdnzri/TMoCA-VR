@@ -1,4 +1,7 @@
 import * as T from 'three'
+import {annex} from './annex'
+import {reach} from './trees'
+import {sharpen as hd} from './hd'
 import {sky as air} from './daylight'
 import {begin} from './environment'
 import {scene,pane,sky,zones,manager} from './build'
@@ -41,10 +44,10 @@ const budgets=[
  {steps:24,shadow:3072,ratio:1.45},
  {steps:18,shadow:2048,ratio:1},
  {steps:12,shadow:1024,ratio:.8},
- {steps:40,shadow:4096,ratio:2.5},
+ {steps:48,shadow:8192,ratio:3},          // Cinematic Ultra: no budget; still bounded by the GPU's largest texture
  {steps:18,shadow:2048,ratio:1.5}
 ]
-export const grassReach=()=>renderer.xr.isPresenting?3.5:[8,6.5,5,0,9,6.5][profile]
+export const grassReach=()=>renderer.xr.isPresenting?3.5:[8,6.5,5,0,12,6.5][profile]
 export const detailed=()=>!software&&(profile<2||profile===4)&&!renderer.xr.isPresenting
 export function quality(i:number){
  profile=i;renderer.shadowMap.enabled=true
@@ -52,9 +55,12 @@ export function quality(i:number){
  sampleTime=count=0
  const size=Math.min(renderer.capabilities.maxTextureSize,software?2048:budgets[i].shadow)
  // The offset must span the filter: about two and a half shadow texels, or grazing beams stripe themselves.
- sun.shadow.normalBias=software?.09:1.65*152/size;sun.shadow.mapSize.set(size,size);sun.shadow.map?.dispose();sun.shadow.map=null
+ sun.shadow.normalBias=software?.2:1.65*152/size;           // software: .09 left light speckle on the zinc vaults; .2 and .35 give the same clean result
+ sun.shadow.mapSize.set(size,size);sun.shadow.map?.dispose();sun.shadow.map=null
  renderer.shadowMap.needsUpdate=true
  scene.getObjectByName('oil')!.visible=detailed()
+ reach.near=i===4&&!software?44:26;reach.mid=software?20:i===4?140:78
+ void hd(scene,i===4&&!software,renderer.capabilities.getMaxAnisotropy(),invalidate)
  resize()
 }
 export function resize(){
@@ -77,6 +83,7 @@ export function cull(all=false,open=false){
  const indoors=rig.position.x<13.7&&(rig.position.x+rig.position.z)*Math.SQRT1_2<15
  const hiddenGarden=g===zones[zones.length-1]&&indoors
  g.visible=all||renderer.shadowMap.needsUpdate||(!hiddenGarden&&(open||d<(g.visible?43:39)*(software?.6:1)))
+ if(g.userData.interpretive&&!annex.on||g.userData.closed&&annex.on)g.visible=false
  }
 }
 let sampleTime=0,count=0

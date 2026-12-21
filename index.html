@@ -21,4 +21,21 @@ fieldset{border:1px solid #fff3;border-radius:5px;margin:0 0 12px;padding:8px 12
 <label><span id="artName"></span><input type="checkbox" id="art" checked></label><label><span id="compare"></span><select id="photo"><option value="0">—</option><option>15</option><option>22</option><option>9501</option><option>114</option></select></label>
 <label><span id="closeName"></span><select id="close"></select></label>
 <div id="help"></div><hr><small id="note"></small><br><a style="color:inherit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors · ODbL</a> · <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a> · <a style="color:inherit" href="https://polyhaven.com/" target="_blank" rel="noopener">Poly Haven CC0</a></section><div id="meter"></div>
+<dialog id="work" aria-labelledby="workName">
+<button id="workClose" aria-label="Close">×</button>
+<div class="lightbox"><img id="repro" alt=""></div>
+<section>
+<h2 id="workName"></h2>
+<p id="workText" dir="auto"></p>
+<details><summary data-fa="ثبت تصویر و توضیحات" data-en="Edit image and label"></summary>
+<small data-fa="ذخیره فقط در همین مرورگر انجام می‌شود." data-en="Changes are saved only in this browser."></small>
+<label><span data-fa="عنوان" data-en="Title"></span><input id="workTitle" maxlength="96" dir="auto"></label>
+<label><span data-fa="توضیحات" data-en="Description"></span><textarea rows="4" dir="auto" maxlength="350" id="workDetails"></textarea></label>
+<input aria-label="Image" type="file" id="workFile" accept="image/jpeg,image/png,image/webp">
+<button id="workSave" data-fa="ذخیره در مرورگر" data-en="Save in browser"></button>
+<button id="workExport" data-fa="خروجی قاب برای نمایشگاه" data-en="Export frame"></button>
+<output id="workStatus"  role="status"></output>
+</details>
+</section>
+</dialog>
 <script type="module" src="/src/main.ts"></script></body></html>

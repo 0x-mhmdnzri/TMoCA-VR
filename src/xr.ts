@@ -1,6 +1,7 @@
+import {selectVR} from './collection'
 import * as T from 'three'
 import {renderer,rig,camera,quality,profile,resize} from './render'
-import {scene} from './build'
+import {scene,art} from './build'
 import {move,floor,clear} from './motion'
 import {XRHandModelFactory} from 'three/addons/webxr/XRHandModelFactory.js'
 const el=(s:string)=>document.getElementById(s) as HTMLInputElement
@@ -11,7 +12,7 @@ const up=new T.Vector3(0,1,0),handFactory=new XRHandModelFactory()
 const controllers=[0,1].map(i=>{
  const ctrl=renderer.xr.getController(i),hand=renderer.xr.getHand(i)
  hand.add(handFactory.createHandModel(hand,'spheres'));rig.add(ctrl,hand)
- ctrl.addEventListener('selectstart',()=>{aim=i;ready=false})
+ ctrl.addEventListener('selectstart',()=>{if(selectVR(scene,art,ctrl)){aim=-1;ready=false;return}aim=i;ready=false})
  ctrl.addEventListener('selectend',()=>{
  if(aim===i&&ready){
  const head=camera.getWorldPosition(new T.Vector3())

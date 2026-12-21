@@ -1,3 +1,6 @@
+import './collection.css'
+import {collection,inspecting} from './collection'
+import {rooms} from './offices'
 import * as T from 'three'
 import {scene,manager,build,art,light,late} from './build'
 import {portraits,tend} from './trees'
@@ -30,11 +33,17 @@ const notes:Record<string,string[]>={
  '7':['رمپ بلندی در امتداد حیاط که گالری ۶ را به گالری ۸ می‌رساند.','A long ramp beside the court, from Gallery 6 down to Gallery 8.'],
  vault:['نور از پنجره‌های بالای دیوار بر طاق‌های کناری می‌تابد. تابلوها فرضی‌اند.','Clerestory light washes the side vaults. The paintings are invented placeholders.']
 }
-function note(k:string){return notes[['2','3','4','6'].includes(k)?'vault':k]?.[+en]??''}
+names.helix=['پلکان اداری','Office stair']
+names.admin0=['پای رمپ · ورودی ادارات','Foot of ramp · Offices']
+for(let i=1;i<=3;i++)names['admin'+i]=['اداری −'+i,'Offices B'+i]
+for(const r of rooms)names[r.id]=[r.fa+' · −'+r.storey,r.en+' · B'+r.storey]
+function note(k:string){
+ if(/^(office|admin|helix)/.test(k))return word('طرح پیشنهادی بر پایهٔ فهرست واحدهای موزه. جای اتاق‌ها و پلکان تخمینی است.','Study based on the published department list. Floor assignments and stair are conjectural.')
+ return notes[['2','3','4','6'].includes(k)?'vault':k]?.[+en]??''}
 function name(k:string){return names[k]?.[+en]??word('گالری ','Gallery ')+k}
 function translate(){
  document.documentElement.dir=en?'ltr':'rtl';document.documentElement.lang=en?'en':'fa'
- const strings={planToggle:['پلان','Plan'],title:['موزه هنرهای معاصر تهران','Tehran Museum of Contemporary Art'],enter:['شروع بازدید ←','Start the visit →'],tour:['تور خودکار','Guided walk'],artName:['تابلوهای فرضی','Placeholder art'],audioName:['صدا','Sound'],settings:['راهنما و تنظیمات','Controls'],dest:['مقصد','Go to'],vel:['سرعت','Speed'],sens:['حساسیت','Sensitivity'],seat:['حالت نشسته','Seated VR'],turn:['چرخش پیوسته','Smooth turn'],tele:['فقط پرش در VR','Teleport only'],compare:['تطبیق عکس','Photo overlay'],gfx:['کیفیت','Quality'],guide:['بازسازی آزمایشی · ابعاد و مسیرها تخمینی‌اند','Experimental reconstruction · Estimated dimensions and routes'],help:['حرکت با WASD یا فلش، دویدن با Shift، نگاه با ماوس یا لمس، آزادسازی با Esc، پلان با P، تور با T، تنظیمات با M و مقایسه با C','WASD or arrows to walk · Shift to run · drag to look · Esc releases mouse · P plan · T tour · M menu · C compare'],note:['شماره‌گذاری و مکان خدمات قطعی نیست. تابلوها ساختگی‌اند و آثار موزه را نشان نمی‌دهند. VR به هدست سازگار نیاز دارد.','Room numbering and amenities are approximate. Paintings are invented, not collection works. VR requires compatible hardware.']}
+ const strings={planToggle:['پلان','Plan'],title:['موزه هنرهای معاصر تهران','Tehran Museum of Contemporary Art'],enter:['شروع بازدید ←','Start the visit →'],tour:['تور خودکار','Guided walk'],artName:['تابلوها و پلاک‌ها','Art and labels'],audioName:['صدا','Sound'],settings:['راهنما و تنظیمات','Controls'],dest:['مقصد','Go to'],vel:['سرعت','Speed'],sens:['حساسیت','Sensitivity'],seat:['حالت نشسته','Seated VR'],turn:['چرخش پیوسته','Smooth turn'],tele:['فقط پرش در VR','Teleport only'],compare:['تطبیق عکس','Photo overlay'],gfx:['کیفیت','Quality'],guide:['بازسازی آزمایشی · ابعاد و مسیرها تخمینی‌اند','Experimental reconstruction · Estimated dimensions and routes'],help:['حرکت با WASD یا فلش، دویدن با Shift، نگاه با ماوس یا لمس، آزادسازی با Esc، پلان با P، تور با T، تنظیمات با M و مقایسه با C','WASD or arrows to walk · Shift to run · drag to look · Esc releases mouse · P plan · T tour · M menu · C compare'],note:['شماره‌گذاری و مکان خدمات قطعی نیست. برای دیدن یا ثبت تصویر، روی قاب یا پلاک کنارش بزنید. تابلوهای اولیه فرضی‌اند. VR به هدست سازگار نیاز دارد.','Room numbering and amenities are approximate. Click any picture or plaque to view or edit it. Initial works are invented. VR requires compatible hardware.']}
  for(const [k,v] of Object.entries(strings))$(k).textContent=v[+en]
  $('lang').textContent=en?'فا':'EN';label();words(en)
  $('where').innerHTML=['air',...Object.keys(stops)].map(k=>'<option value="'+k+'">'+name(k)+'</option>').join('')
@@ -56,7 +65,7 @@ $('settings').onclick=menu;$('lang').onclick=()=>{en=!en;translate()}
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
 $('where').onchange=()=>go($('where').value)
 const graphics=$('quality') as unknown as HTMLSelectElement
-graphics.selectedIndex=software?2:innerWidth<750?2:1;graphics.onchange=()=>quality(graphics.selectedIndex)
+graphics.selectedIndex=software?2:innerWidth<750?2:4;graphics.onchange=()=>quality(graphics.selectedIndex)
 $('enter').onclick=play
 $('tour').onclick=()=>{if(leg>=0){leg=-1;document.body.classList.remove('touring');return}sound($('audio').checked);go('1');leg=0;stuck=0;playing=true;document.body.classList.add('play','touring')}
 $('audio').onchange=()=>sound($('audio').checked)
@@ -64,7 +73,7 @@ $('vr').addEventListener('click',()=>sound($('audio').checked))
 $('art').onchange=()=>{art.visible=$('art').checked;invalidate()}
 const keys=new Set<string>(),velocity=new T.Vector3(),stick=new T.Vector2()
 window.onkeydown=e=>{
- if((e.target as HTMLElement).matches('select,input'))return
+ if(inspecting()||(e.target as HTMLElement).matches('select,input,textarea'))return
  keys.add(e.code);if(e.repeat)return
  if(/^(Arrow|Key[WASD]$)/.test(e.code))halt()
  if(e.code==='KeyT')$('tour').click()
@@ -82,7 +91,7 @@ let dragging=false
 renderer.domElement.onpointerdown=e=>{
  if(!$('menu').hidden){$('menu').hidden=true;return}
  halt();dragging=true;renderer.domElement.setPointerCapture(e.pointerId)
- if(playing&&e.pointerType==='mouse'&&!document.pointerLockElement)play()
+ if(playing&&e.pointerType==='mouse'&&!document.pointerLockElement&&e.button===2)play()
 }
 renderer.domElement.onpointerup=renderer.domElement.onpointercancel=()=>dragging=false
 document.onpointermove=e=>{
@@ -109,7 +118,9 @@ manager.onLoad=()=>{
 }
 late.run=simplify
 let ready=false
-build();simplify();start();translate();controls(()=>{wake();invalidate()},view);go('entry');quality(graphics.selectedIndex)
+build();simplify()
+collection(scene,art,camera,renderer.domElement,light.map!,invalidate,()=>{halt();keys.clear();stick.set(0,0);velocity.set(0,0,0)})
+start();translate();controls(()=>{wake();invalidate()},view);go('entry');quality(graphics.selectedIndex)
 $('ref').src='/ref15.jpg'
 // Eyes adapt gently between daylight and the galleries.
 const outside=()=>['entry','garden','court','terrace','air'].includes(here)&&!(here==='entry'&&(rig.position.x+rig.position.z)*Math.SQRT1_2<24.2)

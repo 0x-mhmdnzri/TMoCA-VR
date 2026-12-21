@@ -2,7 +2,7 @@
  "note": "No fixture model, output or colour temperature is known. Nothing here was measured or read from a data sheet.",
  "count": {
   "accent": 75,
-  "wide": 326,
+  "wide": 429,
   "ground": 24,
   "globe": 15
  },
@@ -5771,7 +5771,7 @@
     -1,
     0
    ],
-   "dimmer": 0.38
+   "dimmer": 0.37
   },
   {
    "id": 361,
@@ -5787,7 +5787,7 @@
     -1,
     0
    ],
-   "dimmer": 0.46
+   "dimmer": 0.41
   },
   {
    "id": 362,
@@ -5835,7 +5835,7 @@
     -1,
     0
    ],
-   "dimmer": 0.39
+   "dimmer": 0.38
   },
   {
    "id": 365,
@@ -5851,7 +5851,7 @@
     -1,
     0
    ],
-   "dimmer": 0.46
+   "dimmer": 0.43
   },
   {
    "id": 366,
@@ -6368,6 +6368,1654 @@
   {
    "id": 398,
    "kind": "wide",
+   "room": "atrium",
+   "position": [
+    -11.65,
+    -1.1,
+    3.76
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.67
+  },
+  {
+   "id": 399,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    -10.33,
+    -1.7,
+    5.72
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.74
+  },
+  {
+   "id": 400,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    -10.58,
+    -2.55,
+    7.55
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.74
+  },
+  {
+   "id": 401,
+   "kind": "wide",
+   "room": "atrium",
+   "position": [
+    -12.41,
+    -3.4,
+    7.8
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.96
+  },
+  {
+   "id": 402,
+   "kind": "wide",
+   "room": "office stair",
+   "position": [
+    -13.12,
+    -4.25,
+    6.09
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.29
+  },
+  {
+   "id": 403,
+   "kind": "wide",
+   "room": "administration B1",
+   "position": [
+    -15.15,
+    -4.48,
+    3.73
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.01
+  },
+  {
+   "id": 404,
+   "kind": "wide",
+   "room": "administration B1",
+   "position": [
+    -18.15,
+    -4.48,
+    3.73
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.19
+  },
+  {
+   "id": 405,
+   "kind": "wide",
+   "room": "administration B1",
+   "position": [
+    -21.15,
+    -4.48,
+    3.73
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.5
+  },
+  {
+   "id": 406,
+   "kind": "wide",
+   "room": "administration B1",
+   "position": [
+    -24.15,
+    -4.48,
+    3.73
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.2
+  },
+  {
+   "id": 407,
+   "kind": "wide",
+   "room": "administration B1",
+   "position": [
+    -27.15,
+    -4.48,
+    3.73
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.03
+  },
+  {
+   "id": 408,
+   "kind": "wide",
+   "room": "administration B1",
+   "position": [
+    -17.58,
+    -4.51,
+    1.63
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.68
+  },
+  {
+   "id": 409,
+   "kind": "wide",
+   "room": "administration B1",
+   "position": [
+    -17.58,
+    -4.51,
+    -0.17
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.18
+  },
+  {
+   "id": 410,
+   "kind": "wide",
+   "room": "administration B1",
+   "position": [
+    -15.42,
+    -4.51,
+    1.63
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.73
+  },
+  {
+   "id": 411,
+   "kind": "wide",
+   "room": "administration B1",
+   "position": [
+    -15.42,
+    -4.51,
+    -0.17
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.85
+  },
+  {
+   "id": 412,
+   "kind": "wide",
+   "room": "administration B1",
+   "position": [
+    -22.38,
+    -4.51,
+    1.63
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.63
+  },
+  {
+   "id": 413,
+   "kind": "wide",
+   "room": "administration B1",
+   "position": [
+    -22.38,
+    -4.51,
+    -0.17
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.18
+  },
+  {
+   "id": 414,
+   "kind": "wide",
+   "room": "administration B1",
+   "position": [
+    -20.22,
+    -4.51,
+    1.63
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.62
+  },
+  {
+   "id": 415,
+   "kind": "wide",
+   "room": "administration B1",
+   "position": [
+    -20.22,
+    -4.51,
+    -0.17
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.85
+  },
+  {
+   "id": 416,
+   "kind": "wide",
+   "room": "administration B1",
+   "position": [
+    -27.18,
+    -4.51,
+    1.63
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.73
+  },
+  {
+   "id": 417,
+   "kind": "wide",
+   "room": "administration B1",
+   "position": [
+    -27.18,
+    -4.51,
+    -0.17
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.18
+  },
+  {
+   "id": 418,
+   "kind": "wide",
+   "room": "administration B1",
+   "position": [
+    -25.02,
+    -4.51,
+    1.63
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.67
+  },
+  {
+   "id": 419,
+   "kind": "wide",
+   "room": "administration B1",
+   "position": [
+    -25.02,
+    -4.51,
+    -0.17
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.85
+  },
+  {
+   "id": 420,
+   "kind": "wide",
+   "room": "administration B1",
+   "position": [
+    -17.58,
+    -4.51,
+    5.84
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.68
+  },
+  {
+   "id": 421,
+   "kind": "wide",
+   "room": "administration B1",
+   "position": [
+    -17.58,
+    -4.51,
+    7.64
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.18
+  },
+  {
+   "id": 422,
+   "kind": "wide",
+   "room": "administration B1",
+   "position": [
+    -15.42,
+    -4.51,
+    5.84
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.73
+  },
+  {
+   "id": 423,
+   "kind": "wide",
+   "room": "administration B1",
+   "position": [
+    -15.42,
+    -4.51,
+    7.64
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.85
+  },
+  {
+   "id": 424,
+   "kind": "wide",
+   "room": "administration B1",
+   "position": [
+    -22.38,
+    -4.51,
+    5.84
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.63
+  },
+  {
+   "id": 425,
+   "kind": "wide",
+   "room": "administration B1",
+   "position": [
+    -22.38,
+    -4.51,
+    7.64
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.18
+  },
+  {
+   "id": 426,
+   "kind": "wide",
+   "room": "administration B1",
+   "position": [
+    -20.22,
+    -4.51,
+    5.84
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.62
+  },
+  {
+   "id": 427,
+   "kind": "wide",
+   "room": "administration B1",
+   "position": [
+    -20.22,
+    -4.51,
+    7.64
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.85
+  },
+  {
+   "id": 428,
+   "kind": "wide",
+   "room": "administration B1",
+   "position": [
+    -27.18,
+    -4.51,
+    5.84
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.73
+  },
+  {
+   "id": 429,
+   "kind": "wide",
+   "room": "administration B1",
+   "position": [
+    -27.18,
+    -4.51,
+    7.64
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.18
+  },
+  {
+   "id": 430,
+   "kind": "wide",
+   "room": "administration B1",
+   "position": [
+    -25.02,
+    -4.51,
+    5.84
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.67
+  },
+  {
+   "id": 431,
+   "kind": "wide",
+   "room": "administration B1",
+   "position": [
+    -25.02,
+    -4.51,
+    7.64
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.85
+  },
+  {
+   "id": 432,
+   "kind": "wide",
+   "room": "office stair",
+   "position": [
+    -11.65,
+    -4.5,
+    3.76
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.89
+  },
+  {
+   "id": 433,
+   "kind": "wide",
+   "room": "office stair",
+   "position": [
+    -10.33,
+    -5.1,
+    5.72
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.7
+  },
+  {
+   "id": 434,
+   "kind": "wide",
+   "room": "office stair",
+   "position": [
+    -10.58,
+    -5.95,
+    7.55
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.69
+  },
+  {
+   "id": 435,
+   "kind": "wide",
+   "room": "office stair",
+   "position": [
+    -12.41,
+    -6.8,
+    7.8
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.96
+  },
+  {
+   "id": 436,
+   "kind": "wide",
+   "room": "office stair",
+   "position": [
+    -13.12,
+    -7.65,
+    6.09
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.29
+  },
+  {
+   "id": 437,
+   "kind": "wide",
+   "room": "administration B2",
+   "position": [
+    -15.15,
+    -7.88,
+    3.73
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.01
+  },
+  {
+   "id": 438,
+   "kind": "wide",
+   "room": "administration B2",
+   "position": [
+    -18.15,
+    -7.88,
+    3.73
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.19
+  },
+  {
+   "id": 439,
+   "kind": "wide",
+   "room": "administration B2",
+   "position": [
+    -21.15,
+    -7.88,
+    3.73
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.5
+  },
+  {
+   "id": 440,
+   "kind": "wide",
+   "room": "administration B2",
+   "position": [
+    -24.15,
+    -7.88,
+    3.73
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.2
+  },
+  {
+   "id": 441,
+   "kind": "wide",
+   "room": "administration B2",
+   "position": [
+    -27.15,
+    -7.88,
+    3.73
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.03
+  },
+  {
+   "id": 442,
+   "kind": "wide",
+   "room": "administration B2",
+   "position": [
+    -17.58,
+    -7.91,
+    1.63
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.68
+  },
+  {
+   "id": 443,
+   "kind": "wide",
+   "room": "administration B2",
+   "position": [
+    -17.58,
+    -7.91,
+    -0.17
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.18
+  },
+  {
+   "id": 444,
+   "kind": "wide",
+   "room": "administration B2",
+   "position": [
+    -15.42,
+    -7.91,
+    1.63
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.73
+  },
+  {
+   "id": 445,
+   "kind": "wide",
+   "room": "administration B2",
+   "position": [
+    -15.42,
+    -7.91,
+    -0.17
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.85
+  },
+  {
+   "id": 446,
+   "kind": "wide",
+   "room": "administration B2",
+   "position": [
+    -22.38,
+    -7.91,
+    1.63
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.63
+  },
+  {
+   "id": 447,
+   "kind": "wide",
+   "room": "administration B2",
+   "position": [
+    -22.38,
+    -7.91,
+    -0.17
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.18
+  },
+  {
+   "id": 448,
+   "kind": "wide",
+   "room": "administration B2",
+   "position": [
+    -20.22,
+    -7.91,
+    1.63
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.62
+  },
+  {
+   "id": 449,
+   "kind": "wide",
+   "room": "administration B2",
+   "position": [
+    -20.22,
+    -7.91,
+    -0.17
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.85
+  },
+  {
+   "id": 450,
+   "kind": "wide",
+   "room": "administration B2",
+   "position": [
+    -27.18,
+    -7.91,
+    1.63
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.73
+  },
+  {
+   "id": 451,
+   "kind": "wide",
+   "room": "administration B2",
+   "position": [
+    -27.18,
+    -7.91,
+    -0.17
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.18
+  },
+  {
+   "id": 452,
+   "kind": "wide",
+   "room": "administration B2",
+   "position": [
+    -25.02,
+    -7.91,
+    1.63
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.67
+  },
+  {
+   "id": 453,
+   "kind": "wide",
+   "room": "administration B2",
+   "position": [
+    -25.02,
+    -7.91,
+    -0.17
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.85
+  },
+  {
+   "id": 454,
+   "kind": "wide",
+   "room": "administration B2",
+   "position": [
+    -17.58,
+    -7.91,
+    5.84
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.68
+  },
+  {
+   "id": 455,
+   "kind": "wide",
+   "room": "administration B2",
+   "position": [
+    -17.58,
+    -7.91,
+    7.64
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.18
+  },
+  {
+   "id": 456,
+   "kind": "wide",
+   "room": "administration B2",
+   "position": [
+    -15.42,
+    -7.91,
+    5.84
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.73
+  },
+  {
+   "id": 457,
+   "kind": "wide",
+   "room": "administration B2",
+   "position": [
+    -15.42,
+    -7.91,
+    7.64
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.85
+  },
+  {
+   "id": 458,
+   "kind": "wide",
+   "room": "administration B2",
+   "position": [
+    -22.38,
+    -7.91,
+    5.84
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.63
+  },
+  {
+   "id": 459,
+   "kind": "wide",
+   "room": "administration B2",
+   "position": [
+    -22.38,
+    -7.91,
+    7.64
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.18
+  },
+  {
+   "id": 460,
+   "kind": "wide",
+   "room": "administration B2",
+   "position": [
+    -20.22,
+    -7.91,
+    5.84
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.62
+  },
+  {
+   "id": 461,
+   "kind": "wide",
+   "room": "administration B2",
+   "position": [
+    -20.22,
+    -7.91,
+    7.64
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.85
+  },
+  {
+   "id": 462,
+   "kind": "wide",
+   "room": "administration B2",
+   "position": [
+    -27.18,
+    -7.91,
+    5.84
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.73
+  },
+  {
+   "id": 463,
+   "kind": "wide",
+   "room": "administration B2",
+   "position": [
+    -27.18,
+    -7.91,
+    7.64
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.75
+  },
+  {
+   "id": 464,
+   "kind": "wide",
+   "room": "administration B2",
+   "position": [
+    -25.02,
+    -7.91,
+    5.84
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.67
+  },
+  {
+   "id": 465,
+   "kind": "wide",
+   "room": "administration B2",
+   "position": [
+    -25.02,
+    -7.91,
+    7.64
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.75
+  },
+  {
+   "id": 466,
+   "kind": "wide",
+   "room": "office stair",
+   "position": [
+    -11.65,
+    -7.9,
+    3.76
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.89
+  },
+  {
+   "id": 467,
+   "kind": "wide",
+   "room": "office stair",
+   "position": [
+    -10.33,
+    -8.5,
+    5.72
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.7
+  },
+  {
+   "id": 468,
+   "kind": "wide",
+   "room": "office stair",
+   "position": [
+    -10.58,
+    -9.35,
+    7.55
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.69
+  },
+  {
+   "id": 469,
+   "kind": "wide",
+   "room": "office stair",
+   "position": [
+    -12.41,
+    -10.2,
+    7.8
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.96
+  },
+  {
+   "id": 470,
+   "kind": "wide",
+   "room": "office stair",
+   "position": [
+    -13.12,
+    -11.05,
+    6.09
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.29
+  },
+  {
+   "id": 471,
+   "kind": "wide",
+   "room": "administration B3",
+   "position": [
+    -15.15,
+    -11.28,
+    3.73
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.01
+  },
+  {
+   "id": 472,
+   "kind": "wide",
+   "room": "administration B3",
+   "position": [
+    -18.15,
+    -11.28,
+    3.73
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.19
+  },
+  {
+   "id": 473,
+   "kind": "wide",
+   "room": "administration B3",
+   "position": [
+    -21.15,
+    -11.28,
+    3.73
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.5
+  },
+  {
+   "id": 474,
+   "kind": "wide",
+   "room": "administration B3",
+   "position": [
+    -24.15,
+    -11.28,
+    3.73
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.2
+  },
+  {
+   "id": 475,
+   "kind": "wide",
+   "room": "administration B3",
+   "position": [
+    -27.15,
+    -11.28,
+    3.73
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.03
+  },
+  {
+   "id": 476,
+   "kind": "wide",
+   "room": "administration B3",
+   "position": [
+    -17.58,
+    -11.31,
+    1.63
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.68
+  },
+  {
+   "id": 477,
+   "kind": "wide",
+   "room": "administration B3",
+   "position": [
+    -17.58,
+    -11.31,
+    -0.17
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.18
+  },
+  {
+   "id": 478,
+   "kind": "wide",
+   "room": "administration B3",
+   "position": [
+    -15.42,
+    -11.31,
+    1.63
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.73
+  },
+  {
+   "id": 479,
+   "kind": "wide",
+   "room": "administration B3",
+   "position": [
+    -15.42,
+    -11.31,
+    -0.17
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.85
+  },
+  {
+   "id": 480,
+   "kind": "wide",
+   "room": "administration B3",
+   "position": [
+    -22.38,
+    -11.31,
+    1.63
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.63
+  },
+  {
+   "id": 481,
+   "kind": "wide",
+   "room": "administration B3",
+   "position": [
+    -22.38,
+    -11.31,
+    -0.17
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.18
+  },
+  {
+   "id": 482,
+   "kind": "wide",
+   "room": "administration B3",
+   "position": [
+    -20.22,
+    -11.31,
+    1.63
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.62
+  },
+  {
+   "id": 483,
+   "kind": "wide",
+   "room": "administration B3",
+   "position": [
+    -20.22,
+    -11.31,
+    -0.17
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.85
+  },
+  {
+   "id": 484,
+   "kind": "wide",
+   "room": "administration B3",
+   "position": [
+    -27.18,
+    -11.31,
+    1.63
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.73
+  },
+  {
+   "id": 485,
+   "kind": "wide",
+   "room": "administration B3",
+   "position": [
+    -27.18,
+    -11.31,
+    -0.17
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.18
+  },
+  {
+   "id": 486,
+   "kind": "wide",
+   "room": "administration B3",
+   "position": [
+    -25.02,
+    -11.31,
+    1.63
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.67
+  },
+  {
+   "id": 487,
+   "kind": "wide",
+   "room": "administration B3",
+   "position": [
+    -25.02,
+    -11.31,
+    -0.17
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.85
+  },
+  {
+   "id": 488,
+   "kind": "wide",
+   "room": "administration B3",
+   "position": [
+    -17.58,
+    -11.31,
+    5.84
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.68
+  },
+  {
+   "id": 489,
+   "kind": "wide",
+   "room": "administration B3",
+   "position": [
+    -17.58,
+    -11.31,
+    7.64
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.18
+  },
+  {
+   "id": 490,
+   "kind": "wide",
+   "room": "administration B3",
+   "position": [
+    -15.42,
+    -11.31,
+    5.84
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.73
+  },
+  {
+   "id": 491,
+   "kind": "wide",
+   "room": "administration B3",
+   "position": [
+    -15.42,
+    -11.31,
+    7.64
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.85
+  },
+  {
+   "id": 492,
+   "kind": "wide",
+   "room": "administration B3",
+   "position": [
+    -22.38,
+    -11.31,
+    5.84
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.63
+  },
+  {
+   "id": 493,
+   "kind": "wide",
+   "room": "administration B3",
+   "position": [
+    -22.38,
+    -11.31,
+    7.64
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.18
+  },
+  {
+   "id": 494,
+   "kind": "wide",
+   "room": "administration B3",
+   "position": [
+    -20.22,
+    -11.31,
+    5.84
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.62
+  },
+  {
+   "id": 495,
+   "kind": "wide",
+   "room": "administration B3",
+   "position": [
+    -20.22,
+    -11.31,
+    7.64
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.85
+  },
+  {
+   "id": 496,
+   "kind": "wide",
+   "room": "administration B3",
+   "position": [
+    -27.18,
+    -11.31,
+    5.84
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.73
+  },
+  {
+   "id": 497,
+   "kind": "wide",
+   "room": "administration B3",
+   "position": [
+    -27.18,
+    -11.31,
+    7.64
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.75
+  },
+  {
+   "id": 498,
+   "kind": "wide",
+   "room": "administration B3",
+   "position": [
+    -25.02,
+    -11.31,
+    5.84
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.67
+  },
+  {
+   "id": 499,
+   "kind": "wide",
+   "room": "administration B3",
+   "position": [
+    -25.02,
+    -11.31,
+    7.64
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 0.75
+  },
+  {
+   "id": 500,
+   "kind": "wide",
+   "room": "office stair",
+   "position": [
+    -11.65,
+    -11.3,
+    3.76
+   ],
+   "aim": [
+    0,
+    -1,
+    0
+   ],
+   "dimmer": 1.13
+  },
+  {
+   "id": 501,
+   "kind": "wide",
    "room": "outside",
    "position": [
     13.1,
@@ -6382,7 +8030,7 @@
    "dimmer": 0.68
   },
   {
-   "id": 399,
+   "id": 502,
    "kind": "wide",
    "room": "outside",
    "position": [
@@ -6398,7 +8046,7 @@
    "dimmer": 0.63
   },
   {
-   "id": 400,
+   "id": 503,
    "kind": "wide",
    "room": "outside",
    "position": [
@@ -6414,7 +8062,7 @@
    "dimmer": 0.63
   },
   {
-   "id": 401,
+   "id": 504,
    "kind": "wide",
    "room": "outside",
    "position": [
@@ -6430,7 +8078,7 @@
    "dimmer": 0.69
   },
   {
-   "id": 402,
+   "id": 505,
    "kind": "ground",
    "room": "outside",
    "position": [
@@ -6446,7 +8094,7 @@
    "dimmer": 1.5
   },
   {
-   "id": 403,
+   "id": 506,
    "kind": "ground",
    "room": "outside",
    "position": [
@@ -6462,7 +8110,7 @@
    "dimmer": 1.5
   },
   {
-   "id": 404,
+   "id": 507,
    "kind": "ground",
    "room": "outside",
    "position": [
@@ -6478,7 +8126,7 @@
    "dimmer": 1.5
   },
   {
-   "id": 405,
+   "id": 508,
    "kind": "ground",
    "room": "outside",
    "position": [
@@ -6494,7 +8142,7 @@
    "dimmer": 1.5
   },
   {
-   "id": 406,
+   "id": 509,
    "kind": "ground",
    "room": "outside",
    "position": [
@@ -6510,7 +8158,7 @@
    "dimmer": 1.5
   },
   {
-   "id": 407,
+   "id": 510,
    "kind": "ground",
    "room": "outside",
    "position": [
@@ -6526,7 +8174,7 @@
    "dimmer": 1.5
   },
   {
-   "id": 408,
+   "id": 511,
    "kind": "ground",
    "room": "outside",
    "position": [
@@ -6542,7 +8190,7 @@
    "dimmer": 1.5
   },
   {
-   "id": 409,
+   "id": 512,
    "kind": "ground",
    "room": "outside",
    "position": [
@@ -6558,7 +8206,7 @@
    "dimmer": 1.5
   },
   {
-   "id": 410,
+   "id": 513,
    "kind": "ground",
    "room": "outside",
    "position": [
@@ -6574,7 +8222,7 @@
    "dimmer": 1.5
   },
   {
-   "id": 411,
+   "id": 514,
    "kind": "ground",
    "room": "outside",
    "position": [
@@ -6590,7 +8238,7 @@
    "dimmer": 1.5
   },
   {
-   "id": 412,
+   "id": 515,
    "kind": "ground",
    "room": "outside",
    "position": [
@@ -6606,7 +8254,7 @@
    "dimmer": 1.5
   },
   {
-   "id": 413,
+   "id": 516,
    "kind": "ground",
    "room": "outside",
    "position": [
@@ -6622,7 +8270,7 @@
    "dimmer": 1.5
   },
   {
-   "id": 414,
+   "id": 517,
    "kind": "ground",
    "room": "outside",
    "position": [
@@ -6638,7 +8286,7 @@
    "dimmer": 1.5
   },
   {
-   "id": 415,
+   "id": 518,
    "kind": "ground",
    "room": "outside",
    "position": [
@@ -6654,7 +8302,7 @@
    "dimmer": 1.5
   },
   {
-   "id": 416,
+   "id": 519,
    "kind": "ground",
    "room": "outside",
    "position": [
@@ -6670,7 +8318,7 @@
    "dimmer": 1.5
   },
   {
-   "id": 417,
+   "id": 520,
    "kind": "ground",
    "room": "outside",
    "position": [
@@ -6686,7 +8334,7 @@
    "dimmer": 1.5
   },
   {
-   "id": 418,
+   "id": 521,
    "kind": "ground",
    "room": "outside",
    "position": [
@@ -6702,7 +8350,7 @@
    "dimmer": 1.5
   },
   {
-   "id": 419,
+   "id": 522,
    "kind": "ground",
    "room": "outside",
    "position": [
@@ -6718,7 +8366,7 @@
    "dimmer": 1.5
   },
   {
-   "id": 420,
+   "id": 523,
    "kind": "ground",
    "room": "outside",
    "position": [
@@ -6734,7 +8382,7 @@
    "dimmer": 1.5
   },
   {
-   "id": 421,
+   "id": 524,
    "kind": "ground",
    "room": "outside",
    "position": [
@@ -6750,7 +8398,7 @@
    "dimmer": 1.5
   },
   {
-   "id": 422,
+   "id": 525,
    "kind": "globe",
    "room": "outside",
    "position": [
@@ -6766,7 +8414,7 @@
    "dimmer": 1.0
   },
   {
-   "id": 423,
+   "id": 526,
    "kind": "globe",
    "room": "outside",
    "position": [
@@ -6782,7 +8430,7 @@
    "dimmer": 1.0
   },
   {
-   "id": 424,
+   "id": 527,
    "kind": "globe",
    "room": "outside",
    "position": [
@@ -6798,7 +8446,7 @@
    "dimmer": 1.0
   },
   {
-   "id": 425,
+   "id": 528,
    "kind": "globe",
    "room": "outside",
    "position": [
@@ -6814,7 +8462,7 @@
    "dimmer": 1.0
   },
   {
-   "id": 426,
+   "id": 529,
    "kind": "globe",
    "room": "outside",
    "position": [
@@ -6830,7 +8478,7 @@
    "dimmer": 1.0
   },
   {
-   "id": 427,
+   "id": 530,
    "kind": "globe",
    "room": "outside",
    "position": [
@@ -6846,7 +8494,7 @@
    "dimmer": 1.0
   },
   {
-   "id": 428,
+   "id": 531,
    "kind": "globe",
    "room": "outside",
    "position": [
@@ -6862,7 +8510,7 @@
    "dimmer": 1.0
   },
   {
-   "id": 429,
+   "id": 532,
    "kind": "globe",
    "room": "outside",
    "position": [
@@ -6878,7 +8526,7 @@
    "dimmer": 1.0
   },
   {
-   "id": 430,
+   "id": 533,
    "kind": "globe",
    "room": "outside",
    "position": [
@@ -6894,7 +8542,7 @@
    "dimmer": 1.0
   },
   {
-   "id": 431,
+   "id": 534,
    "kind": "globe",
    "room": "outside",
    "position": [
@@ -6910,7 +8558,7 @@
    "dimmer": 1.0
   },
   {
-   "id": 432,
+   "id": 535,
    "kind": "globe",
    "room": "outside",
    "position": [
@@ -6926,7 +8574,7 @@
    "dimmer": 1.0
   },
   {
-   "id": 433,
+   "id": 536,
    "kind": "globe",
    "room": "outside",
    "position": [
@@ -6942,7 +8590,7 @@
    "dimmer": 1.0
   },
   {
-   "id": 434,
+   "id": 537,
    "kind": "globe",
    "room": "outside",
    "position": [
@@ -6958,7 +8606,7 @@
    "dimmer": 1.0
   },
   {
-   "id": 435,
+   "id": 538,
    "kind": "globe",
    "room": "outside",
    "position": [
@@ -6974,7 +8622,7 @@
    "dimmer": 1.0
   },
   {
-   "id": 436,
+   "id": 539,
    "kind": "globe",
    "room": "outside",
    "position": [
@@ -6990,7 +8638,7 @@
    "dimmer": 1.0
   },
   {
-   "id": 437,
+   "id": 540,
    "kind": "ground",
    "room": "outside",
    "position": [
@@ -7006,7 +8654,7 @@
    "dimmer": 1.5
   },
   {
-   "id": 438,
+   "id": 541,
    "kind": "ground",
    "room": "outside",
    "position": [
@@ -7022,7 +8670,7 @@
    "dimmer": 1.5
   },
   {
-   "id": 439,
+   "id": 542,
    "kind": "ground",
    "room": "outside",
    "position": [
@@ -7038,7 +8686,7 @@
    "dimmer": 1.5
   },
   {
-   "id": 440,
+   "id": 543,
    "kind": "ground",
    "room": "outside",
    "position": [

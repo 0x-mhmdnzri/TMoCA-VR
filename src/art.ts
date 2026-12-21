@@ -1,3 +1,4 @@
+import {register} from './collection'
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {chart} from './light'
@@ -21,6 +22,7 @@ function paint(i:number){
 export function hang(group:T.Group){
  const works:T.BufferGeometry[][]=Array.from({length:8},()=>[]),frames:T.BufferGeometry[]=[]
  const place=(g:T.BufferGeometry,vertical:boolean,side:number,x:number,y:number,z:number)=>g.rotateY(vertical?side*Math.PI/2:side>0?0:Math.PI).translate(x,y,z)
+ const locations=new Map<T.BufferGeometry,[string,number,number]>()
  let n=0
  const hall={id:'1',x:-1,r:1,z:-1,b:1,y:0,dy:0,dx:0}
  const W=13.64,D=13.18,atrium=[[0,D,-10,-3],[0,D,3,9],[0,-D,-10,-3],[0,-D,3,10],[1,W,-9.6,-2.2],[1,W,2.2,9],[1,-W,-9.6,-2.2],[1,-W,3.4,9.6]].map(s=>[...s,0,-1])
@@ -37,11 +39,14 @@ export function hang(group:T.Group){
  const add=(list:T.BufferGeometry[],g:T.BufferGeometry,d:number)=>{const [x,z]=at(d);g=place(g.toNonIndexed(),!!vert,side,x,y,z);list.push(chart(g))}
  add(frames,new T.BoxGeometry(width+.09,h+.09,.05),.2)
  // The long galleries hold eight works each; shift the order per eight so they do not repeat one another.
- add(works[(n*5+(n>>3))%8],new T.PlaneGeometry(width,h),.228)
+ const set=works[(n*5+(n>>3))%8]
+ add(set,new T.PlaneGeometry(width,h),.228)
+ locations.set(set.at(-1)!,[c.id,width,h])
  const [wx,wz]=at(.2);aim(wx,y,wz,vert?side:0,vert?0:side)
  }
  }
  const add=(list:T.BufferGeometry[],m:T.Material)=>{if(list.length)group.add(new T.Mesh(mergeGeometries(list),m))}
- works.forEach((w,i)=>{const map=paint(i);add(w,new T.MeshStandardMaterial({map,roughness:.8}))})
+ const maps=works.map((w,i)=>{const map=paint(i);add(w,new T.MeshStandardMaterial({map,roughness:.8}));return map})
+ for(const [plane,[room,width,h]] of locations)register(room,plane,maps[works.findIndex(w=>w.includes(plane))],width,h)
  add(frames,new T.MeshStandardMaterial({color:0x1d1a17,roughness:.5}))
 }

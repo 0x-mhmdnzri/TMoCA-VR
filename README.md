@@ -38,3 +38,11 @@ Run `python3 pipelines/prepare.py` from this folder with numpy and opencv-python
 For local Chrome validation install Playwright for Python. With the dev server running, use `python3 tests/check.py 9 1` to refresh collision fixtures and captures, then `npm test`. For additional views pass entry, pool and 5. tests/test.py checks walking, plan jumps, the guided walk, the art switch and the phone layout. See reports/geometry.json, reports/sources.json and reports/validation.md before using results.
 
 tests/astro.py compares the sky with PyEphem, tests/day.py runs whole days, tests/volume.py checks the light in the air. They need `pip install ephem tzdata playwright pillow numpy` and the built site on port 5186.
+
+## Office study and artwork labels
+
+Use the destination menu for Foot of ramp or Offices B1–B3. At the foot of the central ramp follow the lower hall to the stair. Each flight descends from the east side of the landing, returning on the west. The 18 departmental spaces are a proposed arrangement. See [evidence and limits](reports/OFFICE_STUDY.md).
+
+Enter the visit and click or tap a painting or its small numbered plaque from within five metres. With the pointer captured, aim the centre dot. Click the image to zoom. Edit the title, a short label and an optional JPEG, PNG or WebP. Saving writes to IndexedDB on the current browser and origin. Closing the page preserves that draft, clearing site data removes it. To curate the private build use [the exhibition directory](exhibition/README.md). In XR point a controller and select to read a label, select again to dismiss.
+
+To validate this pass run the browser checks in tests/check.py and tests/offices.py with Vite on port 5186, then npm test. Office adaptation probes in pipelines/light.py mix read the room stops from reports/collision.json. Refresh that file after editing office coordinates.

@@ -1,3 +1,4 @@
+import {core,rooms,landing,edge,level as adminLevel} from './offices'
 import {chart,flat,sheets,spots,used} from './light'
 import {mineralDetail} from './mineral'
 import {city} from './context'
@@ -25,11 +26,17 @@ const PORTAL=3.1
 const pores=mineralDetail()
 function surface(n:string){
  function tex(end:string){
- const t=loader.load('/'+n+end+'.jpg');t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=software?1:4
+ const source=n==='concrete'?'concrete_wall_009':n==='oak'?'wood_table_001':n==='plaster'?'white_plaster_02':''
+ const path=source?'/interior/'+source+'_'+(end==='-r'?'rough':end==='-n'?'nor_gl':'diff'):'/'+n+end
+ const t=loader.load(path+'.jpg');t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=software?4:16
  if(!end)t.colorSpace=T.SRGBColorSpace
  return t
  }
  const m=new T.MeshStandardMaterial({map:tex(''),normalMap:tex('-n'),normalScale:new T.Vector2(.47,.47),roughnessMap:tex('-r'),roughness:1,vertexColors:true,side:T.DoubleSide})
+ // The scanned surface is slightly darker than the original concrete used for diffuse transport.
+ if(n==='concrete'){m.color.setRGB(1.25,1.27,1.25);m.normalScale.setScalar(.85)}
+ if(n==='oak'){m.color.setRGB(1.38,1.52,1.33);m.roughness=.66}
+ if(n==='plaster'){m.normalScale.setScalar(.32);m.color.set(0xfaf8f5)}
  if(n==='tile'){
   m.roughness=.64
   m.color.setScalar(1.34)
@@ -64,7 +71,7 @@ function surface(n:string){
 }
 const concrete=surface('concrete'),rubble=surface('rubble'),carpet=surface('carpet'),paving=surface('paving'),stone=surface('tile'),white=surface('plaster'),sett=surface('sett'),rubber=surface('rubber')
 const mat=(color:number,metalness=0,roughness=.65)=>new T.MeshStandardMaterial({color,roughness,metalness,vertexColors:true,side:T.DoubleSide})
-const dark=mat(0x302d28,.48),oak=mat(0x96481f,0,.58),zinc=mat(0xa3a8a5,.4,.55),brass=mat(0xc89758,.66,.28),cloth=mat(0x64382d),grass=surface('lawn')
+const dark=mat(0x302d28,.48),oak=surface('oak'),zinc=mat(0xa3a8a5,.4,.55),brass=mat(0xc89758,.66,.28),cloth=mat(0x64382d),grass=surface('lawn')
 // Opaque glazing; render.ts gives it the sky to reflect.
 export const pane=mat(0x8fa3ad,.85,.1)
 const opal=mat(0xe4e7e0,0,.45),copper=mat(0x8a5638,.35,.5),plaque=mat(0x93ab9a,0,.25),steel=mat(0xb9bcbc,.9,.3),red=mat(0xb3201c,0,.5)
@@ -75,6 +82,19 @@ const water=mat(0x2d4a46,.3,.06)
 export const sky=new T.MeshBasicMaterial({color:new T.Color(2.6,3.8,5.5),side:T.DoubleSide})
 const glass=new T.MeshStandardMaterial({transparent:true,opacity:.22,color:0x9dbabd,metalness:0,roughness:.075,depthWrite:false,side:T.DoubleSide})
 const free=new Set<T.Material>([glass,sky])
+// Unwrap the curved face continuously in metres. Avoid world-axis seams at each octant.
+function roundFace(g:T.BufferGeometry,r:number,scale:number){
+ const {position:p,normal:n,uv}=g.attributes
+ const ref=Math.atan2(-p.getZ(0),-p.getX(0))
+ for(let i=0;i<p.count;i++){
+  const x=p.getX(i),z=p.getZ(i),sign=Math.sign(n.getX(i)*x+n.getZ(i)*z)
+  let a=Math.atan2(-z,-x)
+  if(a-ref>Math.PI)a-=2*Math.PI
+  if(a-ref< -Math.PI)a+=2*Math.PI
+  uv.setXY(i,Math.round(tau*r/scale)*a/tau,p.getY(i)/scale)
+  n.setXYZ(i,sign*x/r,0,sign*z/r)
+ }
+}
 let batch=new Map<T.Material,T.BufferGeometry[]>()
 glass.onBeforeCompile=shader=>{
  shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
@@ -100,7 +120,7 @@ function toned(run:()=>void,t?:number[]){const [o,k]=[ochre,tint];ochre=!t;if(t)
 function submit(g:T.BufferGeometry,m:T.Material){
  if(g.index)g=g.toNonIndexed()
  const p=g.getAttribute('position'),n=g.getAttribute('normal'),uv=g.getAttribute('uv'),colors=[]
- const scale=m===rubber?.64:m===stone?3.2:m===grass?4.1:m===paving||m===sett?2.4:3.85,hue=ochre&&m===concrete?OCHRE:tint
+ const scale=m===oak?1.4:m===white?2.45:m===rubber?.64:m===stone?3.2:m===grass?4.1:m===paving||m===sett?2.4:3.85,hue=ochre&&m===concrete?OCHRE:tint
  for(let i=0;i<p.count;i++){
  let x=p.getX(i),y=p.getY(i),z=p.getZ(i),vertical=Math.abs(n.getY(i))<.7
  {
@@ -112,6 +132,10 @@ function submit(g:T.BufferGeometry,m:T.Material){
  // Setts are laid square to the entrance axis.
  if(m===sett)uv.setXY(i,(x-z)*Math.SQRT1_2/scale,(x+z)*Math.SQRT1_2/scale)
  colors.push(...hue)
+ }
+ if(p.count===6&&(m===concrete||m===oak)&&Math.abs(n.getY(0))<.001){
+  const r=Math.hypot(p.getX(0),p.getZ(0))
+  if([5.82,6.04,5.8,6.07,8.84,8.85,9.04].some(v=>Math.abs(v-r)<.0001)&&Math.abs(Math.hypot(p.getX(2),p.getZ(2))-r)<.0001)roundFace(g,r,scale)
  }
  g.setAttribute('color',new T.Float32BufferAttribute(colors,3))
  if(free.has(m))flat(g);else chart(g)
@@ -160,16 +184,17 @@ function atrium(){
  // Estimated too: one head on the inner face of each inner pier lights the basin.
  for(let i=0;i<8;i++){const a=(i>>1)*P/2+(i%2?.253:-.253);head(4*Math.cos(a),.6,4*Math.sin(a))}
  // A continuous descending helicoid from the west landing to the return hall.
- for(let i=0;i<192;i++){
- const a=tau*i/192,b=tau*(i+1)/192
+ const segments=320
+ for(let i=0;i<segments;i++){
+ const a=tau*i/segments,b=tau*(i+1)/segments
  function p(t:number,r:number,y:number){return [-Math.cos(t)*r,y,-Math.sin(t)*r]}
- const y=-4*i/192,v=-4*(i+1)/192
+ const y=-4*i/segments,v=-4*(i+1)/segments
  function strip(r:number,s:number,h:number,k:number,m:T.Material){
  quad(m,...p(a,r,y+h),...p(b,r,v+h),...p(b,s,v+k),...p(a,s,y+k))
  }
  // Photos 0015, 0066, 0121 and 0130: studded rubber on the ramp and the upper ring, slate round the basin.
  strip(5.85,8.85,0,0,rubber);
- if(i<181){
+ if(i/segments<181/192){
  quad(concrete,...p(a,8.85,-4.2),...p(b,8.85,-4.2),...p(b,8.85,v),...p(a,8.85,y))
  }
  quad(stone,...p(a,5.9,-4.03),...p(b,5.9,-4.03),...p(b,9,-4.03),...p(a,9,-4.03))
@@ -178,7 +203,7 @@ function atrium(){
  strip(5.8,6.07,.929,.929,oak);strip(6.07,6.07,.865,.93,oak);strip(5.8,5.8,.865,.93,oak)
  function border(t:number){return Math.min(W/Math.abs(Math.cos(t)),D/Math.abs(Math.sin(t)))}
  quad(rubber,...p(a,8.84,0),...p(b,8.84,0),...p(b,border(b),0),...p(a,border(a),0))
- if(i>10){
+ if(i/segments>=11/192){
  quad(concrete,...p(a,8.84,y-.16),...p(b,8.84,v-.16),...p(b,8.84,.93),...p(a,8.84,.93))
  quad(concrete,...p(a,9.04,0),...p(b,9.04,0),...p(b,9.04,.93),...p(a,9.04,.93))
  quad(oak,...p(a,8.81,.94),...p(b,8.81,.94),...p(b,9.07,.94),...p(a,9.07,.94))
@@ -196,7 +221,7 @@ function atrium(){
  }
  atriumRoof()
  box(0,-4.04,0,6.1,.42,6.1,dark)
- const reflector=new Reflector(new T.PlaneGeometry(6.08,6.08),{color:0x382e26,textureWidth:512,textureHeight:512,clipBias:.003})
+ const reflector=new Reflector(new T.PlaneGeometry(6.08,6.08),{color:0x382e26,textureWidth:software?512:2048,textureHeight:software?512:2048,clipBias:.003})
  reflector.rotation.x=-P/2;reflector.position.y=-3.818;scene.add(reflector);reflector.name='oil'
  box(0,-3.824,0,6.08,.005,6.08,dark)
  for(const s of [-1,1]){
@@ -239,9 +264,9 @@ function atriumRoof(){
  hole.forEach((a,i)=>{const b=hole[(i+1)%hole.length];beam(...a,...b,5.3,2.1,.3,concrete)})
  slab([0,1,2,3].flatMap(i=>[arm(i,T0,-A),arm(i,T0,A)]),7.3,.3,concrete)
  for(let i=0;i<4;i++){
- const at=(k:number,out=0)=>{const a=k*P/36;return [T0+(T1-T0)*(1-Math.cos(a))-out*Math.cos(a),7.3+RISE*Math.sin(a)+out*Math.sin(a)]}
+ const at=(k:number,out=0)=>{const a=k*P/96;return [T0+(T1-T0)*(1-Math.cos(a))-out*Math.cos(a),7.3+RISE*Math.sin(a)+out*Math.sin(a)]}
  const p=(r:number,w:number,y:number)=>{const [x,z]=arm(i,r,w);return [x,y,z]}
- for(let k=0;k<18;k++){
+ for(let k=0;k<48;k++){
  const [r,y]=at(k),[t,v]=at(k+1),[ro,yo]=at(k,.16),[to,vo]=at(k+1,.16)
  quad(concrete,...p(r,-A,y),...p(r,A,y),...p(t,A,v),...p(t,-A,v))
  quad(zinc,...p(ro,-A,yo),...p(ro,A,yo),...p(to,A,vo),...p(to,-A,vo))
@@ -730,12 +755,175 @@ function dress(root?:T.Object3D){root?.traverse(o=>{
  const mesh=o as T.Mesh<T.BufferGeometry,T.MeshLambertMaterial>;if(!mesh.isMesh||!('lightMap' in mesh.material))return
  if(!mesh.geometry.getAttribute('uv1'))flat(mesh.geometry);mesh.material.lightMap=light.map;mesh.material.lightMapIntensity=1
 })}
+// The modeled lower hall is at -4. The following three storeys are explicitly hypothetical.
+function offices(){
+ const {x:cx,z:cz,inner,outer,start,arc,steps}=core
+ const polar=(a:number,r:number)=>[cx+r*Math.cos(a),cz+r*Math.sin(a)] as const
+ const left=-14.1,right=-9.25
+ const rail=(a:number,b:number,r:number,y:number,h:number,m:T.Material)=>{
+  const [x,z]=polar(a,r),[u,v]=polar(b,r)
+  beam(x,z,u,v,y,h,.075,m)
+ }
+ // Cut through the end wall of the return hall. Each landing spans the missing 60 degrees.
+ beam(-12.65,landing,-10.65,landing,-1.62,1.3,.28,concrete)
+ for(let i=0;i<=3;i++){
+  const y=adminLevel(i),x0=i?-28.5:left
+  box((left+right)/2,y-.1,(landing+edge)/2,right-left,.2,edge-landing,stone)
+  for(let n=0;n<6;n++){
+   const a=start-(n+1)*P/18,b=a+P/18
+   const end=(t:number)=>polar(t,(edge-cz)/Math.sin(t))
+   slab([polar(a,inner),polar(b,inner),end(b),end(a)],y-.17,.17,stone)
+   rail(a,b,inner,y,.89,concrete);rail(a,b,inner,y+.89,.065,oak)
+  }
+  for(const s of [-1,1]){
+   const x=cx+s*outer*Math.cos(start)
+   const z=cz+outer*Math.sin(start)
+   beam(x,z,s<0?left:right,edge,y-.21,3.61,.15,white)
+   const far=cx+s*(cz-edge)*Math.tan(P/6)
+   slab([[x,z],[far,edge],[s<0?left:right,edge]],y-.18,.18,stone)
+   wallLines.push([x,z,s<0?left:right,edge,y,y+.9,.06])
+  }
+  beam(right,landing,right,edge,y,3.4,.15,white,true)
+  if(!i){
+   beam(left,landing,left,edge,y,3.4,.15,white,true)
+   beam(...polar(start+arc,inner),...polar(start+arc,outer),y,.92,.11,concrete,true)
+   beam(...polar(start+arc,inner),...polar(start+arc,outer),y+.92,.07,.13,oak)
+   box(cx,y+3.26,5.86,5,.18,6.1,concrete)
+  }else{
+   beam(left,landing,right,landing,y,3.4,.16,white,true)
+   box((left+x0)/2,y-.1,3.74,left-x0,.2,1.57,stone)
+   box((left+x0)/2,y+3.18,3.74,left-x0,.17,10.48,concrete)
+   for(let j=0;j<=3;j++)beam(left-j*4.8,landing-4.45,left-j*4.8,j===3?edge+4.45:landing,y,3.18,.16,white,true)
+   for(let j=0;j<=2;j++)beam(left-j*4.8,edge,left-j*4.8,edge+4.45,y,3.18,.16,white,true)
+   for(let j=0;j<5;j++)head(-15.15-j*3,y+2.86,3.73)
+   for(const room of rooms.filter(r=>r.storey===i))office(room)
+  }
+  head(cx,y+2.84,3.76)
+  if(i<3)for(let k=0;k<steps;k++){
+   const a=start+k*arc/steps,b=a+arc/steps,h=adminLevel(i+(k+1)/steps)
+   slab([polar(a,inner),polar(b,inner),polar(b,outer),polar(a,outer)],h-.21,.21,stone)
+   rail(a,b,inner,h,.92,concrete)
+   rail(a,b,outer,h-.22,i?3.4:y+3.6-h,white)
+   for(const r of [inner,outer-.087]){
+    const [x,z]=polar(a,r),[u,v]=polar(b,r)
+    const from=new T.Vector3(x,h+1.11,z),to=new T.Vector3(u,h+.94,v)
+    const d=to.clone().sub(from),mid=from.lerp(to,.5)
+    submit(new T.CylinderGeometry(.047,.047,d.length()+.018,10).applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),d.normalize())).translate(mid.x,mid.y,mid.z),oak)
+   }
+   const [x,z]=polar(a,inner),[u,v]=polar(a,outer)
+   beam(x,z,u,v,h,.004,.03,brass)
+   if(k%5===2){const [x,z]=polar(a,1.52);head(x,h+2.75,z)}
+  }
+  if(i===3){
+   box(cx,y-.35,cz,4.7,.26,4.7,stone)
+   beam(cx+1.05,edge,cx+1.05,cz-1.42,y,.94,.13,white,true)
+   beam(cx+1.05,cz-1.42,cx+.39,cz-.68,y,.94,.13,white,true)
+  }
+  flush()
+ }
+}
+function office({x,y,z,side:s,key}:typeof rooms[number]){
+ const at=(d:number)=>z+d*s
+ const item=(u:number,v:number,d:number,w:number,h:number,b:number,m:T.Material)=>box(x+u,y+v,at(d),w,h,b,m)
+ const wall=(a:number,b:number,d:number)=>beam(x+a,at(d),x+b,at(d),y,3.18,.15,white,true)
+ wall(-2.4,-.64,0);wall(.64,2.4,0);wall(-2.4,2.4,4.45)
+ item(0,2.72,0,1.28,.92,.16,white)
+ for(const j of [-1,1]){
+  item(j*.64,1.13,0,.074,2.26,.205,oak)
+  item(j*2.29,.056,2.2,.045,.112,4.32,oak)
+ }
+ item(0,2.26,0,1.36,.08,.2,oak)
+ item(0,-.093,2.225,4.8,.186,4.45,key===10?stone:carpet)
+ for(const j of [-1,1]){
+  item(j*1.08,3,2.14,.085,.09,3.48,dark)
+  for(const v of [1.32,3.12])head(x+j*1.08,y+2.83,at(v))
+ }
+ // Pinboards, framed prints, cabinets and meeting furniture vary by department.
+ const artDept=[16,19,24,18].includes(key)
+ if(artDept||key===17||key===13){
+  item(-.79,1.61,4.347,2.14,1.23,.048,oak)
+  item(-.79,1.61,4.318,2.05,1.14,.02,artDept?cloth:dark)
+  for(let n=0;n<6;n++){
+   const u=-1.52+.49*(n%4),h=n<4?1.86:1.415
+   item(u,h,4.299,.32,.383,.017,white)
+   item(u,h+.025,4.288,.265,.249,.008,[oak,cloth,dark,steel][(n+key)%4])
+  }
+ }
+ if([6,8,11,14,15,21].includes(key)){
+  item(-.96,.415,4,1.93,.83,.62,oak)
+  for(let j=0;j<3;j++){
+   item(-1.6+j*.64,.435,3.68,.623,.735,.04,oak)
+   item(-1.6+j*.64,.68,3.644,.18,.018,.05,brass)
+  }
+  wallLines.push([x-1.92,at(4),x,at(4),y,y+.85,.32])
+  item(-1.1,.895,4,.36,.13,.26,white)
+  item(-.6,.885,4,.32,.1,.24,cloth)
+  if(key===8||key===11){
+   item(-.99,1.97,4.32,1.62,1.24,.07,dark)
+   item(-.99,1.97,4.27,1.55,1.17,.05,white)
+   item(-.99,1.97,4.23,1.22,.91,.04,cloth)
+   item(-.99,1.97,4.2,.26,.91,.03,oak)
+  }
+ }
+ // Shelves and bound volumes. Cabinet widths follow the 4.8 m bays.
+ for(const j of key===22||key===23?[-1,0,1]:[1]){
+  const u=j*1.35
+  item(u,1.08,4.13,1.31,2.16,.36,oak)
+  for(let k=0;k<5;k++){
+   item(u,.16+k*.397,3.89,1.31,.042,.25,oak)
+   for(let n=0;n<10-(key+k)%3;n++){
+    const h=.215+.134*Math.sin(n*17+key+k)**2
+    item(u-.545+n*.119,.184+k*.397+h/2,3.844+.017*Math.sin(n),.105,h,.19,[cloth,dark,white,oak,steel][(key+n*3+k)%5])
+   }
+  }
+  wallLines.push([x+u-.65,at(4),x+u+.65,at(4),y,y+2.16,.22])
+ }
+ if(key===22)return
+ if(key===10||key===7){
+  for(const j of [-1,1]){
+   item(1.81,1.05,2+j*.64,.65,2.1,1.12,dark)
+   for(let n=0;n<12;n++)item(1.47,.18+n*.15,2+j*.64,.028,.05,.97,steel)
+  }
+  wallLines.push([x+1.81,at(.82),x+1.81,at(3.2),y,y+2.1,.33])
+ }
+ const wide=key===8||key===23||key===11
+ const top=key===11?.44:.76
+ item(-.38,top,2.36,wide?2.36:1.76,.062,.84,oak)
+ for(const j of [-1,1])item(-.38+j*(wide?1.03:.78),top/2,2.36,.072,top,.76,dark)
+ wallLines.push([x-(wide?1.55:1.25),at(2.36),x+(wide?.79:.49),at(2.36),y,y+top,.41])
+ if(key!==11&&key!==23){
+  item(-.52,1,2.45,.065,.42,.09,steel)
+  item(-.52,1.18,2.45,.71,.42,.06,dark)
+  item(-.52,1.18,2.49,.665,.37,.025,pane)
+  item(-.52,.802,2.44,.32,.023,.24,steel)
+  item(.09,.827,2.62,.067,.039,.127,dark)
+  for(let j=0;j<4;j++)item(-.52,.825,2.595+j*.03,.384,.012,.021,steel)
+  item(-.52,.807,2.64,.42,.026,.13,dark)
+ }
+ item(.13,top+.052,2.14,.29,.038,.34,white)
+ for(const j of wide?[-1,1]:[1]){
+  const d=2.36+j*.89
+  item(-.39,.45,d,.58,.114,.54,cloth);item(-.39,.72,d+j*.235,.56,.52,.094,cloth)
+  item(-.39,.21,d,.096,.42,.096,steel)
+  for(let n=0;n<5;n++){
+   const a=n*tau/5,u=x-.39+.31*Math.cos(a),v=at(d)+.31*Math.sin(a)
+   beam(x-.39,at(d),u,v,y+.079,.041,.046,dark)
+   cyl(u,y,v,.034,.09,dark)
+  }
+  for(const a of [-.3,.3]){
+   item(-.39+a,.536,d,.032,.245,.042,steel)
+   item(-.39+a,.666,d,.063,.043,.33,dark)
+  }
+  obstacles.push([x-.39,at(d),.32,y,y+.99])
+ }
+}
+
 function terrain(){
  // Site 6048 and garden photos. Keep the public walk surface and court levels intact.
  const g=new T.PlaneGeometry(700,700,70,70).rotateX(-P/2),p=g.getAttribute('position')
  for(let i=0;i<p.count;i++){
   const x=p.getX(i),z=p.getZ(i),r=Math.hypot(x,z)
-  p.setY(i,-4.3+T.MathUtils.smoothstep(r,80,105)*(4.15+.09*Math.sin(x*.044)*Math.cos(z*.067))-((x+z)*Math.SQRT1_2>30&&r<230?1.2:0))
+  p.setY(i,x>=-30&&x<=-10&&z>=0&&z<=10?-26:-4.3+T.MathUtils.smoothstep(r,80,105)*(4.15+.09*Math.sin(x*.044)*Math.cos(z*.067))-((x+z)*Math.SQRT1_2>30&&r<230?1.2:0))
  }
  // A separate material keeps the distant height field out of the building atlas.
  const ground=grass.clone()
@@ -745,7 +933,7 @@ function terrain(){
  g.computeVertexNormals();submit(g,ground)
 }
 export function build(){
- atrium();galleries();court();exterior();hang(art);scene.add(art);nightLights();fixtures(scene,dark)
+ atrium();galleries();court();offices();exterior();hang(art);scene.add(art);nightLights();fixtures(scene,dark)
  // The quarter and everything planted arrive after the museum. Their own materials take open-air light from the reserved patch.
  new T.FileLoader(manager).load('/context.json',raw=>{
   scene.add(city(JSON.parse(String(raw)),manager));grow(scene,manager);if(!software)sow(scene)

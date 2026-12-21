@@ -44,6 +44,19 @@ for(const [level,r] of [[0,[[800,460],[800,562],[796,594],[796,620],[796,594],[8
  [-4,[[560,248],[488,248],[488,190],[488,248],[430,248],[456,248],[456,215],[456,248],[456,282]]],[0,[[640,248],[610,248],[575,248],[545,248]]]])result.push(check(plan([...r,...r.toReversed()]),level))
 // The guided walk, plus the gallery circuit in the opposite direction.
 result.push(check([[7.35,7.35],...tour],0))
+// The entrance is in the return hall. Walk the full stair in both directions and enter all 18 rooms.
+const spiral=[[-9.55,1.42],[-11.65,1.42],[-11.65,3.72]]
+for(let floor=1;floor<=3;floor++){
+ for(let j=0;j<=80;j++){
+  const t=-Math.PI/3+5*Math.PI*j/240
+  spiral.push([-11.65+1.36*Math.cos(t),6.48+1.36*Math.sin(t)])
+ }
+ spiral.push([-12.33,3.72],[-11.65,3.72])
+ for(const [id,[x,y,z]] of Object.entries(collision.stops)){
+  if(id.startsWith('office')&&Math.abs(y+4+3.4*floor)<.01)result.push(check([[-12.33,3.72],[x,3.72],[x,z],[x,3.72],[-12.33,3.72]],y))
+ }
+}
+result.push(check(spiral,-4),check(spiral.toReversed(),-14.2))
 for(const [id,[x,y,z]] of Object.entries(collision.stops))if(!floor(x,z,y)||!clear(x,z,y))result.push({fail:id})
 console.log(result);writeFileSync('reports/routes.json',JSON.stringify(result))
 if(result.some(r=>r.fail))process.exitCode=1

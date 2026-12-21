@@ -874,7 +874,7 @@ function terrain(){
  names.set(ground,'terrain')
  g.computeVertexNormals()
  // The interpretive levels pass below the ground sheet; it stops above them.
- const flatG=g.toNonIndexed(),q=flatG.getAttribute('position'),keep:number[]=[],nn=flatG.getAttribute('normal'),kn:number[]=[],uv=flatG.getAttribute('uv'),ku:number[]=[]
+ const flatG=g.index?g.toNonIndexed():g,q=flatG.getAttribute('position'),keep:number[]=[],nn=flatG.getAttribute('normal'),kn:number[]=[],uv=flatG.getAttribute('uv'),ku:number[]=[]
  for(let i=0;i<q.count;i+=3){
   const cx=(q.getX(i)+q.getX(i+1)+q.getX(i+2))/3,cz=(q.getZ(i)+q.getZ(i+1)+q.getZ(i+2))/3
   if(annex.on&&cx>-40&&cx<-10&&cz>-21&&cz<1)continue

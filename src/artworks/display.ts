@@ -219,7 +219,7 @@ export class ArtworkSlotManager{
   const bodies:T.BufferGeometry[]=[],faces:T.BufferGeometry[][]=this.pages.map(()=>[])
   const shape=new T.Shape(),w=PLAQUE.w/2-.0015,h=PLAQUE.h/2-.0015,r=.003
   shape.moveTo(-w+r,-h);shape.lineTo(w-r,-h);shape.quadraticCurveTo(w,-h,w,-h+r);shape.lineTo(w,h-r);shape.quadraticCurveTo(w,h,w-r,h);shape.lineTo(-w+r,h);shape.quadraticCurveTo(-w,h,-w,h-r);shape.lineTo(-w,-h+r);shape.quadraticCurveTo(-w,-h,-w+r,-h)
-  const slab=new T.ExtrudeGeometry(shape,{depth:PLAQUE.d-.0016,bevelEnabled:true,bevelThickness:.0008,bevelSize:.0012,bevelSegments:2,curveSegments:4}).translate(0,0,.0008).toNonIndexed()
+  const slab=new T.ExtrudeGeometry(shape,{depth:PLAQUE.d-.0016,bevelEnabled:true,bevelThickness:.0008,bevelSize:.0012,bevelSegments:2,curveSegments:4}).translate(0,0,.0008)
   list.forEach((s,i)=>{
    const page=Math.floor(i/per),cell=i%per,cx=(cell%COLS)*CELL[0],cy=Math.floor(cell/COLS)*CELL[1],g=this.pages[page].canvas.getContext('2d')!
    write(g,cx,cy,s.art,this.english)
@@ -228,7 +228,7 @@ export class ArtworkSlotManager{
    for(let j=0;j<uv.count;j++)uv.setXY(j,(cx+uv.getX(j)*CELL[0])/(CELL[0]*COLS),1-(cy+(1-uv.getY(j))*CELL[1])/(CELL[1]*ROWS))
    for(const g2 of [own,face]){lightFrom(g2,s.base,{chart:s.chart!},s.lo,s.hi);g2.applyMatrix4(s.base)}
    // The plaque geometry is in world space; its light follows the wall it is fixed to.
-   bodies.push(own);faces[page].push(face.toNonIndexed())
+   bodies.push(own);faces[page].push(face.index?face.toNonIndexed():face)
   })
   this.pages.forEach(p=>p.tex.needsUpdate=true)
   if(bodies.length){const b=new T.Mesh(mergeGeometries(bodies),this.body);b.receiveShadow=true;b.castShadow=true;b.name='plaques';this.root.add(b);this.plaqueMeshes.push(b)}

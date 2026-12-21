@@ -24,7 +24,11 @@ const march=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:u,ve
  for(int i=0;i<24;i++){
  if(i>=steps)break;
  vec3 p=eyeAt+ray*(float(i)+jitter)*ds;float s=density.x,step0=exp(-s*ds);vec3 L=ambient;
- vec4 c=shadowMatrix*vec4(p,1.);if(c.x>0.&&c.x<1.&&c.y>0.&&c.y<1.)L+=sunlight*sunPhase*step(c.z-.0015,unpackRGBAToDepth(texture2D(shadow,c.xy)));
+ vec4 c=shadowMatrix*vec4(p,1.);if(c.x>0.&&c.x<1.&&c.y>0.&&c.y<1.){
+   float beam=step(c.z-.0015,unpackRGBAToDepth(texture2D(shadow,c.xy)));
+   float speck=step(.998,fract(sin(dot(floor(p*41.+vec3(clock,.6*clock,0.)),vec3(19.,48.,13.)))*413.));
+   L+=sunlight*beam*(sunPhase*(1.+4.*speck)+vec3(.009,.005,.002)*smoothstep(.88,1.,float(i+1)/float(steps)));
+ }
  for(int k=0;k<${MAX};k++){
   if(k>=n)break;
   if(p.x<room[k].x||p.x>room[k].y||p.z<room[k].z||p.z>room[k].w)continue;
@@ -41,10 +45,22 @@ const march=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:u,ve
  gl_FragColor=vec4(got,tr);}`})
 const halve=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:u,vertexShader:vs,fragmentShader:'varying vec2 st;uniform sampler2D colour;void main(){vec3 c=min(texture2D(colour,st).rgb,vec3(24.));gl_FragColor=vec4(c,1.);}'})
 const finish=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:u,vertexShader:vs,fragmentShader:`
- varying vec2 st;uniform sampler2D colour,air,soft;uniform vec2 texel;
+ varying vec2 st;uniform sampler2D colour,air,soft,depth;uniform vec2 texel;uniform float depthScale;
+ float metres(vec2 uv){return exp2(texture2D(depth,uv).r*depthScale)-1.;}
+ float contact(float z){
+  if(z>25.)return 1.;
+  float occ=0.;
+  for(int i=0;i<6;i++){
+   float phi=float(i)*.5235988;
+   vec2 offset=vec2(cos(phi),sin(phi))*texel*clamp(12./z,1.,9.);
+   float a=z-metres(st+offset),b=z-metres(st-offset);
+   occ+=smoothstep(.008,.08,a+b)*(1.-smoothstep(.12,.45,max(abs(a),abs(b))));
+  }
+  return 1.-occ*.036*(1.-smoothstep(15.,25.,z));
+ }
  void main(){
  vec4 a=vec4(0.);for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)a+=texture2D(air,st+vec2(float(i),float(j))*texel)/9.;
- vec3 c=texture2D(colour,st).rgb*a.a+a.rgb,b=vec3(0.);
+ vec3 c=texture2D(colour,st).rgb*contact(metres(st))*a.a+a.rgb,b=vec3(0.);
  for(int i=0;i<4;i++){float l=2.+float(i);vec2 o=texel*exp2(l)*.5;b+=(textureLod(soft,st+o*vec2(1,.4),l).rgb+textureLod(soft,st+o*vec2(-.4,1),l).rgb+textureLod(soft,st-o*vec2(1,.4),l).rgb+textureLod(soft,st-o*vec2(-.4,1),l).rgb)*.0625;}
  gl_FragColor=vec4(mix(c,b,.017),1.);
  #include <tonemapping_fragment>

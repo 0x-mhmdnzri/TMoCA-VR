@@ -13,7 +13,7 @@ import {raise,probes,DOOR,LEVELS,annex} from './annex'
 import {entrance,SCREEN} from './door'
 import {fixtures,lamp,KIND} from './fixtures'
 import {grow,plant,planted,type Kind} from './trees'
-import {season,snow} from './nature'
+import {season,snow,wind} from './nature'
 import {street} from './street'
 import {sow} from './grass'
 import {bakedFor} from './light.json'
@@ -138,6 +138,20 @@ glassFallback.onBeforeCompile=shader=>{
   #include <opaque_fragment>`)
 }
 export const zones:T.Group[]=[],nightLamps:number[][]=[]
+// Sunlight focused by the ripples onto the basin floor: a moving web added on top of the floor, scaled by the sun reaching it.
+// A screen-free approximation (two warped cell patterns), not a traced caustic. Desktop only. Kept in the opaque list so the
+// transmission pass behind the water sees it.
+export const caustic={value:0}
+function caustics(x:number,y:number,z:number,size:number,depth:number){
+ if(software)return
+ const m=new T.ShaderMaterial({transparent:false,depthWrite:false,blending:T.AdditiveBlending,uniforms:{wind,strength:caustic,depth:{value:depth}},
+  vertexShader:'varying vec2 q;void main(){q=(modelMatrix*vec4(position,1.)).xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:`varying vec2 q;uniform vec4 wind;uniform float strength,depth;
+  float web(vec2 p){vec2 i=floor(p),f=fract(p);float a=8.,b=8.;for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 o=vec2(x,y),h=fract(sin(vec2(dot(i+o,vec2(127.1,311.7)),dot(i+o,vec2(269.5,183.3))))*43758.5453);h=.5+.45*sin(wind.w*.9+6.2831*h);float d=length(o+h-f);if(d<a){b=a;a=d;}else if(d<b)b=d;}return b-a;}
+  void main(){vec2 p=q*2.4;float c=pow(1.-smoothstep(0.,.1,web(p+vec2(.13*sin(wind.w*.4),0.))),4.)*.6+pow(1.-smoothstep(0.,.08,web(p*1.7+3.1)),4.)*.4;
+  gl_FragColor=vec4(vec3(1.,.97,.88)*c*strength*exp(-depth*.8)*.28,1.);}`})
+ const plane=new T.Mesh(new T.PlaneGeometry(size,size).rotateX(-Math.PI/2),m);plane.position.set(x,y,z);plane.name='caustics';plane.renderOrder=1;scene.add(plane)
+}
 function flush(){
  const group=new T.Group()
  for(const [m,gs] of batch){
@@ -262,7 +276,7 @@ function atrium(){
  }
  atriumRoof()
  box(0,-4.04,0,6.1,.42,6.1,dark)
- const reflector=new Reflector(new T.PlaneGeometry(6.08,6.08),{color:0x382e26,textureWidth:software?512:2048,textureHeight:software?512:2048,clipBias:.003})
+ const reflector=new Reflector(new T.PlaneGeometry(6.08,6.08),{color:0x8f8478,textureWidth:software?512:2048,textureHeight:software?512:2048,clipBias:.003})
  if(!software)oilFilm(reflector.material as T.ShaderMaterial)
  reflector.rotation.x=-P/2;reflector.position.y=-3.818;scene.add(reflector);reflector.name='oil'
  box(0,-3.824,0,6.08,.005,6.08,dark)
@@ -679,6 +693,10 @@ function court(){
  wallLines.push([bx+s*(b-.2),bz-b+.2,bx+s*(b-.2),bz+b-.2,low,rim+.1,.2],[bx-b+.2,bz+s*(b-.2),bx+b-.2,bz+s*(b-.2),low,rim+.1,.2])
  }
  box(bx,rim-.3,bz,2*b-.8,.04,2*b-.8,water)
+ // The basin bed under the water, for the refraction to show. Its own uncharted material keeps the light atlas and its layout unchanged.
+ const bed=concrete.clone();bed.onBeforeCompile=concrete.onBeforeCompile;bed.customProgramCacheKey=concrete.customProgramCacheKey;bed.color.setRGB(.55,.52,.47);free.add(bed);names.set(bed,'basin bed')
+ box(bx,low+.005,bz,2*b-.8,.01,2*b-.8,bed)
+ caustics(bx,low+.012,bz,2*b-.82,rim-.3-low)
  wing(503,297,535,326,1.1)
  scoop(426,530,3.2,3,1.2,1.7,1);scoop(609,562,3.4,3,3,1.9,1);scoop(650,530,4.6,3.2,3.1,2,-1)
  // Head of the court door to gallery 3's north room.

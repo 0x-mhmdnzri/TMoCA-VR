@@ -1,3 +1,4 @@
+import {sky as daylight} from './daylight'
 import {chart,flat,sheets,spots,used} from './light'
 import {basinSurface,oilFilm} from './liquids'
 import {glazing} from './glazing'
@@ -110,6 +111,8 @@ export const physicalGlass=software?null:glazing(pores)
 const glass=physicalGlass??glassFallback
 export function optics(high:boolean){
  if(!physicalGlass)return
+ const pattern=scene.getObjectByName('caustics')
+ if(pattern)pattern.visible=high
  scene.traverse(o=>{
   const mesh=o as T.Mesh
   if(liquid&&(mesh.material===liquid||mesh.material===water))mesh.material=high?liquid:water
@@ -144,13 +147,32 @@ export const zones:T.Group[]=[],nightLamps:number[][]=[]
 export const caustic={value:0}
 function caustics(x:number,y:number,z:number,size:number,depth:number){
  if(software)return
- const m=new T.ShaderMaterial({transparent:false,depthWrite:false,blending:T.AdditiveBlending,uniforms:{wind,strength:caustic,depth:{value:depth}},
-  vertexShader:'varying vec2 q;void main(){q=(modelMatrix*vec4(position,1.)).xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader:`varying vec2 q;uniform vec4 wind;uniform float strength,depth;
+ const m=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,blending:T.AdditiveBlending,
+  uniforms:{wind,strength:caustic,sun:daylight.toSun,surface:{value:y+depth}},
+  vertexShader:`
+   #include <common>
+   #include <logdepthbuf_pars_vertex>
+   varying vec3 spot;
+   void main(){
+    spot=(modelMatrix*vec4(position,1.)).xyz;
+    gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+    #include <logdepthbuf_vertex>
+   }`,
+  fragmentShader:`
+   #include <logdepthbuf_pars_fragment>
+   varying vec3 spot;uniform vec4 wind;uniform vec3 sun;uniform float strength,surface;
   float web(vec2 p){vec2 i=floor(p),f=fract(p);float a=8.,b=8.;for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 o=vec2(x,y),h=fract(sin(vec2(dot(i+o,vec2(127.1,311.7)),dot(i+o,vec2(269.5,183.3))))*43758.5453);h=.5+.45*sin(wind.w*.9+6.2831*h);float d=length(o+h-f);if(d<a){b=a;a=d;}else if(d<b)b=d;}return b-a;}
-  void main(){vec2 p=q*2.4;float c=pow(1.-smoothstep(0.,.1,web(p+vec2(.13*sin(wind.w*.4),0.))),4.)*.6+pow(1.-smoothstep(0.,.08,web(p*1.7+3.1)),4.)*.4;
+  void main(){
+    #include <logdepthbuf_fragment>
+    float depth=surface-spot.y;
+    if(depth<.001||strength<=0.)discard;
+    vec3 ray=refract(-sun,vec3(0.,1.,0.),1./1.333);
+    vec2 p=(spot.xz+depth*ray.xz/min(-.01,ray.y))*2.4;
+    float c=pow(1.-smoothstep(0.,.1,web(p+vec2(.13*sin(wind.w*.4),0.))),4.)*.6+pow(1.-smoothstep(0.,.08,web(p*1.7+3.1)),4.)*.4;
   gl_FragColor=vec4(vec3(1.,.97,.88)*c*strength*exp(-depth*.8)*.28,1.);}`})
- const plane=new T.Mesh(new T.PlaneGeometry(size,size).rotateX(-Math.PI/2),m);plane.position.set(x,y,z);plane.name='caustics';plane.renderOrder=1;scene.add(plane)
+ // Uncharted light overlay just inside the concrete shell.
+ const shell=new T.Mesh(new T.BoxGeometry(size,depth,size),m)
+ shell.position.set(x,y+depth/2,z);shell.name='caustics';shell.renderOrder=1;scene.add(shell)
 }
 function flush(){
  const group=new T.Group()
@@ -696,7 +718,7 @@ function court(){
  // The basin bed under the water, for the refraction to show. Its own uncharted material keeps the light atlas and its layout unchanged.
  const bed=concrete.clone();bed.onBeforeCompile=concrete.onBeforeCompile;bed.customProgramCacheKey=concrete.customProgramCacheKey;bed.color.setRGB(.55,.52,.47);free.add(bed);names.set(bed,'basin bed')
  box(bx,low+.005,bz,2*b-.8,.01,2*b-.8,bed)
- caustics(bx,low+.012,bz,2*b-.82,rim-.3-low)
+ caustics(bx,low+.012,bz,2*b-.82,rim-.3-low-.012)
  wing(503,297,535,326,1.1)
  scoop(426,530,3.2,3,1.2,1.7,1);scoop(609,562,3.4,3,3,1.9,1);scoop(650,530,4.6,3.2,3.1,2,-1)
  // Head of the court door to gallery 3's north room.

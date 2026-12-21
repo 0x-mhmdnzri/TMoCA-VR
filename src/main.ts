@@ -9,6 +9,7 @@ import {portraits,tend} from './trees'
 import {mow,survey} from './grass'
 import {season,wind} from './nature'
 import {tick,exposure as adapted,settings as sky,state as air,wake} from './environment'
+import {flock} from './birds'
 import {rainRate} from './liquids'
 import {compose,dust} from './volume'
 import {fall} from './rain'
@@ -227,6 +228,7 @@ renderer.setAnimationLoop(()=>{
  const next=[...rig.position.toArray(),eyeY,look,pitch].map(v=>v.toFixed(4)).join(),moved=next!==pose
  if(moved){pose=next;restAt=now}
  const changed=sharpen(!moved&&now-restAt>350)
+ if(ready&&flock(scene,camera,dt,detailed(),outside()))invalidate()
  rainRate.value=Math.min(1,air.weather.rain*.5)
  if(detailed()&&['pool','1','ramp','court','entry','terrace','garden','air'].includes(here)&&now-wind.value.w*1000>40){
   wind.value.w=now/1000;invalidate()

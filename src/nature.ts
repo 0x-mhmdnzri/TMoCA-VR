@@ -12,23 +12,27 @@ export function seasonal(day:number){
 }
 const load=new T.TextureLoader()
 export const atlas=(manager:T.LoadingManager)=>{load.manager=manager;const a=load.load('/foliage.webp'),b=load.load('/foliage-n.webp');a.colorSpace=T.SRGBColorSpace;for(const t of [a,b]){t.flipY=false;t.anisotropy=software?1:4}return [a,b] as const}
+export const twig={value:new T.Vector4()}
 export const bend=`
  #ifdef USE_INSTANCING
   mat3 turnBack=transpose(mat3(instanceMatrix));vec3 stand=instanceMatrix[3].xyz;
  #else
   mat3 turnBack=mat3(1.);vec3 stand=vec3(0.);
  #endif
+ #ifdef USE_INSTANCING
+ transformed.y-=twig.w*(1.-smoothstep(.05,1.,distance((instanceMatrix*vec4(position,1.)).xyz,twig.xyz)));
+ #endif
  float along=dot(stand.xz,wind.xy),gust=.5+.5*sin(wind.w*.55-along*.085)+.28*sin(wind.w*1.31-along*.21+stand.x*.4);
  vec3 lean=turnBack*vec3(wind.x,0.,wind.y)/dot(turnBack[0],turnBack[0]);float push=min(wind.z,9.)*max(gust,0.);
  transformed+=lean*push*(sway.x*.011+sway.y*.017*sin(wind.w*1.7+sway.z*6.28));
  transformed.y+=sway.y*push*.012*sin(wind.w*2.3+sway.z*19.);`
-const head='uniform vec4 wind,season;attribute vec4 sway;varying vec3 leafy;\n'
+const head='uniform vec4 wind,season,twig;attribute vec4 sway;varying vec3 leafy;\n'
 const leafVertex=bend+`
  transformed+=normal*sway.w*push*.012*sin(wind.w*6.1+sway.z*41.);leafy=vec3(sway.z,sway.w,DECIDUOUS);
  if(DECIDUOUS>.5&&fract(sway.z*7.13)>season.x)transformed=vec3(0.,-3.,0.);`
 export function foliage(map:T.Texture,normals:T.Texture,deciduous:boolean){
  const patch=(shader:T.WebGLProgramParametersWithUniforms,lit:boolean)=>{
- Object.assign(shader.uniforms,{wind,season,leafNormals:{value:normals}})
+ Object.assign(shader.uniforms,{wind,season,twig,leafNormals:{value:normals}})
  shader.vertexShader=head+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>'+leafVertex.replaceAll('DECIDUOUS',deciduous?'1.':'0.'))
  if(!lit)return
  shader.fragmentShader='uniform vec4 season;uniform sampler2D leafNormals;varying vec3 leafy;\n'+shader.fragmentShader
@@ -56,6 +60,6 @@ export function barkOf(name:string,manager:T.LoadingManager,tint=0xffffff){
  load.manager=manager
  const tex=(end:string)=>{const t=load.load('/'+name+end+'.webp');t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=software?1:4;if(!end)t.colorSpace=T.SRGBColorSpace;return t}
  const m=new T.MeshStandardMaterial({map:tex(''),normalMap:tex('-n'),roughnessMap:tex('-r'),normalScale:new T.Vector2(1.1,1.1),color:tint,vertexColors:true})
- m.onBeforeCompile=s=>{Object.assign(s.uniforms,{wind,season});s.vertexShader='uniform vec4 wind,season;attribute vec4 sway;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>'+bend)}
+ m.onBeforeCompile=s=>{Object.assign(s.uniforms,{wind,season,twig});s.vertexShader='uniform vec4 wind,season,twig;attribute vec4 sway;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>'+bend)}
  m.customProgramCacheKey=()=>'bark';return m
 }

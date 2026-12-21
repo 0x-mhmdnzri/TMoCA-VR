@@ -26,7 +26,9 @@ export function sound(enabled:boolean){
  if(on&&!ctx)start()
  if(on)ctx?.resume();else ctx?.suspend()
 }
+export let stomp=0
 function strike(id:string,pace:number){
+ if(pace>1.55)stomp=performance.now()
  if(!ctx)return
  const [f,q,len,gain]=steps[floorOf(id)],t=ctx.currentTime,pan=ctx.createStereoPanner();left=!left;pan.pan.value=left?-.12:.12;pan.connect(dry)
  // Heel, then a lighter toe.
@@ -49,4 +51,18 @@ export function listen(id:string,moved:number,dt:number){
  if(speed<.15){walked=Math.min(walked,.3);return}
  const stride=.62+.1*speed
  if(walked>stride){walked=0;strike(id,Math.max(1,speed/1.4))}
+}
+export function birdCall(x:number,y:number,z:number,hz:number,open:boolean){
+ if(!ctx||!on||ctx.state!=='running')return
+ const pan=ctx.createPanner(),g=ctx.createGain(),t=ctx.currentTime
+ pan.positionX.value=x;pan.positionY.value=y;pan.positionZ.value=z
+ g.connect(pan).connect(dry)
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(open?.055:.006,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+.21)
+ if(hz){
+  const s=ctx.createOscillator();s.frequency.value=hz;s.frequency.exponentialRampToValueAtTime(hz*1.36,t+.12)
+  s.connect(g);s.start();s.stop(t+.22)
+ }else{
+  const s=ctx.createBufferSource(),f=ctx.createBiquadFilter();s.buffer=noise;f.frequency.value=630
+  s.connect(f).connect(g);s.start(t,0,.22)
+ }
 }

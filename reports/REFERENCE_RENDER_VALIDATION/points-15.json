@@ -1,0 +1,9 @@
+{
+ "photo": "public/ref15.jpg",
+ "imageSize": [960, 640],
+ "pickedBy": "hand, from a 2x zoom with a 20 px grid, 2026-12-21; read to about +-5 px",
+ "pierCentreLines": [[[308,200],[312,500]],[[360,200],[362,500]],[[421,200],[422,500]],[[552,200],[552,450]],[[616,200],[616,480]],[[672,200],[667,480]]],
+ "outerParapetCap": [[210,475],[300,514],[500,528],[700,501],[772,450],[750,383],[725,355]],
+ "basinCorners": [[392,450],[542,442],[592,507]],
+ "note": "Image points only. Which model pier, corner or point of the ring each one matches is left to the fit (Hungarian assignment / nearest point), because it could not be decided by eye."
+}

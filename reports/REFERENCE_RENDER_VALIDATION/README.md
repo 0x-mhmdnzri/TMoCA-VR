@@ -24,3 +24,15 @@ Only renders and figures are kept here. The photos, side-by-side sheets, edge ov
 - Photo 22 on the current build was rendered before the software shadow offset changed from 0.09 to 0.2. That change affects only the software path's sun shadows.
 
 What would make this a real geometric check: photographs with known camera data, registered by hand-picked point pairs (corners, column edges) rather than an edge score, at the resolution of the originals.
+
+## Hand-picked registration, photo 15 (2026-12-21): not registered
+
+`pipelines/register.py` fits a camera to image points picked by hand (`points-15.json`). It uses six pier centre lines, seven points on the orange cap of the outer parapet and three basin corners. Model points come from `src/build.ts`. The fit uses the site's own projection: three.js YXZ rotation, no roll.
+
+- **Best fit:** camera (17.77, 5.97, 2.56), heading 1.43, pitch −0.29, vertical FOV 57.5°, RMS 17.4 px at 960 × 640.
+- **Pier line errors:** 5 to 42 px.
+- **Ring errors:** mostly under 6 px, but 20 px where the ring meets the piers.
+- **Mirror solution:** a second fit at (−2.63, 6.04, 17.85) scores the same.
+- **Why it is rejected:** both solutions put the eye about 6 m above the upper floor (7.6 m world). No floor exists there; the photo was taken standing on the upper ring.
+
+**Conclusion:** the modelled atrium does not fit this photograph at any physically possible camera. The pier pairs (0.52 × 1.04 m at r 4.64, either side of the axes) and the ring radius together don't reproduce what the photo shows. In the photo, the two middle piers read about 13 px wide against about 50 px for the outer ones, which suggests a different pier orientation or spacing. This is a finding about the model, not a registered camera. No camera was stored and the metrics table above is unchanged. Photos 22, 114 and 9501 were not attempted.

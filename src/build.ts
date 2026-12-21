@@ -7,7 +7,7 @@ import {city} from './context'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
-import {passage,cells,ends,gate,room,edgeWalls,openings,skins,vaulted,ceiling,wallTop,elevation,X,Z,type Cell} from './layout'
+import {tour,passage,cells,ends,gate,room,edgeWalls,openings,skins,vaulted,ceiling,wallTop,elevation,X,Z,type Cell} from './layout'
 import {at,basin,flights,level,mirror,parapets,terraces,tread,type Flight} from './court'
 import {hang} from './art'
 import {raise,probes,DOOR,LEVELS,annex} from './annex'
@@ -30,6 +30,19 @@ const PORTAL=3.1
 const ARC=3
 const pores=mineralDetail()
 const floorAO=software?null:loader.load('/floor-ao.png')
+// Procedural polish along the guided walk. Same 88 m square as the Cycles receivers.
+function footfall(){
+ const canvas=document.createElement('canvas')
+ canvas.width=canvas.height=704
+ const c=canvas.getContext('2d')!
+ c.lineCap=c.lineJoin='round'
+ for(const [x,z] of tour)c.lineTo((x+60)*8,(76-z)*8)
+ for(let i=14;i>=2;i-=2){
+  c.strokeStyle='rgba(255,255,255,.22)';c.lineWidth=i;c.stroke()
+ }
+ return new T.CanvasTexture(canvas)
+}
+const wear=software?null:footfall()
 function surface(n:string){
  function tex(end:string){
  const source=n==='concrete'?'concrete_wall_009':n==='oak'?'wood_table_001':n==='plaster'?'white_plaster_02':''
@@ -76,14 +89,18 @@ function surface(n:string){
     #endif`)
  }
  }
- if(floorAO&&['tile','carpet'].includes(n))m.onBeforeCompile=s=>{
-  s.uniforms.floorAO={value:floorAO}
-  s.vertexShader='varying vec3 floorPoint;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n floorPoint=position;')
-  s.fragmentShader='uniform sampler2D floorAO;varying vec3 floorPoint;\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+ if(floorAO&&['tile','carpet','rubber'].includes(n))m.onBeforeCompile=s=>{
+  s.uniforms.floorAO={value:floorAO};s.uniforms.wear={value:wear}
+  s.vertexShader='varying vec3 floorPoint;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n floorPoint=(modelMatrix*vec4(transformed,1.)).xyz;')
+  s.fragmentShader='uniform sampler2D floorAO,wear;varying vec3 floorPoint;\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
    vec2 lookup=(floorPoint.xz+vec2(60.,12.))/88.;
    vec4 cavity=texture2D(floorAO,lookup);
-   if(all(greaterThan(lookup,vec2(0.)))&&all(lessThan(lookup,vec2(1.)))&&abs((vec4(vNormal,0.)*viewMatrix).y)>.94)
-    diffuseColor.rgb*=1.-.16*cavity.a*(1.-cavity.r);`)
+   float polish=0.;
+   if(all(greaterThan(lookup,vec2(0.)))&&all(lessThan(lookup,vec2(1.)))&&abs((vec4(vNormal,0.)*viewMatrix).y)>.94){
+    polish=texture2D(wear,lookup).a*cavity.a;
+    diffuseColor.rgb*=1.-.16*cavity.a*(1.-cavity.r)+.035*polish;
+   }`).replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
+    roughnessFactor*=1.-.17*polish;`)
  }
  return m
 }

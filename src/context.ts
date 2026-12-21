@@ -27,8 +27,6 @@ export function city(data:MapData,manager:T.LoadingManager){
  }
  for(const [height,ring] of data.blocks){
   const [x,z]=ring[0],d=Math.hypot(x,z)
-  // Beyond the visibility range a fully fogged roof still occludes the sky.
-  if(d>320)continue
   const key=Math.abs(Math.sin(x*13.1+z*7.7)*437.5)%1,floors=height?Math.max(1,Math.round(height/FLOOR)):4+(key>.55?1:0),h=height||floors*FLOOR+.9
   const color=new T.Color([0xcfc4b0,0xc2b49c,0xd8d2c6,0xb9ab98][Math.floor(key*4)]),shape=new T.Shape(ring.map(([a,b])=>new T.Vector2(a,b)))
   const near=d<DETAIL&&ring.length<60

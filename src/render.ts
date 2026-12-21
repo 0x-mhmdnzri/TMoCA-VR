@@ -6,12 +6,12 @@ import {sky as air} from './daylight'
 import {begin} from './environment'
 import {scene,pane,sky,zones,manager} from './build'
 import {software} from './device'
-export const renderer=new T.WebGLRenderer({antialias:!software,powerPreference:'high-performance'})
+export const renderer=new T.WebGLRenderer({logarithmicDepthBuffer:true,antialias:!software,powerPreference:'high-performance'})
 renderer.xr.enabled=true;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.02
 renderer.shadowMap.type=software?T.BasicShadowMap:T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false
 document.body.prepend(renderer.domElement)
 export const desktop={eye:1.65,verticalFov:60}
-export const camera=new T.PerspectiveCamera(desktop.verticalFov,1,.045,800),rig=new T.Group()
+export const camera=new T.PerspectiveCamera(desktop.verticalFov,1,.045,180000),rig=new T.Group()
 camera.rotation.order='YXZ';rig.add(camera);scene.add(rig)
 // Sun by day, moon by night: src/environment.ts moves and colours it.
 export const sun=new T.DirectionalLight(0xffffff,1)
@@ -70,7 +70,7 @@ export function resize(){
  renderer.setSize(innerWidth,innerHeight)
  camera.fov=desktop.verticalFov;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()
 }
-const cap=()=>Math.min(profile===4&&!software?Math.max(1.5,devicePixelRatio):devicePixelRatio,budgets[profile].ratio)
+const cap=()=>!software&&profile!==3?devicePixelRatio:Math.min(devicePixelRatio,budgets[profile].ratio)
 let low=1
 window.onresize=resize
 // Retain adjacent zones in a buffer around the visitor. The shadow pass sees all zones.
@@ -89,7 +89,7 @@ export function cull(all=false,open=false){
 }
 let sampleTime=0,count=0
 export function adapt(ms:number){
- if(renderer.xr.isPresenting||(profile===0||profile===4)&&!software||document.hidden||ms>3000)return
+ if(renderer.xr.isPresenting||!software&&profile!==3||document.hidden||ms>3000)return
  sampleTime+=ms;count++
  if(count<(software?4:12))return
  const mean=sampleTime/count

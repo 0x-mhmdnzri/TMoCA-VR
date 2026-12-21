@@ -8,14 +8,17 @@ import {roomLight} from './relight'
 const GAIN=3,MAX=10,half=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,depthBuffer:false}),soft=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,depthBuffer:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter})
 let full:T.WebGLRenderTarget|null=null
 const eye=new T.Camera(),quad=new T.Mesh(new T.PlaneGeometry(2,2)),vs='varying vec2 st;void main(){st=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}';quad.frustumCulled=false
-const u={colour:{value:null as T.Texture|null},depth:{value:null as T.Texture|null},shadow:{value:null as T.Texture|null},shadowMatrix:{value:new T.Matrix4()},inverse:{value:new T.Matrix4()},eyeAt:{value:new T.Vector3()},toSun:{value:new T.Vector3()},sunlight:{value:new T.Color()},ambient:{value:new T.Color()},density:{value:new T.Vector2(.006,.0)},steps:{value:20},n:{value:0},
+const u={depthScale:{value:1},colour:{value:null as T.Texture|null},depth:{value:null as T.Texture|null},shadow:{value:null as T.Texture|null},shadowMatrix:{value:new T.Matrix4()},inverse:{value:new T.Matrix4()},eyeAt:{value:new T.Vector3()},toSun:{value:new T.Vector3()},sunlight:{value:new T.Color()},ambient:{value:new T.Color()},density:{value:new T.Vector2(.006,.0)},steps:{value:20},n:{value:0},
  at:{value:Array.from({length:MAX},()=>new T.Vector4())},aim:{value:Array.from({length:MAX},()=>new T.Vector4())},room:{value:Array.from({length:MAX},()=>new T.Vector4())},lampColour:{value:new T.Color()},air:{value:half.texture},soft:{value:soft.texture},texel:{value:new T.Vector2()}}
 const march=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:u,vertexShader:vs,fragmentShader:`
  #include <packing>
- varying vec2 st;uniform sampler2D depth,shadow;uniform mat4 shadowMatrix,inverse;uniform vec3 eyeAt,toSun,sunlight,ambient,lampColour;uniform vec2 density;uniform int steps,n;uniform vec4 at[${MAX}],aim[${MAX}],room[${MAX}];
+ varying vec2 st;uniform float depthScale;uniform sampler2D depth,shadow;uniform mat4 shadowMatrix,inverse;uniform vec3 eyeAt,toSun,sunlight,ambient,lampColour;uniform vec2 density;uniform int steps,n;uniform vec4 at[${MAX}],aim[${MAX}],room[${MAX}];
  float hg(float c,float g){return .0795775*(1.-g*g)/pow(1.+g*g-2.*g*c,1.5);}
  void main(){
- vec4 h=inverse*vec4(vec3(st,texture2D(depth,st).r)*2.-1.,1.);vec3 ray=h.xyz/h.w-eyeAt;float len=min(length(ray),46.);ray=normalize(ray);
+ vec4 h=inverse*vec4(st*2.-1.,0.,1.);
+ vec3 ray=h.xyz-eyeAt*h.w;
+ float len=min(length(ray)*(exp2(texture2D(depth,st).r*depthScale)-1.),46.);
+ ray=normalize(ray);
  float jitter=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))),ds=len/float(steps),sunPhase=hg(dot(ray,toSun),.62);vec3 got=vec3(0.);float tr=1.;
  for(int i=0;i<24;i++){
  if(i>=steps)break;
@@ -37,7 +40,7 @@ const finish=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:u,v
  vec4 a=vec4(0.);for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)a+=texture2D(air,st+vec2(float(i),float(j))*texel)/9.;
  vec3 c=texture2D(colour,st).rgb*a.a+a.rgb,b=vec3(0.);
  for(int i=0;i<4;i++){float l=2.+float(i);vec2 o=texel*exp2(l)*.5;b+=(textureLod(soft,st+o*vec2(1,.4),l).rgb+textureLod(soft,st+o*vec2(-.4,1),l).rgb+textureLod(soft,st-o*vec2(1,.4),l).rgb+textureLod(soft,st-o*vec2(-.4,1),l).rgb)*.0625;}
- gl_FragColor=vec4(mix(c,b,.045),1.);
+ gl_FragColor=vec4(mix(c,b,.017),1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
  }`})
@@ -52,11 +55,11 @@ export function compose(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Perspect
  }
  renderer.setRenderTarget(full);renderer.clear();renderer.render(scene,camera);const calls=renderer.info.render.calls,tris=renderer.info.render.triangles
  const draw=(to:T.WebGLRenderTarget|null,m:T.Material)=>{quad.material=m;renderer.setRenderTarget(to);renderer.render(quad,eye)}
- camera.getWorldPosition(u.eyeAt.value);u.inverse.value.multiplyMatrices(camera.matrixWorld,camera.projectionMatrixInverse)
+ u.depthScale.value=Math.log2(camera.far+1);camera.getWorldPosition(u.eyeAt.value);u.inverse.value.multiplyMatrices(camera.matrixWorld,camera.projectionMatrixInverse)
  u.shadow.value=sun.shadow.map?.texture??null;u.shadowMatrix.value.copy(sun.shadow.matrix);u.toSun.value.copy(state.direction);u.sunlight.value.copy(state.direct).multiplyScalar(outside?1:GAIN)
  // Filtered museum air shows no beams. A thin dust and a threefold gain on them indoors are a choice of style; outdoors the haze of the day. The mean light of the
  // room is scattered back as well, so that the air does not merely darken what lies behind it.
- u.density.value.x=dust.scale*(outside?.0007+.0035*state.weather.aod*(state.weather.humidity>.8?1.6:1):.008);u.ambient.value.setRGB(1,.93,.82).multiplyScalar(outside?0:(roomLight(id)??roomLight('1')??0)*.04);if(outside)u.ambient.value.copy(state.sky).multiplyScalar(.8);u.steps.value=fine?24:14;u.lampColour.value.setRGB(13,10.6,7.8).multiplyScalar(state.lamps*GAIN)
+ u.density.value.x=dust.scale*(outside?state.weather.visibility>80000?0:.0007+.0035*state.weather.aod*(state.weather.humidity>.8?1.6:1):.008);u.ambient.value.setRGB(1,.93,.82).multiplyScalar(outside?0:(roomLight(id)??roomLight('1')??0)*.04);if(outside)u.ambient.value.copy(state.sky).multiplyScalar(.8);u.steps.value=fine?24:14;u.lampColour.value.setRGB(13,10.6,7.8).multiplyScalar(state.lamps*GAIN)
  const e=u.eyeAt.value,near=(outside?[]:spots.filter(s=>s[6]<2&&Math.abs(s[1]-e.y)<5)).map(s=>({s,d:P.set(s[0],s[1],s[2]).distanceTo(e)})).filter(x=>x.d<15).sort((a,b)=>a.d-b.d).slice(0,MAX)
  u.n.value=near.length;near.forEach(({s},i)=>{const c=cells.find(c=>s[0]>c.x&&s[0]<c.r&&s[2]>c.z&&s[2]<c.b)??{x:-13.6,r:13.6,z:-13.1,b:13.1};u.at.value[i].set(s[0],s[1],s[2],s[6]?1:.45);u.aim.value[i].set(s[3],s[4],s[5],s[6]?.913:.45);u.room.value[i].set(c.x,c.r,c.z,c.b)})
  if(u.shadow.value)draw(half,march);else{renderer.setRenderTarget(half);renderer.setClearColor(0,1);renderer.clear()}

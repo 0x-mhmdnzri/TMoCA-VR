@@ -1,0 +1,40 @@
+[
+  {
+    "source": "https://commons.wikimedia.org/wiki/File:Tehran_in_a_clean_day.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/2/29/Tehran_in_a_clean_day.jpg",
+    "author": "Amir Pashaei",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "96a360ae925014d0259c3ce8d0745a78a678e5b59c9b818afbda6ec83b7c8879",
+    "date": "2019-04-02",
+    "season": "spring",
+    "location": "Tehran",
+    "orientation": "north (estimated)",
+    "mountain": "Alborz",
+    "lighting": "daylight",
+    "time": null,
+    "visibility": "clear after rain",
+    "snow": "visible",
+    "geology": "ridge morphology only",
+    "suitability": "distant-views",
+    "confidence": "caption, no calibrated pose"
+  },
+  {
+    "source": "https://commons.wikimedia.org/wiki/File:981109-Tochal-IMG_0725-2.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/9/91/981109-Tochal-IMG_0725-2.jpg",
+    "author": "Safa Daneshvar",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "a75b74d7f48e343191cdd4dbb27c747c6c506ea99b2a224002764d424ad36195",
+    "date": "2020-01-29",
+    "season": "winter",
+    "location": "near Tochal summit",
+    "orientation": "northwest",
+    "mountain": "Tochal",
+    "lighting": "daylight",
+    "time": null,
+    "visibility": null,
+    "snow": "visible",
+    "geology": "ridge morphology only",
+    "suitability": "geological-details",
+    "confidence": "caption, no calibrated pose"
+  }
+]

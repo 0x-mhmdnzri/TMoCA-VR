@@ -7,8 +7,7 @@ const north=new T.Vector3().fromArray(cfg.north).normalize(),east=new T.Vector3(
 const c3=()=>({value:new T.Color()}),v3=()=>({value:new T.Vector3(0,1,0)})
 const data=new Uint16Array(W*H*4)
 export const air=new T.DataTexture(data,W,H,T.RGBAFormat,T.HalfFloatType);air.minFilter=air.magFilter=T.LinearFilter
-export const ridges=new T.Texture();ridges.flipY=false;ridges.wrapS=T.RepeatWrapping;ridges.generateMipmaps=false;ridges.minFilter=T.LinearFilter
-export const sky={air:{value:air},ridges:{value:ridges},north:{value:north},east:{value:east},steps:{value:10},toSun:v3(),toMoon:v3(),lit:v3(),disc:c3(),moonlight:{value:0},sunlight:c3(),bounce:c3(),haze:c3(),glow:c3(),rock:c3(),rockSun:c3(),cover:{value:0},cirrus:{value:0},drift:{value:new T.Vector2()},clouds:{value:null as T.Texture|null},snowline:{value:0}}
+export const sky={air:{value:air},north:{value:north},east:{value:east},steps:{value:10},toSun:v3(),toMoon:v3(),lit:v3(),disc:c3(),moonlight:{value:0},sunlight:c3(),bounce:c3(),haze:c3(),glow:c3(),rock:c3(),rockSun:c3(),cover:{value:0},cirrus:{value:0},drift:{value:new T.Vector2()},clouds:{value:null as T.Texture|null},snowline:{value:0}}
 export const CLOUD={base:3,depth:1}                                      // units of 600 m above the site
 const shape=`
  float hash3(vec3 p){p=fract(p*vec3(.1031,.103,.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}
@@ -22,7 +21,7 @@ const shape=`
   return smoothstep(t,t+.2,n-.18*pow(abs(p.y-3.5)*2.,2.)*(1.-.6*cover));
  }`
 const body=`
- uniform sampler2D air,ridges,clouds;uniform vec3 north,east,toSun,toMoon,lit,disc,sunlight,bounce,haze,glow,rock,rockSun;uniform float cover,cirrus,moonlight,snowline;uniform int steps;uniform vec2 drift;
+ uniform sampler2D air,clouds;uniform vec3 north,east,toSun,toMoon,lit,disc,sunlight,bounce,haze,glow,rock,rockSun;uniform float cover,cirrus,moonlight,snowline;uniform int steps;uniform vec2 drift;
  ${shape}
  vec3 look(vec3 d){
   float e=asin(clamp(d.y,-1.,1.)),v=sign(e)*sqrt(abs(e)*.63661977),a=length(d.xz)<1e-4||length(toSun.xz)<1e-4?1.5708:acos(clamp(dot(normalize(d.xz),normalize(toSun.xz)),-1.,1.));
@@ -42,14 +41,7 @@ const body=`
    float edge=smoothstep(.03,.2,d.y);c=mix(c,c*k.a+k.rgb,edge);clear*=mix(1.,k.a,edge);
   }
   c+=bodies*clear;
-  float bearing=atan(dot(d,east),dot(d,north))/6.2831853+.5/2048.,h=d.y/max(.01,length(d.xz));
-  c=mix(haze+glow*1.2,c,smoothstep(0.,.14,h));
-  if(h<.1664){
-   vec4 land=texture2D(ridges,vec2(bearing,(max(0.,h)/.00065+.5)/256.));vec2 gradient=(land.rg*255.-128.)/112.;vec3 n=normalize(vec3(0,1,0)+gradient.x*east+gradient.y*north);
-   vec3 stone=mix(vec3(.5,.44,.38),vec3(1.5),snowline*smoothstep(.06,.11,h+.02*n.x));
-   // The near plateau in the height samples stays beneath the urban haze.
-   c=mix(c,stone*(rock+rockSun*max(0.,dot(n,toSun)))+glow*.3,land.a*exp(-1.03*land.b)*smoothstep(.012,.10,h));
-  }
+  c=mix(haze+glow*1.2,c,smoothstep(0.,.045,d.y));
   return c;
  }`
 const march=`
@@ -103,7 +95,7 @@ export function shade(d:T.Vector3){
 export const stars=new T.Points(new T.BufferGeometry(),new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{turn:{value:new T.Matrix3()},limit:{value:3},gain:{value:0},ratio:{value:1}},
  vertexShader:`attribute vec3 tone;attribute float mag;uniform mat3 turn;uniform float limit,gain,ratio;varying vec3 hue;varying float round0;
  void main(){vec3 d=turn*position;float f=gain*pow(10.,-.22*(mag-2.))*smoothstep(limit+.4,limit-.6,mag)*smoothstep(.02,.22,d.y);hue=tone*f;
- gl_Position=f<.002?vec4(0,0,-9,1):projectionMatrix*viewMatrix*vec4(cameraPosition+d*650.,1.);gl_PointSize=ratio*clamp(3.2-.42*mag,1.3,4.);round0=1.;}`,
+ gl_Position=f<.002?vec4(0,0,-9,1):projectionMatrix*viewMatrix*vec4(cameraPosition+d*650.,1.);if(f>=.002)gl_Position.z=gl_Position.w;gl_PointSize=ratio*clamp(3.2-.42*mag,1.3,4.);round0=1.;}`,
  fragmentShader:'varying vec3 hue;varying float round0;void main(){vec2 p=gl_PointCoord-.5;gl_FragColor=vec4(hue*smoothstep(.5,.1,length(p))*round0,1.);'+end}))
 stars.frustumCulled=false;stars.renderOrder=1000;stars.visible=false
 export function setStars(list:number[],colour:(k:number)=>T.Color){

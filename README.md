@@ -55,3 +55,6 @@ tests/astro.py compares the sky with PyEphem, tests/day.py runs whole days, test
 ## Lower junction
 
 The foot of the ramp connects to Gallery 9 and the proposed cinema passage. The switchable annex stair starts at Gallery 9. The earlier department study in reports/OFFICE_STUDY.md is an alternate layout. Its code in src/offices.ts and src/collection.ts is inactive. Use the curator interface above for new labels. Existing drafts from the alternate collection interface are not migrated.
+
+## Geographic data
+Before starting a fresh checkout, run `python pipelines/geography.py` and `python pipelines/skyline.py` with numpy, scipy, rasterio, opencv-python, osmium and curl. These create the three local binary files required under public/. Keep raw and processed datasets out of Git. See public/geography.txt for credits. Elevations use little endian unsigned quarter metres with a 128 m offset, including below sea level. Run `python tests/geography.py depth` against Vite on 5186.

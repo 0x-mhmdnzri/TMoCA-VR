@@ -1,5 +1,6 @@
+import {reflectGlass} from './glazing'
 import * as T from 'three'
-import {scene,manager,build,art,light,late,zones,caustic} from './build'
+import {scene,manager,build,art,light,late,zones,physicalGlass,caustic} from './build'
 import {at,basin} from './court'
 import {slots} from './art'
 import {repositories,ArtworkRegistry} from './artworks/data'
@@ -15,7 +16,7 @@ import {rainRate} from './liquids'
 import {compose,dust,cinematic,grade} from './volume'
 import {fall} from './rain'
 import {controls,words} from './controls'
-import {desktop,renderer,camera,rig,quality,grassReach,profile,start,sun,detailed,cull,adapt,simplify,invalidate,take,sharpen} from './render'
+import {desktop,renderer,camera,rig,quality,grassReach,profile,localReflections,start,sun,detailed,cull,adapt,simplify,invalidate,take,sharpen} from './render'
 import {software} from './device'
 import {floor,move,clear} from './motion'
 import {stops,tour} from './layout'
@@ -282,6 +283,7 @@ renderer.setAnimationLoop(()=>{
  const planting=scene.getObjectByName('Planting');if(planting)planting.visible=open||['entry','garden','air'].includes(here)
  if(ready){if(renderer.shadowMap.needsUpdate){tend(rig.position);again=true}else if(renderer.xr.isPresenting)tend(rig.position,still0,Math.PI);else{tend(rig.position,camera.getWorldDirection(trail2),Math.atan(Math.tan(camera.fov*Math.PI/360)*Math.hypot(1,camera.aspect)));if(again){again=false;invalidate()}}
  if(!software)mow(rig.position.x,rig.position.z,grassReach())}
+ if(ready)reflectGlass(renderer,scene,physicalGlass,localReflections()?(outside()?'entry':'atrium'):'')
  cull(here==='air',open)
  const wet=air.weather.snow>.05?2:air.weather.rain>.05?1:0;if(fall(scene,camera.getWorldPosition(trail2),wet&&detailed()&&outside()?wet:0,air.sky))invalidate()
  stats.ratio=renderer.getPixelRatio()

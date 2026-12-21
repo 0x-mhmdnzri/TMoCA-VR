@@ -106,7 +106,7 @@ if(!software)for(const [m,name] of [[dark,'frame'],[steel,'steel'],[zinc,'zinc']
 const water=mat(0x2d4a46,.3,.06)
 export const sky=new T.MeshBasicMaterial({color:new T.Color(2.6,3.8,5.5),side:T.DoubleSide})
 const glassFallback=new T.MeshStandardMaterial({transparent:true,opacity:.22,color:0x9dbabd,metalness:0,roughness:.075,depthWrite:false,side:T.DoubleSide})
-const physicalGlass=software?null:glazing(pores)
+export const physicalGlass=software?null:glazing(pores)
 const glass=physicalGlass??glassFallback
 export function optics(high:boolean){
  if(!physicalGlass)return

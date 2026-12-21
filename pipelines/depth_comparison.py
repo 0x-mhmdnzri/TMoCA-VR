@@ -5,7 +5,7 @@ import cv2
 import numpy as np
 root=Path('reports/BEFORE_AFTER_COMPARISONS')
 measure={}
-for tag in ['baseline-4k','integrated-4k']:
+for tag in ['baseline-4k','integrated-4k','ridge-4k']:
     folder=root/tag
     data=json.loads((folder/'frames.json').read_text())
     row={'renderer':data.pop('renderer'),'frameMedianMs':{s:round(m['medianMs'],1) for s,m in data.items()}}

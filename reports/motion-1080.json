@@ -1,0 +1,19 @@
+{
+ "device": "ANGLE (AMD, ANGLE Metal Renderer: AMD Radeon Pro 560X, Unspecified Version)",
+ "resolution": [
+  1920,
+  1080
+ ],
+ "note": "Mean rate during a 24-interval camera pan. Concurrent local validation affected timing. No headset was attached.",
+ "fps": {
+  "alborz": 10.14,
+  "air": 4.24,
+  "entry": 3.76,
+  "garden": 5.6,
+  "court": 3.64,
+  "1": 4.82,
+  "pool": 4.65,
+  "5": 5.48,
+  "9": 5.95
+ }
+}

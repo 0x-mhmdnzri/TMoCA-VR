@@ -71,27 +71,31 @@ const material=new T.ShaderMaterial({
        t*=1.53;
      }
    }
-   // Procedural sediment bands affect reflectance only. No added elevation.
-   float phase=.019*p.x+.007*p.y+h*.17;
-   float bedding=sin(phase)*sin(.008*p.y-.009*p.x)*(1.-smoothstep(1.,3.14,fwidth(phase)));
-   float layer=h*.067+p.x*.004+p.y*.008+.6*bedding;
-   float strata=.5+.5*sin(layer)*(1.-smoothstep(1.,3.14,fwidth(layer)));
-   vec3 mineral=mix(vec3(.39,.31,.25),vec3(.26,.26,.28),strata);
-   vec3 soil=mix(vec3(.44,.35,.26),vec3(.19,.22,.115),smoothstep(.0,.45,hollow));
+   // The wider stencil follows valleys several cells across. No height edits.
+   float basin=hollow;
+   ${software?'':`
+   float shoulders=elevation(p-6.*dx)+elevation(p+6.*dx)+elevation(p-6.*dz)+elevation(p+6.*dz);
+   basin=clamp((shoulders-4.*h)/(6.*stepM),-1.,1.);`}
+   // Tilt and warp the mineral bands so they do not trace elevation contours.
+   float fold=sin(dot(p,vec2(.0021,-.0017)))+sin(dot(p,vec2(.0007,.0031)));
+   float phase=dot(p,vec2(.021,.015))+h*.022+3.*fold;
+   float bedding=sin(phase)*(1.-smoothstep(1.,3.14,fwidth(phase)));
+   float strata=clamp(.5+.19*fold+.12*bedding-.23*basin,0.,1.);
+   vec3 mineral=mix(vec3(.29,.213,.16),vec3(.105,.114,.137),strata);
+   vec3 soil=mix(vec3(.30,.224,.155),vec3(.115,.145,.075),smoothstep(.0,.45,hollow));
    vec3 albedo=mix(mineral,soil,smoothstep(.72,.98,N.y));
-   albedo*=1.+.09*bedding*(1.-smoothstep(25.,90.,fwidth(h)));
    // Seasonal cover responds to aspect and shelter, not the moving sun.
    float exposure=max(0.,dot(N,normalize(vec3(0.,1.,0.)-north)));
-   float line=mix(5100.,2180.,snowline)+250.*exposure-380.*hollow-210.*dot(N,north);
+   float line=mix(5100.,2180.,snowline)+250.*exposure-245.*hollow-175.*basin-210.*dot(N,north);
    float snow=smoothstep(line-150.,line+180.,h)*smoothstep(.48,.88,N.y);
    albedo=mix(albedo,vec3(.94,.97,1.),snow);
-   float ao=1.-.44*max(hollow,0.);
+   float ao=1.-.38*max(hollow,0.)-.34*max(basin,0.);
    vec3 V=normalize(cameraPosition-point);
    float rough=mix(.89,.52,snow);
    float spec=pow(max(0.,dot(N,normalize(toSun+V))),2./pow(rough,4.));
-   vec3 colour=albedo*rock*ao*(.65+.35*N.y)+(albedo+.035*spec)*rockSun*lit*shadow;
+   vec3 colour=albedo*rock*ao*(.38+.62*N.y)+(albedo+.035*spec)*rockSun*lit*shadow;
    vec3 trans=transmission(d,point.y-cameraPosition.y);
-   gl_FragColor=vec4(mix(haze+glow*1.2,colour,trans),1.);
+   gl_FragColor=vec4(mix(haze*vec3(.72,.82,1.)+glow*1.2,colour,trans),1.);
    #include <tonemapping_fragment>
    #include <colorspace_fragment>
  }`
@@ -175,16 +179,19 @@ function skyline(group:T.Group,bytes:ArrayBuffer){
     float d=distance(cameraPosition,point);
     vec3 base=tint*(rock+rockSun*max(0.,dot(normalW,toSun)));
     // Inferred window bays fade as the pixel footprint approaches a storey.
-    vec2 bay=abs(fract(facade/vec2(2.6,3.15))-.5);
+    vec2 moduleSize=vec2(2.2+1.2*fract(tint.r*21.),3.15);
+    vec2 bay=abs(fract(facade/moduleSize)-.5);
     float footprint=max(fwidth(facade.x),fwidth(facade.y));
-    float glass=(1.-smoothstep(.19,.31,max(bay.x,bay.y)))*(1.-smoothstep(.5,2.,footprint));
+    float glass=(1.-smoothstep(.19,.31,max(bay.x,bay.y*1.14)))*(1.-smoothstep(.5,2.,footprint));
     float wall=1.-abs(normalW.y);
     float facing=abs(dot(normalW,normalize(cameraPosition-point)));
-    vec3 glazing=mix(.24*base,.38*haze,pow(1.-clamp(facing,0.,1.),5.));
+    float blinds=fract(sin(dot(floor(facade/moduleSize),vec2(2.43,6.13)))*186.3);
+    vec3 glazing=mix((.14+.34*blinds)*base,.38*haze,pow(1.-clamp(facing,0.,1.),5.));
+    base*=mix(.64,1.,wall);
     base=mix(base,glazing,glass*wall);
     // Keep average window coverage when bays become subpixel.
     base*=1.-.18*wall*smoothstep(.5,2.,footprint);
-    gl_FragColor=vec4(mix(haze+glow*1.2,base,transmission(d,point.y-cameraPosition.y)),1.);
+    gl_FragColor=vec4(mix(haze*vec3(.72,.82,1.)+glow*1.2,base,transmission(d,point.y-cameraPosition.y)),1.);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
   }`

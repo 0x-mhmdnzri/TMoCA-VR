@@ -8,6 +8,7 @@ parser=argparse.ArgumentParser()
 parser.add_argument('tag')
 parser.add_argument('--base',default='http://127.0.0.1:5186')
 parser.add_argument('--width',type=int,default=3840)
+parser.add_argument('--motion',action='store_true',help='Sample a slow pan at each stop after the still')
 args=parser.parse_args()
 out=Path('reports/BEFORE_AFTER_COMPARISONS')/args.tag
 out.mkdir(parents=True,exist_ok=True)
@@ -41,5 +42,18 @@ with sync_playwright() as pw:
     for i in range(4):
      x=i*im.width//4
      im.crop((x,im.height//4,x+im.width//4,im.height*3//4)).save(out/f'{stop}-crop-{i}.png')
+  if args.motion:
+   intervals=p.evaluate('''async ()=> {
+    const times=[],pos=rig.position.clone(),yaw=camera.rotation.y,pitch=camera.rotation.x
+    for(let i=0;i<27;i++){
+     pose(pos.x,pos.y,pos.z,yaw+i*.002,pitch)
+     const t=await new Promise(requestAnimationFrame)
+     if(i>1)times.push(t)
+    }
+    return times.slice(1).map((t,i)=>t-times[i])
+   }''')
+   assert not errors,errors
+   results[stop]['panMs']=intervals
+   results[stop]['panFps']=round(1000/statistics.mean(intervals),2)
   (out/'frames.json').write_text(json.dumps(results,indent=2))
  browser.close()

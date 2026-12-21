@@ -17,9 +17,22 @@ import json,sys,time,argparse,io
 from pathlib import Path
 import numpy as np,cv2
 from scipy.optimize import minimize
-from skimage.metrics import structural_similarity,peak_signal_noise_ratio
+try:
+    from skimage.metrics import structural_similarity,peak_signal_noise_ratio
+except ImportError:
+    def peak_signal_noise_ratio(x,y,data_range):
+        return cv2.PSNR(x,y,data_range)
+    def structural_similarity(x,y,data_range):
+        x,y=x.astype(float),y.astype(float)
+        avg=lambda a:cv2.blur(a,(7,7))
+        a,b=avg(x),avg(y)
+        c,d=(.01*data_range)**2,(.03*data_range)**2
+        score=(2*a*b+c)*(2*(avg(x*y)-a*b)*49/48+d)/((a*a+b*b+c)*((avg(x*x+y*y)-a*a-b*b)*49/48+d))
+        return score[3:-3,3:-3].mean()
 from playwright.sync_api import sync_playwright
 ap=argparse.ArgumentParser();ap.add_argument('ids',nargs='+');ap.add_argument('--base',default='http://127.0.0.1:5186');ap.add_argument('--out',default='reports/REFERENCE_RENDER_VALIDATION');ap.add_argument('--fixed');ap.add_argument('--tag',default='current');ap.add_argument('--evals',type=int,default=90);ap.add_argument('--search',action='store_true')
+ap.add_argument('--gpu',action='store_true')
+ap.add_argument('--skip-lpips',action='store_true')
 a=ap.parse_args()
 # The starting camera is the one the comparison menu of the site sets for that photo (src/main.ts, select 'photo').
 WHEN={'15':(2016,5,10,8.5),'22':(2018,1,13,7.0),'114':(2019,4,20,7.0),'9501':(2020,6,1,8.0)}   # UTC dates; the photos carry none, so these are only plausible daytimes
@@ -43,11 +56,21 @@ def lpips_of(x,y):
 fixed=json.loads(Path(a.fixed).read_text()) if a.fixed else {}
 results={}
 with sync_playwright() as pw:
-    b=pw.chromium.launch(channel='chrome',headless=True,args=['--enable-unsafe-swiftshader','--use-angle=swiftshader'])
+    b=pw.chromium.launch(channel='chrome',headless=True,args=[] if a.gpu else ['--enable-unsafe-swiftshader','--use-angle=swiftshader'])
+    pg=None
     for rid in a.ids:
         photo=cv2.imread(f'public/ref{rid}.jpg');H0,W0=photo.shape[:2];W=640;H=round(W*H0/W0);photo=cv2.resize(photo,(W,H),interpolation=cv2.INTER_AREA)
-        pg=b.new_page(viewport=dict(width=W,height=H));pg.goto(a.base+'/?inspect',wait_until='domcontentloaded',timeout=180000);pg.wait_for_function('window.stats&&document.querySelector("#meter").hidden',timeout=300000)
-        pg.add_style_tag(content='header,footer,#artHint,#legend,#menu,#plan,#stick{display:none!important}')
+        if pg is None:
+            pg=b.new_page(viewport=dict(width=W,height=H));pg.add_init_script("window.WebSocket=class extends WebSocket{constructor(...a){super(...a);if(a[1]==='vite-hmr')this.addEventListener('message',e=>e.stopImmediatePropagation())}}");pg.goto(a.base+'/?inspect',wait_until='domcontentloaded',timeout=180000);pg.wait_for_function('window.stats&&document.querySelector("#meter").hidden',timeout=300000)
+            pg.on('pageerror',lambda e: print('ERROR',e,flush=True))
+            pg.on('console',lambda m:print(m.text[:1400],flush=True) if m.type=='error' else None)
+            if a.gpu:
+                device=pg.evaluate("()=>{const gl=document.querySelector('canvas').getContext('webgl2');return gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL)}")
+                assert not any(k in device.lower() for k in ('swiftshader','llvmpipe','software')),device
+                pg.evaluate("()=>{const g=document.querySelector('#quality');g.selectedIndex=1;g.dispatchEvent(new Event('change'))}")
+            pg.add_style_tag(content='header,footer,#artHint,#legend,#menu,#plan,#stick{display:none!important}')
+        else:
+            pg.set_viewport_size(dict(width=W,height=H))
         y,mo,d,hr=WHEN[rid];pg.evaluate(f"environment.settings.mode='manual';environment.settings.ms=Date.UTC({y},{mo-1},{d},{int(hr)},{int(hr%1*60)});environment.settings.weather='clear';environment.wake()")
         pg.evaluate("()=>{const p=document.querySelector('#photo');p.value=ID;p.dispatchEvent(new Event('change'))}".replace('ID',repr(rid)))
         pg.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
@@ -88,13 +111,13 @@ with sync_playwright() as pw:
         g1,g2=cv2.cvtColor(photo,cv2.COLOR_BGR2GRAY),cv2.cvtColor(render,cv2.COLOR_BGR2GRAY)
         lab=lambda im:cv2.cvtColor(cv2.GaussianBlur(im,(0,0),6).astype('f4')/255,cv2.COLOR_BGR2LAB)
         de=np.linalg.norm(lab(photo)-lab(render),axis=2)
-        m=dict(startCamera=[round(float(x),3) for x in v0],startEdgeChamferPx=round(float(start),2),camera=[round(float(x),3) for x in v],evaluations=calls[0],ssim=round(float(structural_similarity(g1,g2,data_range=255)),3),psnr=round(float(peak_signal_noise_ratio(g1,g2,data_range=255)),2),
-               lpips=round(lpips_of(photo,render),3),edgeChamferPx=round(float(chamfer(pe,edges(g2))),2),meanDeltaE76=round(float(de.mean()),1),size=[W,H])
+        m=dict(device=device if a.gpu else 'SwiftShader',startCamera=[round(float(x),3) for x in v0],startEdgeChamferPx=round(float(start),2),camera=[round(float(x),3) for x in v],evaluations=calls[0],ssim=round(float(structural_similarity(g1,g2,data_range=255)),3),psnr=round(float(peak_signal_noise_ratio(g1,g2,data_range=255)),2),
+               lpips=None if a.skip_lpips else round(lpips_of(photo,render),3),edgeChamferPx=round(float(chamfer(pe,edges(g2))),2),meanDeltaE76=round(float(de.mean()),1),size=[W,H])
         results[rid]=m;print(rid,a.tag,m,flush=True)
         cv2.imwrite(str(out/f'ref{rid}-{a.tag}-render.jpg'),render,[cv2.IMWRITE_JPEG_QUALITY,88])
         heat=cv2.applyColorMap(np.clip(de*6,0,255).astype('u1'),cv2.COLORMAP_INFERNO);cv2.imwrite(str(out/f'ref{rid}-{a.tag}-colour-difference.jpg'),heat,[cv2.IMWRITE_JPEG_QUALITY,85])
         ov=np.zeros_like(photo);ov[pe]=(0,200,255);ov[edges(g2)]=(255,120,0);cv2.imwrite(str(out/f'ref{rid}-{a.tag}-edges.png'),ov)
         cv2.imwrite(str(local/f'ref{rid}-{a.tag}-sheet.jpg'),np.hstack([photo,render,cv2.addWeighted(photo,.5,render,.5,0)]),[cv2.IMWRITE_JPEG_QUALITY,85])
-        pg.close()
+    pg.close()
     b.close()
 p=out/f'metrics-{a.tag}.json';old=json.loads(p.read_text()) if p.exists() else {};old.update(results);p.write_text(json.dumps(old,indent=1))

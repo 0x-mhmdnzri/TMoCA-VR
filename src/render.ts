@@ -65,6 +65,7 @@ export function quality(i:number){
  scene.getObjectByName('oil')!.visible=detailed()
  // The oil mirror sharpens with Cinematic Ultra.
  const oil=scene.getObjectByName('oil') as T.Mesh&{getRenderTarget?:()=>T.WebGLRenderTarget},r=software?512:i===4?2048:1024;oil.getRenderTarget?.().setSize(r,r)
+ reach.blades=detailed()
  reach.near=i===4&&!software?44:26;reach.mid=software?20:i===4?140:78
  void hd(scene,i===4&&!software,renderer.capabilities.getMaxAnisotropy(),invalidate)
  resize()

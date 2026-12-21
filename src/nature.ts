@@ -58,6 +58,20 @@ export function foliage(map:T.Texture,normals:T.Texture,deciduous:boolean){
  depth.onBeforeCompile=s=>patch(s as T.WebGLProgramParametersWithUniforms,false);depth.customProgramCacheKey=()=>'leafdepth'+deciduous
  return {m,depth}
 }
+export function closeLeaves(){
+ const m=new T.MeshStandardMaterial({color:0x739043,roughness:.64,side:T.DoubleSide,vertexColors:true})
+ const depth=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,side:T.DoubleSide})
+ for(const material of [m,depth]){
+  material.onBeforeCompile=s=>{
+   Object.assign(s.uniforms,{wind,season,twig})
+   s.vertexShader=head+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>'+leafVertex.replaceAll('DECIDUOUS','1.'))
+   if(material===m)s.fragmentShader='uniform vec4 season;\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+    diffuseColor.rgb*=mix(vec3(1.),vec3(1.7,.84,.35),season.y);
+    if(!gl_FrontFacing)diffuseColor.rgb*=vec3(1.18,1.14,.95);`)
+  }
+ }
+ return {m,depth}
+}
 export function barkOf(name:string,manager:T.LoadingManager,tint=0xffffff){
  load.manager=manager
  const tex=(end:string)=>{const t=load.load('/'+name+end+'.webp');t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=software?1:4;if(!end)t.colorSpace=T.SRGBColorSpace;return t}

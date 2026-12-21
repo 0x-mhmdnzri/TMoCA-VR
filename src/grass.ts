@@ -37,6 +37,15 @@ export function sow(scene:T.Scene){
  float turn=rnd.y*6.283;mat2 spin=mat2(cos(turn),sin(turn),-sin(turn),cos(turn));
  float gust=.6+.4*sin(wind.w*.9-dot(here,wind.xy)*.5)+.2*sin(wind.w*2.6+rnd.x*9.);
  vec3 transformed=vec3(spin*position.xz*(.8+.5*rnd.x)*(weed?1.45:1.),position.y*tall).xzy;transformed.xz+=wind.xy*min(wind.z,8.)*gust*.0035*position.y*position.y;
+ // Reuse the first three blades of scattered tufts as low clover leaflets.
+ if(rnd.y<.075&&uv.x<.375){
+  float a=turn+floor(8.*uv.x)*2.094395;
+  vec2 radial=vec2(cos(a),sin(a));
+  float side=mod(float(gl_VertexID),9.);
+  float signAcross=(side==1.||side==2.||side==4.||side==7.)?1.:-1.;
+  transformed.xz=radial*(.004+.032*uv.y)+vec2(-radial.y,radial.x)*signAcross*.012*(1.-abs(2.*uv.y-1.));
+  transformed.y=tall*(.48+.12*uv.y)+gust*.001;
+ }
  transformed=tall<.004?vec3(0.,-99.,0.):transformed+vec3(here.x,spot.g-.004,here.y);blade=vec3(uv.y,fract(rnd.x*5.3+uv.x),rnd.y);`)
  s.fragmentShader='uniform vec4 season;uniform float snow;varying vec3 blade;\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
  vec3 fresh=mix(vec3(.075,.115,.026),vec3(.15,.19,.05),blade.y),straw=mix(vec3(.27,.2,.1),vec3(.4,.31,.17),blade.y);

@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {cones} from './fixtures'
 import {spots} from './light'
 import {state} from './environment'
 import {cells} from './layout'
@@ -8,11 +9,11 @@ import {roomLight} from './relight'
 const GAIN=3,MAX=10,half=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,depthBuffer:false}),soft=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,depthBuffer:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter})
 let full:T.WebGLRenderTarget|null=null
 const eye=new T.Camera(),quad=new T.Mesh(new T.PlaneGeometry(2,2)),vs='varying vec2 st;void main(){st=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}';quad.frustumCulled=false
-const u={depthScale:{value:1},colour:{value:null as T.Texture|null},depth:{value:null as T.Texture|null},shadow:{value:null as T.Texture|null},shadowMatrix:{value:new T.Matrix4()},inverse:{value:new T.Matrix4()},eyeAt:{value:new T.Vector3()},toSun:{value:new T.Vector3()},sunlight:{value:new T.Color()},ambient:{value:new T.Color()},density:{value:new T.Vector2(.006,.0)},steps:{value:20},n:{value:0},
+const u={cones:{value:cones},clock:{value:0},depthScale:{value:1},colour:{value:null as T.Texture|null},depth:{value:null as T.Texture|null},shadow:{value:null as T.Texture|null},shadowMatrix:{value:new T.Matrix4()},inverse:{value:new T.Matrix4()},eyeAt:{value:new T.Vector3()},toSun:{value:new T.Vector3()},sunlight:{value:new T.Color()},ambient:{value:new T.Color()},density:{value:new T.Vector2(.006,.0)},steps:{value:20},n:{value:0},
  at:{value:Array.from({length:MAX},()=>new T.Vector4())},aim:{value:Array.from({length:MAX},()=>new T.Vector4())},room:{value:Array.from({length:MAX},()=>new T.Vector4())},lampColour:{value:new T.Color()},air:{value:half.texture},soft:{value:soft.texture},texel:{value:new T.Vector2()}}
 const march=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:u,vertexShader:vs,fragmentShader:`
  #include <packing>
- varying vec2 st;uniform float depthScale;uniform sampler2D depth,shadow;uniform mat4 shadowMatrix,inverse;uniform vec3 eyeAt,toSun,sunlight,ambient,lampColour;uniform vec2 density;uniform int steps,n;uniform vec4 at[${MAX}],aim[${MAX}],room[${MAX}];
+ varying vec2 st;uniform vec2 cones[4];uniform float clock,depthScale;uniform sampler2D depth,shadow;uniform mat4 shadowMatrix,inverse;uniform vec3 eyeAt,toSun,sunlight,ambient,lampColour;uniform vec2 density;uniform int steps,n;uniform vec4 at[${MAX}],aim[${MAX}],room[${MAX}];
  float hg(float c,float g){return .0795775*(1.-g*g)/pow(1.+g*g-2.*g*c,1.5);}
  void main(){
  vec4 h=inverse*vec4(st*2.-1.,0.,1.);
@@ -28,7 +29,12 @@ const march=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:u,ve
   if(k>=n)break;
   if(p.x<room[k].x||p.x>room[k].y||p.z<room[k].z||p.z>room[k].w)continue;
   vec3 d=p-at[k].xyz;float r2=max(dot(d,d),.04),r=sqrt(r2),down=dot(d,aim[k].xyz)/r;if(r>7.)continue;
-  float x=clamp((down-aim[k].w)/(1.-aim[k].w),0.,1.);L+=lampColour*at[k].w*x*x*hg(dot(ray,-d/r),.45)/r2*(1.-r/7.);
+  vec2 limits=cones[int(aim[k].w)];
+  float core=smoothstep(limits.x,limits.y,down);
+  float halo=smoothstep(limits.x-.055,limits.y,down);
+  float scallop=1.+.055*cos(6.*atan(d.z,d.x+.00001))*(1.-core);
+  float mote=step(.994,fract(sin(dot(floor(p*32.+vec3(0.,clock,0.)),vec3(12.1,37.4,78.2)))*417.3));
+  L+=lampColour*at[k].w*(.83*core+.17*halo)*scallop*(1.+mote*3.)*hg(dot(ray,-d/r),.45)/r2*(1.-r/7.);
  }
  got+=tr*L*(1.-step0);tr*=step0;
  }
@@ -48,6 +54,7 @@ for(const m of [finish])m.toneMapped=true
 export const dust={scale:1}
 const size=new T.Vector2(),P=new T.Vector3()
 export function compose(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.PerspectiveCamera,sun:T.DirectionalLight,outside:boolean,fine:boolean,id:string){
+ u.clock.value=performance.now()*.001
  renderer.getDrawingBufferSize(size)
  if(!full||full.width!==size.x||full.height!==size.y){
  full?.depthTexture?.dispose();full?.dispose();full=new T.WebGLRenderTarget(size.x,size.y,{type:T.HalfFloatType,samples:4,depthTexture:new T.DepthTexture(size.x,size.y,T.UnsignedIntType)})
@@ -61,7 +68,7 @@ export function compose(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Perspect
  // room is scattered back as well, so that the air does not merely darken what lies behind it.
  u.density.value.x=dust.scale*(outside?state.weather.visibility>80000?0:.0007+.0035*state.weather.aod*(state.weather.humidity>.8?1.6:1):.008);u.ambient.value.setRGB(1,.93,.82).multiplyScalar(outside?0:(roomLight(id)??roomLight('1')??0)*.04);if(outside)u.ambient.value.copy(state.sky).multiplyScalar(.8);u.steps.value=fine?24:14;u.lampColour.value.setRGB(13,10.6,7.8).multiplyScalar(state.lamps*GAIN)
  const e=u.eyeAt.value,near=(outside?[]:spots.filter(s=>s[6]<2&&Math.abs(s[1]-e.y)<5)).map(s=>({s,d:P.set(s[0],s[1],s[2]).distanceTo(e)})).filter(x=>x.d<15).sort((a,b)=>a.d-b.d).slice(0,MAX)
- u.n.value=near.length;near.forEach(({s},i)=>{const c=cells.find(c=>s[0]>c.x&&s[0]<c.r&&s[2]>c.z&&s[2]<c.b)??{x:-13.6,r:13.6,z:-13.1,b:13.1};u.at.value[i].set(s[0],s[1],s[2],s[6]?1:.45);u.aim.value[i].set(s[3],s[4],s[5],s[6]?.913:.45);u.room.value[i].set(c.x,c.r,c.z,c.b)})
+ u.n.value=near.length;near.forEach(({s},i)=>{const c=cells.find(c=>s[0]>c.x&&s[0]<c.r&&s[2]>c.z&&s[2]<c.b)??{x:-13.6,r:13.6,z:-13.1,b:13.1};u.at.value[i].set(s[0],s[1],s[2],s[6]?1:.45);u.aim.value[i].set(s[3],s[4],s[5],s[6]);u.room.value[i].set(c.x,c.r,c.z,c.b)})
  if(u.shadow.value)draw(half,march);else{renderer.setRenderTarget(half);renderer.setClearColor(0,1);renderer.clear()}
  draw(soft,halve);draw(null,finish);return [calls,tris]
 }

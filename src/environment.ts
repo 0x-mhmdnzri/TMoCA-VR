@@ -112,7 +112,7 @@ function refresh(s:ReturnType<typeof solar>,dir:T.Vector3,lively:boolean){
  state.open=isOpen(ms);state.lamps=settings.lights==='on'?1:settings.lights==='off'?0:state.open?1:.16;state.outside=settings.lights==='off'?0:show?.25:1-step(s.el,-3.5,.2)
  const L=13*state.lamps,O=3.6*state.outside
  weights[0].set(...open);const roof=open.map((v,i)=>v*4+state.direct.toArray()[i]*(up+.12)*1.05);weights[1].set(roof[0],roof[1],roof[2])
- weights[2].set(L,L*.82,L*.6);weights[3].set(L,L*.81,L*.585);weights[4].set(O,O*.6,O*.3)
+ weights[2].set(L,L*.82,L*.6).multiplyScalar(.82);weights[3].set(L,L*.81,L*.585).multiplyScalar(1.16);weights[4].set(O,O*.6,O*.3)
  const near=suns.map(([az,el])=>{const v=vector(el,az),d=Math.acos(clamp(v[0]*state.direction.x+v[1]*state.direction.y+v[2]*state.direction.z,-1,1));return Math.exp(-((d/.42)**2))+1e-9}),sum=near.reduce((x,y)=>x+y)
  near.forEach((v,i)=>weights[5+i].set(state.direct.r,state.direct.g,state.direct.b).multiplyScalar(v/sum))
  compose(renderer)
@@ -138,6 +138,6 @@ export const wake=()=>{last=''}
 export function exposure(id:string,outside:boolean){
  const open=Math.PI*.82*LUM(state.sky.toArray())+LUM(state.direct.toArray())*Math.max(.15,state.direction.y)+.06*weights[4].y+.22*LUM(sky.sunlight.value.toArray())*state.weather.cloud*(1-state.weather.cloud**2)
  const e=outside?open:roomLight(id)??roomLight('1')??1
- return clamp((outside?1.95:1.5)*Math.max(e,1e-5)**-.6,.35,22)
+ return clamp((outside?1.95:id==='7'?1.1:1.5)*Math.max(e,1e-5)**-.6,.35,22)
 }
 

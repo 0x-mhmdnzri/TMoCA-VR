@@ -34,10 +34,12 @@ function make(i:number){
  m.customProgramCacheKey=()=>name
  const mesh=new T.InstancedMesh(geometry,m,2);mesh.name=name;mesh.frustumCulled=false;group.add(mesh)
  return Array.from({length:2},(_,j)=>{
-  const home=perches[(i+j*4)%perches.length].clone().add(new V(0,size*.17,0))
-  return {mesh,wing,size,hz,j,home,p:home.clone().add(new V(4,4+j,3)),v:new V(),mode:'approach',time:0}
+  const {point,direction}=perches[(i+j*4)%perches.length]
+  const home=point.clone().add(new V(0,size*.17,0))
+  return {mesh,wing,size,hz,j,home,direction,p:home.clone().add(new V(4,4+j,3)),v:new V(),mode:'approach',time:0}
  })
 }
+let impact=0
 let birds:ReturnType<typeof make>=[]
 export function flock(scene:T.Scene,camera:T.Camera,dt:number,enabled:boolean,open:boolean){
  const w=state.weather
@@ -45,7 +47,8 @@ export function flock(scene:T.Scene,camera:T.Camera,dt:number,enabled:boolean,op
  if(!group.visible){twig.value.w=0;return false}
  if(!birds.length){group.name='Park birds';scene.add(group);birds=species.flatMap((_,i)=>make(i))}
  clock.value+=dt;camera.getWorldPosition(eye)
- twig.value.w*=Math.exp(-dt*7)
+ impact+=dt
+ twig.value.w=.045*Math.exp(-impact*6)*Math.cos(impact*17)
  for(const b of birds){
   const {mesh,j,p,v,home,size,wing}=b
   mesh.count=season.value.x<.4?1:2
@@ -55,13 +58,17 @@ export function flock(scene:T.Scene,camera:T.Camera,dt:number,enabled:boolean,op
   const change=(mode:string)=>{
    b.time=0;b.mode=mode
    if(mode==='perch'||mode==='depart'){
-    twig.value.set(home.x,home.y,home.z,.065)
+    impact=0;twig.value.set(home.x,home.y,home.z,.045)
     const q=camera.worldToLocal(p.clone())
     birdCall(q.x,q.y,q.z,mode==='perch'?b.hz:0,open)
    }
   }
   if(rest){
-   p.copy(home);p.y+=.045*Math.max(0,Math.sin(b.time*6)-.6)
+   const hop=T.MathUtils.smoothstep(b.time,1.2,1.48)-T.MathUtils.smoothstep(b.time,3.6,3.88)
+   p.copy(home).addScaledVector(b.direction,-size*.39*hop)
+   p.y+=size*.22*4*hop*(1-hop)
+   if(Math.hypot(p.x-twig.value.x,p.z-twig.value.z)<.3)p.y-=twig.value.w
+   v.set(0,0,0)
    if(near||b.time>6+size*10+j)change('depart')
   }else{
    const out=b.mode==='depart',target=home.clone()
@@ -83,7 +90,9 @@ export function flock(scene:T.Scene,camera:T.Camera,dt:number,enabled:boolean,op
   }
   wing.setX(j,rest?0:b.mode==='flare'?1.8:1);wing.needsUpdate=true
   pose.position.copy(p);pose.scale.setScalar(size)
-  pose.rotation.set(rest?.38*Math.max(0,Math.sin(b.time*4)):0,Math.atan2(v.x,v.z),0,'YXZ')
+  const facing=rest?b.direction:v
+  const preen=rest?Math.max(0,Math.sin(b.time*2.4))**4:0
+  pose.rotation.set(rest?.38*Math.max(0,Math.sin(b.time*4)):0,Math.atan2(facing.x,facing.z)+.6*preen,.28*preen,'YXZ')
   pose.updateMatrix();mesh.setMatrixAt(j,pose.matrix);mesh.instanceMatrix.needsUpdate=true
  }
  return open

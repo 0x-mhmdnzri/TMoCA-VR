@@ -21,6 +21,38 @@ Data credits and licences: public/geography.txt and reports/ASSET_LICENSE_REGIST
 
 Not done: no photograph has a registered camera, so the silhouettes have been compared with Commons photos by eye only (references/geography/metadata/photos.json). No GPU frame times were measured. The checks above ran on SwiftShader.
 
+
+### 4K before/after (2026-12-21, SwiftShader, 3840 x 2160)
+
+**Builds compared:**
+- **Before:** main at 2d9d4e3, 'clear' weather.
+- **After:** main after the geographic-depth merge, default `TEHRAN_CRYSTAL_CLEAR_ULTRA` profile.
+
+**Views:** four fixed views from `pose()`:
+- roof looking north (bearing 8°);
+- roof looking toward Damavand (bearing 67°);
+- ground looking north;
+- roof looking west at 13:20 UTC.
+
+**Storage:** the images and 100 % crops stay local in `reports/BEFORE_AFTER_COMPARISONS/depth-4k/` (gitignored).
+
+**Measurement:** the band holding the horizon (rows 33–47 % of the height), on grey values.
+
+| View | Std dev before | Std dev after | Mean \|Laplacian\| before | Mean \|Laplacian\| after |
+|---|---|---|---|---|
+| roof north | 8.0 | 11.3 | 0.30 | 3.84 |
+| roof Damavand | 9.8 | 12.3 | 0.22 | 1.79 |
+| ground north | 54.6 | 62.1 | 10.71 | 14.68 |
+| roof west, evening | 13.5 | 35.9 | 0.20 | 0.75 |
+
+**What was seen:**
+- **Before:** a white ridge band floats above a haze wall. The city fades out within a few hundred metres.
+- **After:** the DEM ridges of the Alborz appear behind the OSM massing. The Damavand cone is visible on the horizon at bearing 67°, 70 km away.
+
+**What the numbers mean:** higher detail here comes from removing fog and adding real geometry. Nothing is sharpened in post. These are software-renderer frames: they show what is drawn, not GPU frame times.
+
+**Visible artefact:** a few soft cloud puffs remain in the crystal profile. They come from cloud 0.02 and high 0.02 in the preset.
+
 ## Earlier versions (superseded)
 
 The input is [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) in Terrarium format from elevation-tiles-prod, zoom 9, x 328–329, y 201. See [source attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md). The [site coordinates](https://mapcarta.com/W641200650) are approximate. Plan north assumes the main entrance faces west. Verify that bearing against a survey before claiming geographic alignment.

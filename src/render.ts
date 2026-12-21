@@ -103,3 +103,25 @@ export function sharpen(still:boolean){
  if(Math.abs(target-renderer.getPixelRatio())<.02)return false
  renderer.setPixelRatio(target);return true
 }
+// Reference stills larger than the window (3840×2160, 5120×2880, 7680×4320). Each tile is a
+// setViewOffset window of one large frustum, so the projection is that of a single frame at the
+// target size: nothing is upscaled or sharpened. Tiles are only needed past the GPU's viewport and
+// texture limits; screen-space passes (bloom, volume) then run per tile and can show at the seams.
+export function still(width:number,height:number,draw:()=>void,side=4096){
+ const dims=renderer.getContext().getParameter(renderer.getContext().MAX_VIEWPORT_DIMS) as Int32Array
+ side=Math.min(side,renderer.capabilities.maxTextureSize,dims[0],dims[1])
+ const cols=Math.ceil(width/side),rows=Math.ceil(height/side),tw=Math.ceil(width/cols),th=Math.ceil(height/rows)
+ const out=document.createElement('canvas');out.width=width;out.height=height
+ const ctx=out.getContext('2d')!
+ renderer.setPixelRatio(1);renderer.setSize(tw,th,false)
+ camera.fov=desktop.verticalFov;camera.aspect=width/height
+ try{
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+   camera.setViewOffset(width,height,c*tw,r*th,tw,th);camera.updateProjectionMatrix()
+   draw()
+   const w=Math.min(tw,width-c*tw),h=Math.min(th,height-r*th)
+   ctx.drawImage(renderer.domElement,0,0,w,h,c*tw,r*th,w,h)       // same task as the draw, so the buffer is still intact
+  }
+ }finally{camera.clearViewOffset();resize()}
+ return {canvas:out,tiles:cols*rows,tile:[tw,th]}
+}

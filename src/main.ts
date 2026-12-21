@@ -14,7 +14,7 @@ import {rainRate} from './liquids'
 import {compose,dust,cinematic} from './volume'
 import {fall} from './rain'
 import {controls,words} from './controls'
-import {desktop,renderer,camera,rig,quality,grassReach,profile,start,sun,detailed,cull,adapt,simplify,invalidate,take,sharpen} from './render'
+import {desktop,renderer,camera,rig,quality,grassReach,profile,start,sun,detailed,cull,adapt,simplify,invalidate,take,sharpen,still} from './render'
 import {software} from './device'
 import {floor,move,clear} from './motion'
 import {stops,tour} from './layout'
@@ -251,8 +251,13 @@ renderer.setAnimationLoop(()=>{
  cull(here==='air',open)
  const wet=air.weather.snow>.05?2:air.weather.rain>.05?1:0;if(fall(scene,camera.getWorldPosition(trail2),wet&&detailed()&&outside()?wet:0,air.sky))invalidate()
  stats.ratio=renderer.getPixelRatio()
+ draw()
+})
+function draw(){
  if(detailed()&&inspection.mode==='off')[stats.calls,stats.tris]=compose(renderer,scene,camera,sun,outside(),profile!==1,here)
  else{renderer.render(scene,camera);stats.calls=renderer.info.render.calls;stats.tris=renderer.info.render.triangles}
-})
+}
+// Reference stills for validation: still(3840,2160) returns a PNG or JPEG data URL of the current view.
+Object.assign(window,{still:(w:number,h:number,type='image/png',side=4096)=>{const s=still(w,h,draw,side);return {url:s.canvas.toDataURL(type,.96),tiles:s.tiles,tile:s.tile}}})
 import {setupXR,updateXR,xrPick} from './xr'
 setupXR()

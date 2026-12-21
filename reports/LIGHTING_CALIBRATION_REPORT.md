@@ -11,13 +11,13 @@ What is calibrated is the geometry of light: where the sun and moon are, when it
 | Sun and moon positions, rise and set | tests/astro.py against PyEphem 4.2.1 for Tehran | largest error: sun 0.015°, moon 0.053°, stars 0.024°; sunrise and sunset within 3 s, moonrise within 13 s; no time-zone mismatches (reports/astronomy-check.json) |
 | Whole days in summer and winter, overcast, night | tests/day.py, 224 states | passed. Summer noon: sun elevation 77.65°, azimuth 173.29°. Winter noon: 30.88°, 179.35° |
 | Light in the air | tests/volume.py | ran without page errors; figures in reports/volumetric-check.json |
-| Bake orientation | tests/check_light.py: no gallery floor sees sky from below | 0.0 % in galleries 2, 3, 4, 6, 7, 8, 9 |
-| Bake current with the geometry | `light.id` equals `bakedFor` in src/light.json | 1984-994243, after the new lower levels and finer curves |
+| Bake orientation | tests/check_light.py: no gallery floor sees sky from below | 0.0 % in galleries 2, 3, 4, 6, 7, 8, 9 and office levels B1 to B3 |
+| Bake current with the geometry | `light.id` equals `bakedFor` in src/light.json | 1737-849596, after the merge with main (office study, lower hall, finer curves) |
 
 ## Changes this round
 
-- **New bake.** The bake now covers the interpretive lower levels, the finer arcs and 579 lamps (previously 440). The atlas is close to full: 1984 of 2048 rows.
-- **Probes of the lower levels.** The first bake gave level −3 a sky term of 0.135, because the underside of its slab faces into open ground in the trace. The annex probes now ignore downward faces below their floor. The gallery probes are unchanged: their exposure was tuned on the old definition, and changing it would shift every room.
+- **New bake.** After the merge with main: the office study, the lower hall, the finer arcs and 551 lamps; 1737 of 2048 atlas rows.
+- **Probes below ground.** Main's office probes count only surfaces at or above their floor, because slab undersides face open ground in the trace. This branch had the same fix for its annex; main's version was kept.
 - **Artworks take the light of their wall.** Frames, mats and plaques sample the baked light of the wall behind them. A new or moved work therefore needs no new bake, and it is never lit more than its wall.
 - **Software path shadows.** The sun's shadow offset rose from 0.09 to 0.2. At 0.09 the zinc vaults showed light speckle in the aerial view. At 0.2 and at 0.35 the result is the same and clean.
 

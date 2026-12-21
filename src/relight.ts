@@ -39,7 +39,9 @@ export function unpack(renderer:T.WebGLRenderer,manager:T.LoadingManager,done:()
 export function compose(renderer:T.WebGLRenderer){if(ready)draw(renderer,target,mixer)}
 // The same sum for the mean light of one room.
 export function roomLight(id:string){
- const p=(info.probes as Record<string,number[]>)[id];if(!p)return null
+ const probes=info.probes as Record<string,number[]>
+ const p=probes[id]??(id==='cinemaLink'?probes.return:null)
+ if(!p)return null
  return p.reduce((n,v,i)=>n+v*(weights[i].x*.3+weights[i].y*.55+weights[i].z*.15),0)
 }
 export const suns=info.suns

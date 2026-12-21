@@ -1,5 +1,5 @@
 {
- "note": "Spaces are the light-probe cells of the model (galleries, bays, halls, the café, library, cinema and the interpretive levels). \"VERIFIED_ARCHITECTURE\" means plan 87 or photographs show the space exists; its dimensions are still inferred (no survey). Unknown values are null.",
+ "note": "Spaces are the light-probe cells of the model (galleries, bays, halls, the café, library, cinema and the office study). \"VERIFIED_ARCHITECTURE\" means plan 87 or photographs show the space exists; its dimensions are still inferred (no survey). Unknown values are null.",
  "units": "metre per world unit, nominal only",
  "origin": "centre of atrium at entrance elevation",
  "axes": "X right and Z down in rotated plan 87, Y up. Not geographic north.",
@@ -82,24 +82,24 @@
   {
    "id": "9",
    "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
-   "artworkSlots": 15,
+   "artworkSlots": 16,
    "walkStop": true
   },
   {
-   "id": "annex1",
-   "layer": "INTERPRETIVE_ARCHITECTURE",
+   "id": "admin1",
+   "layer": "INTERPRETIVE_ARCHITECTURE (office study after the published department key; rooms and stair conjectural)",
    "artworkSlots": 0,
    "walkStop": true
   },
   {
-   "id": "annex2",
-   "layer": "INTERPRETIVE_ARCHITECTURE",
+   "id": "admin2",
+   "layer": "INTERPRETIVE_ARCHITECTURE (office study after the published department key; rooms and stair conjectural)",
    "artworkSlots": 0,
    "walkStop": true
   },
   {
-   "id": "annex3",
-   "layer": "INTERPRETIVE_ARCHITECTURE",
+   "id": "admin3",
+   "layer": "INTERPRETIVE_ARCHITECTURE (office study after the published department key; rooms and stair conjectural)",
    "artworkSlots": 0,
    "walkStop": true
   },
@@ -314,14 +314,116 @@
    "walkStop": false
   },
   {
-   "id": "return",
-   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
+   "id": "office10",
+   "layer": "INTERPRETIVE_ARCHITECTURE (office study after the published department key; rooms and stair conjectural)",
    "artworkSlots": 0,
-   "walkStop": false
+   "walkStop": true
   },
   {
-   "id": "stair",
-   "layer": "INTERPRETIVE_ARCHITECTURE",
+   "id": "office11",
+   "layer": "INTERPRETIVE_ARCHITECTURE (office study after the published department key; rooms and stair conjectural)",
+   "artworkSlots": 0,
+   "walkStop": true
+  },
+  {
+   "id": "office12",
+   "layer": "INTERPRETIVE_ARCHITECTURE (office study after the published department key; rooms and stair conjectural)",
+   "artworkSlots": 0,
+   "walkStop": true
+  },
+  {
+   "id": "office13",
+   "layer": "INTERPRETIVE_ARCHITECTURE (office study after the published department key; rooms and stair conjectural)",
+   "artworkSlots": 0,
+   "walkStop": true
+  },
+  {
+   "id": "office14",
+   "layer": "INTERPRETIVE_ARCHITECTURE (office study after the published department key; rooms and stair conjectural)",
+   "artworkSlots": 0,
+   "walkStop": true
+  },
+  {
+   "id": "office15",
+   "layer": "INTERPRETIVE_ARCHITECTURE (office study after the published department key; rooms and stair conjectural)",
+   "artworkSlots": 0,
+   "walkStop": true
+  },
+  {
+   "id": "office16",
+   "layer": "INTERPRETIVE_ARCHITECTURE (office study after the published department key; rooms and stair conjectural)",
+   "artworkSlots": 0,
+   "walkStop": true
+  },
+  {
+   "id": "office17",
+   "layer": "INTERPRETIVE_ARCHITECTURE (office study after the published department key; rooms and stair conjectural)",
+   "artworkSlots": 0,
+   "walkStop": true
+  },
+  {
+   "id": "office18",
+   "layer": "INTERPRETIVE_ARCHITECTURE (office study after the published department key; rooms and stair conjectural)",
+   "artworkSlots": 0,
+   "walkStop": true
+  },
+  {
+   "id": "office19",
+   "layer": "INTERPRETIVE_ARCHITECTURE (office study after the published department key; rooms and stair conjectural)",
+   "artworkSlots": 0,
+   "walkStop": true
+  },
+  {
+   "id": "office21",
+   "layer": "INTERPRETIVE_ARCHITECTURE (office study after the published department key; rooms and stair conjectural)",
+   "artworkSlots": 0,
+   "walkStop": true
+  },
+  {
+   "id": "office22",
+   "layer": "INTERPRETIVE_ARCHITECTURE (office study after the published department key; rooms and stair conjectural)",
+   "artworkSlots": 0,
+   "walkStop": true
+  },
+  {
+   "id": "office23",
+   "layer": "INTERPRETIVE_ARCHITECTURE (office study after the published department key; rooms and stair conjectural)",
+   "artworkSlots": 0,
+   "walkStop": true
+  },
+  {
+   "id": "office24",
+   "layer": "INTERPRETIVE_ARCHITECTURE (office study after the published department key; rooms and stair conjectural)",
+   "artworkSlots": 0,
+   "walkStop": true
+  },
+  {
+   "id": "office6",
+   "layer": "INTERPRETIVE_ARCHITECTURE (office study after the published department key; rooms and stair conjectural)",
+   "artworkSlots": 0,
+   "walkStop": true
+  },
+  {
+   "id": "office7",
+   "layer": "INTERPRETIVE_ARCHITECTURE (office study after the published department key; rooms and stair conjectural)",
+   "artworkSlots": 0,
+   "walkStop": true
+  },
+  {
+   "id": "office8",
+   "layer": "INTERPRETIVE_ARCHITECTURE (office study after the published department key; rooms and stair conjectural)",
+   "artworkSlots": 0,
+   "walkStop": true
+  },
+  {
+   "id": "office9",
+   "layer": "INTERPRETIVE_ARCHITECTURE (office study after the published department key; rooms and stair conjectural)",
+   "artworkSlots": 0,
+   "walkStop": true
+  },
+  {
+   "id": "return",
+   "layer": "VERIFIED_ARCHITECTURE (plan 87; dimensions inferred)",
    "artworkSlots": 0,
    "walkStop": true
   }
@@ -782,42 +884,7 @@
  ],
  "interpretive": [
   {
-   "element": "lower levels −1 to −3, stair shaft and door from Gallery 9",
-   "status": "INTERPRETIVE_ARCHITECTURE",
-   "confidence": "none",
-   "source": [],
-   "code": "src/annex.ts",
-   "values": {
-    "levels_m": [
-     -4,
-     -7.6,
-     -11.2,
-     -14.8
-    ],
-    "plate_m": {
-     "x": [
-      -34,
-      -13.8
-     ],
-     "z": [
-      -20,
-      0
-     ]
-    },
-    "door_m": {
-     "x": [
-      -15.85,
-      -14.75
-     ],
-     "z": -5.568,
-     "head": -1.85
-    }
-   },
-   "limits": "invented on request; no plan, photograph or text of the museum's offices was found. Real existence, place, size and use are unknown (null). Switchable off; labelled interpretive in the page",
-   "report": "reports/LOWER_LEVEL_RECONSTRUCTION_REPORT.md"
-  },
-  {
-   "element": "artwork slot positions (107)",
+   "element": "artwork slot positions",
    "status": "INFERRED",
    "confidence": "low",
    "code": "src/art.ts",
@@ -826,11 +893,11 @@
   }
  ],
  "counts": {
-  "spaces": 49,
-  "interpretive": 4,
-  "artworkSlots": 107,
-  "wallLines": 1223,
-  "walkStops": 22
+  "spaces": 66,
+  "interpretive": 21,
+  "artworkSlots": 108,
+  "wallLines": 1263,
+  "walkStops": 42
  },
  "survey": null,
  "photogrammetryMesh": null

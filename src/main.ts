@@ -1,3 +1,5 @@
+import {signs} from './signs'
+import {rooms} from './offices'
 import * as T from 'three'
 import {scene,manager,build,art,light,late,zones} from './build'
 import {slots} from './art'
@@ -18,34 +20,38 @@ import {floor,move,clear} from './motion'
 import {stops,tour} from './layout'
 import {doors} from './door'
 import {inspect,inspection,MODES,legend,type Mode} from './inspect'
-import {annex,names as annexNames,note as annexNote,LEVELS} from './annex'
 import {sound,listen} from './sound'
 const $=(s:string)=>document.getElementById(s) as HTMLInputElement
 let eyeY=0,en=false,look=0,pitch=0,here='1',playing=false
 let leg=-1,stuck=0
 const word=(a:string,b:string)=>en?b:a
-const names:Record<string,string[]>={air:['نمای هوایی','Aerial view'],entry:['ورودی','Entrance'],garden:['باغ','Garden'],pool:['حوض روغن','Oil pool'],ramp:['رمپ','Ramp'],link:['مسیر ارتباطی','Passage'],return:['تراز پایین','Lower hall'],court:['حیاط','Court'],terrace:['حیاط، تراز بالا','Court, upper terrace'],books:['کتاب‌فروشی','Bookshop'],library:['کتابخانه','Library'],cinema:['سینماتک','Cinema'],cafe:['کافه','Café'],'1':['سرسرای مرکزی','Atrium']}
+const names:Record<string,string[]>={air:['نمای هوایی','Aerial view'],entry:['ورودی','Entrance'],garden:['باغ','Garden'],pool:['حوض روغن','Oil pool'],ramp:['رمپ','Ramp'],link:['مسیر ارتباطی','Passage'],return:['سه‌راهی پای رمپ','Lower junction'],court:['حیاط','Court'],terrace:['حیاط، تراز بالا','Court, upper terrace'],books:['کتاب‌فروشی','Bookshop'],library:['کتابخانه','Library'],cinema:['سینماتک','Cinema'],cafe:['کافه','Café'],'1':['سرسرای مرکزی','Atrium']}
 const notes:Record<string,string[]>={
  air:['نگاه کلی به حجم‌ها و نورگیرهای قوسی. برای ورود، یک مقصد یا نقطه‌ای روی پلان را انتخاب کنید.','The volumes and curved light scoops from above. Pick a destination or a point on the plan to go inside.'],
  entry:['طراحی کامران دیبا، گشایش در ۱۳۵۶. نورگیرهای قوسی پشت سردر از بادگیرهای ایرانی الهام گرفته‌اند.','Designed by Kamran Diba, opened in 1977. The curved scoops behind the portal recall Iranian windcatchers.'],
  '1':['قلب ساختمان: چهار نورگیر بر فراز رمپی حلقوی که به حوض روغن می‌رسد.','The heart of the building: four light scoops above a spiral ramp leading to the oil pool.'],
  pool:['جایگاه اثر «ماده و ذهن» نوریوکی هاراگوچی، حوضی از روغن تیره با سطحی آینه‌وار.','Home of Noriyuki Haraguchi’s “Matter and Mind”, a basin of dark oil with a mirror surface.'],
- ramp:['شیب پیوسته‌ای که سرسرا را به پایین‌ترین تراز وصل می‌کند.','A continuous slope joining the atrium to the lowest level.'],
+ ramp:['پای رمپ، پشت به حوض بایستید. سمت چپ به ادارات، روبه‌رو به گالری ۹ و سمت راست به سینماتک می‌رسید.','At the foot of the ramp, face away from the pool. Offices are left, Gallery 9 ahead and the cinema right.'],
  court:['حیاط مجسمه: پنج تراز سنگ‌فرش که بر محوری مورب از درِ سرسرا تا گالری ۵ پایین می‌رود.','The sculpture court: five paved levels stepping down a diagonal axis from the atrium door to Gallery 5.'],
  terrace:['حوض بتنی در گوشهٔ تراز بالاست و پله‌ها از دو سوی آن پایین می‌روند.','The concrete basin marks the corner of the upper terrace; steps descend on both sides of it.'],
  '5':['سقف مشبک بتنی با چهار نورگیر، و گوشه‌ای بریده که درِ شیشه‌ای آن رو به محور حیاط باز می‌شود.','A coffered concrete ceiling with four skylights, and a cut corner whose glass door opens on the court axis.'],
  '7':['رمپ بلندی در امتداد حیاط که گالری ۶ را به گالری ۸ می‌رساند.','A long ramp beside the court, from Gallery 6 down to Gallery 8.'],
  vault:['نور از پنجره‌های بالای دیوار بر طاق‌های کناری می‌تابد. تابلوها فرضی‌اند.','Clerestory light washes the side vaults. The paintings are invented placeholders.']
 }
-// Interpretive levels: named apart and always marked as invented.
-Object.assign(names,annexNames)
-for(const k of Object.keys(annexNames))notes[k]=annexNote
-Object.assign(stops,{stair:[-15.3,LEVELS[0],-6.8,0],annex1:[-21,LEVELS[1],-7,Math.PI/2],annex2:[-21,LEVELS[2],-7,Math.PI/2],annex3:[-21,LEVELS[3],-7,Math.PI/2]})
-function note(k:string){return notes[['2','3','4','6'].includes(k)?'vault':k]?.[+en]??''}
+names.cinemaLink=['دالان سینماتک','Cinema passage']
+notes.return=['سه مسیر به گالری ۹، پلکان اداری و سینماتک. اتصال سینماتک و بخش اداری پیشنهادی است.','Gallery 9, office stair and cinema. Office and cinema connections are conjectural.']
+notes.cinemaLink=notes.return
+names.helix=['پلکان اداری','Office stair']
+names.admin0=['پای رمپ · ورودی ادارات','Foot of ramp · Offices']
+for(let i=1;i<=3;i++)names['admin'+i]=['اداری −'+i,'Offices B'+i]
+for(const r of rooms)names[r.id]=[r.fa+' · −'+r.storey,r.en+' · B'+r.storey]
+function note(k:string){
+ if(/^(office|admin|helix)/.test(k))return word('طرح پیشنهادی بر پایهٔ فهرست واحدهای موزه. جای اتاق‌ها و پلکان تخمینی است.','Study based on the published department list. Floor assignments and stair are conjectural.')
+ return notes[['2','3','4','6'].includes(k)?'vault':k]?.[+en]??''}
 function name(k:string){return names[k]?.[+en]??word('گالری ','Gallery ')+k}
 function translate(){
  document.documentElement.dir=en?'ltr':'rtl';document.documentElement.lang=en?'en':'fa'
- const strings={annexName:['طبقات تفسیری زیرزمین','Interpretive lower levels'],planToggle:['پلان','Plan'],title:['موزه هنرهای معاصر تهران','Tehran Museum of Contemporary Art'],enter:['شروع بازدید ←','Start the visit →'],tour:['تور خودکار','Guided walk'],artName:['تابلوهای فرضی','Placeholder art'],audioName:['صدا','Sound'],settings:['راهنما و تنظیمات','Controls'],dest:['مقصد','Go to'],vel:['سرعت','Speed'],sens:['حساسیت','Sensitivity'],seat:['حالت نشسته','Seated VR'],turn:['چرخش پیوسته','Smooth turn'],tele:['فقط پرش در VR','Teleport only'],compare:['تطبیق عکس','Photo overlay'],gfx:['کیفیت','Quality'],guide:['بازسازی آزمایشی · ابعاد و مسیرها تخمینی‌اند','Experimental reconstruction · Estimated dimensions and routes'],help:['حرکت با WASD یا فلش، دویدن با Shift، نگاه با ماوس یا لمس، آزادسازی با Esc، پلان با P، تور با T، تنظیمات با M و مقایسه با C','WASD or arrows to walk · Shift to run · drag to look · Esc releases mouse · P plan · T tour · M menu · C compare'],note:['شماره‌گذاری و مکان خدمات قطعی نیست. تابلوها ساختگی‌اند و آثار موزه را نشان نمی‌دهند. VR به هدست سازگار نیاز دارد.','Room numbering and amenities are approximate. Paintings are invented, not collection works. VR requires compatible hardware.']}
+ const strings={planToggle:['پلان','Plan'],title:['موزه هنرهای معاصر تهران','Tehran Museum of Contemporary Art'],enter:['شروع بازدید ←','Start the visit →'],tour:['تور خودکار','Guided walk'],artName:['تابلوهای فرضی','Placeholder art'],audioName:['صدا','Sound'],settings:['راهنما و تنظیمات','Controls'],dest:['مقصد','Go to'],vel:['سرعت','Speed'],sens:['حساسیت','Sensitivity'],seat:['حالت نشسته','Seated VR'],turn:['چرخش پیوسته','Smooth turn'],tele:['فقط پرش در VR','Teleport only'],compare:['تطبیق عکس','Photo overlay'],gfx:['کیفیت','Quality'],guide:['بازسازی آزمایشی · ابعاد و مسیرها تخمینی‌اند','Experimental reconstruction · Estimated dimensions and routes'],help:['حرکت با WASD یا فلش، دویدن با Shift، نگاه با ماوس یا لمس، آزادسازی با Esc، پلان با P، تور با T، تنظیمات با M و مقایسه با C','WASD or arrows to walk · Shift to run · drag to look · Esc releases mouse · P plan · T tour · M menu · C compare'],note:['شماره‌گذاری و مکان خدمات قطعی نیست. به قاب یا پلاکی نگاه کنید و E را بزنید یا رویش کلیک کنید. تابلوهای اولیه ساختگی‌اند و آثار موزه را نشان نمی‌دهند. VR به هدست سازگار نیاز دارد.','Room numbering and amenities are approximate. Look at a picture or plaque and press E, or click it. Initial works are invented, not collection works. VR requires compatible hardware.']}
  for(const [k,v] of Object.entries(strings))$(k).textContent=v[+en]
  $('lang').textContent=en?'فا':'EN';label();words(en)
  if(shelf){shelf.english=en;shelf.plaques();invalidate()}if(works){works.english=en;if(works.open)works.show(works.open)}
@@ -68,16 +74,15 @@ $('settings').onclick=menu;$('lang').onclick=()=>{en=!en;translate()}
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
 $('where').onchange=()=>go($('where').value)
 const graphics=$('quality') as unknown as HTMLSelectElement
-graphics.selectedIndex=software?2:innerWidth<750?2:1;graphics.onchange=()=>quality(graphics.selectedIndex)
+graphics.selectedIndex=software?2:innerWidth<750?2:4;graphics.onchange=()=>quality(graphics.selectedIndex)
 $('enter').onclick=play
 $('tour').onclick=()=>{if(leg>=0){leg=-1;document.body.classList.remove('touring');return}sound($('audio').checked);go('1');leg=0;stuck=0;playing=true;document.body.classList.add('play','touring')}
 $('audio').onchange=()=>sound($('audio').checked)
 $('vr').addEventListener('click',()=>sound($('audio').checked))
 $('art').onchange=()=>{art.visible=$('art').checked;invalidate()}
-$('annexOn').onchange=()=>{annex.on=$('annexOn').checked;if(!annex.on&&(here==='stair'||here.startsWith('annex')))go('9');invalidate()}
 const keys=new Set<string>(),velocity=new T.Vector3(),stick=new T.Vector2()
 window.onkeydown=e=>{
- if((e.target as HTMLElement).matches('select,input'))return
+ if((e.target as HTMLElement).matches('select,input,textarea'))return
  keys.add(e.code);if(e.repeat)return
  if(/^(Arrow|Key[WASD]$)/.test(e.code))halt()
  if(e.code==='KeyT')$('tour').click()
@@ -114,7 +119,7 @@ renderer.domElement.onpointerdown=e=>{
  // With the view locked to the mouse, a click opens whatever is in the middle of the screen.
  if(document.pointerLockElement&&works?.focus){works.activate();document.exitPointerLock();return}
  halt();dragging=true;renderer.domElement.setPointerCapture(e.pointerId)
- if(playing&&e.pointerType==='mouse'&&!document.pointerLockElement)play()
+ if(playing&&e.pointerType==='mouse'&&!document.pointerLockElement&&e.button===2)play()
 }
 renderer.domElement.onpointercancel=()=>dragging=false
 // A short tap or click without dragging selects the work or plaque under it.
@@ -157,7 +162,7 @@ if(/[?&](inspect|curator)\b/.test(location.search)){
  pick.onchange=()=>{inspect(scene,pick.value as Mode,light.map,sun);key.innerHTML=legend().map(([n,c])=>`<div><b style="color:${c}">■</b> ${n}</div>`).join('');key.hidden=!key.innerHTML;invalidate()}
  key.hidden=true;Object.assign(window,{inspect:(m:Mode)=>{pick.value=m;pick.dispatchEvent(new Event('change'))}})
 }
-build();void museumWorks();simplify();start();translate();controls(()=>{wake();invalidate()},view);go('entry');quality(graphics.selectedIndex)
+build();signs(scene);void museumWorks();simplify();start();translate();controls(()=>{wake();invalidate()},view);go('entry');quality(graphics.selectedIndex)
 $('ref').src='/ref15.jpg'
 // Eyes adapt gently between daylight and the galleries.
 const outside=()=>['entry','garden','court','terrace','air'].includes(here)&&!(here==='entry'&&(rig.position.x+rig.position.z)*Math.SQRT1_2<24.2)

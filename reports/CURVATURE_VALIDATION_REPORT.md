@@ -22,7 +22,7 @@ Every curve in the model now stays within 1.6 mm of its own arc. At a 1.5 m view
 
 ## What it costs
 
-Tripling the arc steps added triangles to the roof, vault, apse, niche and scoop geometry. The light atlas went from 1416 to 1984 rows of its 2048 (most of that growth is the annex, which is reported separately). The atlas is close to full. Any further subdivision needs a second page or a lower texel density on the large surfaces.
+Tripling the arc steps added triangles to the roof, vault, apse, niche and scoop geometry. After merging with main (which added the office study and lower hall, and dropped this branch's invented annex), the light atlas uses 1737 of its 2048 rows. Any further subdivision needs a second page or a lower texel density on the large surfaces.
 
 ## Spiral ramp
 

@@ -19,15 +19,12 @@ src/door.ts animates the two leaves and supplies their collision line while they
 ## Light
 Time, weather, sky and lamps come from one state in src/environment.ts; see reports/ENVIRONMENT_LIGHTING_ARCHITECTURE.md. The visit opens at the present time in Tehran with live weather from Open-Meteo, so it is dark there at night. The menu (M) sets another date and hour, an accelerated day, simulated weather, the museum lamps, an astronomy view and close-range views of materials.
 
-public/light-a.webp, light-b.webp and light-hue.webp hold indirect light from twelve sources; src/relight.ts adds them up. Their charts follow the build order, so any change to static geometry or lamps needs a new bake: `npm run build`, serve dist on port 5186, `python pipelines/light.py trace` (about three minutes on 6 processes), `python tests/check_light.py`, `python pipelines/inventory.py`, `python pipelines/registers.py`, then build again. The atlas uses 1984 of its 2048 rows: more charted geometry needs a second page or a lower density.
+public/light-a.webp, light-b.webp and light-hue.webp hold indirect light from twelve sources; src/relight.ts adds them up. Their charts follow the build order, so any change to static geometry or lamps needs a new bake: `npm run build`, serve dist on port 5186, `python pipelines/light.py trace` (about three minutes on 6 processes), `python tests/check_light.py`, `python pipelines/inventory.py`, `python pipelines/registers.py`, then build again. The atlas uses 1737 of its 2048 rows: more charted geometry needs a second page or a lower density.
 
 ## Works on the walls
-107 slots along the gallery walls (src/art.ts, listed in reports/ARTWORK_SLOTS.json) hold eight placeholder compositions. They are drawn in the page and say so in their panel. Look at a work and press E (or click, tap, or point the VR controller) for its panel in Persian or English. Plaques open from up to 3 m. Frames, plaques and their light are built in src/artworks/. Their light comes from the baked wall behind them, so changing a work needs no new bake.
+Slots along the gallery walls (src/art.ts, listed in reports/ARTWORK_SLOTS.json) hold eight placeholder compositions. They are drawn in the page and say so in their panel. Look at a work and press E (or click, tap, or point the VR controller) for its panel in Persian or English. Plaques open from up to 3 m. Frames, plaques and their light are built in src/artworks/. Their light comes from the baked wall behind them, so changing a work needs no new bake.
 
 Add `?curator` to the address to upload and describe works, choose frame, fit and plaque side, and save, list versions and restore them. Without a server the edits stay in that browser (IndexedDB); "Export JSON" writes slots.json, artworks.json and the images for public/artworks/. With a server named in public/artworks/config.json (`{"apiBase": "…"}`) the page uses the API in reports/ARTWORK_API_CONTRACT.md. `?curator` only shows the tools; it is not access control. See reports/ARTWORK_INTERACTION_REPORT.md.
-
-## Interpretive lower levels
-A door in the north wall of Gallery 9 leads down to three invented office levels (src/annex.ts, reports/LOWER_LEVEL_RECONSTRUCTION_REPORT.md). No source documents such spaces. They are labelled as interpretive everywhere, and the menu switch turns them off.
 
 ## Inspection and Cinematic Ultra
 `?inspect` adds a menu of diagnostic views: live or baked light only, albedo, normals, roughness, baked irradiance, depth, wireframe, UVs, material ids and geometry confidence (src/inspect.ts). The Cinematic Ultra profile raises shadow, volume and planting detail and swaps in 2048 px maps from public/hd/ (src/hd.ts, reports/CINEMATIC_ULTRA_CONFIGURATION.json). Make them with `python pipelines/textures.py 4096 masters/textures`, `python pipelines/scans.py 2k hd`, then `python pipelines/hd.py`. masters/ stays out of git.
@@ -51,3 +48,11 @@ For local Chrome validation install Playwright for Python. With the dev server r
 `python pipelines/acquire.py ../TMoCA-Dataset` collects freely licensed photographs from Wikimedia Commons and Openverse with their provenance, and `pipelines/classify.py` labels and groups them (the labels are estimates). `pipelines/matchview.py` renders the model from the comparison cameras and measures it against reference photos (reports/REFERENCE_RENDER_VALIDATION/).
 
 tests/astro.py compares the sky with PyEphem, tests/day.py runs whole days, tests/volume.py checks the light in the air. They need `pip install ephem tzdata playwright pillow numpy` and the built site on port 5186.
+
+## Office study and artwork labels
+
+Use the destination menu for Foot of ramp or Offices B1–B3. Select Lower junction or walk down the central ramp. With your back to the oil pool, take the left passage for the office stair, the central passage for Gallery 9 or the right passage for the cinema. The side connections are estimated. Each flight descends from the east side of the landing, returning on the west. The 18 departmental spaces are a proposed arrangement. See [evidence and limits](reports/OFFICE_STUDY.md).
+
+Enter the visit and click or tap a painting or its small numbered plaque from within five metres. With the pointer captured, aim the centre dot. Click the image to zoom. Edit the title, a short label and an optional JPEG, PNG or WebP. Saving writes to IndexedDB on the current browser and origin. Closing the page preserves that draft, clearing site data removes it. To curate the private build use [the exhibition directory](exhibition/README.md). In XR point a controller and select to read a label, select again to dismiss.
+
+To validate this pass run the browser checks in tests/check.py and tests/offices.py with Vite on port 5186, then npm test. Office adaptation probes in pipelines/light.py mix read the room stops from reports/collision.json. Refresh that file after editing office coordinates.

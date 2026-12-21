@@ -4,7 +4,7 @@
 
 | Part | Where | State |
 |---|---|---|
-| 107 slots on the gallery walls (one of the original 108, G9-12, gave way to the door to the lower levels) | `src/art.ts`, listed in `reports/ARTWORK_SLOTS.json` | built from the model's walls; the positions are chosen for the walkthrough, not taken from a hanging plan |
+| 108 slots on the gallery walls | `src/art.ts`, listed in `reports/ARTWORK_SLOTS.json` | built from the model's walls; the positions are chosen for the walkthrough, not taken from a hanging plan |
 | 8 placeholder compositions drawn in the page | `src/art.ts`, records in `public/artworks/artworks.json` | `placeholder: true`; the panel says they are not collection works. No artwork data was supplied, so none is invented |
 | Frames: black wood, oak, white float, aluminium, none; mat with bevelled window, canvas sides, soft contact shadow, glass (GPU path) | `src/artworks/display.ts` | |
 | Plaque 14 × 9 cm, 3 mm thick, right of the frame by default (or left), centre 1.45 m above the floor | same | text drawn into a shared atlas |
@@ -19,7 +19,7 @@
 
 | Check | Result |
 |---|---|
-| Slots built and shown | 107 of 107, 214 hit targets |
+| Slots built and shown | 107 of 107, 214 hit targets (before the merge with main; 108 after it, see below) |
 | Centre-ray focus, G2-02 from 2.2 m | focus `art` at 2.15 m; E opens the panel with the placeholder notice |
 | Plaque focus from 0.5 m | focus `plaque` at 0.50 m |
 | G9-11, G5-03 | focus and panel as above |
@@ -39,3 +39,7 @@
 ## Security
 
 `?curator` only shows the tools. With local storage the edits stay in that one browser, and the site's published content changes only when exported files are committed. That is not access control. Anyone can open the tools for their own browser. Publishing for many editors needs the server in `ARTWORK_API_CONTRACT.md`, with authentication and roles kept on the server. The page holds a curator token only in `sessionStorage`, and only when the server is used.
+
+## After the merge with main (2026-12-21)
+
+Main had its own frame labels and editor (src/collection.ts) on the same placeholder paintings. Running both would have put two tags, two editors and two stores on every work, so the slot system above replaced them. The office door plates and level signs from that module live on in src/signs.ts. No published record was lost: exhibition/ held only its README. The owner's tests/offices.py was ported to the slot system and passes on the dev server: 108 unique slots, click to open, edit, upload, save, export, reload, and open from the plaque. The crosshair dot used to swallow a click aimed at the exact centre of the screen; it now lets clicks through.

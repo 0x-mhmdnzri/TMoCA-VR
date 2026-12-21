@@ -1,22 +1,29 @@
-import {cells,ends,room,beyond,elevation,X,Z} from './layout'
+import {adminFloor} from './offices'
+import {passage,cells,ends,room,beyond,elevation,X,Z} from './layout'
 import {ground} from './court'
 import {wallLines,obstacles} from './build'
 import {gates} from './door'
 import {Vector3} from 'three'
-import {annexFloor} from './annex'
 const W=X(920),D=Z(366),q=Math.SQRT1_2
 export function floor(x:number,z:number,y:number){
- const under=annexFloor(x,z,y);if(under)return under
+ const admin=adminFloor(x,z,y)
+ if(admin)return admin
+ if(y< -4.13)return null
+ const {left,right,door,foot,top,run,steps}=passage
+ if(x>left&&x<right){
+  if(z<=foot&&z>=top)return {id:'cinemaLink',y:-4+4*Math.min(steps,1+Math.floor((foot-z)/run))/steps}
+  if(y< -3.6&&z>foot&&z<=door+.03)return {id:'cinemaLink',y:-4}
+ }
  const r=Math.hypot(x,z),a=(Math.atan2(-z,-x)+Math.PI*2)%(Math.PI*2)
  const t=(x+z)*q,s=Math.abs(x-z)*q
  if(Math.abs(x)<=W&&Math.abs(z)<=D){
+ if(y< -3.6&&x< -6&&r>=6.35&&z>=door&&z<=2.9&&(z<=.33||r>=8.85))return {y:-4,id:'return'}
  if(r<6.35)return null
  if(r<8.85){
  if(x<0&&Math.abs(z)<.33)return null
  if(r>8.5&&a>.32&&!(a>5.95&&x<0))return null
  return {y:-4*a/(2*Math.PI),id:'ramp'}
  }
- if(y< -2.7&&x< -8.3&&z>=.25&&z<=2.85)return {y:-4,id:'return'}
  if(r<9.31&&a>.31)return null
  return {y:0,id:'1'}
  }

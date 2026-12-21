@@ -33,7 +33,7 @@
  "exterior_switch": "from a sun height of .2° down to -3.5°",
  "dimmers": {
   "min": 0.25,
-  "median": 1.0,
+  "median": 0.85,
   "max": 2.6
  }
 }

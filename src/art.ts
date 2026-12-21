@@ -39,8 +39,6 @@ export function hang(){
   for(let k=0;k<count;k++,n++){
    const t=a+(k+.5)*(b-a)/count,w=1+rand()*.75,h=Math.min(w*1.25,ceiling(c)-c.y>3?2:1.5),width=h/1.25
    const at=(d:number)=>vert?[f+side*d,t]:[t,f+side*d]
-   // The staff door to the interpretive levels takes this place on Gallery 9's north wall.
-   if(c.id==='9'&&!vert&&f===c.z&&Math.abs(t+15.3)<1)continue
    const [px,pz]=at(.5),y=elevation(c,px,pz)+1.62,[wx,wz]=at(.2)
    const lampAt=aim(wx,y,wz,vert?side:0,vert?0:side)
    const index=(perRoom.get(gallery)??0)+1;perRoom.set(gallery,index)

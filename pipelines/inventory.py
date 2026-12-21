@@ -25,6 +25,9 @@ rows=Counter((zone(q),q['kind']) for q in d['plants'])
 dump(dict(note='Every single position is invented. Kinds follow photographs listed in EXTERIOR_REFERENCE_MANIFEST.json; park trees are scattered inside the mapped park boundary, clear of mapped paths and buildings.',total=len(d['plants']),kinds=forms,count=[dict(zone=z,kind=k,number=n) for (z,k),n in sorted(rows.items())],plants=[dict(kind=q['kind'],x=round(q['x'],2),y=round(q['y'],2),z=round(q['z'],2),scale=round(q['scale'],2)) for q in d['plants'] if q['kind']!='hedge']),'VEGETATION_INVENTORY.json')
 kinds=['wide','accent','ground','globe']
 def room(s):
+    if -12.65<s[0]<-10.65 and -20.69<s[2]<-2.73 and s[1]<0:return 'cinemaLink'
+    if s[1]<-4:
+        return 'office stair' if s[0]>-14.1 else 'administration B'+str(round((-s[1]-.95)/3.4))
     for c in d['cells']:
         if c['x']<s[0]<c['r'] and c['z']<s[2]<c['b']:return c['id']
     return 'atrium' if abs(s[0])<13.6 and abs(s[2])<13.1 else 'outside'

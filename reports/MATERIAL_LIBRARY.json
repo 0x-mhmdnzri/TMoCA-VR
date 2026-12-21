@@ -1,12 +1,12 @@
 {
  "note": "Every material in the built scene with its parameters and maps. The scene builds its materials per batch without names, so label is the colour map, else the base colour. Values are chosen by eye against photographs and are not measured reflectances. No reference photograph is used as a texture (AGENT.md).",
- "count": 190,
+ "count": 193,
  "materials": [
   {
    "label": "#000000",
    "name": null,
    "type": "MeshBasicMaterial",
-   "meshes": 107,
+   "meshes": 108,
    "groups": [
     "Group"
    ],
@@ -40,7 +40,7 @@
    "label": "#17140f",
    "name": null,
    "type": "MeshStandardMaterial",
-   "meshes": 107,
+   "meshes": 108,
    "groups": [
     "Group"
    ],
@@ -94,11 +94,10 @@
    "label": "#302d28",
    "name": null,
    "type": "MeshStandardMaterial",
-   "meshes": 29,
+   "meshes": 30,
    "groups": [
     "Fixtures",
     "Group",
-    "Interpretive level",
     "Street"
    ],
    "color": "302d28",
@@ -269,8 +268,7 @@
    "type": "MeshStandardMaterial",
    "meshes": 7,
    "groups": [
-    "Group",
-    "Interpretive level"
+    "Group"
    ],
    "color": "64382d",
    "roughness": 0.65,
@@ -320,7 +318,7 @@
    "label": "#8fa3ad",
    "name": null,
    "type": "MeshStandardMaterial",
-   "meshes": 6,
+   "meshes": 9,
    "groups": [
     "Group"
    ],
@@ -345,25 +343,6 @@
    ],
    "color": "93ab9a",
    "roughness": 0.25,
-   "metalness": 0,
-   "opacity": 1,
-   "emissive": null,
-   "maps": {
-    "lightMap": "other"
-   },
-   "repeat": null
-  },
-  {
-   "label": "#96481f",
-   "name": null,
-   "type": "MeshStandardMaterial",
-   "meshes": 25,
-   "groups": [
-    "Group",
-    "Interpretive level"
-   ],
-   "color": "96481f",
-   "roughness": 0.58,
    "metalness": 0,
    "opacity": 1,
    "emissive": null,
@@ -409,6 +388,22 @@
    "repeat": null
   },
   {
+   "label": "#ad9c98",
+   "name": null,
+   "type": "MeshBasicMaterial",
+   "meshes": 13,
+   "groups": [
+    "Group"
+   ],
+   "color": "ad9c98",
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {},
+   "repeat": null
+  },
+  {
    "label": "#b3201c",
    "name": null,
    "type": "MeshStandardMaterial",
@@ -448,10 +443,9 @@
    "label": "#b9bcbc",
    "name": null,
    "type": "MeshStandardMaterial",
-   "meshes": 23,
+   "meshes": 22,
    "groups": [
-    "Group",
-    "Interpretive level"
+    "Group"
    ],
    "color": "b9bcbc",
    "roughness": 0.3,
@@ -464,17 +458,38 @@
    "repeat": null
   },
   {
-   "label": "#c9d6d4",
+   "label": "#bcb8af",
+   "name": null,
+   "type": "MeshBasicMaterial",
+   "meshes": 1,
+   "groups": [
+    "Office signs"
+   ],
+   "color": "bcb8af",
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#c89758",
    "name": null,
    "type": "MeshStandardMaterial",
-   "meshes": 3,
+   "meshes": 5,
    "groups": [
-    "Interpretive level"
+    "Group"
    ],
-   "color": "c9d6d4",
-   "roughness": 0.05,
-   "metalness": 0,
-   "opacity": 0.16,
+   "color": "c89758",
+   "roughness": 0.28,
+   "metalness": 0.66,
+   "opacity": 1,
    "emissive": null,
    "maps": {
     "lightMap": "other"
@@ -542,7 +557,7 @@
    "label": "#f2efe6",
    "name": null,
    "type": "MeshStandardMaterial",
-   "meshes": 107,
+   "meshes": 108,
    "groups": [
     "Group"
    ],
@@ -578,7 +593,7 @@
    "label": "#ffffff",
    "name": null,
    "type": "MeshBasicMaterial",
-   "meshes": 214,
+   "meshes": 216,
    "groups": [
     "Group"
    ],
@@ -594,7 +609,7 @@
    "label": "#ffffff",
    "name": null,
    "type": "MeshStandardMaterial",
-   "meshes": 107,
+   "meshes": 108,
    "groups": [
     "Group"
    ],
@@ -607,44 +622,6 @@
     "lightMap": "other"
    },
    "repeat": null
-  },
-  {
-   "label": "#ffffff",
-   "name": null,
-   "type": "MeshBasicMaterial",
-   "meshes": 13,
-   "groups": [
-    "Group"
-   ],
-   "color": "ffffff",
-   "roughness": null,
-   "metalness": null,
-   "opacity": 1,
-   "emissive": null,
-   "maps": {},
-   "repeat": null
-  },
-  {
-   "label": "#ffffff",
-   "name": null,
-   "type": "MeshStandardMaterial",
-   "meshes": 4,
-   "groups": [
-    "Interpretive level"
-   ],
-   "color": "ffffff",
-   "roughness": 0.8,
-   "metalness": 0,
-   "opacity": 1,
-   "emissive": null,
-   "maps": {
-    "map": "canvas (generated in the page)",
-    "lightMap": "other"
-   },
-   "repeat": [
-    1,
-    1
-   ]
   },
   {
    "label": "#ffffff",
@@ -826,6 +803,91 @@
    "emissive": null,
    "maps": {
     "map": "canvas (generated in the page)"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshBasicMaterial",
+   "meshes": 1,
+   "groups": [
+    "Mesh"
+   ],
+   "color": "ffffff",
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshBasicMaterial",
+   "meshes": 1,
+   "groups": [
+    "Mesh"
+   ],
+   "color": "ffffff",
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshBasicMaterial",
+   "meshes": 1,
+   "groups": [
+    "Mesh"
+   ],
+   "color": "ffffff",
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.7,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "canvas (generated in the page)",
+    "lightMap": "other"
    },
    "repeat": [
     1,
@@ -3441,37 +3503,12 @@
    ]
   },
   {
-   "label": "board",
-   "name": null,
-   "type": "MeshStandardMaterial",
-   "meshes": 3,
-   "groups": [
-    "Interpretive level"
-   ],
-   "color": "ffffff",
-   "roughness": 1,
-   "metalness": 0,
-   "opacity": 1,
-   "emissive": null,
-   "maps": {
-    "map": "board.jpg",
-    "normalMap": "board-n.jpg",
-    "roughnessMap": "board-r.jpg",
-    "lightMap": "other"
-   },
-   "repeat": [
-    1,
-    1
-   ]
-  },
-  {
    "label": "carpet",
    "name": null,
    "type": "MeshStandardMaterial",
    "meshes": 11,
    "groups": [
-    "Group",
-    "Interpretive level"
+    "Group"
    ],
    "color": "ffffff",
    "roughness": 1,
@@ -3490,13 +3527,12 @@
    ]
   },
   {
-   "label": "concrete",
+   "label": "concrete_wall_009_diff",
    "name": null,
    "type": "MeshStandardMaterial",
-   "meshes": 25,
+   "meshes": 26,
    "groups": [
-    "Group",
-    "Interpretive level"
+    "Group"
    ],
    "color": "ffffff",
    "roughness": 1,
@@ -3504,9 +3540,9 @@
    "opacity": 1,
    "emissive": null,
    "maps": {
-    "map": "concrete.jpg",
-    "normalMap": "concrete-n.jpg",
-    "roughnessMap": "concrete-r.jpg",
+    "map": "concrete_wall_009_diff.jpg",
+    "normalMap": "concrete_wall_009_nor_gl.jpg",
+    "roughnessMap": "concrete_wall_009_rough.jpg",
     "lightMap": "other"
    },
    "repeat": [
@@ -3865,31 +3901,6 @@
    ]
   },
   {
-   "label": "plaster",
-   "name": null,
-   "type": "MeshStandardMaterial",
-   "meshes": 23,
-   "groups": [
-    "Group",
-    "Interpretive level"
-   ],
-   "color": "ffffff",
-   "roughness": 1,
-   "metalness": 0,
-   "opacity": 1,
-   "emissive": null,
-   "maps": {
-    "map": "plaster.jpg",
-    "normalMap": "plaster-n.jpg",
-    "roughnessMap": "plaster-r.jpg",
-    "lightMap": "other"
-   },
-   "repeat": [
-    1,
-    1
-   ]
-  },
-  {
    "label": "rubber",
    "name": null,
    "type": "MeshStandardMaterial",
@@ -4013,10 +4024,9 @@
    "label": "tile",
    "name": null,
    "type": "MeshStandardMaterial",
-   "meshes": 23,
+   "meshes": 24,
    "groups": [
-    "Group",
-    "Interpretive level"
+    "Group"
    ],
    "color": "ffffff",
    "roughness": 0.64,
@@ -4027,6 +4037,54 @@
     "map": "tile.jpg",
     "normalMap": "tile-n.jpg",
     "roughnessMap": "tile-r.jpg",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "white_plaster_02_diff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 25,
+   "groups": [
+    "Group"
+   ],
+   "color": "faf8f5",
+   "roughness": 1,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "white_plaster_02_diff.jpg",
+    "normalMap": "white_plaster_02_nor_gl.jpg",
+    "roughnessMap": "white_plaster_02_rough.jpg",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "wood_table_001_diff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 25,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 0.66,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "wood_table_001_diff.jpg",
+    "normalMap": "wood_table_001_nor_gl.jpg",
+    "roughnessMap": "wood_table_001_rough.jpg",
     "lightMap": "other"
    },
    "repeat": [

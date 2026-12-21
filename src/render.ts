@@ -1,5 +1,4 @@
 import * as T from 'three'
-import {annex} from './annex'
 import {reach} from './trees'
 import {sharpen as hd} from './hd'
 import {sky as air} from './daylight'
@@ -83,7 +82,6 @@ export function cull(all=false,open=false){
  const indoors=rig.position.x<13.7&&(rig.position.x+rig.position.z)*Math.SQRT1_2<15
  const hiddenGarden=g===zones[zones.length-1]&&indoors
  g.visible=all||renderer.shadowMap.needsUpdate||(!hiddenGarden&&(open||d<(g.visible?43:39)*(software?.6:1)))
- if(g.userData.interpretive&&!annex.on||g.userData.closed&&annex.on)g.visible=false
  }
 }
 let sampleTime=0,count=0

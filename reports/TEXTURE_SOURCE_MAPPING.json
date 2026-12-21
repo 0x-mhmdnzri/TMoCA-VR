@@ -16,21 +16,6 @@
    "by": "pipelines/scans.py",
    "hd": "public/hd/asphalt.webp"
   },
-  "board-n.jpg": {
-   "kind": "procedural",
-   "by": "pipelines/prepare.py: synthesised, with the detail band (high-pass grey levels) of a small patch of reference photo 9501 as input; no photo pixels are copied",
-   "hd": null
-  },
-  "board-r.jpg": {
-   "kind": "procedural",
-   "by": "pipelines/prepare.py: synthesised, with the detail band (high-pass grey levels) of a small patch of reference photo 9501 as input; no photo pixels are copied",
-   "hd": null
-  },
-  "board.jpg": {
-   "kind": "procedural",
-   "by": "pipelines/prepare.py: synthesised, with the detail band (high-pass grey levels) of a small patch of reference photo 9501 as input; no photo pixels are copied",
-   "hd": null
-  },
   "canvas (generated in the page)": {
    "kind": "unknown",
    "by": null
@@ -50,20 +35,17 @@
    "by": "pipelines/textures.py",
    "hd": "public/hd/carpet.jpg"
   },
-  "concrete-n.jpg": {
-   "kind": "procedural",
-   "by": "pipelines/textures.py",
-   "hd": "public/hd/concrete-n.jpg"
+  "concrete_wall_009_diff.jpg": {
+   "kind": "unknown",
+   "by": null
   },
-  "concrete-r.jpg": {
-   "kind": "procedural",
-   "by": "pipelines/textures.py",
-   "hd": "public/hd/concrete-r.jpg"
+  "concrete_wall_009_nor_gl.jpg": {
+   "kind": "unknown",
+   "by": null
   },
-  "concrete.jpg": {
-   "kind": "procedural",
-   "by": "pipelines/textures.py",
-   "hd": "public/hd/concrete.jpg"
+  "concrete_wall_009_rough.jpg": {
+   "kind": "unknown",
+   "by": null
   },
   "facebrick-n.webp": {
    "kind": "surface scan, Poly Haven CC0",
@@ -179,21 +161,6 @@
    "by": "pipelines/scans.py",
    "hd": "public/hd/planebark.webp"
   },
-  "plaster-n.jpg": {
-   "kind": "procedural",
-   "by": "pipelines/prepare.py: synthesised, with the detail band (high-pass grey levels) of a small patch of reference photo 9501 as input; no photo pixels are copied",
-   "hd": null
-  },
-  "plaster-r.jpg": {
-   "kind": "procedural",
-   "by": "pipelines/prepare.py: synthesised, with the detail band (high-pass grey levels) of a small patch of reference photo 9501 as input; no photo pixels are copied",
-   "hd": null
-  },
-  "plaster.jpg": {
-   "kind": "procedural",
-   "by": "pipelines/prepare.py: synthesised, with the detail band (high-pass grey levels) of a small patch of reference photo 9501 as input; no photo pixels are copied",
-   "hd": null
-  },
   "rubber-n.jpg": {
    "kind": "procedural",
    "by": "pipelines/textures.py",
@@ -283,6 +250,30 @@
    "kind": "procedural",
    "by": "pipelines/prepare.py: synthesised, with the detail band (high-pass grey levels) of a small patch of reference photo 9501 as input; no photo pixels are copied",
    "hd": null
+  },
+  "white_plaster_02_diff.jpg": {
+   "kind": "unknown",
+   "by": null
+  },
+  "white_plaster_02_nor_gl.jpg": {
+   "kind": "unknown",
+   "by": null
+  },
+  "white_plaster_02_rough.jpg": {
+   "kind": "unknown",
+   "by": null
+  },
+  "wood_table_001_diff.jpg": {
+   "kind": "unknown",
+   "by": null
+  },
+  "wood_table_001_nor_gl.jpg": {
+   "kind": "unknown",
+   "by": null
+  },
+  "wood_table_001_rough.jpg": {
+   "kind": "unknown",
+   "by": null
   }
  }
 }

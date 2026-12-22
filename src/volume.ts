@@ -92,12 +92,17 @@ const finish=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:u,v
   float focus=metres(vec2(.5));
   float radius=min(5.,6.*abs(1./max(z,.3)-1./max(focus,.3)));
   vec2 shift=(st-.5)*texel*.4;
+  float weights=1.;
   for(int i=0;i<12;i++){
    float phi=float(i)*2.39996;
    vec2 uv=st+texel*.5*radius*sqrt((float(i)+.5)/12.)*vec2(cos(phi),sin(phi));
-   imageColour+=vec3(texture2D(colour,uv+shift).r,texture2D(colour,uv).g,texture2D(colour,uv-shift).b);
+   // Keep a focused foreground silhouette out of a distant blur disc.
+   float sampleZ=metres(uv);
+   float edge=1.-smoothstep(.02,.15,(z-sampleZ)/max(z,.3));
+   weights+=edge;
+   imageColour+=edge*vec3(texture2D(colour,uv+shift).r,texture2D(colour,uv).g,texture2D(colour,uv-shift).b);
   }
-  imageColour*=(1.-.29*dot(st-.5,st-.5))/13.;
+  imageColour*=(1.-.29*dot(st-.5,st-.5))/weights;
  }
  vec3 c=imageColour*contact(z)*a.a+a.rgb,b=vec3(0.);
  for(int i=0;i<4;i++){float l=2.+float(i);vec2 o=texel*exp2(l)*.5;b+=(textureLod(soft,st+o*vec2(1,.4),l).rgb+textureLod(soft,st+o*vec2(-.4,1),l).rgb+textureLod(soft,st-o*vec2(1,.4),l).rgb+textureLod(soft,st-o*vec2(-.4,1),l).rgb)*.0625;}

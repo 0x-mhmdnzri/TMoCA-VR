@@ -1,0 +1,73 @@
+# Build the site and publish it on GitHub Pages.
+# The terrain and skyline binaries stay out of git, so they are rebuilt here from
+# Copernicus GLO-30 and the BBBike OSM extract (credits in public/geography.txt)
+# and cached between runs. The site also loads without them.
+# Deploys on every push to main (owner's decision, 2026-12-22). A Pages site is
+# public unless the plan supports private Pages.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Restore terrain and skyline binaries
+        id: geo
+        uses: actions/cache@v4
+        with:
+          path: |
+            public/tehran-30.bin
+            public/tehran-120.bin
+            public/skyline.bin
+          key: geo-${{ hashFiles('pipelines/geography.py', 'pipelines/skyline.py', 'reports/TEHRAN_GEOGRAPHIC_CONFIGURATION.json') }}
+
+      - uses: actions/setup-python@v5
+        if: steps.geo.outputs.cache-hit != 'true'
+        with:
+          python-version: '3.12'
+
+      - name: Build terrain and skyline binaries
+        if: steps.geo.outputs.cache-hit != 'true'
+        run: |
+          pip install numpy scipy rasterio opencv-python-headless osmium
+          python -c "import sys; sys.path.insert(0, 'pipelines'); import geography; geography.elevation()"
+          python pipelines/skyline.py
+
+      - run: npm ci
+      - run: npx tsc
+      - run: npx vite build --base=./
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

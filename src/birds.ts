@@ -1,5 +1,7 @@
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
+import {flat} from './light'
+import {target} from './relight'
 import {perches} from './trees'
 import {twig,season} from './nature'
 import {state} from './environment'
@@ -50,10 +52,11 @@ function make(i:number){
    oval((.53-.012*k)*side,.057,.083-k*.043,.32-.022*k,.012,.033,
         i===1&&k===1?0xdedcd4:dark,side)
  }
- const geometry=mergeGeometries(parts)
+ // The flock is created after the static light pass. Use the open-air patch.
+ const geometry=flat(mergeGeometries(parts))
  const wing=new T.InstancedBufferAttribute(new Float32Array(2),1)
  geometry.setAttribute('flight',wing)
- const m=new T.MeshStandardMaterial({vertexColors:true,roughness:.84})
+ const m=new T.MeshStandardMaterial({vertexColors:true,roughness:.84,lightMap:target.texture})
  m.onBeforeCompile=s=>{
   s.uniforms.clock=clock
   s.vertexShader=`uniform float clock;

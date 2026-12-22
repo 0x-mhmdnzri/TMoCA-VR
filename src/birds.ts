@@ -14,28 +14,72 @@ const V=T.Vector3,pose=new T.Object3D(),eye=new V(),delta=new V()
 const clock={value:0},group=new T.Group()
 function make(i:number){
  const [name,size,colour,hz]=species[i]
- const oval=(x:number,y:number,z:number,w:number,h:number,l:number)=>
-  new T.SphereGeometry(1,10,7).scale(w,h,l).translate(x,y,z)
- const geometry=mergeGeometries([oval(0,0,0,.16,.17,.35),oval(0,.15,.25,.13,.13,.14),
-  oval(0,.14,.4,.04,.033,.1),oval(0,0,-.37,.11,.025,.24),
-  ...[-1,1].map(s=>oval(s*.46,.05,-.05,.47,.03,.19))])
+ // Procedural plumage and silhouettes. Part IDs keep bill, feet and tail
+ // separate from the wing joints even where their bounds overlap.
+ const dark=[0x453128,0x211e20,0x363b45,0x17181b][i]
+ const bill=i===1?0xe1a12a:i===0?0x96714b:0x282528
+ const parts:T.BufferGeometry[]=[]
+ const oval=(x:number,y:number,z:number,w:number,h:number,l:number,tint:number,joint=0)=>{
+  const g=new T.SphereGeometry(1,12,8).scale(w,h,l).translate(x,y,z)
+  const pos=g.getAttribute('position'),c=new T.Color(tint)
+  const colors=new T.BufferAttribute(new Float32Array(pos.count*3),3)
+  for(let k=0;k<pos.count;k++)colors.setXYZ(k,c.r,c.g,c.b)
+  g.setAttribute('color',colors)
+  g.setAttribute('joint',new T.BufferAttribute(new Float32Array(pos.count).fill(joint),1))
+  parts.push(g)
+  return g
+ }
+ oval(0,.01,0,.16,.16,.315,i===3?0x89898b:colour)
+ oval(0,.065,.18,.116,.144,.13,i===2?0x415e59:dark)
+ oval(0,.169,.24,.115,.111,.125,i===0?0x755240:dark)
+ const beak=oval(0,.153,.39,.046,.036,i===3?.12:.085,bill)
+ const tip=beak.attributes.position
+ for(let k=0;k<tip.count;k++){
+  const taper=1-4.7*(tip.getZ(k)-.32)
+  tip.setX(k,tip.getX(k)*taper)
+ }
+ beak.computeVertexNormals()
+ oval(0,.015,-.343,.107,.025,.165,dark,2)
+ for(const side of [-1,1]){
+  oval(.096*side,.19,.289,.019,.025,.027,i===1?bill:0x917662)
+  oval(.107*side,.19,.29,.014,.017,.018,0x090909)
+  oval(.057*side,-.14,-.01,.012,.052,.012,bill)
+  oval(.057*side,-.184,.016,.013,.009,.049,bill)
+  oval(.292*side,.066,0,.19,.037,.132,i===2?0x858d97:dark,side)
+  for(let k=0;k<6;k++)
+   oval((.53-.012*k)*side,.057,.083-k*.043,.32-.022*k,.012,.033,
+        i===1&&k===1?0xdedcd4:dark,side)
+ }
+ const geometry=mergeGeometries(parts)
  const wing=new T.InstancedBufferAttribute(new Float32Array(2),1)
  geometry.setAttribute('flight',wing)
- const m=new T.MeshStandardMaterial({color:colour})
+ const m=new T.MeshStandardMaterial({vertexColors:true,roughness:.84})
  m.onBeforeCompile=s=>{
   s.uniforms.clock=clock
-  s.vertexShader='uniform float clock;attribute float flight;\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
-   float reach=max(0.,abs(position.x)-.16);
-   float phase=clock*${(3.9/size).toFixed(2)}+float(gl_InstanceID);
-   transformed.y+=reach*sin(phase)*min(1.,flight)*.78;
-   transformed.x-=sign(position.x)*reach*.96*(1.-min(1.,flight));
-   if(position.z<-.35)transformed.x*=1.+max(0.,flight-1.);`)
+  s.vertexShader=`uniform float clock;
+   attribute float flight,joint;
+   mat3 wingPose(){
+    if(abs(joint)!=1.)return mat3(1.);
+    float phase=clock*${(3.9/size).toFixed(2)}+float(gl_InstanceID);
+    float spread=min(1.,flight);
+    float a=joint*mix(-1.24,.81*sin(phase)+.32*max(0.,flight-1.),spread);
+    float b=joint*(1.-spread)*1.32;
+    mat3 flap=mat3(cos(a),sin(a),0.,-sin(a),cos(a),0.,0.,0.,1.);
+    mat3 sweep=mat3(cos(b),0.,-sin(b),0.,1.,0.,sin(b),0.,cos(b));
+    return flap*sweep;
+   }
+  `+s.vertexShader.replace('#include <beginnormal_vertex>',`#include <beginnormal_vertex>
+   mat3 poseWing=wingPose();
+   objectNormal=poseWing*objectNormal;`).replace('#include <begin_vertex>',`#include <begin_vertex>
+   vec3 pivot=vec3(.127*joint,.074,.076);
+   transformed=pivot+poseWing*(position-pivot);
+   if(joint==2.)transformed.x*=1.+max(0.,flight-1.);`)
  }
  m.customProgramCacheKey=()=>name
  const mesh=new T.InstancedMesh(geometry,m,2);mesh.name=name;mesh.frustumCulled=false;group.add(mesh)
  return Array.from({length:2},(_,j)=>{
   const {point,direction}=perches[(i+j*4)%perches.length]
-  const home=point.clone().add(new V(0,size*.17,0))
+  const home=point.clone().add(new V(0,size*.19,0))
   return {mesh,wing,size,hz,j,home,direction,p:home.clone().add(new V(4,4+j,3)),v:new V(),mode:'approach',time:0}
  })
 }
@@ -97,7 +141,10 @@ export function flock(scene:T.Scene,camera:T.Camera,dt:number,enabled:boolean,op
    v.lerp(steering,1-Math.exp(-dt*9));p.addScaledVector(v,dt)
    if(!out&&dist<.055)change('perch')
   }
-  wing.setX(j,rest?0:b.mode==='flare'?1.8:1);wing.needsUpdate=true
+  const spread=b.mode==='perch'?1.8*(1-T.MathUtils.smoothstep(b.time,0,.32)):
+   b.mode==='depart'?T.MathUtils.smoothstep(b.time,0,.16):
+   b.mode==='flare'?1+.8*T.MathUtils.smoothstep(b.time,0,.24):1
+  wing.setX(j,spread);wing.needsUpdate=true
   pose.position.copy(p);pose.scale.setScalar(size)
   const facing=rest?b.direction:v
   const preen=rest?Math.max(0,Math.sin(b.time*2.4))**4:0

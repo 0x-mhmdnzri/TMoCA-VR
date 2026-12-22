@@ -5,6 +5,7 @@ import {software,preferAdaptive} from './device'
 
 // Local east and south in metres. The two grids share a centre and exact sample positions.
 const grids=[30,120].map(()=>({value:null as T.DataTexture|null}))
+export const localElevation=()=>grids[0].value&&grids[1].value?grids[0].value:null
 export const visibility={value:120000}
 const relief=`
  uniform sampler2D localGrid,regional;

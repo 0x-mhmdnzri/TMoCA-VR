@@ -11,6 +11,8 @@ import {ArtworkSlotManager,surfaces,configure} from './artworks/display'
 import {ArtworkInteractionSystem} from './artworks/interact'
 import {ArtworkUploadService} from './artworks/curator'
 import {portraits,tend,perches} from './trees'
+import {localElevation} from './geography'
+import {seatPark} from './park'
 import {mow,survey} from './grass'
 import {season,wind} from './nature'
 import {tick,exposure as adapted,settings as sky,state as air,wake} from './environment'
@@ -168,6 +170,7 @@ $('photo').onchange=()=>{
 manager.onProgress=(_,a,b)=>$('meter').style.width=100*a/b+'%'
 manager.onLoad=()=>{
  $('meter').hidden=true;if(!scene.getObjectByName('Planting'))return
+ seatPark(localElevation())
  portraits(renderer,light);if(!software)survey(renderer,scene,m=>m.name==='grass'||m.name==='terrain');ready=true;atlas.toggle.disabled=false;tend(rig.position);renderer.shadowMap.needsUpdate=true;invalidate()
 }
 late.run=simplify

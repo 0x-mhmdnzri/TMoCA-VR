@@ -5,6 +5,7 @@ import {basinSurface,oilFilm} from './liquids'
 import {glazing} from './glazing'
 import {mineralDetail} from './mineral'
 import {city} from './context'
+import {canopy,parkFloor} from './park'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
@@ -66,6 +67,10 @@ function surface(n:string){
  if(['lawn','concrete','rubble','sett','paving'].includes(n))m.onBeforeCompile=shader=>{
   Object.assign(shader.uniforms,{season,snow})
   if(!software&&(n==='concrete'||n==='lawn')){
+   if(n==='lawn'){
+    Object.assign(shader.uniforms,{canopy,parkSun:daylight.toSun})
+    shader.fragmentShader='uniform sampler2D canopy;uniform vec3 parkSun;\n'+shader.fragmentShader
+   }
    shader.vertexShader='varying vec3 weatherPoint;\n'+shader.vertexShader.replace('#include <begin_vertex>',
     '#include <begin_vertex>\n weatherPoint=(modelMatrix*vec4(transformed,1.)).xyz;')
    shader.fragmentShader='varying vec3 weatherPoint;\n'+shader.fragmentShader
@@ -82,6 +87,7 @@ function surface(n:string){
    float deposit=(1.-abs(face.y))*(1.-smoothstep(.07,.38,runoff));
    diffuseColor.rgb*=1.-deposit*(.09+.14*season.w);`:''}
    ${!software&&n==='lawn'?`
+   ${parkFloor}
    float lawnPatch=texture2D(map,weatherPoint.xz*.019).g;
    float mottling=texture2D(map,weatherPoint.zx*.057).r;
    diffuseColor.rgb*=clamp(.76+1.3*lawnPatch+.8*mottling,.67,1.26);`:''}
@@ -998,7 +1004,7 @@ export function build(){
  atrium();lowerHall();galleries();annexLevels();court();exterior();hang();scene.add(art);nightLights();fixtures(scene,dark)
  // The quarter and everything planted arrive after the museum. Their own materials take open-air light from the reserved patch.
  new T.FileLoader(manager).load('context.json',raw=>{
-  scene.add(city(JSON.parse(String(raw)),manager));grow(scene,manager);if(!software)sow(scene)
+  scene.add(city(JSON.parse(String(raw)),manager,paving.map!));grow(scene,manager);if(!software)sow(scene)
   for(const name of ['Mapped context','Planting','Grass blades'])dress(scene.getObjectByName(name))
   late.run()
  })

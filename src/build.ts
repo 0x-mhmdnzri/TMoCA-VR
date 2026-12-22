@@ -1,3 +1,4 @@
+import {Wall,walls as opaqueWalls} from './visibility'
 import {sky as daylight} from './daylight'
 import {chart,flat,sheets,spots,used} from './light'
 import {basinSurface,oilFilm} from './liquids'
@@ -74,11 +75,11 @@ function surface(n:string){
    ${n==='concrete'||n==='rubble'?'':'diffuseColor.rgb=mix(diffuseColor.rgb*(1.-.4*season.w),vec3(.78,.8,.84),snow*smoothstep(.02,.16,tone+.08));'}`)
   shader.fragmentShader='uniform vec4 season;uniform float snow;\n'+shader.fragmentShader
   if(n==='sett'||n==='paving')shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n roughnessFactor*=1.-.62*season.w*(1.-snow);')
- if(n==='concrete'||n==='rubble'){
+ if(n==='concrete'||n==='rubble'||n==='sett'||n==='paving'){
   shader.uniforms.pores={value:pores}
   shader.fragmentShader='uniform sampler2D pores;\n'+shader.fragmentShader
    .replace('#include <color_fragment>',`#include <color_fragment>
-    vec3 grain=texture2D(pores,vMapUv*12.03).rgb;
+    vec3 grain=texture2D(pores,vMapUv*${n==='sett'||n==='paving'?'7.5':'12.03'}).rgb;
     float micro=1.-smoothstep(1.2,5.,length(vViewPosition));
     diffuseColor.rgb*=1.-.53*grain.b*micro;`)
    .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
@@ -89,6 +90,7 @@ function surface(n:string){
     #endif`)
  }
  }
+ // A fine matte finish on plaster and polished aggregate on gallery tiles.
  if(floorAO&&['tile','carpet','rubber'].includes(n))m.onBeforeCompile=s=>{
   s.uniforms.floorAO={value:floorAO};s.uniforms.wear={value:wear}
   s.vertexShader='varying vec3 floorPoint;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n floorPoint=(modelMatrix*vec4(transformed,1.)).xyz;')
@@ -101,6 +103,22 @@ function surface(n:string){
     diffuseColor.rgb*=1.-.16*cavity.a*(1.-cavity.r)+.035*polish;
    }`).replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
     roughnessFactor*=1.-.17*polish;`)
+ }
+ if(!software&&(n==='tile'||n==='plaster')){
+  const base=m.onBeforeCompile
+  m.onBeforeCompile=(s,renderer)=>{
+   base.call(m,s,renderer)
+   s.uniforms.pores={value:pores}
+   s.fragmentShader='uniform sampler2D pores;\n'+s.fragmentShader
+    .replace('#include <color_fragment>',`#include <color_fragment>
+     vec3 fleck=texture2D(pores,vMapUv*${n==='tile'?'10.0':'7.65'}).rgb;
+     float closeGrain=1.-smoothstep(.8,3.8,length(vViewPosition));
+     diffuseColor.rgb*=1.-closeGrain*fleck.b*${n==='tile'?'.24':'.12'};`)
+    .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+     #ifdef USE_NORMALMAP_TANGENTSPACE
+      normal=normalize(normal+tbn*vec3((fleck.rg-.502)*closeGrain*${n==='tile'?'.24':'.42'},0.));
+     #endif`)
+  }
  }
  return m
 }
@@ -436,6 +454,7 @@ function niche({id,x,z,r,dx,dz,y}:(typeof ends)[number]){
  apse(x,z,dx||dz,r+.3,top+.08,false,!!dx)
 }
 function wall(x:number,z:number,u:number,v:number,y=0,h=5.8,m=white){
+ if(h>.5&&Math.hypot(u-x,v-z)>.5&&!m.transparent)opaqueWalls.push(new Wall(zones.length,x,z,u,v,y,h))
  beam(x,z,u,v,y,h,.32,m,true);beam(x,z,u,v,y,.11,.37,oak)
  beam(x,z,u,v,y+h-.75,.75,.41,concrete)
 }

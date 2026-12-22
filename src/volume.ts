@@ -24,23 +24,27 @@ const march=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:u,ve
  float len=min(surface,46.);
  ray=normalize(ray);
  float jitter=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))),ds=len/float(steps),sunPhase=hg(dot(ray,toSun),.62);vec3 got=vec3(0.);float tr=1.;
+ float step0=exp(-density.x*ds);
  for(int i=0;i<24;i++){
  if(i>=steps)break;
- vec3 p=eyeAt+ray*(float(i)+jitter)*ds;float s=density.x,step0=exp(-s*ds);vec3 L=ambient;
+ vec3 p=eyeAt+ray*(float(i)+jitter)*ds;vec3 L=ambient;
  vec4 c=shadowMatrix*vec4(p,1.);if(c.x>0.&&c.x<1.&&c.y>0.&&c.y<1.&&c.z>0.&&c.z<1.){
    float beam=step(c.z-.0015,unpackRGBAToDepth(texture2D(shadow,c.xy)));
+   if(beam>0.){
    float speck=step(.998,fract(sin(dot(floor(p*41.+vec3(clock,.6*clock,0.)),vec3(19.,48.,13.)))*413.));
-   L+=sunlight*beam*(sunPhase*(1.+4.*speck)+vec3(.009,.005,.002)*(1.-smoothstep(.1,1.5,surface-(float(i)+jitter)*ds)));
+   L+=sunlight*(sunPhase*(1.+4.*speck)+vec3(.009,.005,.002)*(1.-smoothstep(.1,1.5,surface-(float(i)+jitter)*ds)));
+   }
  }
  for(int k=0;k<${MAX};k++){
   if(k>=n)break;
   if(p.x<room[k].x||p.x>room[k].y||p.z<room[k].z||p.z>room[k].w)continue;
   vec3 d=p-at[k].xyz;float r2=max(dot(d,d),.04),r=sqrt(r2),down=dot(d,aim[k].xyz)/r;if(r>7.)continue;
   vec4 limits=cones[int(aim[k].w)];
+  if(down<=limits.x-limits.z)continue; // Both core and halo vanish here.
   float core=smoothstep(limits.x,limits.y,down);
   float halo=smoothstep(limits.x-limits.z,limits.y,down);
   float scallop=1.+.055*cos(6.*atan(d.z,d.x+.00001))*(1.-core);
-  float mote=step(.994,fract(sin(dot(floor(p*32.+vec3(0.,clock,0.)),vec3(12.1,37.4,78.2)))*417.3));
+  float mote=core>0.?step(.994,fract(sin(dot(floor(p*32.+vec3(0.,clock,0.)),vec3(12.1,37.4,78.2)))*417.3)):0.;
   // The flat core and halo carry far more energy than the old squared falloff; .25 keeps the room from fogging (tests/volume.py).
   L+=lampColour*limits.w*.25*(.83*core+.17*halo)*scallop*(1.+mote*3.*core)*hg(dot(ray,-d/r),.45)/r2*(1.-r/7.);
  }
@@ -114,6 +118,10 @@ export function compose(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Perspect
  u.density.value.x=dust.scale*(outside?state.weather.visibility>80000?0:.0007+.0035*state.weather.aod*(state.weather.humidity>.8?1.6:1):.008);u.ambient.value.setRGB(1,.93,.82).multiplyScalar(outside?0:(roomLight(id)??roomLight('1')??0)*.04);if(outside)u.ambient.value.copy(state.sky).multiplyScalar(.8);u.steps.value=fine?24:14;u.lampColour.value.setRGB(13,10.6,7.8).multiplyScalar(state.lamps*GAIN)
  const e=u.eyeAt.value,near=(outside?[]:spots.filter(s=>s[6]<2&&Math.abs(s[1]-e.y)<5)).map(s=>({s,d:P.set(s[0],s[1],s[2]).distanceTo(e)})).filter(x=>x.d<15).sort((a,b)=>a.d-b.d).slice(0,MAX)
  u.n.value=near.length;near.forEach(({s},i)=>{const c=cells.find(c=>s[0]>c.x&&s[0]<c.r&&s[2]>c.z&&s[2]<c.b)??{x:-13.6,r:13.6,z:-13.1,b:13.1};u.at.value[i].set(s[0],s[1],s[2],1);u.aim.value[i].set(s[3],s[4],s[5],s[6]);u.room.value[i].set(c.x,c.r,c.z,c.b)})
- if(u.shadow.value)draw(half,march);else{renderer.setRenderTarget(half);renderer.setClearColor(0,1);renderer.clear()}
+ if(u.shadow.value&&u.density.value.x!==0)draw(half,march);else{
+  const background=renderer.getClearColor(new T.Color()),alpha=renderer.getClearAlpha()
+  renderer.setRenderTarget(half);renderer.setClearColor(0,1);renderer.clear()
+  renderer.setClearColor(background,alpha)
+ }
  draw(soft,halve);draw(null,finish);return [calls,tris]
 }

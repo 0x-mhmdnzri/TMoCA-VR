@@ -41,8 +41,14 @@ export function floor(x:number,z:number,y:number){
  return null
 }
 export function clear(x:number,z:number,y:number){
- for(const [a,b,r,l,h] of obstacles)if(y+1.6>l&&y<h&&Math.hypot(x-a,z-b)<r+.26)return false
- for(const [a,b,c,d,lo,hi,r] of [...wallLines,...gates]){
+ for(const [a,b,r,l,h] of obstacles){
+  if(y+1.6<=l||y>=h)continue
+  if((x-a)**2+(z-b)**2<(r+.26)**2)return false
+ }
+ return clearLines(wallLines,x,z,y)&&clearLines(gates,x,z,y)
+}
+function clearLines(lines:number[][],x:number,z:number,y:number){
+ for(const [a,b,c,d,lo,hi,r] of lines){
  if(y+.2>=hi||y+1.75<lo)continue
  const dx=c-a,dz=d-b,k=Math.max(0,Math.min(1,((x-a)*dx+(z-b)*dz)/(dx*dx+dz*dz)))
  if((x-a-k*dx)**2+(z-b-k*dz)**2<(r+.26)**2)return false

@@ -47,7 +47,7 @@ export function begin(o:{renderer:T.WebGLRenderer,scene:T.Scene,pane:T.MeshStand
  ({renderer,scene,pane,windows,lamp}=o)
  scene.add(dome,panorama,stars);scene.fog=new T.Fog(0xffffff,54,332)
  geography(scene,o.manager)
- new T.FileLoader(o.manager).load('/stars.json',raw=>{const s=JSON.parse(String(raw));setStars(Array.isArray(s)?s:s.stars,k=>tint(clamp(k,2500,14000)));last=''})
+ new T.FileLoader(o.manager).load('stars.json',raw=>{const s=JSON.parse(String(raw));setStars(Array.isArray(s)?s:s.stars,k=>tint(clamp(k,2500,14000)));last=''})
  unpack(renderer,o.manager,()=>{mapped=true;last=''})
 }
 // Nearest instants of the named moments on the day being shown.

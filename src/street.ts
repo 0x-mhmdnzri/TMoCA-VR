@@ -51,7 +51,7 @@ const slabCode=`
  diffuseColor.rgb=vec3(.2,.085,.06)*(.75+.5*dome)*(.8+.4*n2(site*3.))*(1.-.5*smoothstep(.475,.49,max(tile.x,tile.y)));}`
 export function street(scene:T.Scene,manager:T.LoadingManager,fence:T.Material,kerb:T.Material,opal:T.Material,walls:number[][],night:number[][]){
  const loader=new T.TextureLoader(manager),group=new T.Group();group.name='Street';scene.add(group)
- const surface=(n:string)=>{const tex=(end:string)=>{const t=loader.load('/'+n+end+'.webp');t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=software?1:16;if(!end)t.colorSpace=T.SRGBColorSpace;return t};return new T.MeshStandardMaterial({map:tex(''),normalMap:tex('-n'),roughnessMap:tex('-r'),normalScale:new T.Vector2(.9,.9)})}
+ const surface=(n:string)=>{const tex=(end:string)=>{const t=loader.load(n+end+'.webp');t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=software?1:16;if(!end)t.colorSpace=T.SRGBColorSpace;return t};return new T.MeshStandardMaterial({map:tex(''),normalMap:tex('-n'),roughnessMap:tex('-r'),normalScale:new T.Vector2(.9,.9)})}
  const white=<G extends T.BufferGeometry>(g:G)=>{g.setAttribute('color',new T.Float32BufferAttribute(new Float32Array(g.getAttribute('position').count*3).fill(1),3));return flat(g)}
  const add=(g:T.BufferGeometry,m:T.Material,cast=false)=>{const mesh=new T.Mesh(flat(g),m);mesh.receiveShadow=true;mesh.castShadow=cast;group.add(mesh);return mesh}
  // Horizontal sheet between two t and two s, with texture coordinates in metres over the scan's size.

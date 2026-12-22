@@ -26,7 +26,7 @@ export function unpack(renderer:T.WebGLRenderer,manager:T.LoadingManager,done:()
  const copy=new T.ShaderMaterial({vertexShader,depthTest:false,depthWrite:false,transparent:true,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneFactor,blendSrcAlpha:T.OneFactor,blendDstAlpha:T.OneFactor,uniforms:{page:{value:null},mask:{value:new T.Vector4()}},fragmentShader:'uniform sampler2D page;uniform vec4 mask;void main(){gl_FragColor=mask*texelFetch(page,ivec2(gl_FragCoord.xy),0).r;}'})
  const colour=renderer.getClearColor(new T.Color()),alpha=renderer.getClearAlpha();renderer.setClearColor(0,0);for(const p of packs){renderer.setRenderTarget(p);renderer.clear()}renderer.setRenderTarget(null);renderer.setClearColor(colour,alpha)
  const finish=()=>{if(!--left){copy.dispose();ready=true;done()}}
- for(const [file,first] of [['a',0],['b',6]] as const)loader.load(`/light-${file}.webp`,image=>{
+ for(const [file,first] of [['a',0],['b',6]] as const)loader.load(`light-${file}.webp`,image=>{
  const c=document.createElement('canvas');c.width=SIZE;c.height=rows;const g=c.getContext('2d',{willReadFrequently:true})!
  for(let i=0;i<6;i++){
  g.drawImage(image,0,-i*rows);const t=new T.CanvasTexture(c);t.flipY=false;t.generateMipmaps=false;t.minFilter=t.magFilter=T.NearestFilter
@@ -34,7 +34,7 @@ export function unpack(renderer:T.WebGLRenderer,manager:T.LoadingManager,done:()
  }
  finish()
  })
- loader.load('/light-hue.webp',image=>{const t=new T.Texture(image);t.flipY=false;t.generateMipmaps=false;t.minFilter=t.magFilter=T.NearestFilter;t.needsUpdate=true;hue.value=t;finish()})
+ loader.load('light-hue.webp',image=>{const t=new T.Texture(image);t.flipY=false;t.generateMipmaps=false;t.minFilter=t.magFilter=T.NearestFilter;t.needsUpdate=true;hue.value=t;finish()})
 }
 export function compose(renderer:T.WebGLRenderer){if(ready)draw(renderer,target,mixer)}
 // The same sum for the mean light of one room.

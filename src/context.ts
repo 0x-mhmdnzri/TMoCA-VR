@@ -110,7 +110,7 @@ function bay(x0:number,x1:number,y0:number,y1:number){
 function facades(bays:{m:T.Matrix4,c:T.Color,kind:number,wall:number}[],boxes:{m:T.Matrix4,c:T.Color}[],group:T.Group,manager:T.LoadingManager){
  const loader=new T.TextureLoader(manager),sizes=[2,2,2]
  const walls=['facebrick','facestone','faceplaster'].map((n,i)=>{
-  const tex=(end:string)=>{const t=loader.load('/'+n+end+'.webp');t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=software?1:8;if(!end)t.colorSpace=T.SRGBColorSpace;return t}
+  const tex=(end:string)=>{const t=loader.load(n+end+'.webp');t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=software?1:8;if(!end)t.colorSpace=T.SRGBColorSpace;return t}
   const m=software?new T.MeshLambertMaterial({map:tex('')}):new T.MeshStandardMaterial({map:tex(''),normalMap:tex('-n'),roughnessMap:tex('-r')})
   m.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <uv_vertex>',`#include <uv_vertex>
    vec3 wp=(instanceMatrix*vec4(position,1.)).xyz;vec2 run=normalize(instanceMatrix[0].xz);vec2 metres=vec2(dot(wp.xz,run)+wp.y*0.+(abs(normal.x)>.5?wp.x+wp.z:0.),wp.y)/${sizes[i]}.;

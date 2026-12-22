@@ -13,7 +13,7 @@ const empty=():Catalogue=>({slots:{},plaques:{},artworks:[]})
 export class StaticRepository implements ArtworkRepository{
  readonly writable=false
  async load(){
-  const get=async(n:string)=>{try{const r=await fetch('/artworks/'+n);return r.ok?await r.json():null}catch{return null}}
+  const get=async(n:string)=>{try{const r=await fetch('artworks/'+n);return r.ok?await r.json():null}catch{return null}}
   const [slots,artworks]=await Promise.all([get('slots.json'),get('artworks.json')])
   return {slots:slots?.slots??{},plaques:slots?.plaques??{},artworks:artworks?.artworks??[]}
  }
@@ -118,7 +118,7 @@ export class ArtworkRegistry{
 // Curator access. A backend checks its own token; without one the browser store is used only where ?curator is in the address.
 export async function repositories(){
  let config:{apiBase?:string}={}
- try{const r=await fetch('/artworks/config.json');if(r.ok)config=await r.json()}catch{/* served without config */}
+ try{const r=await fetch('artworks/config.json');if(r.ok)config=await r.json()}catch{/* served without config */}
  const curator=new URLSearchParams(location.search).has('curator')
  const edits=config.apiBase?new HttpRepository(config.apiBase,()=>sessionStorage.getItem('curator-token')):curator||import.meta.env.DEV?new LocalRepository():null
  return {served:new StaticRepository(),edits,curator,remote:!!config.apiBase}

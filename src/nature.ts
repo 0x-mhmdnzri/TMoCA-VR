@@ -11,7 +11,7 @@ export function seasonal(day:number){
  return {leaves:Math.min(1,k(80,112)+(day>200?1:0))*(1-.94*k(316,362)),autumn:k(292,330)*(1-k(362,366)),dry:Math.max(k(318,350),1-k(62,95))*.85}
 }
 const load=new T.TextureLoader()
-export const atlas=(manager:T.LoadingManager)=>{load.manager=manager;const a=load.load('/foliage.webp'),b=load.load('/foliage-n.webp');a.colorSpace=T.SRGBColorSpace;for(const t of [a,b]){t.flipY=false;t.anisotropy=software?1:4}return [a,b] as const}
+export const atlas=(manager:T.LoadingManager)=>{load.manager=manager;const a=load.load('foliage.webp'),b=load.load('foliage-n.webp');a.colorSpace=T.SRGBColorSpace;for(const t of [a,b]){t.flipY=false;t.anisotropy=software?1:4}return [a,b] as const}
 export const twig={value:new T.Vector4()}
 export const bend=`
  #ifdef USE_INSTANCING
@@ -74,7 +74,7 @@ export function closeLeaves(){
 }
 export function barkOf(name:string,manager:T.LoadingManager,tint=0xffffff){
  load.manager=manager
- const tex=(end:string)=>{const t=load.load('/'+name+end+'.webp');t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=software?1:4;if(!end)t.colorSpace=T.SRGBColorSpace;return t}
+ const tex=(end:string)=>{const t=load.load(name+end+'.webp');t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=software?1:4;if(!end)t.colorSpace=T.SRGBColorSpace;return t}
  const m=new T.MeshStandardMaterial({map:tex(''),normalMap:tex('-n'),roughnessMap:tex('-r'),normalScale:new T.Vector2(1.1,1.1),color:tint,vertexColors:true})
  m.onBeforeCompile=s=>{Object.assign(s.uniforms,{wind,season,twig});s.vertexShader='uniform vec4 wind,season,twig;attribute vec4 sway;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>'+bend)}
  m.customProgramCacheKey=()=>'bark';return m

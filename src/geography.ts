@@ -119,14 +119,14 @@ export function geography(scene:T.Scene,manager:T.LoadingManager){
  // A fresh checkout has no data yet, and the dev server answers a missing file with index.html.
  // Check the size, so that the scene loads without terrain rather than failing.
  const missing=(name:string)=>console.warn(name+' is missing or incomplete: run pipelines/geography.py and pipelines/skyline.py (README, Geographic data)')
- grids.forEach((g,i)=>loader.load('/tehran-'+[30,120][i]+'.bin',bytes=>{
+ grids.forEach((g,i)=>loader.load('tehran-'+[30,120][i]+'.bin',bytes=>{
    if((bytes as ArrayBuffer).byteLength!==2049*2049*2)return missing('tehran-'+[30,120][i]+'.bin')
    const t=new T.DataTexture(new Uint8Array(bytes as ArrayBuffer),2049,2049,T.RGFormat)
    t.minFilter=t.magFilter=T.LinearFilter;t.needsUpdate=true;g.value=t
    if(grids.every(g=>g.value))scene.add(group,city)
  }))
  const city=new T.Group();city.name='Distant skyline'
- loader.load('/skyline.bin',bytes=>(bytes as ArrayBuffer).byteLength%24?missing('skyline.bin'):skyline(city,bytes as ArrayBuffer))
+ loader.load('skyline.bin',bytes=>(bytes as ArrayBuffer).byteLength%24?missing('skyline.bin'):skyline(city,bytes as ArrayBuffer))
  let last=0
  function tessellate(){
    const focal=innerHeight*devicePixelRatio/(2*Math.tan(Math.PI/6))

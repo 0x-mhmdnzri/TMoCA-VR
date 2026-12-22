@@ -163,7 +163,7 @@ $('photo').onchange=()=>{
  if(id===15){rig.position.set(-10.8,0,-1.65);look=-1.72;pitch=-.18}
  if(id===22){rig.position.set(24.4,0,24.4);look=.785;pitch=.2}
  if(id===9501)rig.position.z+=1.4
- $('ref').src='/ref'+id+'.jpg';$('ref').hidden=false
+ $('ref').src='ref'+id+'.jpg';$('ref').hidden=false
 }
 manager.onProgress=(_,a,b)=>$('meter').style.width=100*a/b+'%'
 manager.onLoad=()=>{
@@ -195,7 +195,7 @@ atlas.toggle.onclick=()=>{
  atlas.open(rig.position,look,here==='air'?here:floor(rig.position.x,rig.position.z,rig.position.y)?.id??here)
 }
 build();void museumWorks();simplify();start();translate();controls(()=>{wake();invalidate()},view);go('entry');quality(graphics.selectedIndex)
-$('ref').src='/ref15.jpg'
+$('ref').src='ref15.jpg'
 // Eyes adapt gently between daylight and the galleries.
 const outside=()=>['entry','garden','court','terrace','air'].includes(here)&&!(here==='entry'&&(rig.position.x+rig.position.z)*Math.SQRT1_2<24.2)
 let fresh=true,drawnIn=''

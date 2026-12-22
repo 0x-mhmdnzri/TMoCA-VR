@@ -30,7 +30,7 @@ const PORTAL=3.1
 // Curved surfaces: three times the earlier number of facets, so chords stay within about 1.3 mm of the true arc.
 const ARC=3
 const pores=mineralDetail()
-const floorAO=software?null:loader.load('/floor-ao.png')
+const floorAO=software?null:loader.load('floor-ao.png')
 // Procedural polish along the guided walk. Same 88 m square as the Cycles receivers.
 function footfall(){
  const canvas=document.createElement('canvas')
@@ -47,7 +47,7 @@ const wear=software?null:footfall()
 function surface(n:string){
  function tex(end:string){
  const source=n==='concrete'?'concrete_wall_009':n==='oak'?'wood_table_001':n==='plaster'?'white_plaster_02':''
- const path=source?'/interior/'+source+'_'+(end==='-r'?'rough':end==='-n'?'nor_gl':'diff'):'/'+n+end
+ const path=source?'interior/'+source+'_'+(end==='-r'?'rough':end==='-n'?'nor_gl':'diff'):n+end
  const t=loader.load(path+'.jpg');t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=software?4:16
  if(!end)t.colorSpace=T.SRGBColorSpace
  return t
@@ -135,7 +135,7 @@ const board=surface('board'),partition=new T.MeshStandardMaterial({color:0xc9d6d
 kerb.polygonOffset=true;kerb.polygonOffsetFactor=kerb.polygonOffsetUnits=-2
 const liquid=software?null:basinSurface(new T.Vector2(...at([basin.u,basin.v])),basin.half-.4)
 if(!software)for(const [m,name] of [[dark,'frame'],[steel,'steel'],[zinc,'zinc'],[oak,'wood']] as const){
- const t=loader.load('/'+name+'-finish.webp')
+ const t=loader.load(name+'-finish.webp')
  t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8
  m.roughnessMap=t
 }
@@ -982,7 +982,7 @@ function annexLevels(){
 export function build(){
  atrium();lowerHall();galleries();annexLevels();court();exterior();hang();scene.add(art);nightLights();fixtures(scene,dark)
  // The quarter and everything planted arrive after the museum. Their own materials take open-air light from the reserved patch.
- new T.FileLoader(manager).load('/context.json',raw=>{
+ new T.FileLoader(manager).load('context.json',raw=>{
   scene.add(city(JSON.parse(String(raw)),manager));grow(scene,manager);if(!software)sow(scene)
   for(const name of ['Mapped context','Planting','Grass blades'])dress(scene.getObjectByName(name))
   late.run()

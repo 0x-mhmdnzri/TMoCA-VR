@@ -26,7 +26,7 @@ export async function sharpen(scene:T.Scene,on:boolean,anisotropy:number,done:()
   kept.clear()
   return
  }
- list??=fetch('/hd/index.json').then(async res=>new Set<string>(await res.json())).catch(()=>new Set<string>())
+ list??=fetch('hd/index.json').then(async res=>new Set<string>(await res.json())).catch(()=>new Set<string>())
  const available=await list
  if(ticket!==generation)return
  const queue=new Map<T.Texture,string>()
@@ -45,7 +45,7 @@ export async function sharpen(scene:T.Scene,on:boolean,anisotropy:number,done:()
    for(const t of queue.keys())if((priority.get(t)??Infinity)<(priority.get(next)??Infinity))next=t
    const file=queue.get(next)!
    queue.delete(next)
-   const img=new Image();img.decoding='async';img.src='/hd/'+file
+   const img=new Image();img.decoding='async';img.src='hd/'+file
    try{await img.decode()}catch{continue}
    if(ticket!==generation)return
    kept.set(next,{image:next.image,anisotropy:next.anisotropy})

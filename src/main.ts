@@ -224,7 +224,7 @@ function walkTour(dt:number){
 
 function movedFloor(y:number,target:number,dt:number){return Math.abs(y-target)>.32?target:T.MathUtils.damp(y,target,15,dt)}
 let pose='',restAt=0
-let again=false
+let again=false,lastLeafShadow=-Infinity
 const still0=new T.Vector3(0,0,-1),trail=new T.Vector3(),trail2=new T.Vector3()
 const stats={ahead:aheadStats,ratio:1,frames:[] as number[],calls:0,tris:0}
 Object.assign(window,{environment:{settings:sky,state:air,wake},tune:{adapted,dust},exposureNow:()=>renderer.toneMappingExposure,camera,scene,go,rig,stats,move,floor,stops,pose:(x:number,y:number,z:number,a:number,t:number)=>{leg=-1;velocity.set(0,0,0);rig.position.set(x,y,z);eyeY=y;look=a;pitch=t;const g=floor(x,z,y);if(g){here=g.id;label()}invalidate()}})
@@ -326,6 +326,11 @@ renderer.setAnimationLoop(()=>{
  rainRate.value=Math.min(1,air.weather.rain*.5)
  if(detailed()&&['pool','1','ramp','court','entry','terrace','garden','air'].includes(here)&&now-wind.value.w*1000>40){
   wind.value.w=now/1000;invalidate()
+  // Sun pose can stay constant for minutes while the crowns move.
+  if(outside()&&air.sun.el>0&&air.weather.wind>.1&&now-lastLeafShadow>125){
+   renderer.shadowMap.needsUpdate=true
+   lastLeafShadow=now
+  }
  }
  caustic.value=(1-air.night)*air.blocked*Math.sqrt(Math.max(0,air.direction.y))
  if(works&&shelf&&!renderer.xr.isPresenting&&(moved||pointerMoved)){

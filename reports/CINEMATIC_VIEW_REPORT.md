@@ -25,3 +25,20 @@ The final perch camera faces the outer edge of a generated crown. At the cut the
 The private cut uses seven two-second excerpts of the WebGL sequence and three 1280 × 720 Cycles studies. The garden close-up was recaptured after moving the camera out of the foliage. The other six clips precede the last ridge shading adjustment. A filtered synthetic noise bed stands in for ambience. There is no field recording or narration. The local FFmpeg encode has H.264 video, AAC audio, 888 frames at 24 fps and a duration of 37 seconds. Credits come from the asset licence registry and public/geography.txt. The registry records unresolved terms. The cut stays private.
 
 The optional desktop lens weights its blur disc by view depth to limit foreground colour leaking onto distant surfaces. Focus uses centre depth. The separate film grade and ordinary exploration keep their existing paths.
+
+## Revised private cut
+
+The recording script now selects High explicitly and checks that the flock is enabled during the garden close-up. The default Adaptive mode on the test Radeon disables the flock. Seven real-time clips were captured again at 1280 × 720. The landing was recaptured after checking foliage clearance and outdoor lighting. Three existing Cycles study frames, the generated audio bed and registry credits are retained. FFprobe reports H.264 video with 888 frames over 37 seconds and AAC audio. The output is local at `reports/BEFORE_AFTER_COMPARISONS/film-realism/TMoCA-private.mp4`. Rights remain unresolved.
+
+## Motion check
+
+Chrome on Radeon Pro 560X, Adaptive, 1920 × 1080 viewport, 60 intervals per stop after warm-up. The internal resolution changed during the run. Concurrent browser checks and film processing may affect these results. The 60 FPS target was missed. No headset was tested.
+
+| Stop | Mean FPS | Slowest frame in ms |
+|---|---:|---:|
+| Entrance | 24.48 | 161.1 |
+| Atrium | 22.31 | 51.7 |
+| Garden | 23.45 | 48.5 |
+| Gallery 5 | 18.50 | 61.8 |
+
+Across all samples the rate was 21.93 FPS. Raw timings are in `reports/BEFORE_AFTER_COMPARISONS/native-final/walk.json`.

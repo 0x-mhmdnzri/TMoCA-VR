@@ -3,7 +3,7 @@
 نسخهٔ آزمایشی محلی برای بررسی مقیاس و مسیرها. ابعاد، ترازها و عناصر تکمیلی تخمینی‌اند. از این مدل برای اندازه‌برداری استفاده نکنید.
 
 ## Run locally
-Use Node 22.12+ or 24, run `npm ci`, then `npm run dev -- --host 127.0.0.1 --port 5186`. Open http://127.0.0.1:5186 in a WebGL 2 browser. For production run `npm run build` then `npm run preview`. Serve dist at the origin root. Keep the application private pending rights clearance. No external runtime CDNs.
+Use Node 22.12+ or 24, run `npm ci`, then `npm run dev -- --host 127.0.0.1 --port 5186`. Open http://127.0.0.1:5186 in a WebGL 2 browser. For production run `npm run production`. Check the result locally with `npm run preview`. Serve dist at the origin root. Keep the application private pending rights clearance. No external runtime CDNs.
 
 The visit starts outside, on the forecourt; walk up to the glass doors and they open. Click Start or drag. Use WASD/arrows, Shift to run, Esc to release the mouse, M for settings, P for the plan, T for the guided walk, C for a reference overlay. Click the plan to jump to that point. The destinations menu also has an aerial view. Paintings are invented placeholders and can be switched off in settings. Drag on mobile and move with the pad. Use the destinations menu to jump between nominal levels. The plan marker uses the approximate plan transform. The red triangle can leave the plan for exterior locations.
 
@@ -67,3 +67,27 @@ Before starting a fresh checkout, run `python pipelines/geography.py` and `pytho
 Run `python tests/cinema.py` on port 5186 to check the film controls. `python tests/depth_views.py review --width 1920 --motion` records local images and frame intervals during a short pan at each stop. The default width is 3840. Use `--base` for an isolated production preview.
 
 For the private study cut, open the packed study in background Blender with `blender -b reports/OFFLINE_REFERENCE_RENDERS/TMoCA-study.blend --python-exit-code 1 -P pipelines/study.py`. Build the site again, serve it on loopback and run `python pipelines/film.py http://127.0.0.1:5186`. This uses Chrome, Playwright, Pillow, the macOS Arial fonts and FFmpeg with libx264. `--edit` reuses the local frames. Rendered video, credits, comparison frames and Cycles stills remain in the ignored reports/BEFORE_AFTER_COMPARISONS/film-integration directory. Keep them private pending rights review.
+
+
+## Production and motion checks
+
+Vite minifies the app and worker. The production step also compacts inline CSS, HTML between tags and JSON in dist. It tries Brotli and gzip on each output, verifies round trips and keeps only smaller variants. Original images remain byte-identical. A host must negotiate compressed files and send the correct Content-Encoding, Content-Type and Vary headers. Vite preview is for local checks. For example, a private Caddy host can use this site block from the project root.
+
+```caddy
+http://127.0.0.1:8080 {
+    root * ./dist
+    file_server {
+        precompressed br gzip
+    }
+}
+```
+
+Adaptive is the desktop default on a detected Radeon Pro 560X. Select another quality with M. Adaptive uses lower terrain and vegetation detail, the existing simpler optics and dynamic internal resolution. The stationary cap is 1920 × 1080 pixels by area and at most 1.5 device pixels per CSS pixel. Moving resolution can fall to 65% of that scale. The weather preset is independent.
+
+Use Chrome with Python Playwright and a built preview on port 5199. Run `python3 tests/walk_fps.py --profile 5 --frames 60 --out reports/walk-local.json`. For longer runs increase the sample count. The fixed poses measure rendering during camera motion. They bypass collision logic and do not measure headset presentation. See [the prompt audit](reports/PROMPT_AUDIT.md).
+
+## نقشهٔ هوایی
+
+دکمهٔ لوزی سمت چپ یا کلید B نقشهٔ سه‌بعدی را باز می‌کند. نقطهٔ سبز جای بازدیدکننده و پیکان سفید جهت نگاه را نشان می‌دهند. روی نام سالن بزنید تا از بالا به آن برسید. برای بازگشت بدون جابه‌جایی، ضربدر یا Esc را بزنید. اگر نشانگر ماوس قفل است، B را بزنید. با فعال بودن گزینهٔ کاهش حرکت سیستم، پرواز حذف می‌شود.
+
+در حرکت عادی، مسیر در فاصلهٔ ۳ و ۸ متری تخمین زده می‌شود. در پرواز، مقصد انتخابی اولویت دارد. Three.js بافت‌ها و برنامه‌های گرافیکی مورد نیاز را در زمان آزاد آماده می‌کند. آمار آماده‌سازی در `window.stats.ahead` در دسترس است. این پیش‌بینی تضمینی برای حذف همهٔ مکث‌ها نیست.

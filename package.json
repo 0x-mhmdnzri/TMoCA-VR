@@ -4,10 +4,11 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "tsc && node tests/routes.mjs",
+    "test": "tsc && node tests/routes.mjs && node tests/visibility.mjs && node tests/hd.mjs",
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "production": "npm run build && node pipelines/production.mjs"
   },
   "keywords": [],
   "author": "",

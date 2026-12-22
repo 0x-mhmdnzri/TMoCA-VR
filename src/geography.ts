@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {sky} from './daylight'
 import {site} from './astro'
-import {software} from './device'
+import {software,preferAdaptive} from './device'
 
 // Local east and south in metres. The two grids share a centre and exact sample positions.
 const grids=[30,120].map(()=>({value:null as T.DataTexture|null}))
@@ -68,6 +68,7 @@ const material=new T.ShaderMaterial({
        float drop=dot(sampleAt-p,sampleAt+p)/12742000.;
        float slope=(elevation(sampleAt)-drop-h-2.)/t;
        shadow=min(shadow,smoothstep(slope-.014,slope+.014,toSun.y));
+       if(shadow==0.)break;
        t*=1.53;
      }
    }
@@ -87,6 +88,8 @@ const material=new T.ShaderMaterial({
    // Seasonal cover responds to aspect and shelter, not the moving sun.
    float exposure=max(0.,dot(N,normalize(vec3(0.,1.,0.)-north)));
    float line=mix(5100.,2180.,snowline)+250.*exposure-245.*hollow-175.*basin-210.*dot(N,north);
+   // Break the snow edge at exposed rock bands. Keep the DSM silhouette intact.
+   line+=bedding*(36.+54.*(1.-N.y));
    float snow=smoothstep(line-150.,line+180.,h)*smoothstep(.48,.88,N.y);
    albedo=mix(albedo,vec3(.94,.97,1.),snow);
    float ao=1.-.38*max(hollow,0.)-.34*max(basin,0.);
@@ -100,6 +103,13 @@ const material=new T.ShaderMaterial({
    #include <colorspace_fragment>
  }`
 })
+let adaptive=preferAdaptive
+let rebuild:()=>void
+export function terrainQuality(fast:boolean){
+ if(adaptive===fast)return
+ adaptive=fast
+ rebuild?.()
+}
 // Concentric clipmap tiles. Collapse alternate boundary vertices onto the next grid.
 // The entire walkable site fits inside the innermost ring, so its origin never moves.
 export function geography(scene:T.Scene,manager:T.LoadingManager){
@@ -111,12 +121,12 @@ export function geography(scene:T.Scene,manager:T.LoadingManager){
    t.minFilter=t.magFilter=T.LinearFilter;t.needsUpdate=true;g.value=t
    if(grids.every(g=>g.value))scene.add(group,city)
  }))
- const city=new T.Group()
+ const city=new T.Group();city.name='Distant skyline'
  loader.load('/skyline.bin',bytes=>skyline(city,bytes as ArrayBuffer))
  let last=0
  function tessellate(){
    const focal=innerHeight*devicePixelRatio/(2*Math.tan(Math.PI/6))
-   const segments=software?64:2**Math.ceil(Math.log2(Math.max(64,focal/5)))
+   const segments=software||adaptive?64:2**Math.ceil(Math.log2(Math.max(64,focal/5)))
    if(last===segments)return
    last=segments
    for(const tile of group.children)(tile as T.Mesh).geometry.dispose()
@@ -139,7 +149,7 @@ export function geography(scene:T.Scene,manager:T.LoadingManager){
      }
    }
  }
- tessellate();window.addEventListener('resize',tessellate)
+ rebuild=tessellate;tessellate();window.addEventListener('resize',tessellate)
 }
 
 // Oriented footprint envelopes, batched by kilometre for frustum culling.

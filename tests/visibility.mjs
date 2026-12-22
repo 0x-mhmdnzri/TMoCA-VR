@@ -1,0 +1,43 @@
+import assert from 'node:assert/strict'
+import {build} from 'esbuild'
+import * as T from 'three'
+
+const result=await build({entryPoints:['src/visibility.ts'],bundle:true,format:'esm',write:false})
+const {Wall,walls,registerLights,restrictView,restoreView}=await import('data:text/javascript;base64,'+Buffer.from(result.outputFiles[0].contents).toString('base64'))
+const eye=new T.Vector3(0,1.5,0)
+const wall=new Wall(0,-1,-3,1,-3,0,3)
+const sphere=(x,y,z,r=.1)=>new T.Sphere(new T.Vector3(x,y,z),r)
+assert(wall.prepare(eye))
+assert(wall.covers(sphere(0,1,-6)))
+assert(!wall.covers(sphere(0,1,-2)))
+assert(!wall.covers(sphere(0,1,-3.05)))
+assert(!wall.covers(sphere(2.1,1,-6,.45)))
+assert(!wall.covers(sphere(0,4.6,-6,.3)))
+assert(!wall.prepare(new T.Vector3(0,1,-3.1)))
+assert(wall.prepare(new T.Vector3(0,1.5,-6)))
+assert(wall.covers(sphere(0,1,0)))
+
+const camera=new T.PerspectiveCamera(60,1,.045,100)
+camera.position.copy(eye)
+const group=new T.Group(),art=new T.Group()
+const lamp=new T.InstancedMesh(new T.BoxGeometry(.1,.1,.1),new T.MeshBasicMaterial(),3)
+for(const [index,x] of [-2,0,2].entries())lamp.setMatrixAt(index,new T.Matrix4().makeTranslation(x,1.5,-6))
+registerLights(lamp,[0,1,2])
+const original=lamp.instanceMatrix.array
+art.add(new T.Mesh(new T.BoxGeometry(.2,.2,.2)))
+art.position.set(-2,1.5,-6)
+walls.push(new Wall(0,-3,-3,-.45,-3,0,3),new Wall(0,.45,-3,3,-3,0,3))
+restrictView(camera,[group],[{group:art}])
+assert.equal(lamp.count,1)
+assert.equal(lamp.instanceMatrix.array[12],0)
+assert.equal(art.visible,false)
+restoreView()
+assert.equal(art.visible,true)
+assert.equal(lamp.count,3)
+assert.equal(lamp.instanceMatrix.array,original)
+group.visible=false
+restrictView(camera,[group],[{group:art}])
+assert.equal(lamp.count,3)
+assert.equal(art.visible,true)
+restoreView()
+console.log('Visibility checks passed for doorway, edges, both sides and full-scene restore')

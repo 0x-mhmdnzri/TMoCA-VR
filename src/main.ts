@@ -1,3 +1,6 @@
+import {restrictView,restoreView} from './visibility'
+import {prepareWalk,aheadStats} from './ahead'
+import {aerial} from './aerial'
 import {reflectGlass} from './glazing'
 import * as T from 'three'
 import {scene,manager,build,art,light,late,zones,physicalGlass,caustic} from './build'
@@ -17,7 +20,7 @@ import {compose,dust,cinematic,grade} from './volume'
 import {fall} from './rain'
 import {controls,words} from './controls'
 import {desktop,renderer,camera,rig,quality,grassReach,profile,localReflections,start,sun,detailed,cull,adapt,simplify,invalidate,take,sharpen} from './render'
-import {software} from './device'
+import {software,preferAdaptive} from './device'
 import {floor,move,clear} from './motion'
 import {stops,tour} from './layout'
 import {doors} from './door'
@@ -28,7 +31,7 @@ const $=(s:string)=>document.getElementById(s) as HTMLInputElement
 let eyeY=0,en=false,look=0,pitch=0,here='1',playing=false
 let leg=-1,stuck=0
 const word=(a:string,b:string)=>en?b:a
-const names:Record<string,string[]>={air:['نمای هوایی','Aerial view'],entry:['ورودی','Entrance'],garden:['باغ','Garden'],pool:['حوض روغن','Oil pool'],ramp:['رمپ','Ramp'],link:['مسیر ارتباطی','Passage'],return:['تراز پایین','Lower hall'],court:['حیاط','Court'],terrace:['حیاط، تراز بالا','Court, upper terrace'],books:['کتاب‌فروشی','Bookshop'],library:['کتابخانه','Library'],cinema:['سینماتک','Cinema'],cafe:['کافه','Café'],'1':['سرسرای مرکزی','Atrium']}
+const names:Record<string,string[]>={cinemaLink:['راهروی سینماتک','Cinema passage'],air:['نمای هوایی','Aerial view'],entry:['ورودی','Entrance'],garden:['باغ','Garden'],pool:['حوض روغن','Oil pool'],ramp:['رمپ','Ramp'],link:['مسیر ارتباطی','Passage'],return:['تراز پایین','Lower hall'],court:['حیاط','Court'],terrace:['حیاط، تراز بالا','Court, upper terrace'],books:['کتاب‌فروشی','Bookshop'],library:['کتابخانه','Library'],cinema:['سینماتک','Cinema'],cafe:['کافه','Café'],'1':['سرسرای مرکزی','Atrium']}
 const notes:Record<string,string[]>={
  air:['نگاه کلی به حجم‌ها و نورگیرهای قوسی. برای ورود، یک مقصد یا نقطه‌ای روی پلان را انتخاب کنید.','The volumes and curved light scoops from above. Pick a destination or a point on the plan to go inside.'],
  entry:['طراحی کامران دیبا، گشایش در ۱۳۵۶. نورگیرهای قوسی پشت سردر از بادگیرهای ایرانی الهام گرفته‌اند.','Designed by Kamran Diba, opened in 1977. The curved scoops behind the portal recall Iranian windcatchers.'],
@@ -53,6 +56,7 @@ function translate(){
  document.documentElement.dir=en?'ltr':'rtl';document.documentElement.lang=en?'en':'fa'
  const strings={annexName:['طبقات تفسیری زیرزمین','Interpretive lower levels'],planToggle:['پلان','Plan'],title:['موزه هنرهای معاصر تهران','Tehran Museum of Contemporary Art'],enter:['شروع بازدید ←','Start the visit →'],tour:['تور خودکار','Guided walk'],cinema:['نمای سینمایی','Cinematic view'],artName:['تابلوهای فرضی','Placeholder art'],audioName:['صدا','Sound'],settings:['راهنما و تنظیمات','Controls'],dest:['مقصد','Go to'],vel:['سرعت','Speed'],sens:['حساسیت','Sensitivity'],seat:['حالت نشسته','Seated VR'],turn:['چرخش پیوسته','Smooth turn'],tele:['فقط پرش در VR','Teleport only'],compare:['تطبیق عکس','Photo overlay'],gfx:['کیفیت','Quality'],guide:['بازسازی آزمایشی · ابعاد و مسیرها تخمینی‌اند','Experimental reconstruction · Estimated dimensions and routes'],help:['حرکت با WASD یا فلش، دویدن با Shift، نگاه با ماوس یا لمس، آزادسازی با Esc، پلان با P، تور با T، تنظیمات با M و مقایسه با C','WASD or arrows to walk · Shift to run · drag to look · Esc releases mouse · P plan · T tour · M menu · C compare'],note:['شماره‌گذاری و مکان خدمات قطعی نیست. تابلوها ساختگی‌اند و آثار موزه را نشان نمی‌دهند. VR به هدست سازگار نیاز دارد.','Room numbering and amenities are approximate. Paintings are invented, not collection works. VR requires compatible hardware.']}
  for(const [k,v] of Object.entries(strings))$(k).textContent=v[+en]
+ atlas.translate()
  $('lang').textContent=en?'فا':'EN';label();words(en)
  if(shelf){shelf.english=en;shelf.plaques();invalidate()}if(works){works.english=en;if(works.open)works.show(works.open)}
  $('where').innerHTML=['air',...Object.keys(stops)].map(k=>'<option value="'+k+'">'+name(k)+'</option>').join('')
@@ -79,7 +83,7 @@ const graphics=$('quality') as unknown as HTMLSelectElement
 const lensToggle=$('cinematic') as HTMLInputElement
 lensToggle.disabled=software
 lensToggle.onchange=()=>{cinematic.value=lensToggle.checked&&!software;invalidate()}
-graphics.selectedIndex=software?2:innerWidth<750?2:1;graphics.onchange=()=>quality(graphics.selectedIndex)
+graphics.selectedIndex=software?2:innerWidth<750?2:preferAdaptive?5:1;graphics.onchange=()=>quality(graphics.selectedIndex)
 $('enter').onclick=play
 $('cinema').onclick=()=>cinema.on?cut():action()
 $('tour').onclick=()=>{if(cinema.on)cut();if(leg>=0){leg=-1;document.body.classList.remove('touring');return}sound($('audio').checked);go('1');leg=0;stuck=0;playing=true;document.body.classList.add('play','touring')}
@@ -90,6 +94,11 @@ $('annexOn').onchange=()=>{annex.on=$('annexOn').checked;if(!annex.on&&(here==='
 const keys=new Set<string>(),velocity=new T.Vector3(),stick=new T.Vector2()
 window.onkeydown=e=>{
  if((e.target as HTMLElement).matches('select,input'))return
+ if(e.code==='KeyB'&&!e.repeat){
+  e.preventDefault();if(atlas.active)atlas.cancel();else atlas.toggle.click()
+  return
+ }
+ if(atlas.active)return
  keys.add(e.code);if(e.repeat)return
  if(/^(Arrow|Key[WASD]$)/.test(e.code))halt()
  if(e.code==='KeyT')$('tour').click()
@@ -159,7 +168,7 @@ $('photo').onchange=()=>{
 manager.onProgress=(_,a,b)=>$('meter').style.width=100*a/b+'%'
 manager.onLoad=()=>{
  $('meter').hidden=true;if(!scene.getObjectByName('Planting'))return
- portraits(renderer,light);if(!software)survey(renderer,scene,m=>m.name==='grass'||m.name==='terrain');ready=true;tend(rig.position);renderer.shadowMap.needsUpdate=true;invalidate()
+ portraits(renderer,light);if(!software)survey(renderer,scene,m=>m.name==='grass'||m.name==='terrain');ready=true;atlas.toggle.disabled=false;tend(rig.position);renderer.shadowMap.needsUpdate=true;invalidate()
 }
 late.run=simplify
 let ready=false
@@ -170,6 +179,20 @@ if(/[?&](inspect|curator)\b/.test(location.search)){
  key.id='legend';key.style.cssText='position:fixed;left:2vw;bottom:2vh;font:12px Arial;background:#000a;padding:6px 10px;border-radius:3px;pointer-events:none';document.body.append(key)
  pick.onchange=()=>{inspect(scene,pick.value as Mode,light.map,sun);key.innerHTML=legend().map(([n,c])=>`<div><b style="color:${c}">■</b> ${n}</div>`).join('');key.hidden=!key.innerHTML;invalidate()}
  key.hidden=true;Object.assign(window,{inspect:(m:Mode)=>{pick.value=m;pick.dispatchEvent(new Event('change'))}})
+}
+const atlas=aerial(name,()=>en,()=>{
+ leg=-1;keys.clear();stick.set(0,0);velocity.set(0,0,0);dragging=false
+ document.body.classList.remove('touring')
+ $('menu').hidden=$('plan').hidden=$('ref').hidden=true
+ works?.close()
+},key=>{
+ go(key);playing=true;document.body.classList.add('play')
+ renderer.toneMappingExposure=adapted(key,outside())
+},invalidate)
+atlas.toggle.disabled=true
+atlas.toggle.onclick=()=>{
+ if(renderer.xr.isPresenting||cinema.on)return
+ atlas.open(rig.position,look,here==='air'?here:floor(rig.position.x,rig.position.z,rig.position.y)?.id??here)
 }
 build();void museumWorks();simplify();start();translate();controls(()=>{wake();invalidate()},view);go('entry');quality(graphics.selectedIndex)
 $('ref').src='/ref15.jpg'
@@ -203,7 +226,7 @@ function movedFloor(y:number,target:number,dt:number){return Math.abs(y-target)>
 let pose='',restAt=0
 let again=false
 const still0=new T.Vector3(0,0,-1),trail=new T.Vector3(),trail2=new T.Vector3()
-const stats={ratio:1,frames:[] as number[],calls:0,tris:0}
+const stats={ahead:aheadStats,ratio:1,frames:[] as number[],calls:0,tris:0}
 Object.assign(window,{environment:{settings:sky,state:air,wake},tune:{adapted,dust},exposureNow:()=>renderer.toneMappingExposure,camera,scene,go,rig,stats,move,floor,stops,pose:(x:number,y:number,z:number,a:number,t:number)=>{leg=-1;velocity.set(0,0,0);rig.position.set(x,y,z);eyeY=y;look=a;pitch=t;const g=floor(x,z,y);if(g){here=g.id;label()}invalidate()}})
 // Cinematic view: eight slow shots through the places the photographs return to most, with a fade between them, 2.39:1 bars and the
 // grade of src/volume.ts. Camera positions are chosen for the picture, not taken from any photograph; any input hands control back.
@@ -245,9 +268,29 @@ function film(dt:number){
 }
 renderer.xr.addEventListener('sessionstart',()=>{if(cinema.on)cut()})
 Object.assign(window,{cinema,shots})
+const oil=scene.getObjectByName('oil')!
+let planting:T.Object3D|undefined
 renderer.setAnimationLoop(()=>{
+ if(atlas.active){
+  last=performance.now()
+  if(atlas.draw(last,overhead=>{
+   const exposure=renderer.toneMappingExposure,shadows=renderer.shadowMap.needsUpdate
+   planting??=scene.getObjectByName('Planting')
+   const plants=planting,shown=plants?.visible
+   const mirror=oil.visible
+   try{
+    renderer.toneMappingExposure=adapted('air',true);renderer.shadowMap.needsUpdate=false
+    oil.visible=false;cull(true)
+    if(plants){plants.visible=true;tend(overhead.position)}
+    if(!software)mow(0,0,0)
+    renderer.render(scene,overhead)
+   }finally{
+    if(plants)plants.visible=!!shown
+    oil.visible=mirror;renderer.shadowMap.needsUpdate=shadows;renderer.toneMappingExposure=exposure
+   }
+  }))return
+ }
  if(cinema.hold&&!renderer.xr.isPresenting){last=performance.now();return}
- const oil=scene.getObjectByName('oil')!
  oil.visible=detailed()&&Math.hypot(rig.position.x,rig.position.z)<10.3
  const now=performance.now(),dt=Math.min(.2,(now-last)/1000)
  if(frame>4){stats.frames.push(now-last);if(stats.frames.length>600)stats.frames.shift()}
@@ -257,7 +300,7 @@ renderer.setAnimationLoop(()=>{
  if(leg>=0)walkTour(dt);
  velocity.lerp(dir.multiplyScalar(+$('speed').value*(keys.has('ShiftLeft')||keys.has('ShiftRight')?2.2:1)),1-Math.exp(-dt*9))
  if(here!=='air')move(rig.position,velocity.x*dt,velocity.z*dt)
- eyeY=movedFloor(eyeY,rig.position.y,dt);camera.position.set(0,desktop.eye+eyeY-rig.position.y,0);camera.rotation.set(pitch,look,0)
+ eyeY=movedFloor(eyeY,rig.position.y,dt);camera.position.set(0,desktop.eye+eyeY-rig.position.y+atlas.height(now),0);camera.rotation.set(pitch,look,0)
  }
  if(doors(renderer.xr.isPresenting?camera.getWorldPosition(new T.Vector3()).setY(rig.position.y):rig.position,dt))invalidate()
  const news=tick(dt,detailed());if(news){if(news>1)renderer.shadowMap.needsUpdate=true;invalidate()}
@@ -294,7 +337,7 @@ renderer.setAnimationLoop(()=>{
  if(!renderer.xr.isPresenting&&!moved&&!changed&&!take())return
  if(moved)adapt(gap)
  const open=['court','terrace','5','cafe'].includes(here)||here==='3'&&rig.position.y<-1.4||here==='1'&&rig.position.z-rig.position.x>14
- const planting=scene.getObjectByName('Planting');if(planting)planting.visible=open||['entry','garden','air'].includes(here)
+ planting??=scene.getObjectByName('Planting');if(planting)planting.visible=open||['entry','garden','air'].includes(here)
  if(ready){if(renderer.shadowMap.needsUpdate){tend(rig.position);again=true}else if(renderer.xr.isPresenting)tend(rig.position,still0,Math.PI);else{tend(rig.position,camera.getWorldDirection(trail2),Math.atan(Math.tan(camera.fov*Math.PI/360)*Math.hypot(1,camera.aspect)));if(again){again=false;invalidate()}}
  if(!software)mow(rig.position.x,rig.position.z,grassReach())}
  if(ready)reflectGlass(renderer,scene,physicalGlass,localReflections()?(outside()?'entry':'atrium'):'')
@@ -302,7 +345,15 @@ renderer.setAnimationLoop(()=>{
  const wet=air.weather.snow>.05?2:air.weather.rain>.05?1:0;if(fall(scene,camera.getWorldPosition(trail2),wet&&detailed()&&outside()?wet:0,air.sky))invalidate()
  stats.ratio=renderer.getPixelRatio()
  if(detailed()&&inspection.mode==='off')[stats.calls,stats.tris]=compose(renderer,scene,camera,sun,outside(),profile!==1,here)
- else{renderer.render(scene,camera);stats.calls=renderer.info.render.calls;stats.tris=renderer.info.render.triangles}
+ else{
+  const restrict=profile===5&&!renderer.xr.isPresenting&&!renderer.shadowMap.needsUpdate&&inspection.mode==='off'&&ready
+  try{
+   if(restrict)restrictView(camera,zones,art.visible?shelf?.shown.values():undefined)
+   renderer.render(scene,camera);stats.calls=renderer.info.render.calls;stats.tris=renderer.info.render.triangles
+  }finally{if(restrict)restoreView()}
+ }
+ if(atlas.active){atlas.painted();invalidate()}
+ else if(ready&&!renderer.xr.isPresenting&&!cinema.on&&here!=='air')prepareWalk(now,rig.position,look,velocity)
 })
 import {setupXR,updateXR,xrPick} from './xr'
 setupXR()

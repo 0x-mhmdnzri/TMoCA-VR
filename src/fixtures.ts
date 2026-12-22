@@ -1,3 +1,4 @@
+import {registerLights} from './visibility'
 import * as T from 'three'
 import {flat,spots} from './light'
 import {software} from './device'
@@ -38,6 +39,7 @@ export function fixtures(scene:T.Scene,dark:T.Material){
  o.position.set(s[0],s[1],s[2]);v.set(s[3],s[4],s[5]);if(g===arm){o.rotation.set(0,0,0);o.position.addScaledVector(v,-.1)}else o.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),v)
  o.updateMatrix();mesh.setMatrixAt(i,o.matrix)
  })
+ registerLights(mesh,pick.map(s=>heads.indexOf(s)))
  mesh.frustumCulled=false;group.add(mesh)
  }
  return n

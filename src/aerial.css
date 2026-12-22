@@ -1,0 +1,22 @@
+button.aerial-toggle{position:fixed;left:max(26px,env(safe-area-inset-left));top:106px;width:44px;height:44px;padding:10px;transform:rotate(45deg);border-radius:8px;background:#221f19db;border:1px solid #f6dfb6;box-shadow:0 3px 15px #19120a4d;z-index:2}
+.aerial-toggle svg{display:block;transform:rotate(-45deg);color:#ffe5b8}
+.aerial-toggle:hover{background:#785733}
+.mapping :is(header,footer,#pin,#stick,#plan,#artHint,.aerial-toggle),.cinema .aerial-toggle,body:has(#plan:not([hidden])) .aerial-toggle{visibility:hidden}
+dialog.aerial-map{position:fixed;inset:0;border:0;margin:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;color:#fff;background:transparent;overflow:hidden}
+.aerial-map::backdrop{background:transparent}
+.aerial-panel,.aerial-curtain{position:absolute;inset:0}
+.aerial-panel{background:linear-gradient(#17130ed9,transparent 16%,transparent 80%,#17130eb3)}
+.aerial-curtain{background:#100f0d;opacity:0;pointer-events:none}
+.aerial-panel h2,.aerial-info{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;margin:0;text-shadow:0 1px 5px #000}
+.aerial-panel h2{top:15px;font-size:19px}
+.aerial-close{position:absolute;left:15px;top:10px;border-radius:50%;padding:0;width:37px;height:37px;font:26px Arial}
+.aerial-info{bottom:10px;border-radius:22px;background:#142a27f5;padding:8px 17px;font-size:13px;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+.aerial-info::before{content:'';display:inline-block;background:#49edc5;width:9px;height:9px;border-radius:50%;margin-inline-end:8px}
+.aerial-map .aerial-label{position:absolute;z-index:2;border-radius:22px;background:#201d18ed;color:#fff6e6;border:1px solid #f6e0b9b3;padding:6px 12px;font:14px/1.5 Tahoma,Arial,sans-serif;white-space:nowrap;box-shadow:0 2px 9px #0005;backdrop-filter:none}
+.aerial-map .aerial-label:is(:hover,:focus-visible){background:#ffe2ad;color:#22180b}
+.aerial-label[aria-current]{border-color:#49edc5;color:#76ffdd}
+.aerial-line{position:absolute;height:1px;background:#fff1ce;transform-origin:0 50%;pointer-events:none;box-shadow:0 1px 2px #0008}
+.aerial-line::before{content:'';position:absolute;left:-3px;top:-3px;border-radius:50%;width:7px;height:7px;background:#ffe1a3;box-shadow:0 0 0 2px #21190fc9}
+.aerial-pin{position:absolute;z-index:3;width:15px;height:15px;border-radius:50%;border:2px solid white;background:#00b994;box-shadow:0 0 0 7px #0be3bc65,0 0 0 9px #07362c80}
+.aerial-pin::after{content:'';position:absolute;top:-15px;left:0;border:6px solid transparent;border-bottom:10px solid white;border-top:0}
+@media(max-width:750px),(max-height:520px){.aerial-map .aerial-label{padding:4px 8px;font-size:12px}.aerial-toggle#aerialToggle{top:130px;left:20px;width:38px;height:38px;padding:8px}}

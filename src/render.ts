@@ -5,6 +5,7 @@ import {sharpen as hd} from './hd'
 import {sky as air} from './daylight'
 import {begin} from './environment'
 import {scene,pane,sky,zones,manager,optics} from './build'
+import {terrainQuality} from './geography'
 import {software} from './device'
 export const renderer=new T.WebGLRenderer({logarithmicDepthBuffer:true,antialias:!software,powerPreference:'high-performance'})
 renderer.xr.enabled=true;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.02
@@ -54,7 +55,7 @@ export const grassReach=()=>renderer.xr.isPresenting?3.5:[8,6.5,5,0,12,6.5][prof
 export const detailed=()=>!software&&(profile<2||profile===4)&&!renderer.xr.isPresenting
 export const localReflections=()=>profile===4&&detailed()
 export function quality(i:number){
- profile=i;optics(detailed());renderer.shadowMap.enabled=true
+ profile=i;terrainQuality(i===5);optics(detailed());renderer.shadowMap.enabled=true
  air.steps.value=software?10:budgets[i].steps
  sampleTime=count=0
  const size=Math.min(renderer.capabilities.maxTextureSize,software?2048:budgets[i].shadow)
@@ -66,7 +67,7 @@ export function quality(i:number){
  // The oil mirror sharpens with Cinematic Ultra.
  const oil=scene.getObjectByName('oil') as T.Mesh&{getRenderTarget?:()=>T.WebGLRenderTarget},r=software?512:i===4?2048:1024;oil.getRenderTarget?.().setSize(r,r)
  reach.blades=detailed()
- reach.near=i===4&&!software?44:26;reach.mid=software?20:i===4?140:78
+ reach.near=i===4&&!software?44:i===5?12:26;reach.mid=software?20:i===4?140:i===5?39:78
  void hd(scene,i===4&&!software,renderer.capabilities.getMaxAnisotropy(),invalidate)
  resize()
 }
@@ -76,13 +77,21 @@ export function resize(){
  renderer.setSize(innerWidth,innerHeight)
  camera.fov=desktop.verticalFov;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()
 }
-const cap=()=>!software&&profile!==3?devicePixelRatio:Math.min(devicePixelRatio,budgets[profile].ratio)
+const cap=()=>profile===5&&!software
+ ?Math.min(devicePixelRatio,budgets[5].ratio,Math.sqrt(1920*1080/Math.max(1,innerWidth*innerHeight)))
+ :!software&&profile!==3?devicePixelRatio:Math.min(devicePixelRatio,budgets[profile].ratio)
 let low=1
 window.onresize=resize
 // Retain adjacent zones in a buffer around the visitor. The shadow pass sees all zones.
 const bounds=new Map<T.Group,T.Box3>()
+let context:T.Object3D|undefined,terrain:T.Object3D|undefined,skyline:T.Object3D|undefined
 export function cull(all=false,open=false){
- const context=scene.getObjectByName('Mapped context')
+ context??=scene.getObjectByName('Mapped context')
+ terrain??=scene.getObjectByName('Alborz DEM')
+ skyline??=scene.getObjectByName('Distant skyline')
+ const horizon=profile!==5||all||open||rig.position.x>13||(rig.position.x+rig.position.z)*Math.SQRT1_2>=15
+ if(terrain)terrain.visible=horizon
+ if(skyline)skyline.visible=horizon
  if(context)context.visible=all||open||rig.position.x>13||rig.position.z>72
  for(const g of zones){
  if(!bounds.has(g))bounds.set(g,new T.Box3().setFromObject(g))
@@ -95,11 +104,19 @@ export function cull(all=false,open=false){
 }
 let sampleTime=0,count=0
 export function adapt(ms:number){
- if(renderer.xr.isPresenting||!software&&profile!==3||document.hidden||ms>3000)return
+ if(renderer.xr.isPresenting||!software&&profile!==3&&profile!==5||document.hidden||ms>3000)return
  sampleTime+=ms;count++
  if(count<(software?4:12))return
  const mean=sampleTime/count
- const target=mean>(software?70:profile===5?23:35)?Math.max(software?.4:.5,low*.8):mean<(software?35:15)?Math.min(cap(),low+.05):low
+ if(profile===5&&!software){
+  // Use a dead band around a 60 Hz display interval, and recover slowly.
+  const max=cap()
+  if(mean>18)low=Math.max(max*.65,low*.85)
+  else if(mean<14)low=Math.min(max,low+max*.04)
+  sampleTime=count=0
+  return
+ }
+ const target=mean>(software?70:35)?Math.max(software?.4:.5,low*.8):mean<(software?35:15)?Math.min(cap(),low+.05):low
  low=target
  count=0;sampleTime=0
 }

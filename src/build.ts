@@ -65,11 +65,26 @@ function surface(n:string){
  m.customProgramCacheKey=()=>'surface '+n
  if(['lawn','concrete','rubble','sett','paving'].includes(n))m.onBeforeCompile=shader=>{
   Object.assign(shader.uniforms,{season,snow})
+  if(!software&&(n==='concrete'||n==='lawn')){
+   shader.vertexShader='varying vec3 weatherPoint;\n'+shader.vertexShader.replace('#include <begin_vertex>',
+    '#include <begin_vertex>\n weatherPoint=(modelMatrix*vec4(transformed,1.)).xyz;')
+   shader.fragmentShader='varying vec3 weatherPoint;\n'+shader.fragmentShader
+  }
   shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
    vec2 broad=mat2(.13,.21,-.21,.13)*vMapUv;
    ${n==='lawn'||n==='rubble'?'diffuseColor.rgb=mix(diffuseColor.rgb,texture2D(map,mat2(.81,.63,-.63,.81)*vMapUv).rgb,.36);':''}
    ${n==='concrete'?`float streak=texture2D(map,vMapUv*vec2(4.,.23)).r;
    diffuseColor.rgb*=.94+.08*fract(sin(dot(floor(vMapUv*2.),vec2(47.,31.)))*37.)+.08*streak;`:''}
+   ${!software&&n==='concrete'?`
+   // Vertical runoff collects in recesses. Avoid staining horizontal slabs.
+   vec3 face=normalize(cross(dFdx(weatherPoint),dFdy(weatherPoint)));
+   float runoff=texture2D(map,vec2(dot(weatherPoint.xz,vec2(.87,1.14)),weatherPoint.y*.08)).r;
+   float deposit=(1.-abs(face.y))*(1.-smoothstep(.07,.38,runoff));
+   diffuseColor.rgb*=1.-deposit*(.09+.14*season.w);`:''}
+   ${!software&&n==='lawn'?`
+   float lawnPatch=texture2D(map,weatherPoint.xz*.019).g;
+   float mottling=texture2D(map,weatherPoint.zx*.057).r;
+   diffuseColor.rgb*=clamp(.76+1.3*lawnPatch+.8*mottling,.67,1.26);`:''}
    float tone=dot(texture2D(map,broad).rgb,vec3(.3,.55,.15));
    diffuseColor.rgb*=clamp(.85+.6*tone,.85,1.18);${n==='lawn'?'float straw=dot(diffuseColor.rgb,vec3(.3,.55,.15));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(2.9,2.15,1.12)*straw,clamp(season.z*(.65+.9*tone*3.),0.,.95));':''}
    ${n==='concrete'||n==='rubble'?'':'diffuseColor.rgb=mix(diffuseColor.rgb*(1.-.4*season.w),vec3(.78,.8,.84),snow*smoothstep(.02,.16,tone+.08));'}`)

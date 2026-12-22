@@ -133,7 +133,7 @@ const kerb=mat(0xb9b1a1,0,.9)
 const board=surface('board'),partition=new T.MeshStandardMaterial({color:0xc9d6d4,transparent:true,opacity:.16,roughness:.05,metalness:0,depthWrite:false,side:T.DoubleSide})
 // Step edges lie flush with the paving they border.
 kerb.polygonOffset=true;kerb.polygonOffsetFactor=kerb.polygonOffsetUnits=-2
-const liquid=software?null:basinSurface(new T.Vector2(...at([basin.u,basin.v])),basin.half-.4)
+const liquid=software?null:basinSurface(new T.Vector2(...at([basin.u,basin.v])),basin.half-.4,.42-.3+.02-(level[2]-.1+.01))
 if(!software)for(const [m,name] of [[dark,'frame'],[steel,'steel'],[zinc,'zinc'],[oak,'wood']] as const){
  const t=loader.load(name+'-finish.webp')
  t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8

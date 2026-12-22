@@ -16,6 +16,8 @@ with sync_playwright() as pw:
    return g.getParameter(g.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL)}""")
   assert not any(x in device.lower() for x in ('swiftshader','llvmpipe','software')),device
   print(device,flush=True)
+  # Adaptive bypasses the volume pass even on a real GPU.
+  p.evaluate("""()=>{const q=document.querySelector('#quality');q.selectedIndex=1;q.dispatchEvent(new Event('change'))}""")
  for name,stop,ms in (('atrium, winter noon','1','Date.UTC(2026,11,20,8,40)'),('gallery 2, night, lamps on','2','Date.UTC(2026,11,20,17)')):
   p.evaluate("([k,t])=>{Object.assign(environment.settings,{mode:'manual',ms:eval(t),weather:'clear',lights:'on'});environment.wake();go(k)}",[stop,ms]);p.evaluate("()=>new Promise(r=>{let n=16;const t=()=>{rig.position.x+=.0001;--n?requestAnimationFrame(t):r()};t()})");shot={}
   for s in (0,1,8):

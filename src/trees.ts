@@ -73,6 +73,7 @@ function shape(f:Form,seed:number,detail:number){
  }
  }
  const cx=f.cell%2*.5,cy=(f.cell>>1)*.5,each=Math.max(1,Math.round(f.cards*detail*(f.twigs?.5:1))),size=f.card*(detail>.6?1:detail>.2?1.5:2.1)
+ const tip=tips.reduce((a,b)=>a.p.x>b.p.x?a:b)
  let reach=0;for(const t of tips)reach=Math.max(reach,t.p.distanceTo(middle))
  for(const t of tips)for(let i=0;i<each;i++){
  const e=new V(rand()-.5,rand()-.5,rand()-.5),d=t.d.clone().multiplyScalar(pine?.8:.55).add(e.clone().multiplyScalar(pine?1.5:2)).addScaledVector(UP,pine?.45:-.12).normalize(),w=d.clone().cross(new V(rand()-.5,rand()-.5,rand()-.5)).normalize()
@@ -85,13 +86,18 @@ function shape(f:Form,seed:number,detail:number){
    for(const point of [stem,edge,end])blades.push(point,n,0,0,shade,[(stem.y/f.height)**2,t.flex,t.phase,point===stem?0:1])
   }
  }
+ // Leave an exposed landing tip. Keep individual leaves and wood, but
+ // reject large foliage cards that would cut through a perched bird.
+ if(detail>.6&&o.x>tip.p.x-s-.4){
+  const centre=o.clone().addScaledVector(d,s*.5)
+  if(centre.distanceToSquared(tip.p)<(.34+.61*s)**2)continue
+ }
  // A card bends along its middle so that it never vanishes edge-on.
  const fold=w.clone().cross(d).multiplyScalar(s*.16)
  const at=(x:number,y:number)=>o.clone().addScaledVector(w,(x-.5)*s).addScaledVector(d,y*s).addScaledVector(fold,Math.abs(x-.5)*2+y*y*.8)
  for(const [x0,x1] of [[0,.5],[.5,1]])for(const [x,y] of [[x0,0],[x1,0],[x1,1],[x0,0],[x1,1],[x0,1]])green.push(at(x,y),n,cx+.5*x,cy+.5*(1-y),shade,[(o.y/f.height)**2,t.flex,(t.phase+key*.13)%1,y])
  }
  if(detail>.6){
-  const tip=tips.reduce((a,b)=>a.p.x>b.p.x?a:b)
   for(const p of garden){
    if(p.kind==='hedge'||p.kind==='bush'||forms[p.kind]!==f||91+p.variant%f.variants*977+f.cell*31!==seed)continue
    if(p.x>17&&p.x<90&&Math.abs(p.z)<70)

@@ -1,5 +1,6 @@
 {
  "note": "Every material in the built scene with its parameters and maps. The scene builds its materials per batch without names, so label is the colour map, else the base colour. Values are chosen by eye against photographs and are not measured reflectances. No reference photograph is used as a texture (AGENT.md).",
+ "courtWater": {"ior": 1.333, "verticalDepthMetres": 1.245, "path": "Refracted ray to inferred basin bed or inner wall on detailed profiles"},
  "count": 198,
  "materials": [
   {

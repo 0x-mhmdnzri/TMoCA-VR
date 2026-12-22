@@ -66,9 +66,9 @@ Reference stills: `still(width,height)` in the browser console returns a PNG of 
 
 ### Local review
 
-Run `python tests/cinema.py` on port 5186 to check the film controls. `python tests/depth_views.py review --width 1920 --motion` records local images and frame intervals during a short pan at each stop. The default width is 3840. Use `--base` for an isolated production preview.
+Run `python tests/cinema.py` on port 5186 to check the film controls. `python tests/depth_views.py review --width 1920 --motion` records local images and frame intervals during a short pan at each stop. The default width is 3840. Use `--base` for an isolated production preview. The script selects Balanced and verifies the drawing buffer. Capture tags `native-before` and `native-final` against their respective builds, then open [the comparison slider](tests/compare.html) locally. Run `python pipelines/depth_comparison.py native-before native-final` for image diagnostics. Run `python tests/realism.py` for desktop profile checks, including the rain, flock and glass probe.
 
-For the private study cut, open the packed study in background Blender with `blender -b reports/OFFLINE_REFERENCE_RENDERS/TMoCA-study.blend --python-exit-code 1 -P pipelines/study.py`. Build the site again, serve it on loopback and run `python pipelines/film.py http://127.0.0.1:5186`. This uses Chrome, Playwright, Pillow, the macOS Arial fonts and FFmpeg with libx264. `--edit` reuses the local frames. Rendered video, credits, comparison frames and Cycles stills remain in the ignored reports/BEFORE_AFTER_COMPARISONS/film-integration directory. Keep them private pending rights review.
+For the private study cut, open the packed study in background Blender with `blender -b reports/OFFLINE_REFERENCE_RENDERS/TMoCA-study.blend --python-exit-code 1 -P pipelines/study.py`. Build the site again, serve it on loopback and run `python pipelines/film.py http://127.0.0.1:5186`. This uses Chrome, Playwright, Pillow, the macOS Arial fonts and FFmpeg with libx264. `--edit` reuses the local frames. The High profile capture writes the private cut, credits and frames to `reports/BEFORE_AFTER_COMPARISONS/film-realism/`. It reads the existing Cycles stills from the sibling `film-integration/` folder. Keep them private pending rights review.
 
 
 ## Production and motion checks

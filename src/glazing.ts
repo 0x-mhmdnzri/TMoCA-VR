@@ -10,7 +10,7 @@ export function glazing(dust:T.Texture){
 let probe:T.CubeCamera|undefined
 let previousSky:T.Texture|null=null
 let previousZone=''
-export function reflectGlass(renderer:T.WebGLRenderer,scene:T.Scene,glass:T.MeshPhysicalMaterial|null,zone:string){
+export function reflectGlass(renderer:T.WebGLRenderer,scene:T.Scene,glass:T.MeshPhysicalMaterial|null,zone:string,prepare:()=>void){
  if(!glass)return
  if(!zone){
   if(probe){
@@ -21,9 +21,10 @@ export function reflectGlass(renderer:T.WebGLRenderer,scene:T.Scene,glass:T.Mesh
  }
  if(probe&&previousSky===scene.environment&&previousZone===zone)return
  if(!probe)probe=new T.CubeCamera(.25,180000,new T.WebGLCubeRenderTarget(256,{type:T.HalfFloatType}))
+ prepare()
  const hidden:T.Object3D[]=[]
  scene.traverseVisible(o=>{
-  if((o as T.Mesh).material===glass||o.name==='oil'||o.name==='water')hidden.push(o)
+  if((o as T.Mesh).material===glass||o.name==='oil'||o.name==='water'||o.name==='caustics')hidden.push(o)
  })
  const shadows=renderer.shadowMap.needsUpdate
  try{

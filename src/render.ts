@@ -84,14 +84,11 @@ let low=1
 window.onresize=resize
 // Retain adjacent zones in a buffer around the visitor. The shadow pass sees all zones.
 const bounds=new Map<T.Group,T.Box3>()
-let context:T.Object3D|undefined,terrain:T.Object3D|undefined,skyline:T.Object3D|undefined
+let context:T.Object3D|undefined
 export function cull(all=false,open=false){
  context??=scene.getObjectByName('Mapped context')
- terrain??=scene.getObjectByName('Alborz DEM')
- skyline??=scene.getObjectByName('Distant skyline')
- const horizon=profile!==5||all||open||rig.position.x>13||(rig.position.x+rig.position.z)*Math.SQRT1_2>=15
- if(terrain)terrain.visible=horizon
- if(skyline)skyline.visible=horizon
+ // The depth buffer occludes the horizon. A room threshold cannot
+ // distinguish a solid wall from glazing or a view through an open door.
  if(context)context.visible=all||open||rig.position.x>13||rig.position.z>72
  for(const g of zones){
  if(!bounds.has(g))bounds.set(g,new T.Box3().setFromObject(g))

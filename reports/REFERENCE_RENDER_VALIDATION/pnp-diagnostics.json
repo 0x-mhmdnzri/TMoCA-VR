@@ -100,6 +100,29 @@
    ]
   ],
   "note": "Opening, plaque and poster case. The sill is close to the image boundary.",
+  "standing": {
+   "eyePose": [
+    26.59349,
+    1.65,
+    28.74412,
+    0.68707,
+    0.14665,
+    30.0
+   ],
+   "rmsPx": 10.94,
+   "pointErrorsPx": [
+    12.77,
+    19.74,
+    9.27,
+    9.93,
+    7.21,
+    4.38,
+    4.1,
+    2.85,
+    16.49,
+    9.57
+   ]
+  },
   "candidate": [
    26.7107,
    3.9484,
@@ -212,6 +235,27 @@
    ]
   ],
   "note": "Gallery 5 panorama. Hypothesis of four pier centre lines under the cross beams. A single pinhole may not describe a stitched panorama.",
+  "standing": {
+   "eyePose": [
+    -46.21239,
+    -0.15,
+    46.73422,
+    0.00079,
+    0.00275,
+    100.88529
+   ],
+   "rmsPx": 141.82,
+   "pointErrorsPx": [
+    57.66,
+    150.29,
+    157.39,
+    57.09,
+    170.14,
+    152.68,
+    159.77,
+    170.79
+   ]
+  },
   "candidate": [
    -46.1617,
    8.7587,
@@ -306,6 +350,25 @@
    ]
   ],
   "note": "Oil hall. Partial mirror edges and foreground pier bases. Occlusion makes corner assignments uncertain.",
+  "standing": {
+   "eyePose": [
+    -12.61282,
+    -2.35,
+    -2.409,
+    -1.76221,
+    0.00991,
+    35.0932
+   ],
+   "rmsPx": 166.65,
+   "pointErrorsPx": [
+    5.19,
+    5.69,
+    46.51,
+    200.73,
+    351.01,
+    30.34
+   ]
+  },
   "candidate": [
    -6.1847,
    -3.3831,
@@ -436,6 +499,29 @@
    ]
   ],
   "note": "Ring and basin correspondence seeded by the rejected atrium fit. Symmetry is unresolved.",
+  "standing": {
+   "eyePose": [
+    17.06701,
+    1.65,
+    2.35007,
+    1.43863,
+    0.09547,
+    67.40532
+   ],
+   "rmsPx": 73.52,
+   "pointErrorsPx": [
+    76.04,
+    109.86,
+    120.25,
+    98.12,
+    53.24,
+    5.62,
+    32.7,
+    53.21,
+    55.59,
+    47.42
+   ]
+  },
   "candidate": [
    16.644,
    7.075,

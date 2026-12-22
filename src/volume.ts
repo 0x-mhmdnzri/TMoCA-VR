@@ -16,6 +16,13 @@ const u={projectionY:{value:1},grade,cinematic,cones:{value:cones},clock:{value:
 const march=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:u,vertexShader:vs,fragmentShader:`
  #include <packing>
  varying vec2 st;uniform vec4 cones[4];uniform float clock,depthScale;uniform sampler2D depth,shadow;uniform mat4 shadowMatrix,inverse;uniform vec3 eyeAt,toSun,sunlight,ambient,lampColour;uniform vec2 density;uniform int steps,n;uniform vec4 at[${MAX}],aim[${MAX}],room[${MAX}];
+ // Smooth, drifting particles in world space. The envelope goes to zero
+ // at every cell face so particles neither jump nor switch on at a boundary.
+ float moteAt(vec3 p){
+  vec3 cell=floor(p),q=fract(p)-.5;
+  float h=fract(sin(dot(cell,vec3(12.1,37.4,78.2)))*417.3);
+  return smoothstep(.953,1.,h)*(1.-smoothstep(.015,.245,dot(q,q)));
+ }
  float hg(float c,float g){return .0795775*(1.-g*g)/pow(1.+g*g-2.*g*c,1.5);}
  void main(){
  vec4 h=inverse*vec4(st*2.-1.,0.,1.);
@@ -31,7 +38,7 @@ const march=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:u,ve
  vec4 c=shadowMatrix*vec4(p,1.);if(c.x>0.&&c.x<1.&&c.y>0.&&c.y<1.&&c.z>0.&&c.z<1.){
    float beam=step(c.z-.0015,unpackRGBAToDepth(texture2D(shadow,c.xy)));
    if(beam>0.){
-   float speck=step(.998,fract(sin(dot(floor(p*41.+vec3(clock,.6*clock,0.)),vec3(19.,48.,13.)))*413.));
+   float speck=moteAt(p*16.+vec3(clock,.6*clock,0.));
    L+=sunlight*(sunPhase*(1.+4.*speck)+vec3(.009,.005,.002)*(1.-smoothstep(.1,1.5,surface-(float(i)+jitter)*ds)));
    }
  }
@@ -48,7 +55,7 @@ const march=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:u,ve
   vec3 tangent=normalize(cross(axis,abs(axis.y)<.95?vec3(0.,1.,0.):vec3(1.,0.,0.)));
   vec2 radial=vec2(dot(d,tangent),dot(d,cross(axis,tangent)));
   float scallop=1.+.055*cos(6.*atan(radial.y,radial.x+.00001))*(1.-core);
-  float mote=core>0.?step(.994,fract(sin(dot(floor(p*32.+vec3(0.,clock,0.)),vec3(12.1,37.4,78.2)))*417.3)):0.;
+  float mote=core>0.?moteAt(p*18.+vec3(0.,clock,0.)):0.;
   // The flat core and halo carry far more energy than the old squared falloff; .25 keeps the room from fogging (tests/volume.py).
   L+=lampColour*limits.w*.25*(.83*core+.17*halo)*scallop*(1.+mote*3.*core)*hg(dot(ray,-d/r),.45)/r2*(1.-r/7.);
  }

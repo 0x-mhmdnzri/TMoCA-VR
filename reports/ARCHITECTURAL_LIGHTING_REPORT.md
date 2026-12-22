@@ -32,3 +32,5 @@ The Radeon run of tests/volume.py with --gpu passed at 800 × 512. In the winter
 The additional forced-desktop SwiftShader run was stopped after more than 13 minutes without a result. The ordinary software path was checked separately by tests/test.py. It omits the desktop scattering pass.
 
 The volumetric scallop angle now uses a plane perpendicular to each lamp aim. The authored core, halo, fixture registry and baked channels are unchanged. This adjustment does not measure the wall contrast.
+
+Sun and accent dust now use drifting world-space cells with a smooth radial falloff instead of binary cell flashes. Ray marching can still undersample particles at long distances. The previous cylinder-specific bake filter remains in place.

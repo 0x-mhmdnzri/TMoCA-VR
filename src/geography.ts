@@ -49,6 +49,19 @@ const material=new T.ShaderMaterial({
  ${aerial}
  varying vec2 ground;
  varying vec3 point;
+ // Continuous local-metre noise, attenuated before a cell becomes subpixel.
+ float hashRock(vec2 p){
+   vec3 q=fract(p.xyx*vec3(.1031,.1030,.0973));
+   q+=dot(q,q.yzx+33.33);
+   return fract((q.x+q.y)*q.z);
+ }
+ float outcrop(vec2 p){
+   vec2 i=floor(p),f=fract(p);
+   f=f*f*(3.-2.*f);
+   return (mix(mix(hashRock(i),hashRock(i+vec2(1,0)),f.x),
+               mix(hashRock(i+vec2(0,1)),hashRock(i+1.),f.x),f.y)-.5)
+          *(1.-smoothstep(.25,.95,length(fwidth(p))));
+ }
  void main(){
    #include <logdepthbuf_fragment>
    vec2 p=ground;
@@ -77,11 +90,16 @@ const material=new T.ShaderMaterial({
    ${software?'':`
    float shoulders=elevation(p-6.*dx)+elevation(p+6.*dx)+elevation(p-6.*dz)+elevation(p+6.*dz);
    basin=clamp((shoulders-4.*h)/(6.*stepM),-1.,1.);`}
-   // Tilt and warp the mineral bands so they do not trace elevation contours.
-   float fold=sin(dot(p,vec2(.0021,-.0017)))+sin(dot(p,vec2(.0007,.0031)));
-   float phase=dot(p,vec2(.021,.015))+h*.022+3.*fold;
-   float bedding=sin(phase)*(1.-smoothstep(1.,3.14,fwidth(phase)));
-   float strata=clamp(.5+.19*fold+.12*bedding-.23*basin,0.,1.);
+   // Rotated bedding coordinates. Erosion exposes darker rock along gullies.
+   vec2 bed=mat2(.8,-.6,.6,.8)*p;
+   float fold=outcrop(bed/1750.)+.48*outcrop(bed/630.);
+   vec2 seam=vec2(bed.x+h*.86+fold*320.,bed.y);
+   float bedding=outcrop(seam/vec2(108.,385.));
+   float grit=0.;
+   ${software?'':`
+   grit=outcrop((seam+83.*bedding)/vec2(29.,73.))+.45*outcrop(bed/13.);
+   `}
+   float strata=clamp(.47+.6*fold+.52*bedding+.32*grit-.29*basin,0.,1.);
    vec3 mineral=mix(vec3(.29,.213,.16),vec3(.105,.114,.137),strata);
    vec3 soil=mix(vec3(.30,.224,.155),vec3(.115,.145,.075),smoothstep(.0,.45,hollow));
    vec3 albedo=mix(mineral,soil,smoothstep(.72,.98,N.y));
@@ -89,13 +107,17 @@ const material=new T.ShaderMaterial({
    float exposure=max(0.,dot(N,normalize(vec3(0.,1.,0.)-north)));
    float line=mix(5100.,2180.,snowline)+250.*exposure-245.*hollow-175.*basin-210.*dot(N,north);
    // Break the snow edge at exposed rock bands. Keep the DSM silhouette intact.
-   line+=bedding*(36.+54.*(1.-N.y));
+   line+=(bedding+.65*grit)*(145.+185.*(1.-N.y));
    float snow=smoothstep(line-150.,line+180.,h)*smoothstep(.48,.88,N.y);
-   albedo=mix(albedo,vec3(.94,.97,1.),snow);
+   // Keep the snow in shade cool and soften microrelief under deep cover.
+   albedo=mix(albedo*(1.+.24*grit),vec3(.94,.97,1.)*(1.+.05*grit),snow);
+   float facet=(.19*grit+.075*bedding)*(1.-.78*snow)*(1.-N.y*N.y);
+   vec3 surface=normalize(N+facet*(east*.8-north*.6));
+   lit=max(0.,dot(surface,toSun))*smoothstep(0.,.08,lit);
    float ao=1.-.38*max(hollow,0.)-.34*max(basin,0.);
    vec3 V=normalize(cameraPosition-point);
    float rough=mix(.89,.52,snow);
-   float spec=pow(max(0.,dot(N,normalize(toSun+V))),2./pow(rough,4.));
+   float spec=pow(max(0.,dot(surface,normalize(toSun+V))),2./pow(rough,4.));
    vec3 colour=albedo*rock*ao*(.38+.62*N.y)+(albedo+.035*spec)*rockSun*lit*shadow;
    vec3 trans=transmission(d,point.y-cameraPosition.y);
    gl_FragColor=vec4(mix(haze*vec3(.72,.82,1.)+glow*1.2,colour,trans),1.);

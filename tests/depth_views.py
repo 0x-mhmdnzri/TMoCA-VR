@@ -26,7 +26,10 @@ with sync_playwright() as pw:
  assert not any(k in device.lower() for k in ('swiftshader','llvmpipe','software')),device
  p.add_style_tag(content='body > :not(canvas){visibility:hidden!important}')
  p.evaluate("""()=>{Object.assign(environment.settings,{mode:'manual',ms:Date.parse('2026-12-21T09:00Z'),weather:'TEHRAN_CRYSTAL_CLEAR_ULTRA'});environment.wake()}""")
- results={'renderer':device}
+ # Adaptive may upscale a small buffer to a 4K viewport. Lock a native profile.
+ p.evaluate("""()=>{const q=document.querySelector('#quality')
+  q.selectedIndex=2;q.dispatchEvent(new Event('change'))}""")
+ results={'renderer':device,'profile':'balanced'}
  for stop in ['alborz','air','entry','garden','court','1','pool','5','9']:
   frames=p.evaluate("""async k=>{if(k==="alborz"){go("air");pose(17,19,17,Math.PI*.75,.05)}else go(k)
    for(let i=0;i<9;i++)await new Promise(requestAnimationFrame)
@@ -34,6 +37,9 @@ with sync_playwright() as pw:
   assert not errors,errors
   results[stop]=dict(frameIntervalsMs=frames,medianMs=statistics.median(frames))
   print(stop,results[stop],flush=True)
+  buffer=p.evaluate("()=>{const g=document.querySelector('canvas').getContext('webgl2');return [g.drawingBufferWidth,g.drawingBufferHeight]}")
+  assert buffer==[args.width,args.width*9//16],buffer
+  results[stop]['buffer']=buffer
   file=out/(stop+'.png')
   p.screenshot(path=file)
   with Image.open(file) as im:

@@ -337,10 +337,17 @@ renderer.setAnimationLoop(()=>{
  if(!renderer.xr.isPresenting&&!moved&&!changed&&!take())return
  if(moved)adapt(gap)
  const open=['court','terrace','5','cafe'].includes(here)||here==='3'&&rig.position.y<-1.4||here==='1'&&rig.position.z-rig.position.x>14
- planting??=scene.getObjectByName('Planting');if(planting)planting.visible=open||['entry','garden','air'].includes(here)
+ planting??=scene.getObjectByName('Planting')
  if(ready){if(renderer.shadowMap.needsUpdate){tend(rig.position);again=true}else if(renderer.xr.isPresenting)tend(rig.position,still0,Math.PI);else{tend(rig.position,camera.getWorldDirection(trail2),Math.atan(Math.tan(camera.fov*Math.PI/360)*Math.hypot(1,camera.aspect)));if(again){again=false;invalidate()}}
  if(!software)mow(rig.position.x,rig.position.z,grassReach())}
- if(ready)reflectGlass(renderer,scene,physicalGlass,localReflections()?(outside()?'entry':'atrium'):'')
+ if(ready)reflectGlass(renderer,scene,physicalGlass,localReflections()?(outside()?'entry':'atrium'):'',()=>{
+  // A cube sees all six directions, including behind the visitor.
+  cull(true)
+  if(planting)planting.visible=true
+  tend(rig.position)
+  again=true
+ })
+ if(planting)planting.visible=open||['entry','garden','air'].includes(here)
  cull(here==='air',open)
  const wet=air.weather.snow>.05?2:air.weather.rain>.05?1:0;if(fall(scene,camera.getWorldPosition(trail2),wet&&detailed()&&outside()?wet:0,air.sky))invalidate()
  stats.ratio=renderer.getPixelRatio()

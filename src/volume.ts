@@ -43,7 +43,11 @@ const march=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:u,ve
   if(down<=limits.x-limits.z)continue; // Both core and halo vanish here.
   float core=smoothstep(limits.x,limits.y,down);
   float halo=smoothstep(limits.x-limits.z,limits.y,down);
-  float scallop=1.+.055*cos(6.*atan(d.z,d.x+.00001))*(1.-core);
+  // Azimuth is around the optical axis even on tilted track heads.
+  vec3 axis=aim[k].xyz;
+  vec3 tangent=normalize(cross(axis,abs(axis.y)<.95?vec3(0.,1.,0.):vec3(1.,0.,0.)));
+  vec2 radial=vec2(dot(d,tangent),dot(d,cross(axis,tangent)));
+  float scallop=1.+.055*cos(6.*atan(radial.y,radial.x+.00001))*(1.-core);
   float mote=core>0.?step(.994,fract(sin(dot(floor(p*32.+vec3(0.,clock,0.)),vec3(12.1,37.4,78.2)))*417.3)):0.;
   // The flat core and halo carry far more energy than the old squared falloff; .25 keeps the room from fogging (tests/volume.py).
   L+=lampColour*limits.w*.25*(.83*core+.17*halo)*scallop*(1.+mote*3.*core)*hg(dot(ray,-d/r),.45)/r2*(1.-r/7.);

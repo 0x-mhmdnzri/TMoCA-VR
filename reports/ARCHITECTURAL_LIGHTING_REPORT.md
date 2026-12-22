@@ -34,3 +34,5 @@ The additional forced-desktop SwiftShader run was stopped after more than 13 min
 The volumetric scallop angle now uses a plane perpendicular to each lamp aim. The authored core, halo, fixture registry and baked channels are unchanged. This adjustment does not measure the wall contrast.
 
 Sun and accent dust now use drifting world-space cells with a smooth radial falloff instead of binary cell flashes. Ray marching can still undersample particles at long distances. The previous cylinder-specific bake filter remains in place.
+
+On the Radeon Pro 560X at 800 × 512 with High explicitly selected, the normal dust pass changed mean display levels by −0.839 in the atrium and +1.696 in gallery 2. The fractions brightening by more than two levels were 16.73% and 36.20%. At eightfold density they reached 33.07% and 69.81%. These results are image differences, not photometry.

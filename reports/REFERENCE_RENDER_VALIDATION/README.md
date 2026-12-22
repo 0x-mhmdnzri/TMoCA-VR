@@ -51,3 +51,29 @@ Chrome reported ANGLE Metal on AMD Radeon Pro 560X. The two runs of `pipelines/m
 |9501|0.268|0.268|22.7|22.7|
 
 Changes are small and mixed. These comparisons cannot isolate an individual priority or show an improvement in geometric accuracy. LPIPS was omitted. The separate 4K captures use the crystal preset and winter date. Their short frame samples include transitions and concurrent work, so they are unsuitable for steady-state FPS claims.
+
+## Standing eye diagnostics
+
+The unconstrained solvePnP results now seed a second fit with the visitor's fixed eye height and zero roll. The loss is soft L1 with a 5 px scale. The reported RMS uses all residuals without weighting. The saved standing poses use eye coordinates, yaw and pitch in radians, and vertical FOV in degrees. Subtract 1.65 m from eye Y for a rig pose.
+
+| Reference | RMS in pixels | Interpretation |
+|---|---:|---|
+| 15 | 73.52 | Ring and pool correspondences remain ambiguous |
+| 22 | 10.94 | Lens reaches the lower search limit of 30° |
+| 114 | 166.65 | Two inferred corners miss by over 200 pixels |
+| 9501 | 141.82 | A single pinhole is a poor fit for the panorama |
+
+None was promoted to a registered visitor camera.
+
+## Integrated Radeon comparison
+
+Chrome on AMD Radeon Pro 560X, High, 640 px wide, using the existing hand-placed cameras and `pipelines/matchview.py --gpu --skip-lpips`. These are aggregate comparisons with the initial main build 9cc9131. No separate per-feature comparisons or LPIPS were recorded. Model and reference are unregistered.
+
+| Photo | SSIM before | SSIM after | Mean CIE76 before | Mean CIE76 after |
+|---|---:|---:|---:|---:|
+| 15 | 0.276 | 0.276 | 23.4 | 23.4 |
+| 22 | 0.446 | 0.447 | 24.6 | 24.5 |
+| 114 | 0.316 | 0.316 | 31.7 | 31.7 |
+| 9501 | 0.266 | 0.266 | 22.7 | 22.6 |
+
+These small changes do not establish a meaningful improvement in photo similarity.

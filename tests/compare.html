@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TMoCA · Native 4K comparison</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#181919;color:#f1eee6;font:15px system-ui;height:100dvh;display:flex;flex-direction:column}
+header,footer{display:flex;align-items:center;flex-wrap:wrap;gap:1rem;padding:1rem 2vw}
+strong{letter-spacing:.08em}
+select,button{font:inherit;background:#303333;color:inherit;border:1px solid #76766f;padding:.45rem;border-radius:.3rem}
+main{overflow:auto;flex:1;display:grid;place-items:safe center;background:#101111}
+figure{margin:0;position:relative;width:min(100%,calc((100dvh - 150px)*16/9));aspect-ratio:16/9}
+figure.native{width:3840px}
+img{position:absolute;width:100%;height:100%;inset:0}
+#after{clip-path:inset(0 0 0 var(--cut))}
+i{position:absolute;left:var(--cut);width:2px;background:white;height:100%}
+input{flex:1;accent-color:#dfba77}
+span{color:#bcbcb3}
+</style>
+<header><strong>TMoCA</strong><select aria-label="View"></select>
+<button aria-pressed="false">100% crop</button>
+<span>3840 × 2160 · Balanced · 21 Dec 2026 · 12:30 Tehran</span></header>
+<main><figure style="--cut:50%"><img id="before" alt="Baseline"><img id="after" alt="Revision"><i></i></figure></main>
+<footer>Before<input type="range" aria-label="Comparison divider" value="50">After</footer>
+<script>
+const select=document.querySelector('select'),frame=document.querySelector('figure')
+const slider=document.querySelector('input'),zoom=document.querySelector('button')
+for(const [id,label] of [['alborz','Alborz'],['air','Aerial'],['entry','Entrance'],['garden','Garden'],['court','Court'],['1','Atrium'],['pool','Oil hall'],['5','Gallery 5'],['9','Gallery 9']])
+  select.add(new Option(label,id))
+const root='../reports/BEFORE_AFTER_COMPARISONS/'
+select.onchange=()=>{
+ document.querySelector('#before').src=root+'native-before/'+select.value+'.png'
+ document.querySelector('#after').src=root+'native-final/'+select.value+'.png'
+}
+slider.oninput=()=>frame.style.setProperty('--cut',slider.value+'%')
+zoom.onclick=()=>{
+ const native=frame.classList.toggle('native')
+ zoom.textContent=native?'Fit to window':'100% crop'
+ zoom.setAttribute('aria-pressed',String(native))
+ const viewport=document.querySelector('main')
+ viewport.scrollTo(frame.offsetWidth*slider.value/100-viewport.clientWidth/2,
+                   frame.offsetHeight*.46-viewport.clientHeight/2)
+}
+select.onchange()
+</script>
+</html>

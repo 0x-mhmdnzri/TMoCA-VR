@@ -1,6 +1,11 @@
 # Camera
-- 1 unit is 1 metre, nominal. Standing eye height 1.62 m. Near plane 4.5 cm, far plane 800 m.
-- Desktop field of view 68 degrees vertical, fixed. Wider than a normal photograph, so compare proportions with the comparison sheets, not by overlay.
-- In VR the headset supplies projection and head pose. The app never moves the head.
-- Earlier structure-from-motion gave unphysical focal lengths, so no photograph has a calibrated pose. Viewpoints in the comparison sheets were solved from the front's width (see GEOMETRY_ACCURACY_REPORT.md) or set by eye.
-- Exposure is .9 outdoors and higher indoors, and moves between them over about two seconds.
+
+Values read from the source on 23 December 2026 (src/render.ts, src/main.ts, src/environment.ts, src/xr.ts). The earlier version of this report gave an eye height of 1.62 m, a 68 degree field of view and an 800 m far plane. Those numbers predate the terrain work and no longer match the code.
+
+- 1 unit is 1 metre, nominal. Desktop standing eye height is 1.65 m (`desktop.eye`). The camera sits at that height inside `rig`, which carries floor height and movement.
+- Desktop field of view is 60 degrees vertical (`desktop.verticalFov`), inside the 55 to 65 degree range in prompt.md section 5. The horizontal angle follows from the window's aspect ratio on every resize (`camera.aspect=innerWidth/innerHeight`) and for tiled stills (`width/height`). The value is a setting. It has not been calibrated against a photograph.
+- Near plane 0.045 m, far plane 180 km. The renderer uses a logarithmic depth buffer (`logarithmicDepthBuffer:true`) so that close architecture and the Alborz terrain share one depth range. Reverse-Z is not used. The depth stability tests are tests/geography.py depth and tests/depth_views.py.
+- The sun shadow map covers 152 by 124 m around the viewer. Distant terrain is shaded by sampling the height field along the sun direction instead (MOUNTAIN_AND_TERRAIN_REPORT.md).
+- Tone mapping is ACES filmic. Exposure comes from `exposure()` in src/environment.ts: outdoors it follows the computed sky and sun light, indoors the per-room light level, with gallery 7 held lower. It is clamped to 0.35 to 22. Changes ease with a time constant of about 0.4 s towards darker exposure and about 0.8 s towards brighter exposure. The first frame starts adapted. These are settings, not measurements of a human eye or a camera.
+- In VR the headset supplies the projection matrices and the head pose. On entering a session src/xr.ts zeroes the desktop camera offset, uses the `local-floor` reference space (so eye height is the visitor's real height), raises the rig 0.45 m in seated mode and renders at 0.9 framebuffer scale. Stereo separation and field of view are the headset's own. Stereo correctness and comfort have not been checked on a headset.
+- Earlier structure-from-motion gave unphysical focal lengths, so no photograph has a calibrated pose. Hand-picked point registration for photo 15 did not fit at a possible camera (REFERENCE_RENDER_VALIDATION/README.md). Viewpoints in the comparison sheets were solved from the front's width (GEOMETRY_ACCURACY_REPORT.md) or set by eye.

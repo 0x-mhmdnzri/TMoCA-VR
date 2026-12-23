@@ -3,6 +3,7 @@ import * as T from 'three'
 import {stops} from './layout'
 import {annex} from './annex'
 import './aerial.css'
+import {show,hide} from './transitions'
 
 const smooth=(x:number)=>T.MathUtils.smootherstep(x,0,1)
 const rooms=['1','2','3','4','5','6','7','8','9','cinema','library','books','cafe','pool','return','court','entry','garden']
@@ -38,7 +39,7 @@ export function aerial(name:(key:string)=>string,english:()=>boolean,enter:()=>v
  }
  function finish(){
   clearTimeout(hover);reveal=0;modal.close();target='';landing=false;curtain.style.opacity='0'
-  panel.hidden=false;document.body.classList.remove('mapping');refresh()
+  show(panel);document.body.classList.remove('mapping');refresh()
  }
  function cancel(){if(!landing)finish()}
  modal.oncancel=e=>{e.preventDefault();cancel()}
@@ -54,7 +55,7 @@ export function aerial(name:(key:string)=>string,english:()=>boolean,enter:()=>v
   const [x,,z]=stops[id]
   clearTimeout(hover);prepareRoom(id)
   target=id;end.set(x,12,z+3);startAt=performance.now()
-  panel.hidden=true
+  hide(panel)
  }
  function layout(){
   const w=innerWidth,h=innerHeight,en=english()

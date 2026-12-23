@@ -27,6 +27,7 @@ import {doors} from './door'
 import {inspect,inspection,MODES,legend,type Mode} from './inspect'
 import {annex,names as annexNames,note as annexNote,LEVELS} from './annex'
 import {sound,listen} from './sound'
+import {show,hide,toggle,isOpen,MOTION} from './transitions'
 const $=(s:string)=>document.getElementById(s) as HTMLInputElement
 let eyeY=0,en=false,look=0,pitch=0,here='1',playing=false
 let leg=-1,stuck=0
@@ -67,15 +68,15 @@ function go(k:string){
  if(cinema.on)cut(false)
  leg=-1;invalidate();document.body.classList.remove('touring')
  const [x,y,z,a]=k==='air'?[38,27,41,.82]:stops[k];velocity.set(0,0,0);rig.position.set(x,y,z);eyeY=y;look=a;pitch=k==='1'?.02:k==='air'?-.5:k==='entry'?.05:0;here=k;label()
- $('menu').hidden=true;$('ref').hidden=true;$('photo').value='0'
+ hide($('menu'));hide($('ref'));$('photo').value='0'
 }
 // Close-range views for judging materials: no walking limits, no interface.
 function view(x:number,y:number,z:number,turn:number,tilt:number){leg=-1;velocity.set(0,0,0);rig.position.set(x,y-desktop.eye,z);eyeY=y-desktop.eye;look=turn;pitch=tilt;here='garden';label();invalidate()}
 function play(){
- playing=true;sound($('audio').checked);document.body.classList.add('play');$('menu').hidden=true
+ playing=true;sound($('audio').checked);document.body.classList.add('play');hide($('menu'))
  if(matchMedia('(pointer:fine)').matches)renderer.domElement.requestPointerLock()?.catch(()=>{})
 }
-function menu(){document.exitPointerLock?.();$('menu').hidden=!$('menu').hidden;$('where').value=here}
+function menu(){document.exitPointerLock?.();toggle($('menu'));$('where').value=here}
 $('settings').onclick=menu;$('lang').onclick=()=>{en=!en;translate()}
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
 $('where').onchange=()=>go($('where').value)
@@ -109,7 +110,7 @@ window.onkeydown=e=>{
  if(e.code==='Escape')works?.close()
  if(e.code==='KeyP')$('planToggle').click()
  if(e.code==='KeyC'){
- if(!$('ref').hidden)$('ref').hidden=true
+ if(isOpen($('ref')))hide($('ref'))
  else{$('photo').value='15';$('photo').dispatchEvent(new Event('change'))}
  }
 }
@@ -132,7 +133,7 @@ async function museumWorks(){
 let dragging=false
 const down={x:0,y:0,t:0}
 renderer.domElement.onpointerdown=e=>{
- if(!$('menu').hidden){$('menu').hidden=true;return}
+ if(isOpen($('menu'))){hide($('menu'));return}
  down.x=e.clientX;down.y=e.clientY;down.t=performance.now()
  // With the view locked to the mouse, a click opens whatever is in the middle of the screen.
  if(document.pointerLockElement&&works?.focus){works.activate();document.exitPointerLock();return}
@@ -158,16 +159,16 @@ $('stick').onpointermove=e=>{if($('stick').hasPointerCapture(e.pointerId))stick.
 $('stick').onpointerup=$('stick').onpointercancel=()=>stick.set(0,0)
 $('photo').onchange=()=>{
  const id=+$('photo').value
- if(!id){$('ref').hidden=true;return}
+ if(!id){hide($('ref'));return}
  go(({15:'1',22:'entry',114:'pool',9501:'5'} as Record<number,string>)[id])
  if(id===15){rig.position.set(-10.8,0,-1.65);look=-1.72;pitch=-.18}
  if(id===22){rig.position.set(24.4,0,24.4);look=.785;pitch=.2}
  if(id===9501)rig.position.z+=1.4
- $('ref').src='ref'+id+'.jpg';$('ref').hidden=false
+ $('ref').src='ref'+id+'.jpg';show($('ref'))
 }
 manager.onProgress=(_,a,b)=>$('meter').style.width=100*a/b+'%'
 manager.onLoad=()=>{
- $('meter').hidden=true;if(!scene.getObjectByName('Planting'))return
+ hide($('meter'),MOTION.cover);if(!scene.getObjectByName('Planting'))return
  portraits(renderer,light);if(!software)survey(renderer,scene,m=>m.name==='grass'||m.name==='terrain');ready=true;atlas.toggle.disabled=false;tend(rig.position);renderer.shadowMap.needsUpdate=true;invalidate()
 }
 late.run=simplify
@@ -183,7 +184,7 @@ if(/[?&](inspect|curator)\b/.test(location.search)){
 const atlas=aerial(name,()=>en,()=>{
  leg=-1;keys.clear();stick.set(0,0);velocity.set(0,0,0);dragging=false
  document.body.classList.remove('touring')
- $('menu').hidden=$('plan').hidden=$('ref').hidden=true
+ hide($('menu'));hide(plan);hide($('ref'))
  works?.close()
 },key=>{
  go(key);playing=true;document.body.classList.add('play')
@@ -202,7 +203,7 @@ let fresh=true,drawnIn=''
 let last=performance.now(),frame=0
 const step=(...s:string[])=>+s.some(k=>keys.has(k))
 const plan=$('plan')
-$('planToggle').onclick=()=>{plan.hidden=!plan.hidden}
+$('planToggle').onclick=()=>toggle(plan)
 // Jump to the walkable point under the click, at whichever level exists there.
 plan.onclick=e=>{
  const b=plan.getBoundingClientRect(),x=((e.clientX-b.left)/b.width*1120-800)/8.8,z=((e.clientY-b.top)/b.height*900-250)/8.8
@@ -227,7 +228,7 @@ let pose='',restAt=0
 let again=false
 const still0=new T.Vector3(0,0,-1),trail=new T.Vector3(),trail2=new T.Vector3()
 const stats={ahead:aheadStats,ratio:1,frames:[] as number[],calls:0,tris:0}
-Object.assign(window,{environment:{settings:sky,state:air,wake},tune:{adapted,dust},exposureNow:()=>renderer.toneMappingExposure,camera,scene,go,rig,stats,move,floor,stops,pose:(x:number,y:number,z:number,a:number,t:number)=>{leg=-1;velocity.set(0,0,0);rig.position.set(x,y,z);eyeY=y;look=a;pitch=t;const g=floor(x,z,y);if(g){here=g.id;label()}invalidate()}})
+Object.assign(window,{environment:{settings:sky,state:air,wake},tune:{adapted,dust},exposureNow:()=>renderer.toneMappingExposure,renderer,camera,scene,go,rig,stats,move,floor,stops,pose:(x:number,y:number,z:number,a:number,t:number)=>{leg=-1;velocity.set(0,0,0);rig.position.set(x,y,z);eyeY=y;look=a;pitch=t;const g=floor(x,z,y);if(g){here=g.id;label()}invalidate()}})
 // Cinematic view: eight slow shots through the places the photographs return to most, with a fade between them, 2.39:1 bars and the
 // grade of src/volume.ts. Camera positions are chosen for the picture, not taken from any photograph; any input hands control back.
 type Shot={id:string,path?:(k:number)=>number[][],from:number[],to:number[],aim:number[],aimTo:number[],s:number}
@@ -298,7 +299,9 @@ renderer.setAnimationLoop(()=>{
  if(cinema.on&&!renderer.xr.isPresenting){film(dt);invalidate()}else if(renderer.xr.isPresenting)updateXR(dt);else{
  const dir=new T.Vector3(step('KeyD','ArrowRight')-step('KeyA','ArrowLeft')+stick.x,0,step('KeyS','ArrowDown')-step('KeyW','ArrowUp')+stick.y).clampLength(0,1).applyAxisAngle(new T.Vector3(0,1,0),look)
  if(leg>=0)walkTour(dt);
- velocity.lerp(dir.multiplyScalar(+$('speed').value*(keys.has('ShiftLeft')||keys.has('ShiftRight')?2.2:1)),1-Math.exp(-dt*9))
+ // Speeding up takes about a tenth of a second; stopping is quicker (time constant 70 ms, about 0.1 m of glide at walking pace).
+ const stopping=dir.lengthSq()<1e-6
+ velocity.lerp(dir.multiplyScalar(+$('speed').value*(keys.has('ShiftLeft')||keys.has('ShiftRight')?2.2:1)),1-Math.exp(-dt*(stopping?14:9)))
  if(here!=='air')move(rig.position,velocity.x*dt,velocity.z*dt)
  eyeY=movedFloor(eyeY,rig.position.y,dt);camera.position.set(0,desktop.eye+eyeY-rig.position.y+atlas.height(now),0);camera.rotation.set(pitch,look,0)
  }

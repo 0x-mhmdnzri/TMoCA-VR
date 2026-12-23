@@ -4,6 +4,7 @@ import {integrate,table,type C} from './atmosphere'
 import {dome,drawClouds,drawPanorama,panorama,setAir,setStars,shade,sky,stars} from './daylight'
 import {geography,visibility} from './geography'
 import {CRYSTAL,current,presets,stored,type Report,type Weather} from './weather'
+import {approach,moving as tweening,MOTION} from './transitions'
 import {seasonal,season,snow,wind} from './nature'
 import {compose,roomLight,suns,unpack,weights} from './relight'
 import {lenses,tint} from './fixtures'
@@ -56,7 +57,7 @@ export function moment(name:string){
 }
 async function ask(){state.asked=Date.now();const r=await current();if(r){state.report=r;last=''}}
 const target=():Weather=>settings.showcase?{...presets.clear,aod:.08}:settings.weather==='live'?state.report??presets.clear:presets[settings.weather]
-const C1=new T.Color(),V1=new T.Vector3()
+const C1=new T.Color(),V1=new T.Vector3(),lampLevel={v:-1}
 // Returns 0 when nothing moved, 1 when the picture must be drawn again, 2 when shadows moved as well.
 export function tick(dt:number,lively:boolean){
  if(settings.mode==='live')settings.ms=Date.now();else if(settings.mode==='fast')settings.ms+=dt*1000*settings.rate
@@ -66,12 +67,14 @@ export function tick(dt:number,lively:boolean){
  for(const k of Object.keys(goal) as (keyof Weather)[]){if(typeof goal[k]!=='number'||!(k in presets.clear))continue;const d=goal[k]-w[k];if(Math.abs(d)>1e-3*Math.max(1,Math.abs(goal[k]))){w[k]+=last===''||!lively?d:d*(1-Math.exp(-dt*.8));moving=true}else w[k]=goal[k]}
  if(lively){const g=vector(0,w.from+180),v=dt*(.0022*Math.max(1,w.wind)+(settings.mode==='fast'?settings.rate*2e-5:0));sky.drift.value.x-=g[0]*v;sky.drift.value.y-=g[2]*v}
  if(lively&&w.cloud>.01&&(beat+=dt)>.12){beat=0;drawClouds(renderer)}
- if(timer<(lively?.1:.5)&&last)return 0
+ // Keep refreshing until the lamps have reached the eased value, including the frame after the tween ends.
+ const fading=tweening(lampLevel)||lampLevel.v!==state.lamps
+ if(timer<(lively?.1:.5)&&last&&!fading)return 0
  timer=0
  const s=solar(settings.ms);V1.fromArray(s.direction)
  const id=[settings.weather,settings.mountain,settings.lights,settings.showcase,mapped,isOpen(settings.ms),civil(settings.ms).day].join()
  let light=state.blocked;if(lively&&w.cloud>.01&&slow>.5){slow=0;light=shade(state.direction)}
- if(id===last&&!moving&&V1.distanceTo(shown)<.0035&&Math.abs(light-state.blocked)<.02)return 0
+ if(id===last&&!moving&&!fading&&V1.distanceTo(shown)<.0035&&Math.abs(light-state.blocked)<.02)return 0
  const turned=V1.distanceTo(shown)>=.0035||id!==last;last=id;refresh(s,V1,lively);return turned?2:1
 }
 function refresh(s:ReturnType<typeof solar>,dir:T.Vector3,lively:boolean){
@@ -109,7 +112,11 @@ function refresh(s:ReturnType<typeof solar>,dir:T.Vector3,lively:boolean){
  const seen=step(-s.el,show?7:8,show?15:14)*(1-c3)*(show?1:1-.45*m.fraction*Math.max(0,m.direction[1]));stars.visible=seen>.01;stars.material.uniforms.gain.value=seen*(show?.14:.075);stars.material.uniforms.limit.value=show?5.6:3.4;stars.material.uniforms.ratio.value=renderer.getPixelRatio()
  ;(stars.material.uniforms.turn.value as T.Matrix3).fromArray(celestial(ms)).transpose()
  // Lamps of the museum and of the street.
- state.open=isOpen(ms);state.lamps=settings.lights==='on'?1:settings.lights==='off'?0:state.open?1:.16;state.outside=settings.lights==='off'?0:show?.25:1-step(s.el,-3.5,.2)
+ state.open=isOpen(ms)
+ // Switching lamps eases over a third of a second instead of jumping; the first frame starts at the goal.
+ const goal=settings.lights==='on'?1:settings.lights==='off'?0:state.open?1:.16
+ if(lampLevel.v<0)lampLevel.v=goal;else approach(lampLevel,'v',goal,MOTION.lamps)
+ state.lamps=lampLevel.v;state.outside=settings.lights==='off'?0:show?.25:1-step(s.el,-3.5,.2)
  const L=13*state.lamps,O=3.6*state.outside
  weights[0].set(...open);const roof=open.map((v,i)=>v*4+state.direct.toArray()[i]*(up+.12)*1.05);weights[1].set(roof[0],roof[1],roof[2])
  weights[2].set(L,L*.82,L*.6).multiplyScalar(.82);weights[3].set(L,L*.81,L*.585).multiplyScalar(1.16);weights[4].set(O,O*.6,O*.3)

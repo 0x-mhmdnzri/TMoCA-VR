@@ -2,6 +2,7 @@ import * as T from 'three'
 import type {ArtworkSlotManager} from './display'
 import {occluders} from './display'
 import type {Artwork} from './types'
+import {show,hide,toggle} from '../transitions'
 // ArtworkInteractionSystem and ArtworkInformationPanel. Interaction never moves or turns the visitor.
 export type Target={slot:string,kind:'art'|'plaque',distance:number,point:T.Vector3}
 const REACH={art:7,plaque:3}
@@ -26,7 +27,7 @@ export class ArtworkInteractionSystem{
    if(b.dataset.act==='inspect')this.inspect()
    if(b.dataset.act==='edit'&&this.open)this.onEdit?.(this.open)
   })
-  this.viewer.onclick=()=>{this.viewer.hidden=true}
+  this.viewer.onclick=()=>hide(this.viewer)
  }
  // Nearest work or plaque on this ray that no wall, floor or ceiling hides.
  cast(origin:T.Vector3,dir:T.Vector3):Target|null{
@@ -50,13 +51,13 @@ export class ArtworkInteractionSystem{
   return before!==now
  }
  private cue(){
-  const t=this.focus;this.hint.hidden=!t||this.open!==null
+  const t=this.focus;toggle(this.hint,!!t&&this.open===null)
   if(t)this.hint.textContent=this.english?(t.kind==='plaque'?'E · read the label':'E · about this work'):(t.kind==='plaque'?'E · خواندن برچسب':'E · دربارهٔ اثر')
  }
  activate(t=this.focus){if(t)this.show(t.slot);return !!t}
  show(slotId:string){
   const s=this.manager.shown.get(slotId);if(!s)return
-  this.open=slotId;this.hint.hidden=true
+  this.open=slotId;hide(this.hint)
   const a=s.art,en=this.english,pick=(t?:{fa:string,en?:string})=>t?(en?t.en??t.fa:t.fa):''
   const rows=a?fields.filter(([k])=>a[k]).map(([k,fa,e])=>`<dt>${en?e:fa}</dt><dd>${esc(String(a[k]))}</dd>`).join(''):''
   this.panel.dir=en?'ltr':'rtl';this.panel.lang=en?'en':'fa'
@@ -67,16 +68,16 @@ export class ArtworkInteractionSystem{
    ${a.attribution||a.rightsInformation?`<small>${esc([a.attribution,a.rightsInformation].filter(Boolean).join(' · '))}</small>`:''}`
    :`<h2>${en?'Empty display place':'جای خالی نمایش'}</h2><p>${s.slot.id}</p>`
   this.panel.innerHTML+=`<nav><button data-act="inspect"${a?'':' disabled'}>${en?'View colours':'دیدن رنگ‌ها'}</button>${this.onEdit?`<button data-act="edit">${en?'Edit':'ویرایش'}</button>`:''}<button data-act="close" aria-label="close">${en?'Close':'بستن'}</button></nav><small class="slot">${s.slot.id} · ${s.slot.layer==='INTERPRETIVE_ARCHITECTURE'?(en?'interpretive space':'فضای تفسیری'):(en?'gallery wall':'دیوار گالری')}</small>`
-  this.panel.hidden=false;this.panel.classList.remove('expanded');(this.panel.querySelector('[data-act=close]') as HTMLElement).focus({preventScroll:true})
+  show(this.panel);this.panel.classList.remove('expanded');(this.panel.querySelector('[data-act=close]') as HTMLElement).focus({preventScroll:true})
  }
- close(){this.panel.hidden=true;this.open=null;this.viewer.hidden=true;this.hideWorld();this.cue()}
+ close(){hide(this.panel);this.open=null;hide(this.viewer);this.hideWorld();this.cue()}
  // Neutral grey around the image as the browser decodes it: no scene light, no tone curve.
  inspect(){
   const s=this.open?this.manager.shown.get(this.open):null,img=s?.image.material as T.MeshStandardMaterial|undefined,src=img?.map?.image as HTMLCanvasElement|ImageBitmap|undefined
   if(!s||!src)return
   const c=document.createElement('canvas');c.width=src.width;c.height=src.height;const g=c.getContext('2d')!
   if(src instanceof HTMLCanvasElement)g.drawImage(src,0,0);else{g.translate(0,c.height);g.scale(1,-1);g.drawImage(src,0,0)}
-  this.viewer.replaceChildren(c);this.viewer.hidden=false
+  this.viewer.replaceChildren(c);show(this.viewer)
  }
  // In a headset the same text stands beside the work as a small board facing the visitor.
  showWorld(slotId:string,head:T.Vector3){

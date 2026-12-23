@@ -1,0 +1,19 @@
+{
+ "profile": "CINEMATIC_PHOTOREALISM_ULTRA",
+ "implementedAs": "the 'Cinematic Ultra' graphics profile, menu index 4 (src/render.ts budgets[4] and quality()). Full settings: CINEMATIC_ULTRA_CONFIGURATION.json",
+ "checkedAgainstCode": "2026-12-23, src/render.ts, src/main.ts, index.html",
+ "noAutomaticDowngrade": {
+  "value": true,
+  "evidence": "adapt() in src/render.ts changes the pixel ratio only for the software path, VR Performance (3) and Adaptive (5). Profile 4 is never reduced by measured frame time."
+ },
+ "budget": {"volumetricSteps": 48, "sunShadowMap_px": "8192 or the GPU maximum", "pixelRatio": "1.5 to 3", "grassReach_m": 12, "treeFullModels_m": 44, "treeMidModels_m": 140, "hdTextures": true, "oilMirror_px": 2048, "localReflectionProbes": true},
+ "hardwareLimits": "Bounded by renderer.capabilities.maxTextureSize and the GPU's anisotropy limit. Larger offline stills use tiled rendering (tests/still.py, 4K/5K/8K) and Blender Cycles references (BLENDER_REFERENCE_RENDERS/).",
+ "postProcessingDefaults": {
+  "depthOfField": false, "vignette": false, "filmGrain": false, "chromaticAberration": false, "motionBlur": false,
+  "evidence": "These live in the optional lens grade of src/volume.ts behind the 'Cinematic' checkbox (#cinematic), which is unchecked by default and disabled on the software path.",
+  "bloom": "controlled bloom from bright sources only; no global haze"
+ },
+ "practicalVrProfile": {"name": "VR Performance", "index": 3, "separate": true, "note": "XR sessions keep their own profile, so profile 4 cannot make a headset session unusable. Frame timing in a headset was not measured."},
+ "cinematicView": "The optional 'Cinematic view' (V key) plays slow shots with 2.39:1 bars. It starts only on request, any input returns control, and it is never shown automatically. It is an opt-in presentation, not part of the exploration profile.",
+ "notMeasured": ["GPU frame time for this profile on the build machine (it has no GPU)", "headset behaviour"]
+}

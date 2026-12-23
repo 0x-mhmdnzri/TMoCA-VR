@@ -12,15 +12,26 @@ export const cones=beams.map(b=>new T.Vector4(Math.cos(b.outer*Math.PI/180),Math
 export const lamp=(x:number,y:number,z:number,dx=0,dy=-1,dz=0,kind=KIND.wide)=>{const l=Math.hypot(dx,dy,dz);spots.push([x,y,z,dx/l,dy/l,dz/l,kind])}
 // Turn the nearest free head on the ceiling towards a work; works without one in reach keep the general light.
 const taken=new Set<number>()
-export function aim(x:number,y:number,z:number,nx:number,nz:number){
+// `wide` is the second pass for works the first pass left dark: a head further out or further along the wall is still better
+// than none (tests/contrast.py measured those works at about half the light of the wall beside them).
+// clear(head) says whether the beam from a head reaches the work; the default accepts every head.
+export type Sight=(hx:number,hy:number,hz:number)=>boolean
+export function aim(x:number,y:number,z:number,nx:number,nz:number,wide=false,clear:Sight=()=>true){
  let best=-1,score=1e9
+ const [near,far,across]=wide?[.6,6,3]:[.8,4.6,1.7]
  spots.forEach((s,i)=>{
  if(taken.has(i)||s[6]!==KIND.wide)return
- const dx=s[0]-x,dz=s[2]-z,out=dx*nx+dz*nz,side=Math.abs(dx*nz-dz*nx),up=s[1]-y;if(out<.8||out>4.6||side>1.7||up<.5)return
- const d=Math.abs(out-1.7)+side*.8;if(d<score){score=d;best=i}
+ const dx=s[0]-x,dz=s[2]-z,out=dx*nx+dz*nz,side=Math.abs(dx*nz-dz*nx),up=s[1]-y;if(out<near||out>far||side>across||up<.5)return
+ const d=Math.abs(out-1.7)+side*.8;if(d<score&&clear(s[0],s[1],s[2])){score=d;best=i}
  })
  if(best<0)return -1
  taken.add(best);const s=spots[best],d=new T.Vector3(x-s[0],y-s[1],z-s[2]).normalize();s.splice(3,4,d.x,d.y,d.z,KIND.accent);return best
+}
+// Where no ceiling head is in reach, or none can see the work, add one under the ceiling, as a gallery would, aimed at the work.
+// 1.7 m out from the wall first; nearer or further when a beam or vault is in the way. These heads are a setting, not seen in photographs.
+export function addAccent(x:number,y:number,z:number,nx:number,nz:number,top:number,clear:Sight=()=>true){
+ const hy=top-.06,reach=[1.7,1.3,2.2,1,2.8].find(r=>clear(x+nx*r,hy,z+nz*r))??1.7,hx=x+nx*reach,hz=z+nz*reach
+ lamp(hx,hy,hz,x-hx,y-hy,z-hz,KIND.accent);taken.add(spots.length-1);return spots.length-1
 }
 export const tint=(k:number)=>{
  // Black-body colour in linear sRGB, approximation by Tanner Helland, scaled to its brightest channel.

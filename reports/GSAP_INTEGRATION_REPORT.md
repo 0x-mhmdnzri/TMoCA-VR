@@ -29,6 +29,8 @@ All of it goes through src/transitions.ts, described in MOTION_ARCHITECTURE.md.
 1. Lamp level stalled short of 1. `state.lamps` is written only in `refresh()`, and the refresh stopped as soon as the tween ended. tests/test.py timed out waiting for `environment.state.lamps===1`. Fixed by refreshing until `state.lamps` equals the eased value.
 2. Keys were swallowed after choosing a place. The keyboard handler ignores keys while a `select` has focus. An instantly hidden menu lost focus at once. A fading one kept it for 140 ms, so W pressed straight after a choice did nothing (tests/test.py line 36). `hide()` now blurs any focused element inside the panel when the fade starts.
 
+3. Fades took minutes on slow frames. GSAP's default lag smoothing (`lagSmoothing(500, 33)`) counts any frame longer than 500 ms as 33 ms. The software path draws one frame every few seconds, so the 0.35 s loading-cover fade needed about eleven frames. The page then reported ready only after several minutes, which made pipelines/registers.py time out at 400 s. `gsap.ticker.lagSmoothing(0)` in src/transitions.ts makes fades follow wall-clock time. After the fix, the same headless page was ready 179 s after loading, and registers.py completed. On a normal display frames are far below 500 ms, so the setting changes nothing there.
+
 ## Checks run
 
 - `npx tsc` and `npm test`: pass.

@@ -1,0 +1,15 @@
+{
+ "engine": "CYCLES",
+ "frames_per_camera": 1,
+ "device": "CPU",
+ "res": [
+  560,
+  350
+ ],
+ "view": "AgX",
+ "ok": true,
+ "files": [
+  "reports\\BLENDER_REFERENCE_RENDERS\\study-reference.png"
+ ],
+ "sec_per_image": 147.269
+}

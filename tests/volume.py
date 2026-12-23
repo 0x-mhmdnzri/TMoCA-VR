@@ -10,7 +10,7 @@ with sync_playwright() as pw:
  b=pw.chromium.launch(channel='chrome',headless=True,args=[] if gpu else ['--enable-unsafe-swiftshader','--use-angle=swiftshader']);p=b.new_page(viewport=dict(width=800,height=512));p.set_default_timeout(300000);errors=[]
  if not gpu:p.add_init_script("const o=WebGL2RenderingContext.prototype.getParameter;WebGL2RenderingContext.prototype.getParameter=function(x){return x===37446?'Test GPU':o.call(this,x)}")
  p.on('pageerror',lambda e:errors.append(str(e)));p.on('console',lambda m:errors.append(m.text[:300]) if m.type=='error' and 'ERR_FAILED' not in m.text else None)
- p.route('**/*open-meteo*/**',lambda r:r.abort());p.goto('http://127.0.0.1:5186',wait_until='domcontentloaded');p.wait_for_function("window.stats&&document.querySelector('#meter').hidden")
+ p.route('**/*open-meteo*/**',lambda r:r.abort());p.goto(__import__('os').environ.get('TMOCA_URL','http://127.0.0.1:5186'),wait_until='domcontentloaded');p.wait_for_function("window.stats&&document.querySelector('#meter').hidden")
  if gpu:
   device=p.evaluate("""()=>{const g=document.querySelector('canvas').getContext('webgl2')
    return g.getParameter(g.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL)}""")

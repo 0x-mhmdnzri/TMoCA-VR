@@ -25,7 +25,9 @@
    "fit": "frame",
    "artworkId": "placeholder-1",
    "plaqueId": "G2-01-P",
-   "lightIds": [],
+   "lightIds": [
+    93
+   ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
   },
@@ -52,7 +54,7 @@
    "artworkId": "placeholder-6",
    "plaqueId": "G2-02-P",
    "lightIds": [
-    93
+    94
    ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
@@ -80,7 +82,7 @@
    "artworkId": "placeholder-3",
    "plaqueId": "G2-03-P",
    "lightIds": [
-    94
+    95
    ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
@@ -135,7 +137,9 @@
    "fit": "frame",
    "artworkId": "placeholder-5",
    "plaqueId": "G2-05-P",
-   "lightIds": [],
+   "lightIds": [
+    548
+   ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
   },
@@ -161,7 +165,9 @@
    "fit": "frame",
    "artworkId": "placeholder-2",
    "plaqueId": "G2-06-P",
-   "lightIds": [],
+   "lightIds": [
+    89
+   ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
   },
@@ -188,7 +194,7 @@
    "artworkId": "placeholder-7",
    "plaqueId": "G2-07-P",
    "lightIds": [
-    89
+    90
    ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
@@ -216,7 +222,7 @@
    "artworkId": "placeholder-4",
    "plaqueId": "G2-08-P",
    "lightIds": [
-    90
+    91
    ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
@@ -271,7 +277,9 @@
    "fit": "frame",
    "artworkId": "placeholder-7",
    "plaqueId": "G2-10-P",
-   "lightIds": [],
+   "lightIds": [
+    549
+   ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
   },
@@ -297,7 +305,9 @@
    "fit": "frame",
    "artworkId": "placeholder-4",
    "plaqueId": "G2-11-P",
-   "lightIds": [],
+   "lightIds": [
+    550
+   ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
   },
@@ -351,7 +361,9 @@
    "fit": "frame",
    "artworkId": "placeholder-6",
    "plaqueId": "G2-13-P",
-   "lightIds": [],
+   "lightIds": [
+    106
+   ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
   },
@@ -377,7 +389,9 @@
    "fit": "frame",
    "artworkId": "placeholder-3",
    "plaqueId": "G2-14-P",
-   "lightIds": [],
+   "lightIds": [
+    107
+   ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
   },
@@ -404,7 +418,7 @@
    "artworkId": "placeholder-8",
    "plaqueId": "G2-15-P",
    "lightIds": [
-    116
+    551
    ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
@@ -431,7 +445,9 @@
    "fit": "frame",
    "artworkId": "placeholder-5",
    "plaqueId": "G2-16-P",
-   "lightIds": [],
+   "lightIds": [
+    552
+   ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
   },
@@ -457,7 +473,9 @@
    "fit": "frame",
    "artworkId": "placeholder-3",
    "plaqueId": "G3-01-P",
-   "lightIds": [],
+   "lightIds": [
+    121
+   ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
   },
@@ -484,7 +502,7 @@
    "artworkId": "placeholder-8",
    "plaqueId": "G3-02-P",
    "lightIds": [
-    121
+    122
    ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
@@ -512,7 +530,7 @@
    "artworkId": "placeholder-5",
    "plaqueId": "G3-03-P",
    "lightIds": [
-    122
+    123
    ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
@@ -567,7 +585,9 @@
    "fit": "frame",
    "artworkId": "placeholder-7",
    "plaqueId": "G3-05-P",
-   "lightIds": [],
+   "lightIds": [
+    553
+   ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
   },
@@ -593,7 +613,9 @@
    "fit": "frame",
    "artworkId": "placeholder-4",
    "plaqueId": "G3-06-P",
-   "lightIds": [],
+   "lightIds": [
+    117
+   ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
   },
@@ -703,7 +725,9 @@
    "fit": "frame",
    "artworkId": "placeholder-1",
    "plaqueId": "G3-10-P",
-   "lightIds": [],
+   "lightIds": [
+    554
+   ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
   },
@@ -729,7 +753,9 @@
    "fit": "frame",
    "artworkId": "placeholder-6",
    "plaqueId": "G3-11-P",
-   "lightIds": [],
+   "lightIds": [
+    555
+   ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
   },
@@ -755,7 +781,9 @@
    "fit": "frame",
    "artworkId": "placeholder-3",
    "plaqueId": "G3-12-P",
-   "lightIds": [],
+   "lightIds": [
+    151
+   ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
   },
@@ -809,7 +837,9 @@
    "fit": "frame",
    "artworkId": "placeholder-5",
    "plaqueId": "G4-02-P",
-   "lightIds": [],
+   "lightIds": [
+    169
+   ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
   },
@@ -836,7 +866,7 @@
    "artworkId": "placeholder-2",
    "plaqueId": "G4-03-P",
    "lightIds": [
-    169
+    170
    ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
@@ -863,7 +893,9 @@
    "fit": "frame",
    "artworkId": "placeholder-7",
    "plaqueId": "G4-04-P",
-   "lightIds": [],
+   "lightIds": [
+    171
+   ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
   },
@@ -917,7 +949,9 @@
    "fit": "frame",
    "artworkId": "placeholder-2",
    "plaqueId": "G4-06-P",
-   "lightIds": [],
+   "lightIds": [
+    556
+   ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
   },
@@ -943,7 +977,9 @@
    "fit": "frame",
    "artworkId": "placeholder-7",
    "plaqueId": "G4-07-P",
-   "lightIds": [],
+   "lightIds": [
+    165
+   ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
   },
@@ -970,7 +1006,7 @@
    "artworkId": "placeholder-4",
    "plaqueId": "G4-08-P",
    "lightIds": [
-    165
+    166
    ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
@@ -997,7 +1033,9 @@
    "fit": "frame",
    "artworkId": "placeholder-1",
    "plaqueId": "G4-09-P",
-   "lightIds": [],
+   "lightIds": [
+    167
+   ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
   },
@@ -1051,7 +1089,9 @@
    "fit": "frame",
    "artworkId": "placeholder-3",
    "plaqueId": "G4-11-P",
-   "lightIds": [],
+   "lightIds": [
+    557
+   ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
   },
@@ -1077,7 +1117,9 @@
    "fit": "frame",
    "artworkId": "placeholder-8",
    "plaqueId": "G4-12-P",
-   "lightIds": [],
+   "lightIds": [
+    558
+   ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
   },
@@ -1103,7 +1145,9 @@
    "fit": "frame",
    "artworkId": "placeholder-6",
    "plaqueId": "G4-13-P",
-   "lightIds": [],
+   "lightIds": [
+    178
+   ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
   },
@@ -1129,7 +1173,9 @@
    "fit": "frame",
    "artworkId": "placeholder-3",
    "plaqueId": "G4-14-P",
-   "lightIds": [],
+   "lightIds": [
+    179
+   ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
   },
@@ -1155,7 +1201,9 @@
    "fit": "frame",
    "artworkId": "placeholder-8",
    "plaqueId": "G4-15-P",
-   "lightIds": [],
+   "lightIds": [
+    559
+   ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
   },
@@ -1181,7 +1229,9 @@
    "fit": "frame",
    "artworkId": "placeholder-5",
    "plaqueId": "G4-16-P",
-   "lightIds": [],
+   "lightIds": [
+    560
+   ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
   },
@@ -1263,7 +1313,9 @@
    "fit": "frame",
    "artworkId": "placeholder-4",
    "plaqueId": "G5-03-P",
-   "lightIds": [],
+   "lightIds": [
+    561
+   ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
   },
@@ -1541,7 +1593,9 @@
    "fit": "frame",
    "artworkId": "placeholder-8",
    "plaqueId": "G6-01-P",
-   "lightIds": [],
+   "lightIds": [
+    241
+   ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
   },
@@ -1568,7 +1622,7 @@
    "artworkId": "placeholder-5",
    "plaqueId": "G6-02-P",
    "lightIds": [
-    241
+    242
    ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
@@ -1596,7 +1650,7 @@
    "artworkId": "placeholder-2",
    "plaqueId": "G6-03-P",
    "lightIds": [
-    242
+    243
    ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
@@ -1651,7 +1705,9 @@
    "fit": "frame",
    "artworkId": "placeholder-4",
    "plaqueId": "G6-05-P",
-   "lightIds": [],
+   "lightIds": [
+    562
+   ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
   },
@@ -1677,7 +1733,9 @@
    "fit": "frame",
    "artworkId": "placeholder-1",
    "plaqueId": "G6-06-P",
-   "lightIds": [],
+   "lightIds": [
+    237
+   ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
   },
@@ -1704,7 +1762,7 @@
    "artworkId": "placeholder-6",
    "plaqueId": "G6-07-P",
    "lightIds": [
-    237
+    238
    ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
@@ -1732,7 +1790,7 @@
    "artworkId": "placeholder-3",
    "plaqueId": "G6-08-P",
    "lightIds": [
-    238
+    239
    ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
@@ -1787,7 +1845,9 @@
    "fit": "frame",
    "artworkId": "placeholder-6",
    "plaqueId": "G6-10-P",
-   "lightIds": [],
+   "lightIds": [
+    563
+   ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
   },
@@ -1813,7 +1873,9 @@
    "fit": "frame",
    "artworkId": "placeholder-3",
    "plaqueId": "G6-11-P",
-   "lightIds": [],
+   "lightIds": [
+    564
+   ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
   },
@@ -1839,7 +1901,9 @@
    "fit": "frame",
    "artworkId": "placeholder-8",
    "plaqueId": "G6-12-P",
-   "lightIds": [],
+   "lightIds": [
+    565
+   ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
   },
@@ -2202,7 +2266,7 @@
    "artworkId": "placeholder-3",
    "plaqueId": "G9-03-P",
    "lightIds": [
-    377
+    329
    ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
@@ -2230,7 +2294,7 @@
    "artworkId": "placeholder-8",
    "plaqueId": "G9-04-P",
    "lightIds": [
-    380
+    332
    ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
@@ -2313,7 +2377,9 @@
    "fit": "frame",
    "artworkId": "placeholder-7",
    "plaqueId": "G9-07-P",
-   "lightIds": [],
+   "lightIds": [
+    326
+   ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
   },
@@ -2396,7 +2462,7 @@
    "artworkId": "placeholder-6",
    "plaqueId": "G9-10-P",
    "lightIds": [
-    373
+    336
    ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"
@@ -2424,7 +2490,7 @@
    "artworkId": "placeholder-4",
    "plaqueId": "G9-11-P",
    "lightIds": [
-    329
+    330
    ],
    "isEnabled": true,
    "layer": "VERIFIED_ARCHITECTURE"

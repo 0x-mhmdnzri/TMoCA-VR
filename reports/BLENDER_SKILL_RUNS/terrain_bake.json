@@ -1,0 +1,9 @@
+{
+ "ok": true,
+ "device": "CPU",
+ "extrusion": 437.17457,
+ "res": 1024,
+ "maps": {
+  "ao": "//tochal_maps\\T_Terrain_AO.png"
+ }
+}

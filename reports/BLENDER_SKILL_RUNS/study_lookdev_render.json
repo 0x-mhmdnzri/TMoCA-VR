@@ -1,0 +1,15 @@
+{
+ "engine": "CYCLES",
+ "frames_per_camera": 1,
+ "device": "CPU",
+ "res": [
+  960,
+  540
+ ],
+ "view": "AgX",
+ "ok": true,
+ "files": [
+  "reports\\BLENDER_REFERENCE_RENDERS\\stone-lookdev.png"
+ ],
+ "sec_per_image": 27.621
+}

@@ -19,7 +19,7 @@ with sync_playwright() as pw:
   p.on('console',lambda m:errors.append(m.text[:900]) if m.type=='error' else None)
   if mode=='pbr':
    p.route('**/src/device.ts*',lambda r:r.fulfill(content_type='application/javascript',body='export const software=false'))
-  p.goto('http://127.0.0.1:5186/?inspect',wait_until='commit')
+  p.goto(__import__('os').environ.get('TMOCA_URL','http://127.0.0.1:5186')+'/?inspect',wait_until='commit')
   p.wait_for_function('window.stats&&document.querySelector("#meter").hidden',timeout=120000)
   p.evaluate('Object.assign(stops,{west:[37,0,4,Math.PI*1.25]})')
   for k in ['alborz','air','west','entry','1','pool','5','9','court','garden']:

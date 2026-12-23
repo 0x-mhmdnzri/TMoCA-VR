@@ -1,8 +1,1567 @@
 گرفیفای پروژه رو آپدیت کن و تسکی که بهت دادم با استفاده از مهارت هایی که برات در .agent/skills مشخص کردم انجام بده با کمترین توکن سوزی(سلسله استفاده از مهارت ها باید بگونه ای باشه که برای انجام این تسک کمترین توکن رو مصرف کنی
 دیتاست اینجاست
-~/Downloads/Ar-1/TMoCA
+# TMoCA — Extreme Cinematic Photorealism, Environmental Authenticity & Natural Interaction Overhaul
 
-run project and fix bugs in the branch then commit changes and merge it to main and fix confilicts then develop:
+## 1. Role and Responsibilities
+
+Act as a Principal AAA Graphics Engineer, Senior Blender Environment Artist, Photogrammetry Specialist, Architectural Visualization Expert, Physically Based Rendering Engineer, Three.js Architect, WebXR Specialist, and Interaction Motion Engineer.
+
+Your mission is to radically improve the existing Tehran Museum of Contemporary Art digital twin until its visual appearance, environmental behavior, architectural fidelity, and interaction quality become as close to physical reality as technically achievable.
+
+The final product must remain a fully interactive, explorable Three.js and WebXR environment.
+
+Do not replace the interactive experience with prerecorded videos, cinematic sequences, or static rendered images.
+
+---
+
+## 2. Critical Definition of Cinematic Realism
+
+The term "cinematic" in this project refers exclusively to the quality of visual realism, physical accuracy, environmental authenticity, material fidelity, lighting, spatial depth, and perceptual immersion.
+
+It does NOT mean:
+
+- Cinematic videos
+- Prerecorded camera sequences
+- Animated trailers
+- Forced camera movements
+- Scripted camera paths
+- Movie-style transitions
+- Cinematic black bars
+- Artificial depth of field
+- Excessive motion blur
+- Dramatic color grading
+- Artificial lens flares
+- Stylized environmental effects
+- Forced camera framing
+- Restricting user exploration
+
+The user must remain in complete control of navigation and exploration.
+
+The environment must look natural from every possible viewing angle, not only from carefully selected cinematic camera positions.
+
+The primary objective is perceptual authenticity.
+
+The visitor should progressively stop perceiving the environment as a computer-generated scene and begin experiencing it as a physical architectural space.
+
+Use the visual quality of next-generation AAA environments, high-end Unreal Engine architectural visualization, and professional photographic rendering as quality benchmarks.
+
+Do not imitate their artistic filters or cinematic presentation techniques.
+
+Reproduce their environmental realism.
+
+---
+
+## 3. Mandatory Local Skill Discovery and Execution
+
+The following skills are already installed inside the project's `.agents` directory.
+
+Before implementing any changes:
+
+1. Recursively inspect the `.agents` directory.
+2. Locate the exact directory of every required skill.
+3. Read every corresponding `SKILL.md` completely.
+4. Inspect the associated `agents`, `scripts`, `references`, `assets`, and `evals` directories where available.
+5. Identify supported workflows, executable scripts, prerequisites, and validation mechanisms.
+6. Verify compatibility with the installed Blender version and project dependencies.
+7. Execute relevant skill workflows rather than merely referencing their names.
+8. Record which skills and scripts were actually used.
+
+Do not invent skill commands, capabilities, or script arguments.
+
+The installed skill documentation is the authoritative source for their usage.
+
+### Mandatory Skills
+
+- `blender-asset-qa`
+- `blender-camera-framing`
+- `blender-core`
+- `blender-environment-kits`
+- `blender-export-pipelines`
+- `blender-game-optimization`
+- `blender-image-to-3d`
+- `blender-lighting-lookdev`
+- `blender-pbr-materials`
+- `blender-rendering`
+- `blender-texture-baking`
+
+Use all eleven skills where applicable.
+
+If a particular script is incompatible with the installed Blender version, investigate the incompatibility and use a supported alternative.
+
+Do not silently skip a required skill.
+
+---
+
+## 4. Skill Responsibility Matrix
+
+Use the installed skills according to the following intended responsibilities, subject to their actual documented capabilities.
+
+### blender-core
+
+Use as the foundational Blender automation and asset production workflow.
+
+Apply it to:
+
+- Scene inspection
+- Geometry processing
+- Mesh reconstruction
+- Transform normalization
+- Scene organization
+- Object hierarchy
+- Architectural modeling
+- Modifier management
+- Asset generation
+- Blender Python automation
+
+### blender-image-to-3d
+
+Use for photographic reference analysis and image-driven reconstruction.
+
+Apply it to:
+
+- Reference image processing
+- Multi-view reconstruction
+- Architectural object reconstruction
+- Image-to-mesh workflows
+- Surface geometry recovery
+- Photographic texture projection
+- Missing-view reconstruction
+- Object silhouette matching
+
+Never represent inferred geometry as directly measured geometry.
+
+### blender-environment-kits
+
+Use for environmental asset production and coherent architectural assembly.
+
+Apply it to:
+
+- Museum surroundings
+- Interior architectural components
+- Exterior architectural components
+- Vegetation
+- Urban structures
+- Ground surfaces
+- Environmental props
+- Architectural details
+- Modular environment construction
+
+Modular production must not result in visibly repetitive or generic environments.
+
+### blender-pbr-materials
+
+Use to reconstruct physically plausible material behavior.
+
+Apply it to:
+
+- Concrete
+- Stone
+- Plaster
+- Asphalt
+- Wood
+- Metal
+- Glass
+- Paint
+- Soil
+- Vegetation
+- Artwork canvas
+- Architectural finishes
+
+### blender-lighting-lookdev
+
+Use for physically grounded lighting development and material appearance validation.
+
+Apply it to:
+
+- Architectural illumination
+- Natural sunlight
+- Skylights
+- Halogen-like spotlights
+- Global illumination
+- Reflections
+- Exposure
+- Color management
+- Material-light interaction
+
+### blender-texture-baking
+
+Use for high-fidelity transfer of surface information into Three.js-compatible assets.
+
+Apply it to:
+
+- Normal maps
+- Ambient occlusion
+- Height information
+- Material channels
+- Static indirect lighting
+- High-poly to runtime mesh baking
+- Surface detail preservation
+
+### blender-rendering
+
+Use to produce high-quality offline reference renders.
+
+Use Blender Cycles where supported to establish a physically grounded visual benchmark for the Three.js runtime.
+
+### blender-camera-framing
+
+Use exclusively for reference-camera calibration, photographic comparison, and visual validation.
+
+Do not use this skill to impose cinematic camera movements or restrict the visitor's perspective.
+
+### blender-export-pipelines
+
+Use to transfer Blender assets into the existing Three.js environment.
+
+Preserve material behavior, geometry, texture fidelity, scale, hierarchy, and metadata.
+
+### blender-asset-qa
+
+Use to inspect and validate every significant generated or modified asset.
+
+### blender-game-optimization
+
+Use to identify runtime bottlenecks and improve rendering efficiency without sacrificing visual fidelity.
+
+Do not use optimization as justification for reducing master asset quality.
+
+---
+
+## 5. Absolute Quality-First Policy
+
+During this development phase, prioritize visual fidelity over arbitrary performance targets.
+
+Do not impose artificial limits on:
+
+- Polygon counts
+- Master texture resolution
+- Geometry complexity
+- Material complexity
+- Number of architectural details
+- Number of environmental assets
+- Offline rendering samples
+- Photogrammetry reconstruction density
+- Terrain resolution
+- Lighting complexity
+
+Maintain a dedicated quality profile:
+
+CINEMATIC_PHOTOREALISM_ULTRA
+
+Preserve full-quality master assets.
+
+Create runtime derivatives only when technically necessary.
+
+Do not automatically downgrade textures, remove geometry, or simplify materials based on device performance in this profile.
+
+However, respect actual browser, GPU, texture-size, memory, and rendering API limitations.
+
+Where a hardware limit prevents direct rendering, implement an appropriate technical solution:
+
+- Tiled textures
+- Virtual texturing
+- Texture streaming
+- Spatial partitioning
+- Hierarchical asset loading
+- Multi-resolution asset representations
+- High-precision rendering
+- Separate offline reference rendering
+
+Do not pretend that hardware limitations do not exist.
+
+The requirement is to avoid unnecessary quality compromises, not to ignore physical execution constraints.
+
+---
+
+## 6. Mandatory Existing Environment Audit
+
+Before creating new assets, inspect the complete existing project.
+
+Audit:
+
+- Scene architecture
+- Three.js renderer
+- WebXR implementation
+- Geometry
+- Materials
+- Textures
+- Lighting
+- Shadows
+- Reflections
+- Camera
+- Movement system
+- Collision detection
+- Environmental assets
+- Vegetation
+- Terrain
+- Mountain geometry
+- Atmospheric scattering
+- Day-night cycle
+- Artwork interactions
+- Post-processing
+- Asset loading
+- Existing animations
+- Existing transition systems
+
+Identify every visual characteristic that makes the environment appear computer-generated.
+
+Specifically investigate:
+
+- Perfectly flat surfaces
+- Excessively sharp architectural edges
+- Uniform roughness
+- Repetitive textures
+- Artificial material colors
+- Plastic-looking concrete
+- Low-resolution textures
+- Incorrect physical scale
+- Simplified geometry
+- Missing contact shadows
+- Unrealistic reflections
+- Artificial ambient illumination
+- Incorrect light falloff
+- Unnatural vegetation
+- Missing construction details
+- Insufficient environmental depth
+- Robotic movement
+- Abrupt interaction transitions
+- Visible asset-loading transitions
+
+Capture baseline screenshots before making modifications.
+
+Do not rebuild working systems unnecessarily.
+
+Improve the existing implementation without introducing architectural or functional regressions.
+
+---
+
+## 7. Autonomous Photographic Research
+
+Conduct another comprehensive internet research and photographic reference acquisition pass.
+
+Do not rely exclusively on the previously collected dataset.
+
+Research high-resolution photographs of:
+
+- Museum exterior
+- Museum interior
+- Every documented gallery
+- Central spiral ramp
+- Architectural curves
+- Skylights
+- Ceilings
+- Flooring
+- Walls
+- Doors
+- Construction joints
+- Lighting fixtures
+- Artwork frames
+- Museum entrance
+- Surrounding streets
+- Asphalt
+- Pavement
+- Trees
+- Grass
+- Surrounding buildings
+- Sculpture garden
+- Tehran skyline
+- Alborz mountain range
+
+Use publicly accessible sources and appropriately licensed photographic material.
+
+Respect source permissions and acquisition restrictions.
+
+Download permitted original-resolution images.
+
+Automatically classify and label every newly acquired reference.
+
+Record:
+
+- Source URL
+- Author
+- License
+- Architectural location
+- Spatial level
+- Camera angle
+- Material category
+- Lighting condition
+- Geometry reconstruction suitability
+- Texture reconstruction suitability
+- Confidence level
+
+Use newly acquired photographic evidence to improve actual scene assets.
+
+Downloading images alone does not satisfy this requirement.
+
+---
+
+## 8. Reference-Driven Architectural Reconstruction
+
+Reconstruct the museum according to photographic evidence and available architectural documentation.
+
+Use Blender and the installed image-to-3D workflows to correct inaccurate architectural geometry.
+
+Pay particular attention to:
+
+- Wall thickness
+- Floor elevations
+- Ceiling heights
+- Architectural proportions
+- Curved walls
+- Ramp curvature
+- Skylight geometry
+- Roof profiles
+- Door dimensions
+- Window dimensions
+- Structural columns
+- Architectural openings
+- Surface transitions
+- Handrails
+- Construction joints
+
+Use parametric curves, Bézier curves, B-splines, NURBS, and appropriate surface reconstruction techniques where necessary.
+
+Do not approximate complex architectural curves using visibly segmented polygons.
+
+Every curved surface must maintain natural silhouette continuity and physically plausible shading.
+
+Compare geometry against multiple reference viewpoints.
+
+Do not optimize geometry for a single camera angle.
+
+Preserve all existing documented interior and exterior spaces.
+
+Complete previously missing spaces using verified references where available.
+
+Keep undocumented architectural interpretations clearly distinguishable from verified reconstruction.
+
+---
+
+## 9. Eliminate Computer-Generated Surface Appearance
+
+Every visible surface must receive individual material and geometric attention.
+
+Real-world surfaces are rarely mathematically perfect.
+
+Reconstruct physically appropriate:
+
+- Micro-bevels
+- Surface pores
+- Fine scratches
+- Material grain
+- Subtle edge wear
+- Construction seams
+- Surface irregularities
+- Natural discoloration
+- Material transitions
+- Small geometric imperfections
+- Local roughness variation
+
+Do not add arbitrary dirt, damage, or excessive weathering.
+
+Imperfections must correspond to the actual material, architectural context, and photographic evidence.
+
+Use physical geometry when surface depth affects:
+
+- Silhouette
+- Parallax
+- Contact shadows
+- Light occlusion
+- Reflections
+
+Use normal and displacement maps where appropriate.
+
+Do not rely exclusively on flat color textures.
+
+---
+
+## 10. Extreme Multi-Scale PBR Material Reconstruction
+
+Use `blender-pbr-materials` and `blender-texture-baking` to rebuild the material library.
+
+Every significant material must support appropriate physical channels:
+
+- Base color
+- Normal
+- Detail normal
+- Roughness
+- Metalness
+- Ambient occlusion
+- Height
+- Displacement
+- Specular response
+- Anisotropy
+- Transmission
+- Index of refraction
+- Thickness
+- Clearcoat where physically appropriate
+
+Develop three independent scales of material detail.
+
+### Macro Scale
+
+- Large color variations
+- Architectural material regions
+- Natural aging patterns
+- Broad surface variation
+- Construction differences
+
+### Medium Scale
+
+- Stone grain
+- Concrete formwork
+- Surface seams
+- Wood fibers
+- Asphalt aggregate
+- Tile patterns
+- Material patches
+
+### Micro Scale
+
+- Concrete pores
+- Fine scratches
+- Microscopic roughness
+- Mineral particles
+- Paint grain
+- Tiny surface irregularities
+
+Use physically meaningful texel density.
+
+Evaluate 4K, 8K, 16K, and higher-resolution master textures where authentic source information justifies them.
+
+Use UDIM workflows and tiled material systems where appropriate.
+
+Do not artificially upscale low-resolution photographs and claim that genuine surface information has increased.
+
+Avoid texture repetition through multi-scale blending and world-space variation.
+
+---
+
+## 11. Physically Accurate Texture Acquisition
+
+Extract material information from photographic references using appropriate image-processing workflows.
+
+Evaluate:
+
+- Perspective rectification
+- Multi-view texture projection
+- Photometric calibration
+- Exposure normalization
+- White balance correction
+- Semantic segmentation
+- Shadow separation
+- De-lighting
+- Seam correction
+- UV optimization
+- High-resolution texture baking
+
+Do not permanently bake directional shadows or specular highlights into base-color textures when they conflict with dynamic lighting.
+
+Separate authentic photographic data from synthesized texture completion.
+
+Maintain traceability between source photographs and generated material assets.
+
+---
+
+## 12. Interior Architectural Micro-Detail
+
+Every interior space must appear physically constructed rather than procedurally generated.
+
+Inspect and reconstruct:
+
+- Wall-to-floor connections
+- Wall-to-ceiling connections
+- Door frames
+- Door thickness
+- Handles
+- Hinges
+- Window frames
+- Glass thickness
+- Baseboards
+- Floor joints
+- Stone seams
+- Architectural recesses
+- Ceiling fixtures
+- Lighting housings
+- Handrails
+- Mounting hardware
+- Artwork frame depth
+- Museum information plaques
+
+Correct visible floating objects, intersecting geometry, impossible structural connections, and missing contact shadows.
+
+Every object must appear physically attached to or supported by its surroundings.
+
+The environment must remain convincing when inspected from close distances.
+
+---
+
+## 13. Exterior Environmental Authenticity
+
+Use `blender-environment-kits` to substantially improve exterior environmental complexity.
+
+Reconstruct the actual visual characteristics of the museum surroundings.
+
+Improve:
+
+- Architectural facades
+- Concrete and stone
+- Entrance areas
+- Roads
+- Asphalt
+- Road markings
+- Curbs
+- Pavement
+- Trees
+- Grass
+- Soil
+- Surrounding buildings
+- Rooftops
+- Distant urban structures
+- Mountain terrain
+
+Avoid generic environment packs when authentic references are available.
+
+Do not add NPCs, crowds, fictional characters, decorative traffic, or unrelated environmental objects.
+
+The environment itself must communicate realism.
+
+---
+
+## 14. Photorealistic Vegetation
+
+Rebuild artificial-looking vegetation.
+
+Trees must contain physically believable:
+
+- Trunk geometry
+- Bark displacement
+- Root transitions
+- Branch hierarchy
+- Secondary branches
+- Fine twigs
+- Leaf clusters
+- Individual leaf geometry where visually justified
+- Natural canopy asymmetry
+- Leaf orientation variation
+- Leaf translucency
+- Subsurface scattering approximations
+- Natural shadow patterns
+
+Avoid identical tree instances with obvious repeated silhouettes.
+
+Use actual photographs to determine species and visual characteristics where possible.
+
+Grass must contain:
+
+- Natural blade variation
+- Height variation
+- Color variation
+- Density variation
+- Directional variation
+- Ground interaction
+- Physically plausible translucency
+
+Vegetation motion must remain subtle, irregular, and consistent with environmental wind conditions.
+
+Do not create synchronized oscillation across all vegetation.
+
+---
+
+## 15. Photorealistic Asphalt and Ground Surfaces
+
+Reconstruct asphalt and pedestrian surfaces using photographic material references.
+
+Include:
+
+- Aggregate geometry
+- Mineral particles
+- Asphalt grain
+- Natural roughness
+- Surface variation
+- Subtle surface depressions
+- Appropriate road wear
+- Physical curb geometry
+- Pavement joints
+- Road marking thickness
+- Natural road marking deterioration where documented
+
+Road markings must appear painted onto real asphalt.
+
+They must not resemble perfectly clean floating geometric strips.
+
+Maintain physically plausible ground contact and shadow behavior.
+
+---
+
+## 16. Extreme Environmental Depth
+
+Preserve and improve the existing geographical depth system.
+
+The exterior must communicate a continuous real-world environment extending many kilometers beyond the museum.
+
+Maintain distinct geographical layers:
+
+- Immediate foreground
+- Museum surroundings
+- Nearby architecture
+- Intermediate urban environment
+- Distant cityscape
+- Foothills
+- Alborz mountain range
+- Atmospheric horizon
+- Effectively infinite sky
+
+Use actual geographical elevation data where available.
+
+Do not replace distant terrain with flat mountain images.
+
+Preserve:
+
+- Accurate mountain silhouettes
+- Geological ridges
+- Valleys
+- Terrain self-shadowing
+- Rock formations
+- Seasonal snow
+- Natural terrain variation
+- Geographically meaningful scale
+
+Maintain exceptionally clean atmospheric conditions in the existing crystal-clear environment profile.
+
+Preserve subtle physically based aerial perspective.
+
+Do not use artificial fog or background blur to conceal missing environmental details.
+
+---
+
+## 17. Physically Based Architectural Lighting
+
+Use `blender-lighting-lookdev` and `blender-rendering` to establish physically grounded lighting reference scenes.
+
+Reconstruct the interaction of light with actual museum architecture.
+
+Evaluate:
+
+- Direct illumination
+- Indirect illumination
+- Multi-bounce light transport
+- Diffuse reflection
+- Specular reflection
+- Contact shadows
+- Light occlusion
+- Color bleeding
+- Light attenuation
+- Surface roughness response
+- Architectural shadow patterns
+
+Use physically plausible light intensities and color temperatures.
+
+Reproduce the exact documented positions and directions of:
+
+- Skylights
+- Architectural spotlights
+- Projectors
+- Halogen-like fixtures
+- Gallery accent lighting
+- Exterior lighting
+
+Do not use excessive ambient lighting to hide incomplete global illumination.
+
+The lighting must reveal architectural and material details rather than conceal them.
+
+---
+
+## 18. Natural Light Beams and Radiance
+
+Preserve and improve the existing volumetric lighting system.
+
+Implement physically plausible:
+
+- Sunlight entering through architectural openings
+- Subtle volumetric light shafts
+- Projector illumination
+- Halogen-like spotlight beams
+- Atmospheric scattering
+- Light occlusion
+- Natural glare
+- Controlled highlight diffusion
+
+Every light beam must originate from a corresponding physical light source.
+
+Avoid decorative transparent cone meshes.
+
+Do not make the museum appear filled with smoke.
+
+Visible beams must respond naturally to:
+
+- Light intensity
+- Viewing direction
+- Participating media density
+- Architectural occlusion
+- Beam angle
+- Distance
+
+---
+
+## 19. Offline Path-Traced Reference Rendering
+
+Use Blender Cycles as an offline visual reference renderer where supported.
+
+Produce high-quality reference renders of representative museum locations.
+
+Include:
+
+- Museum entrance
+- Exterior architecture
+- Central spiral ramp
+- Main atrium
+- Individual galleries
+- Curved architectural surfaces
+- Artwork display walls
+- Skylight illumination
+- Interior corridors
+- Exterior vegetation
+- Distant mountain views
+
+Evaluate high sample counts, multiple light bounces, high-quality denoising, and physically grounded color management.
+
+Use these renders as quality references for the Three.js runtime.
+
+Do not substitute offline renders for the interactive environment.
+
+The purpose of Blender rendering is to establish a reference against which real-time rendering deficiencies can be identified and corrected.
+
+---
+
+## 20. Blender-to-Three.js High-Fidelity Asset Pipeline
+
+Use `blender-export-pipelines` to implement a reliable production pipeline.
+
+Evaluate glTF and GLB as primary runtime asset formats.
+
+Preserve:
+
+- Physical scale
+- Coordinate orientation
+- Object transforms
+- Scene hierarchy
+- Material assignments
+- UV channels
+- Vertex normals
+- Tangents
+- Texture maps
+- Geometry detail
+- Artwork anchors
+- Lighting metadata
+- Collision geometry
+- Semantic object identifiers
+
+Where Blender shader nodes cannot be represented directly in glTF, bake or reproduce their visual behavior using supported Three.js materials and custom shaders.
+
+Do not assume Blender materials automatically produce identical results in Three.js.
+
+Validate exported assets against their Blender reference appearance.
+
+Preserve `.blend` master files and original texture assets separately.
+
+---
+
+## 21. GSAP Installation and Integration
+
+Install GSAP as a production dependency using the package manager already used by the project.
+
+Inspect the existing package manifest and lockfile before installation.
+
+Use the appropriate command:
+
+```bash
+npm install gsap
+```
+
+Or:
+
+```bash
+pnpm add gsap
+```
+
+Or:
+
+```bash
+yarn add gsap
+```
+
+Do not mix package managers.
+
+Use GSAP as the centralized animation and transition orchestration system where appropriate.
+
+Audit all existing abrupt, inconsistent, or visually mechanical transitions.
+
+Replace unsuitable animation implementations with coherent GSAP-driven transitions.
+
+Do not install GSAP merely to add it to the dependency list.
+
+Integrate it into actual application behavior.
+
+---
+
+## 22. Natural Motion Philosophy
+
+The purpose of motion refinement is to make the platform feel physically natural and responsive.
+
+Do not make the environment feel like a cinematic presentation.
+
+Do not introduce unnecessary animations.
+
+Every movement must have a functional or physically plausible reason.
+
+Prioritize:
+
+- Continuous motion
+- Smooth acceleration
+- Smooth deceleration
+- Natural inertia
+- Predictable input response
+- Stable frame timing
+- Interruption handling
+- Natural transition continuity
+
+Avoid:
+
+- Robotic movement
+- Abrupt position changes
+- Artificial bouncing
+- Excessive easing
+- Delayed input response
+- Elastic camera motion
+- Forced camera rotation
+- Unnecessary camera shake
+- Artificial head movement
+
+Smoothness must not come at the cost of responsiveness.
+
+---
+
+## 23. Player Movement Refinement
+
+Audit the existing first-person movement controller.
+
+Improve:
+
+- Forward movement
+- Backward movement
+- Lateral movement
+- Direction changes
+- Acceleration
+- Deceleration
+- Walking speed transitions
+- Movement stopping
+- Collision response
+- Slope traversal
+- Ramp traversal
+- Stair traversal where applicable
+
+Use frame-rate-independent movement calculations.
+
+Use physically plausible velocity interpolation, damping, or critically damped spring behavior.
+
+Do not create a new GSAP tween on every animation frame or keyboard input update.
+
+Continuous player locomotion must remain controlled by the simulation and collision system.
+
+Use GSAP for discrete movement-state transitions and controlled non-physical presentation transitions where appropriate.
+
+Maintain immediate response to player input.
+
+Prevent:
+
+- Camera clipping
+- Wall penetration
+- Movement overshoot
+- Unnatural vertical jumps
+- Sliding after input release
+- Collision tunneling
+- Sudden movement speed changes
+
+The visitor must feel like a person walking through a real museum.
+
+---
+
+## 24. Camera Movement Refinement
+
+Improve desktop camera behavior while preserving full user control.
+
+Ensure:
+
+- Natural mouse-look response
+- Stable pointer-lock behavior
+- Smooth orientation changes
+- Consistent sensitivity
+- Quaternion-based rotation where appropriate
+- No rotation discontinuities
+- No artificial camera drift
+- No unexpected camera repositioning
+
+Do not use GSAP to delay or override direct mouse-look input.
+
+Do not apply automatic cinematic camera movements.
+
+Do not force the camera to face artworks when selected.
+
+Do not animate the camera simply because the visitor opens an information panel.
+
+In WebXR, never tween or override headset-tracked camera position, orientation, or projection matrices.
+
+Respect native head tracking.
+
+---
+
+## 25. GSAP Animation Architecture
+
+Create a centralized motion orchestration architecture adapted to the existing project.
+
+Evaluate components such as:
+
+- MotionSystem
+- AnimationRegistry
+- TransitionManager
+- InteractionMotionController
+- EnvironmentTransitionController
+- ArtworkInteractionAnimator
+- UITransitionController
+- MotionConfiguration
+- AnimationLifecycleManager
+
+Centralize:
+
+- Animation durations
+- Easing configurations
+- Transition policies
+- Animation cancellation
+- Animation interruption
+- Timeline ownership
+- Reduced-motion preferences
+- Resource cleanup
+
+Use GSAP timelines for coordinated transitions.
+
+Use `gsap.context()` where appropriate for component lifecycle management.
+
+Prevent duplicate timelines and uncontrolled concurrent tweens.
+
+Use explicit animation ownership.
+
+Kill or overwrite conflicting tweens when a new transition supersedes an existing transition.
+
+Ensure animation resources are released when objects, scenes, or UI components are disposed.
+
+---
+
+## 26. GSAP-Driven Interaction Refinement
+
+Use GSAP to improve appropriate discrete interactions.
+
+Examples include:
+
+- Opening artwork information panels
+- Closing artwork information panels
+- Museum plaque hover feedback
+- Artwork selection feedback
+- Settings panel transitions
+- Environmental control transitions
+- Lighting configuration changes
+- Weather profile transitions
+- Day-night simulation mode changes
+- Loading-state transitions
+- Scene readiness transitions
+- Optional object inspection controls
+
+Transitions must remain restrained and natural.
+
+Use short durations for ordinary interface interactions.
+
+Avoid game-like bounce effects, elastic effects, oversized scale changes, and exaggerated opacity animations.
+
+The interface must feel like a professional museum platform rather than a game menu.
+
+---
+
+## 27. Environmental Transition Smoothness
+
+Improve transitions between environmental states.
+
+Synchronize:
+
+- Sunlight intensity
+- Sky luminance
+- Atmospheric parameters
+- Cloud coverage
+- Environmental exposure
+- Artificial lighting intensity
+- Weather-related material parameters
+- Reflection state
+- Vegetation wind intensity
+
+Use GSAP to interpolate appropriate presentation parameters smoothly.
+
+Preserve the existing physically based environmental simulation as the authoritative source of astronomical and meteorological state.
+
+Do not tween the sun through physically incorrect positions.
+
+Do not independently animate shadows in ways that contradict actual light direction.
+
+Interpolate physical input parameters and allow dependent systems to update coherently.
+
+Prevent sudden changes in:
+
+- Sky color
+- Mountain illumination
+- Interior brightness
+- Material reflectivity
+- Weather appearance
+- Exposure
+
+---
+
+## 28. Natural Artwork Interaction
+
+Preserve the existing artwork hotspot and dynamic upload architecture.
+
+Improve the visual appearance of:
+
+- Artwork frames
+- Canvas surfaces
+- Protective glass
+- Wall mounting
+- Physical information plaques
+- Artwork illumination
+- Contact shadows
+
+Use GSAP for subtle interaction feedback and information-panel transitions.
+
+When a visitor selects a painting or its plaque:
+
+- Do not move the camera unexpectedly.
+- Do not rotate the visitor automatically.
+- Do not interrupt locomotion unnecessarily.
+- Do not apply excessive background blur.
+- Do not obscure the architectural environment.
+
+The information panel should appear naturally and remain easy to dismiss.
+
+Preserve Persian RTL and English LTR support.
+
+Preserve dynamic artwork replacement without requiring scene reconstruction.
+
+---
+
+## 29. Frame-Rate-Independent Motion
+
+Ensure animation behavior remains consistent across different rendering frequencies.
+
+Validate behavior at:
+
+- 30 Hz
+- 60 Hz
+- 90 Hz
+- 120 Hz
+- 144 Hz
+
+Use elapsed time and delta-time calculations appropriately.
+
+Do not make movement speed dependent on frame count.
+
+Prevent excessive simulation jumps after:
+
+- Browser tab suspension
+- Asset-loading stalls
+- Temporary frame drops
+- Window focus changes
+
+Clamp or subdivide simulation time steps where appropriate.
+
+Coordinate GSAP with the existing Three.js render loop.
+
+Avoid redundant rendering loops and unnecessary duplicate update systems.
+
+Use the existing WebXR-compatible animation loop as the authoritative rendering mechanism during immersive sessions.
+
+---
+
+## 30. WebXR Comfort and Physical Presence
+
+Maintain the fully immersive VR experience.
+
+Preserve:
+
+- Native headset tracking
+- Correct stereoscopic rendering
+- Real-world scale
+- Stable spatial positioning
+- Accurate controller interactions
+- Natural depth perception
+- Correct binocular disparity
+
+Never animate tracked headset transforms using GSAP.
+
+Avoid artificial head bobbing in VR.
+
+Avoid forced camera motion.
+
+Provide configurable locomotion comfort options where appropriate.
+
+Ensure world-space information panels remain readable and physically stable.
+
+Visual quality profiles must not introduce unstable frame timing that makes immersive VR unusable.
+
+Keep CINEMATIC_PHOTOREALISM_ULTRA available independently from a practical VR rendering profile.
+
+---
+
+## 31. Photographic Color Management
+
+Use a coherent linear-light and HDR rendering pipeline.
+
+Evaluate:
+
+- Linear working color space
+- Correct sRGB texture handling
+- HDR environment maps
+- Physically based tone mapping
+- AgX or appropriate equivalent transforms
+- Exposure calibration
+- White balance
+- Highlight roll-off
+- Material color accuracy
+
+Avoid excessive cinematic grading.
+
+Do not use orange-and-teal filters.
+
+Do not oversaturate vegetation or sky.
+
+Do not artificially crush shadows.
+
+Do not use excessive contrast to conceal material deficiencies.
+
+The output must resemble naturally perceived physical reality and professional architectural photography.
+
+---
+
+## 32. Remove Artificial Cinematic Effects
+
+Audit the existing post-processing pipeline.
+
+Disable or substantially reduce effects that make the environment feel artificial.
+
+Specifically evaluate:
+
+- Excessive bloom
+- Motion blur
+- Depth of field
+- Chromatic aberration
+- Vignette
+- Film grain
+- Lens distortion
+- Excessive sharpening
+- Artificial fog
+- Dramatic color grading
+- Unnatural lens flares
+
+Retain only physically justified and visually beneficial effects.
+
+The environment must remain naturally sharp, detailed, and readable across the visitor's field of view.
+
+Photorealism must emerge from geometry, materials, lighting, and physical behavior rather than screen-space filters.
+
+---
+
+## 33. Mandatory Asset Quality Assurance
+
+Use `blender-asset-qa` to validate all significant generated and modified assets.
+
+Inspect:
+
+- Mesh integrity
+- Invalid geometry
+- Non-manifold geometry where inappropriate
+- Degenerate faces
+- Incorrect normals
+- UV quality
+- Texture seams
+- Material assignments
+- Texture resolution
+- Physical scale
+- Transform consistency
+- Missing dependencies
+- Export correctness
+- Visual artifacts
+
+Perform close-range inspection.
+
+Validate every major asset from multiple angles.
+
+Reject assets that look realistic only from a single viewpoint.
+
+Do not accept broken geometry simply because it is not visible from the initial camera position.
+
+---
+
+## 34. Reference Camera Calibration
+
+Use `blender-camera-framing` to reproduce authentic photographic viewpoints for validation.
+
+Estimate:
+
+- Camera position
+- Camera orientation
+- Focal length
+- Sensor characteristics where available
+- Perspective
+- Aspect ratio
+- Camera elevation
+
+Reproduce the same viewpoint in Blender and Three.js.
+
+Generate comparisons containing:
+
+1. Authentic photograph
+2. Previous Three.js implementation
+3. Blender path-traced reference
+4. Improved Three.js implementation
+5. Visual difference analysis
+
+Compare:
+
+- Architectural silhouettes
+- Geometry proportions
+- Curve accuracy
+- Material appearance
+- Lighting direction
+- Shadow boundaries
+- Surface reflections
+- Texture fidelity
+- Environmental depth
+- Color accuracy
+
+Use these comparisons to identify specific implementation deficiencies.
+
+---
+
+## 35. Novel Viewpoint Validation
+
+The environment must remain convincing beyond reference photographs.
+
+Inspect the scene from:
+
+- Unseen camera angles
+- Close-range viewpoints
+- Oblique viewpoints
+- Grazing surface angles
+- Low viewpoints
+- Elevated viewpoints
+- Continuous walking trajectories
+- Interior-to-exterior transitions
+- Exterior-to-interior transitions
+- Different times of day
+
+Validate that geometry, textures, lighting, reflections, and environmental depth remain coherent.
+
+Do not build photographic illusions that collapse when the visitor moves.
+
+This is a fully navigable three-dimensional environment, not a collection of photographic projections.
+
+---
+
+## 36. Continuous Photorealism Improvement Loop
+
+Execute the following workflow repeatedly:
+
+1. Inspect the existing environment.
+2. Capture baseline renders.
+3. Identify artificial-looking elements.
+4. Search for additional authentic photographic evidence.
+5. Download permitted references.
+6. Classify and label the new references.
+7. Reconstruct geometry using the installed Blender skills.
+8. Rebuild physically based materials.
+9. Bake high-resolution surface information.
+10. Calibrate architectural lighting.
+11. Produce offline reference renders.
+12. Export assets into Three.js.
+13. Improve runtime material and lighting behavior.
+14. Refine movement and interaction behavior.
+15. Integrate appropriate GSAP transitions.
+16. Validate against authentic photographs.
+17. Inspect novel viewpoints.
+18. Identify remaining deficiencies.
+19. Repeat the process.
+
+Do not stop after a single improvement pass.
+
+Continue until meaningful improvements are exhausted or a documented technical or evidence limitation is reached.
+
+---
+
+## 37. Implementation Priorities
+
+### P0 — Architectural Authenticity
+
+Correct geometry, architectural curves, proportions, physical scale, and construction details.
+
+### P0 — Material Photorealism
+
+Rebuild material assets, surface detail, texture fidelity, roughness variation, and physical material response.
+
+### P0 — Lighting Authenticity
+
+Correct natural illumination, architectural lighting, shadows, indirect illumination, and reflections.
+
+### P0 — Environmental Depth
+
+Improve exterior scale, geographical depth, vegetation, distant buildings, mountains, and atmospheric clarity.
+
+### P1 — Motion and Interaction
+
+Install and integrate GSAP.
+
+Improve movement-state transitions, interface interactions, environmental transitions, and artwork interaction smoothness.
+
+### P1 — Blender Production Pipeline
+
+Establish a repeatable reference-to-Blender-to-Three.js asset workflow.
+
+### P1 — Validation
+
+Perform photographic comparisons, novel-viewpoint inspection, asset QA, and WebXR validation.
+
+### P2 — Runtime Efficiency
+
+Improve efficiency without destroying full-quality master assets or silently reducing the CINEMATIC_PHOTOREALISM_ULTRA profile.
+
+---
+
+## 38. Required Deliverables
+
+Generate or update the following project documentation and validation artifacts:
+
+- SKILL_EXECUTION_REPORT.md
+- PHOTOREALISM_AUDIT.md
+- REFERENCE_IMAGE_MANIFEST.json
+- ARCHITECTURAL_RECONSTRUCTION_REPORT.md
+- MATERIAL_FIDELITY_REPORT.md
+- TEXTURE_BAKING_REPORT.md
+- LIGHTING_LOOKDEV_REPORT.md
+- BLENDER_EXPORT_VALIDATION.md
+- ASSET_QA_REPORT.md
+- GSAP_INTEGRATION_REPORT.md
+- MOTION_ARCHITECTURE.md
+- WEBXR_MOTION_VALIDATION.md
+- CINEMATIC_PHOTOREALISM_ULTRA.json
+- BEFORE_AFTER_COMPARISONS/
+- BLENDER_REFERENCE_RENDERS/
+- PHOTOGRAPHIC_VALIDATION/
+- FINAL_VISUAL_QUALITY_REPORT.md
+
+For every major modification, document:
+
+- Original deficiency
+- Supporting photographic evidence
+- Skill used
+- Implementation approach
+- Modified assets
+- Validation results
+- Remaining limitations
+
+Do not fabricate successful skill executions or visual validation results.
+
+---
+
+## 39. Final Acceptance Criteria
+
+The task is incomplete if:
+
+- The environment still resembles a generic game map.
+- Architectural surfaces appear mathematically perfect or plastic.
+- Materials lack meaningful micro-detail.
+- Textures appear repetitive or artificially generated.
+- Lighting lacks physically plausible interaction with materials.
+- Architectural curves remain visibly inaccurate.
+- Environmental depth remains insufficient.
+- Vegetation looks artificial.
+- Mountains resemble flat backgrounds.
+- User movement feels robotic.
+- Interaction transitions remain abrupt.
+- GSAP is installed but not meaningfully integrated.
+- Camera control becomes delayed or artificially cinematic.
+- WebXR tracking is overridden by animations.
+- Assets only look convincing from selected viewpoints.
+- Installed Blender skills were merely referenced rather than used.
+- Visual quality claims are unsupported by rendered comparisons.
+
+The final experience must remain convincing during unrestricted exploration.
+
+The visitor must be able to approach walls, inspect textures, observe architectural curves, look at lighting fixtures, examine artwork frames, walk through galleries, and explore the exterior without immediately recognizing the visual characteristics of a synthetic environment.
+
+---
+
+# FINAL EXECUTION DIRECTIVE
+
+BEGIN IMPLEMENTATION IMMEDIATELY.
+
+Do not return only theoretical explanations, a development roadmap, skill descriptions, or implementation recommendations.
+
+Read and execute the installed Blender skills.
+
+Use Blender as the high-fidelity asset production, material development, reconstruction, rendering, and quality-validation environment.
+
+Use Three.js as the fully interactive runtime rendering engine.
+
+Use GSAP to improve appropriate motion and interaction transitions.
+
+Preserve the existing architecture, artwork system, geographical environment, astronomical simulation, and WebXR functionality.
+
+Do not introduce cinematic videos.
+
+Do not introduce forced camera sequences.
+
+Do not introduce NPCs.
+
+Do not conceal visual deficiencies using artificial post-processing.
+
+Do not sacrifice genuine visual detail for arbitrary performance targets.
+
+Do not confuse smooth motion with delayed input response.
+
+The ultimate objective is not to create an environment that looks like a cinematic game.
+
+The ultimate objective is to create an environment that looks and feels like reality itself.
+
+The visitor should feel physically present inside the actual Tehran Museum of Contemporary Art.
+
+Every surface must feel physically constructed.
+
+Every material must respond naturally to light.
+
+Every architectural curve must appear authentic.
+
+Every environmental element must occupy a believable physical space.
+
+Every interaction must feel natural, immediate, and refined.
+
+MAXIMIZE PHOTOGRAPHIC FIDELITY.
+
+MAXIMIZE ARCHITECTURAL AUTHENTICITY.
+
+MAXIMIZE MATERIAL COMPLEXITY.
+
+MAXIMIZE ENVIRONMENTAL DEPTH.
+
+MAXIMIZE NATURAL INTERACTION.
+
+MINIMIZE PERCEIVED ARTIFICIALITY.
+
+IMPLEMENT. RENDER. COMPARE. CORRECT. REPEAT.
 # TMoCA — Extreme Visual Depth, Crystal-Clear Atmosphere & Photorealistic Mountain Reconstruction
 
 ## 1. PRIMARY DIRECTIVE

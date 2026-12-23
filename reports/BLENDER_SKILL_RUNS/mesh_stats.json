@@ -1,0 +1,120 @@
+{
+ "ok": true,
+ "objects": {
+  "Floor light receivers": {
+   "role": "render",
+   "tris": 98,
+   "verts": 196,
+   "materials": 1,
+   "modifiers": [],
+   "uv_maps": 1,
+   "shape_keys": 0
+  },
+  "aperture": {
+   "role": "render",
+   "tris": 276,
+   "verts": 828,
+   "materials": 1,
+   "modifiers": [],
+   "uv_maps": 0,
+   "shape_keys": 0
+  },
+  "bulb": {
+   "role": "render",
+   "tris": 27840,
+   "verts": 83520,
+   "materials": 1,
+   "modifiers": [],
+   "uv_maps": 0,
+   "shape_keys": 0
+  },
+  "carpet": {
+   "role": "render",
+   "tris": 110,
+   "verts": 330,
+   "materials": 1,
+   "modifiers": [],
+   "uv_maps": 0,
+   "shape_keys": 0
+  },
+  "concrete": {
+   "role": "render",
+   "tris": 19870,
+   "verts": 59610,
+   "materials": 1,
+   "modifiers": [],
+   "uv_maps": 0,
+   "shape_keys": 0
+  },
+  "dark": {
+   "role": "render",
+   "tris": 46684,
+   "verts": 140052,
+   "materials": 1,
+   "modifiers": [],
+   "uv_maps": 0,
+   "shape_keys": 0
+  },
+  "other": {
+   "role": "render",
+   "tris": 76754,
+   "verts": 230262,
+   "materials": 1,
+   "modifiers": [],
+   "uv_maps": 0,
+   "shape_keys": 0
+  },
+  "plaster": {
+   "role": "render",
+   "tris": 14104,
+   "verts": 42312,
+   "materials": 1,
+   "modifiers": [],
+   "uv_maps": 0,
+   "shape_keys": 0
+  },
+  "stone": {
+   "role": "render",
+   "tris": 1798,
+   "verts": 5394,
+   "materials": 1,
+   "modifiers": [],
+   "uv_maps": 0,
+   "shape_keys": 0
+  }
+ },
+ "total_tris": 187534,
+ "total_verts": 562504,
+ "draw_calls_est": 9,
+ "excluded_tris": 0,
+ "unique_materials": 9,
+ "textures": [
+  {
+   "name": "Diffuse irradiance",
+   "size": [
+    704,
+    704
+   ],
+   "mb": 10.1
+  }
+ ],
+ "texture_vram_mb_uncompressed": 10.1,
+ "bones": 0,
+ "kind": "prop",
+ "budget": {
+  "name": "web",
+  "limits": {
+   "char_tris": 30000,
+   "prop_tris": 10000,
+   "materials": 2,
+   "tex": 2048,
+   "bones": 100
+  },
+  "over": [
+   "tris 187534 > 10000",
+   "materials 9 > 2 (merge/atlas)"
+  ],
+  "pass": false
+ },
+ "pass": false
+}

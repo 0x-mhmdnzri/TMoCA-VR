@@ -3,6 +3,9 @@
 // Each element owns at most one tween; a new request kills the old one, so rapid toggling cannot stack animations.
 // Reduced motion (the OS setting) makes every duration zero: the end state is applied at once.
 import {gsap} from 'gsap'
+// Fades follow wall-clock time. GSAP's default lag smoothing counts any frame over 500 ms as 33 ms,
+// which on the software path (frames of several seconds) stretched a 0.35 s fade to minutes.
+gsap.ticker.lagSmoothing(0)
 
 export const MOTION={panelIn:.18,panelOut:.14,cover:.35,lamps:.35,ease:'power2.out',easeIn:'power2.in'}
 const reduce=typeof matchMedia==='function'?matchMedia('(prefers-reduced-motion: reduce)'):null

@@ -1,0 +1,392 @@
+{
+ "ok": true,
+ "pass": false,
+ "errors": [
+  "z-fighting: concrete<->plaster (1350 overlapping coplanar tri pairs)",
+  "z-fighting: concrete (1235 overlapping coplanar tri pairs)",
+  "z-fighting: other<->plaster (899 overlapping coplanar tri pairs)",
+  "z-fighting: other (826 overlapping coplanar tri pairs)",
+  "z-fighting: concrete<->other (245 overlapping coplanar tri pairs)",
+  "z-fighting: dark (236 overlapping coplanar tri pairs)",
+  "z-fighting: concrete<->dark (190 overlapping coplanar tri pairs)",
+  "z-fighting: plaster (124 overlapping coplanar tri pairs)",
+  "z-fighting: aperture<->concrete (68 overlapping coplanar tri pairs)",
+  "z-fighting: other<->stone (10 overlapping coplanar tri pairs)",
+  "z-fighting: stone (2 overlapping coplanar tri pairs)",
+  "z-fighting: carpet<->stone (1 overlapping coplanar tri pairs)"
+ ],
+ "warnings": [
+  "Floor light receivers: duplicate verts=67 loose verts=0",
+  "aperture: no UV map",
+  "aperture: duplicate verts=402 loose verts=0",
+  "bulb: no UV map",
+  "bulb: duplicate verts=41760 loose verts=0",
+  "carpet: no UV map",
+  "carpet: degenerate faces=48 zero-len edges=48",
+  "carpet: duplicate verts=156 loose verts=0",
+  "concrete: no UV map",
+  "concrete: degenerate faces=316 zero-len edges=316",
+  "concrete: duplicate verts=29751 loose verts=0",
+  "dark: no UV map",
+  "dark: degenerate faces=256 zero-len edges=256",
+  "dark: duplicate verts=70018 loose verts=0",
+  "other: no UV map",
+  "other: degenerate faces=16 zero-len edges=16",
+  "other: duplicate verts=114946 loose verts=0",
+  "plaster: no UV map",
+  "plaster: duplicate verts=21132 loose verts=0",
+  "stone: no UV map",
+  "stone: degenerate faces=208 zero-len edges=208",
+  "stone: duplicate verts=2682 loose verts=0",
+  "hidden back-to-back faces: concrete<->dark (838 pairs) - delete to save tris",
+  "hidden back-to-back faces: other (620 pairs) - delete to save tris",
+  "hidden back-to-back faces: concrete<->other (594 pairs) - delete to save tris",
+  "hidden back-to-back faces: concrete (496 pairs) - delete to save tris",
+  "hidden back-to-back faces: other<->plaster (335 pairs) - delete to save tris",
+  "hidden back-to-back faces: dark<->other (303 pairs) - delete to save tris",
+  "hidden back-to-back faces: dark (293 pairs) - delete to save tris",
+  "hidden back-to-back faces: dark<->plaster (246 pairs) - delete to save tris",
+  "hidden back-to-back faces: carpet<->dark (172 pairs) - delete to save tris",
+  "hidden back-to-back faces: other<->stone (161 pairs) - delete to save tris",
+  "hidden back-to-back faces: concrete<->stone (108 pairs) - delete to save tris",
+  "hidden back-to-back faces: dark<->stone (63 pairs) - delete to save tris",
+  "hidden back-to-back faces: plaster<->stone (49 pairs) - delete to save tris",
+  "hidden back-to-back faces: carpet<->other (40 pairs) - delete to save tris",
+  "hidden back-to-back faces: carpet<->concrete (32 pairs) - delete to save tris",
+  "hidden back-to-back faces: concrete<->plaster (9 pairs) - delete to save tris",
+  "asset lowest point z=-4.34 (not resting on ground plane z=0)"
+ ],
+ "skipped": [],
+ "ground_z": -4.34,
+ "zfighting": [
+  {
+   "where": "concrete<->plaster",
+   "tri_pairs": 1350
+  },
+  {
+   "where": "concrete",
+   "tri_pairs": 1235
+  },
+  {
+   "where": "other<->plaster",
+   "tri_pairs": 899
+  },
+  {
+   "where": "other",
+   "tri_pairs": 826
+  },
+  {
+   "where": "concrete<->other",
+   "tri_pairs": 245
+  },
+  {
+   "where": "dark",
+   "tri_pairs": 236
+  },
+  {
+   "where": "concrete<->dark",
+   "tri_pairs": 190
+  },
+  {
+   "where": "plaster",
+   "tri_pairs": 124
+  },
+  {
+   "where": "aperture<->concrete",
+   "tri_pairs": 68
+  },
+  {
+   "where": "other<->stone",
+   "tri_pairs": 10
+  },
+  {
+   "where": "stone",
+   "tri_pairs": 2
+  },
+  {
+   "where": "carpet<->stone",
+   "tri_pairs": 1
+  }
+ ],
+ "floating": [],
+ "back_to_back": [
+  {
+   "where": "concrete<->dark",
+   "tri_pairs": 838
+  },
+  {
+   "where": "other",
+   "tri_pairs": 620
+  },
+  {
+   "where": "concrete<->other",
+   "tri_pairs": 594
+  },
+  {
+   "where": "concrete",
+   "tri_pairs": 496
+  },
+  {
+   "where": "other<->plaster",
+   "tri_pairs": 335
+  },
+  {
+   "where": "dark<->other",
+   "tri_pairs": 303
+  },
+  {
+   "where": "dark",
+   "tri_pairs": 293
+  },
+  {
+   "where": "dark<->plaster",
+   "tri_pairs": 246
+  },
+  {
+   "where": "carpet<->dark",
+   "tri_pairs": 172
+  },
+  {
+   "where": "other<->stone",
+   "tri_pairs": 161
+  },
+  {
+   "where": "concrete<->stone",
+   "tri_pairs": 108
+  },
+  {
+   "where": "dark<->stone",
+   "tri_pairs": 63
+  },
+  {
+   "where": "plaster<->stone",
+   "tri_pairs": 49
+  },
+  {
+   "where": "carpet<->other",
+   "tri_pairs": 40
+  },
+  {
+   "where": "carpet<->concrete",
+   "tri_pairs": 32
+  },
+  {
+   "where": "concrete<->plaster",
+   "tri_pairs": 9
+  }
+ ],
+ "enclosed": [],
+ "objects": {
+  "Floor light receivers": {
+   "verts": 196,
+   "faces": 49,
+   "tris": 98,
+   "ngons": 0,
+   "boundary_edges": 196,
+   "nonmanifold_edges": 0,
+   "wire_edges": 0,
+   "loose_verts": 0,
+   "degenerate_faces": 0,
+   "zero_length_edges": 0,
+   "inconsistent_normals_edges": 0,
+   "duplicate_verts": 67,
+   "islands": 49,
+   "inside_out_islands": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "materials": 1,
+   "uv_maps": 1,
+   "uv_oob_pct": 0.0,
+   "uv_zero_area_faces": 0,
+   "uv_overlap_pct": 0.0,
+   "uv_coverage_pct": 24.8
+  },
+  "aperture": {
+   "verts": 828,
+   "faces": 276,
+   "tris": 276,
+   "ngons": 0,
+   "boundary_edges": 828,
+   "nonmanifold_edges": 0,
+   "wire_edges": 0,
+   "loose_verts": 0,
+   "degenerate_faces": 0,
+   "zero_length_edges": 0,
+   "inconsistent_normals_edges": 0,
+   "duplicate_verts": 402,
+   "islands": 276,
+   "inside_out_islands": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "materials": 1,
+   "uv_maps": 0
+  },
+  "bulb": {
+   "verts": 83520,
+   "faces": 27840,
+   "tris": 27840,
+   "ngons": 0,
+   "boundary_edges": 83520,
+   "nonmanifold_edges": 0,
+   "wire_edges": 0,
+   "loose_verts": 0,
+   "degenerate_faces": 0,
+   "zero_length_edges": 0,
+   "inconsistent_normals_edges": 0,
+   "duplicate_verts": 41760,
+   "islands": 27840,
+   "inside_out_islands": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "materials": 1,
+   "uv_maps": 0
+  },
+  "carpet": {
+   "verts": 330,
+   "faces": 110,
+   "tris": 110,
+   "ngons": 0,
+   "boundary_edges": 330,
+   "nonmanifold_edges": 0,
+   "wire_edges": 0,
+   "loose_verts": 0,
+   "degenerate_faces": 48,
+   "zero_length_edges": 48,
+   "inconsistent_normals_edges": 0,
+   "duplicate_verts": 156,
+   "islands": 110,
+   "inside_out_islands": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "materials": 1,
+   "uv_maps": 0
+  },
+  "concrete": {
+   "verts": 59610,
+   "faces": 19870,
+   "tris": 19870,
+   "ngons": 0,
+   "boundary_edges": 59610,
+   "nonmanifold_edges": 0,
+   "wire_edges": 0,
+   "loose_verts": 0,
+   "degenerate_faces": 316,
+   "zero_length_edges": 316,
+   "inconsistent_normals_edges": 0,
+   "duplicate_verts": 29751,
+   "islands": 19870,
+   "inside_out_islands": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "materials": 1,
+   "uv_maps": 0
+  },
+  "dark": {
+   "verts": 140052,
+   "faces": 46684,
+   "tris": 46684,
+   "ngons": 0,
+   "boundary_edges": 140052,
+   "nonmanifold_edges": 0,
+   "wire_edges": 0,
+   "loose_verts": 0,
+   "degenerate_faces": 256,
+   "zero_length_edges": 256,
+   "inconsistent_normals_edges": 0,
+   "duplicate_verts": 70018,
+   "islands": 46684,
+   "inside_out_islands": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "materials": 1,
+   "uv_maps": 0
+  },
+  "other": {
+   "verts": 230262,
+   "faces": 76754,
+   "tris": 76754,
+   "ngons": 0,
+   "boundary_edges": 230262,
+   "nonmanifold_edges": 0,
+   "wire_edges": 0,
+   "loose_verts": 0,
+   "degenerate_faces": 16,
+   "zero_length_edges": 16,
+   "inconsistent_normals_edges": 0,
+   "duplicate_verts": 114946,
+   "islands": 76754,
+   "inside_out_islands": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "materials": 1,
+   "uv_maps": 0
+  },
+  "plaster": {
+   "verts": 42312,
+   "faces": 14104,
+   "tris": 14104,
+   "ngons": 0,
+   "boundary_edges": 42312,
+   "nonmanifold_edges": 0,
+   "wire_edges": 0,
+   "loose_verts": 0,
+   "degenerate_faces": 0,
+   "zero_length_edges": 0,
+   "inconsistent_normals_edges": 0,
+   "duplicate_verts": 21132,
+   "islands": 14104,
+   "inside_out_islands": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "materials": 1,
+   "uv_maps": 0
+  },
+  "stone": {
+   "verts": 5394,
+   "faces": 1798,
+   "tris": 1798,
+   "ngons": 0,
+   "boundary_edges": 5394,
+   "nonmanifold_edges": 0,
+   "wire_edges": 0,
+   "loose_verts": 0,
+   "degenerate_faces": 208,
+   "zero_length_edges": 208,
+   "inconsistent_normals_edges": 0,
+   "duplicate_verts": 2682,
+   "islands": 1798,
+   "inside_out_islands": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "materials": 1,
+   "uv_maps": 0
+  }
+ }
+}

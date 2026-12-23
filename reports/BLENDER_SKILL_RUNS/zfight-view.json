@@ -1,0 +1,163 @@
+[
+ {
+  "cell": [
+   -14,
+   0,
+   2
+  ],
+  "face": "z-",
+  "skipped": "no floor at the viewpoint"
+ },
+ {
+  "cell": [
+   -14,
+   0,
+   -2
+  ],
+  "face": "z+",
+  "skipped": "no floor at the viewpoint"
+ },
+ {
+  "cell": [
+   -20,
+   0,
+   -6
+  ],
+  "face": "y-",
+  "eye": [
+   -18,
+   -4,
+   -4
+  ],
+  "changed_share": 0.0065,
+  "control_share": 0.0,
+  "kinds": {
+   "concrete<->plaster": 1,
+   "other<->plaster": 24,
+   "other": 12,
+   "plaster": 2
+  }
+ },
+ {
+  "cell": [
+   -14,
+   0,
+   -6
+  ],
+  "face": "y-",
+  "eye": [
+   -12,
+   -4,
+   -4
+  ],
+  "changed_share": 0.0761,
+  "control_share": 0.0,
+  "kinds": {
+   "concrete<->plaster": 4,
+   "other<->plaster": 21,
+   "other": 11,
+   "plaster": 2
+  }
+ },
+ {
+  "cell": [
+   -14,
+   -4,
+   -2
+  ],
+  "face": "y-",
+  "skipped": "no floor at the viewpoint"
+ },
+ {
+  "cell": [
+   -40,
+   -2,
+   -28
+  ],
+  "face": "y-",
+  "skipped": "no floor at the viewpoint"
+ },
+ {
+  "cell": [
+   -14,
+   -4,
+   2
+  ],
+  "face": "y-",
+  "skipped": "no floor at the viewpoint"
+ },
+ {
+  "cell": [
+   14,
+   2,
+   30
+  ],
+  "face": "y-",
+  "eye": [
+   16,
+   0,
+   32
+  ],
+  "changed_share": 0.028,
+  "control_share": 0.0,
+  "kinds": {
+   "other": 27
+  }
+ },
+ {
+  "cell": [
+   -20,
+   6,
+   -6
+  ],
+  "face": "y+",
+  "skipped": "no floor at the viewpoint"
+ },
+ {
+  "cell": [
+   34,
+   2,
+   24
+  ],
+  "face": "y-",
+  "eye": [
+   36,
+   0,
+   26
+  ],
+  "changed_share": 0.0218,
+  "control_share": 0.0,
+  "kinds": {
+   "other": 26
+  }
+ },
+ {
+  "cell": [
+   -20,
+   2,
+   34
+  ],
+  "face": "y+",
+  "skipped": "no floor at the viewpoint"
+ },
+ {
+  "cell": [
+   -14,
+   6,
+   -6
+  ],
+  "face": "y+",
+  "eye": [
+   -12,
+   0,
+   -4
+  ],
+  "changed_share": 0.0026,
+  "control_share": 0.0,
+  "kinds": {
+   "concrete<->plaster": 15,
+   "concrete": 6,
+   "plaster": 2
+  }
+ }
+]

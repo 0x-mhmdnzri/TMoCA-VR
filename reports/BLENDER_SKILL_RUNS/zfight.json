@@ -1,0 +1,1427 @@
+{
+ "total_pairs": 3535,
+ "cells": 925,
+ "facing": {
+  "z-": 487,
+  "y+": 512,
+  "y-": 913,
+  "x-": 576,
+  "x+": 574,
+  "z+": 473
+ },
+ "top": [
+  {
+   "three": [
+    -14,
+    0,
+    2
+   ],
+   "blender": [
+    -14,
+    -2,
+    0
+   ],
+   "pairs": 46,
+   "kinds": {
+    "concrete<->plaster": 20,
+    "concrete": 13,
+    "other<->plaster": 8,
+    "other": 2,
+    "plaster": 3
+   },
+   "facing": {
+    "z-": 18,
+    "y+": 15,
+    "y-": 3,
+    "x-": 4,
+    "x+": 2,
+    "z+": 4
+   }
+  },
+  {
+   "three": [
+    -14,
+    0,
+    -2
+   ],
+   "blender": [
+    -14,
+    2,
+    0
+   ],
+   "pairs": 45,
+   "kinds": {
+    "concrete<->plaster": 19,
+    "concrete": 14,
+    "other<->plaster": 8,
+    "other": 2,
+    "plaster": 2
+   },
+   "facing": {
+    "z+": 18,
+    "y+": 11,
+    "y-": 4,
+    "z-": 4,
+    "x-": 5,
+    "x+": 3
+   }
+  },
+  {
+   "three": [
+    -20,
+    0,
+    -6
+   ],
+   "blender": [
+    -20,
+    6,
+    0
+   ],
+   "pairs": 39,
+   "kinds": {
+    "concrete<->plaster": 1,
+    "other<->plaster": 24,
+    "other": 12,
+    "plaster": 2
+   },
+   "facing": {
+    "y+": 3,
+    "x-": 11,
+    "y-": 12,
+    "z+": 11,
+    "z-": 1,
+    "x+": 1
+   }
+  },
+  {
+   "three": [
+    -14,
+    0,
+    -6
+   ],
+   "blender": [
+    -14,
+    6,
+    0
+   ],
+   "pairs": 38,
+   "kinds": {
+    "concrete<->plaster": 4,
+    "other<->plaster": 21,
+    "other": 11,
+    "plaster": 2
+   },
+   "facing": {
+    "z-": 6,
+    "x+": 12,
+    "y-": 13,
+    "x-": 1,
+    "y+": 2,
+    "z+": 4
+   }
+  },
+  {
+   "three": [
+    -14,
+    -4,
+    -2
+   ],
+   "blender": [
+    -14,
+    2,
+    -4
+   ],
+   "pairs": 35,
+   "kinds": {
+    "other": 11,
+    "other<->plaster": 21,
+    "plaster": 3
+   },
+   "facing": {
+    "z+": 10,
+    "y-": 15,
+    "z-": 2,
+    "y+": 2,
+    "x-": 4,
+    "x+": 2
+   }
+  },
+  {
+   "three": [
+    -40,
+    -2,
+    -28
+   ],
+   "blender": [
+    -40,
+    28,
+    -2
+   ],
+   "pairs": 33,
+   "kinds": {
+    "other": 33
+   },
+   "facing": {
+    "y-": 31,
+    "z-": 1,
+    "x-": 1
+   }
+  },
+  {
+   "three": [
+    -14,
+    -4,
+    2
+   ],
+   "blender": [
+    -14,
+    -2,
+    -4
+   ],
+   "pairs": 31,
+   "kinds": {
+    "other<->plaster": 18,
+    "other": 11,
+    "plaster": 2
+   },
+   "facing": {
+    "z-": 10,
+    "y+": 3,
+    "y-": 11,
+    "x-": 3,
+    "x+": 2,
+    "z+": 2
+   }
+  },
+  {
+   "three": [
+    14,
+    2,
+    30
+   ],
+   "blender": [
+    14,
+    -30,
+    2
+   ],
+   "pairs": 27,
+   "kinds": {
+    "other": 27
+   },
+   "facing": {
+    "y-": 27
+   }
+  },
+  {
+   "three": [
+    -20,
+    6,
+    -6
+   ],
+   "blender": [
+    -20,
+    6,
+    6
+   ],
+   "pairs": 26,
+   "kinds": {
+    "concrete<->plaster": 16,
+    "concrete": 8,
+    "plaster": 2
+   },
+   "facing": {
+    "x-": 5,
+    "y+": 12,
+    "z+": 6,
+    "x+": 3
+   }
+  },
+  {
+   "three": [
+    34,
+    2,
+    24
+   ],
+   "blender": [
+    34,
+    -24,
+    2
+   ],
+   "pairs": 26,
+   "kinds": {
+    "other": 26
+   },
+   "facing": {
+    "y-": 26
+   }
+  },
+  {
+   "three": [
+    -20,
+    2,
+    34
+   ],
+   "blender": [
+    -20,
+    -34,
+    2
+   ],
+   "pairs": 25,
+   "kinds": {
+    "concrete": 14,
+    "concrete<->plaster": 11
+   },
+   "facing": {
+    "x-": 3,
+    "z-": 5,
+    "y+": 8,
+    "y-": 2,
+    "x+": 4,
+    "z+": 3
+   }
+  },
+  {
+   "three": [
+    -14,
+    6,
+    -6
+   ],
+   "blender": [
+    -14,
+    6,
+    6
+   ],
+   "pairs": 23,
+   "kinds": {
+    "concrete<->plaster": 15,
+    "concrete": 6,
+    "plaster": 2
+   },
+   "facing": {
+    "y+": 13,
+    "x-": 1,
+    "z-": 2,
+    "x+": 5,
+    "z+": 2
+   }
+  },
+  {
+   "three": [
+    -18,
+    0,
+    -6
+   ],
+   "blender": [
+    -18,
+    6,
+    0
+   ],
+   "pairs": 19,
+   "kinds": {
+    "other": 6,
+    "other<->plaster": 12,
+    "plaster": 1
+   },
+   "facing": {
+    "x+": 10,
+    "y+": 1,
+    "y-": 6,
+    "z+": 1,
+    "z-": 1
+   }
+  },
+  {
+   "three": [
+    20,
+    2,
+    40
+   ],
+   "blender": [
+    20,
+    -40,
+    2
+   ],
+   "pairs": 19,
+   "kinds": {
+    "other": 19
+   },
+   "facing": {
+    "y-": 19
+   }
+  },
+  {
+   "three": [
+    -18,
+    6,
+    -6
+   ],
+   "blender": [
+    -18,
+    6,
+    6
+   ],
+   "pairs": 18,
+   "kinds": {
+    "concrete": 9,
+    "concrete<->plaster": 8,
+    "plaster": 1
+   },
+   "facing": {
+    "x+": 5,
+    "y+": 7,
+    "z-": 2,
+    "x-": 2,
+    "y-": 1,
+    "z+": 1
+   }
+  },
+  {
+   "three": [
+    -20,
+    4,
+    -6
+   ],
+   "blender": [
+    -20,
+    6,
+    4
+   ],
+   "pairs": 18,
+   "kinds": {
+    "concrete<->plaster": 8,
+    "concrete": 6,
+    "plaster": 4
+   },
+   "facing": {
+    "x-": 7,
+    "y-": 2,
+    "z-": 1,
+    "z+": 7,
+    "x+": 1
+   }
+  },
+  {
+   "three": [
+    -12,
+    2,
+    34
+   ],
+   "blender": [
+    -12,
+    -34,
+    2
+   ],
+   "pairs": 17,
+   "kinds": {
+    "concrete": 10,
+    "concrete<->plaster": 6,
+    "dark": 1
+   },
+   "facing": {
+    "x-": 5,
+    "z-": 2,
+    "y+": 4,
+    "y-": 1,
+    "x+": 5
+   }
+  },
+  {
+   "three": [
+    -16,
+    2,
+    34
+   ],
+   "blender": [
+    -16,
+    -34,
+    2
+   ],
+   "pairs": 16,
+   "kinds": {
+    "concrete<->plaster": 6,
+    "concrete": 9,
+    "dark": 1
+   },
+   "facing": {
+    "x+": 5,
+    "x-": 6,
+    "y+": 3,
+    "z-": 2
+   }
+  },
+  {
+   "three": [
+    -2,
+    0,
+    14
+   ],
+   "blender": [
+    -2,
+    -14,
+    0
+   ],
+   "pairs": 16,
+   "kinds": {
+    "other<->plaster": 13,
+    "other": 2,
+    "plaster": 1
+   },
+   "facing": {
+    "x+": 4,
+    "z-": 2,
+    "y-": 7,
+    "x-": 2,
+    "z+": 1
+   }
+  },
+  {
+   "three": [
+    -14,
+    4,
+    -6
+   ],
+   "blender": [
+    -14,
+    6,
+    4
+   ],
+   "pairs": 15,
+   "kinds": {
+    "concrete<->plaster": 6,
+    "concrete": 5,
+    "plaster": 4
+   },
+   "facing": {
+    "z-": 3,
+    "x+": 7,
+    "y-": 2,
+    "z+": 3
+   }
+  },
+  {
+   "three": [
+    -34,
+    -4,
+    8
+   ],
+   "blender": [
+    -34,
+    -8,
+    -4
+   ],
+   "pairs": 15,
+   "kinds": {
+    "other<->plaster": 5,
+    "concrete<->other": 2,
+    "other": 8
+   },
+   "facing": {
+    "x-": 3,
+    "z-": 2,
+    "z+": 2,
+    "y-": 7,
+    "x+": 1
+   }
+  },
+  {
+   "three": [
+    -24,
+    0,
+    6
+   ],
+   "blender": [
+    -24,
+    -6,
+    0
+   ],
+   "pairs": 15,
+   "kinds": {
+    "other<->plaster": 10,
+    "other": 3,
+    "concrete<->other": 1,
+    "plaster": 1
+   },
+   "facing": {
+    "z+": 2,
+    "x+": 2,
+    "x-": 2,
+    "y+": 1,
+    "y-": 7,
+    "z-": 1
+   }
+  },
+  {
+   "three": [
+    4,
+    -2,
+    88
+   ],
+   "blender": [
+    4,
+    -88,
+    -2
+   ],
+   "pairs": 15,
+   "kinds": {
+    "other": 15
+   },
+   "facing": {
+    "z+": 1,
+    "y-": 14
+   }
+  },
+  {
+   "three": [
+    20,
+    2,
+    34
+   ],
+   "blender": [
+    20,
+    -34,
+    2
+   ],
+   "pairs": 14,
+   "kinds": {
+    "other": 14
+   },
+   "facing": {
+    "y-": 13,
+    "x-": 1
+   }
+  },
+  {
+   "three": [
+    28,
+    2,
+    18
+   ],
+   "blender": [
+    28,
+    -18,
+    2
+   ],
+   "pairs": 14,
+   "kinds": {
+    "other": 14
+   },
+   "facing": {
+    "y-": 14
+   }
+  },
+  {
+   "three": [
+    2,
+    4,
+    38
+   ],
+   "blender": [
+    2,
+    -38,
+    4
+   ],
+   "pairs": 13,
+   "kinds": {
+    "concrete<->plaster": 7,
+    "concrete": 5,
+    "plaster": 1
+   },
+   "facing": {
+    "z+": 3,
+    "x+": 3,
+    "x-": 2,
+    "y+": 5
+   }
+  },
+  {
+   "three": [
+    -40,
+    0,
+    30
+   ],
+   "blender": [
+    -40,
+    -30,
+    0
+   ],
+   "pairs": 13,
+   "kinds": {
+    "concrete<->plaster": 6,
+    "concrete": 7
+   },
+   "facing": {
+    "z+": 5,
+    "z-": 2,
+    "x+": 4,
+    "x-": 2
+   }
+  },
+  {
+   "three": [
+    -8,
+    -4,
+    2
+   ],
+   "blender": [
+    -8,
+    -2,
+    -4
+   ],
+   "pairs": 13,
+   "kinds": {
+    "other<->plaster": 9,
+    "other": 2,
+    "plaster": 1,
+    "stone": 1
+   },
+   "facing": {
+    "z+": 2,
+    "z-": 2,
+    "y+": 2,
+    "y-": 6,
+    "x+": 1
+   }
+  },
+  {
+   "three": [
+    -70,
+    -2,
+    88
+   ],
+   "blender": [
+    -70,
+    -88,
+    -2
+   ],
+   "pairs": 13,
+   "kinds": {
+    "other": 13
+   },
+   "facing": {
+    "y-": 13
+   }
+  },
+  {
+   "three": [
+    -14,
+    6,
+    -14
+   ],
+   "blender": [
+    -14,
+    14,
+    6
+   ],
+   "pairs": 12,
+   "kinds": {
+    "concrete<->plaster": 6,
+    "concrete": 6
+   },
+   "facing": {
+    "x-": 4,
+    "z-": 3,
+    "z+": 2,
+    "y+": 1,
+    "y-": 1,
+    "x+": 1
+   }
+  },
+  {
+   "three": [
+    -6,
+    0,
+    34
+   ],
+   "blender": [
+    -6,
+    -34,
+    0
+   ],
+   "pairs": 12,
+   "kinds": {
+    "concrete<->other": 7,
+    "dark": 1,
+    "other<->plaster": 4
+   },
+   "facing": {
+    "y-": 3,
+    "z+": 2,
+    "x-": 5,
+    "x+": 2
+   }
+  },
+  {
+   "three": [
+    -38,
+    0,
+    2
+   ],
+   "blender": [
+    -38,
+    -2,
+    0
+   ],
+   "pairs": 12,
+   "kinds": {
+    "concrete": 12
+   },
+   "facing": {
+    "y+": 2,
+    "z-": 3,
+    "z+": 3,
+    "x+": 3,
+    "y-": 1
+   }
+  },
+  {
+   "three": [
+    -38,
+    0,
+    -2
+   ],
+   "blender": [
+    -38,
+    2,
+    0
+   ],
+   "pairs": 12,
+   "kinds": {
+    "concrete": 10,
+    "concrete<->plaster": 2
+   },
+   "facing": {
+    "z-": 3,
+    "x-": 2,
+    "x+": 2,
+    "y+": 1,
+    "y-": 1,
+    "z+": 3
+   }
+  },
+  {
+   "three": [
+    -8,
+    0,
+    2
+   ],
+   "blender": [
+    -8,
+    -2,
+    0
+   ],
+   "pairs": 12,
+   "kinds": {
+    "concrete<->plaster": 9,
+    "concrete": 2,
+    "plaster": 1
+   },
+   "facing": {
+    "z+": 2,
+    "z-": 2,
+    "y+": 6,
+    "y-": 1,
+    "x+": 1
+   }
+  },
+  {
+   "three": [
+    -20,
+    0,
+    -18
+   ],
+   "blender": [
+    -20,
+    18,
+    0
+   ],
+   "pairs": 12,
+   "kinds": {
+    "other<->plaster": 10,
+    "other": 2
+   },
+   "facing": {
+    "z-": 10,
+    "x+": 1,
+    "x-": 1
+   }
+  },
+  {
+   "three": [
+    -46,
+    0,
+    38
+   ],
+   "blender": [
+    -46,
+    -38,
+    0
+   ],
+   "pairs": 12,
+   "kinds": {
+    "other": 12
+   },
+   "facing": {
+    "y-": 12
+   }
+  },
+  {
+   "three": [
+    -2,
+    4,
+    16
+   ],
+   "blender": [
+    -2,
+    -16,
+    4
+   ],
+   "pairs": 11,
+   "kinds": {
+    "concrete<->plaster": 5,
+    "concrete": 4,
+    "concrete<->dark": 2
+   },
+   "facing": {
+    "x+": 2,
+    "z-": 6,
+    "z+": 2,
+    "y+": 1
+   }
+  },
+  {
+   "three": [
+    -8,
+    0,
+    38
+   ],
+   "blender": [
+    -8,
+    -38,
+    0
+   ],
+   "pairs": 11,
+   "kinds": {
+    "concrete<->other": 6,
+    "dark": 1,
+    "other<->plaster": 4
+   },
+   "facing": {
+    "y-": 3,
+    "x+": 4,
+    "x-": 2,
+    "z-": 2
+   }
+  },
+  {
+   "three": [
+    -24,
+    2,
+    52
+   ],
+   "blender": [
+    -24,
+    -52,
+    2
+   ],
+   "pairs": 11,
+   "kinds": {
+    "concrete<->plaster": 8,
+    "concrete": 3
+   },
+   "facing": {
+    "x-": 3,
+    "z+": 2,
+    "z-": 2,
+    "x+": 2,
+    "y+": 2
+   }
+  },
+  {
+   "three": [
+    -26,
+    2,
+    48
+   ],
+   "blender": [
+    -26,
+    -48,
+    2
+   ],
+   "pairs": 11,
+   "kinds": {
+    "concrete": 8,
+    "concrete<->plaster": 3
+   },
+   "facing": {
+    "z-": 2,
+    "y+": 2,
+    "y-": 1,
+    "x-": 3,
+    "x+": 3
+   }
+  },
+  {
+   "three": [
+    -52,
+    2,
+    44
+   ],
+   "blender": [
+    -52,
+    -44,
+    2
+   ],
+   "pairs": 11,
+   "kinds": {
+    "concrete<->plaster": 2,
+    "concrete": 9
+   },
+   "facing": {
+    "z-": 3,
+    "x-": 2,
+    "x+": 3,
+    "y+": 1,
+    "y-": 1,
+    "z+": 1
+   }
+  },
+  {
+   "three": [
+    -46,
+    -2,
+    30
+   ],
+   "blender": [
+    -46,
+    -30,
+    -2
+   ],
+   "pairs": 11,
+   "kinds": {
+    "concrete<->plaster": 1,
+    "concrete<->other": 6,
+    "other<->plaster": 4
+   },
+   "facing": {
+    "x-": 5,
+    "y+": 2,
+    "y-": 4
+   }
+  },
+  {
+   "three": [
+    -16,
+    6,
+    -6
+   ],
+   "blender": [
+    -16,
+    6,
+    6
+   ],
+   "pairs": 11,
+   "kinds": {
+    "concrete<->plaster": 4,
+    "concrete": 7
+   },
+   "facing": {
+    "x-": 5,
+    "x+": 2,
+    "y+": 1,
+    "y-": 1,
+    "z+": 1,
+    "z-": 1
+   }
+  },
+  {
+   "three": [
+    -20,
+    6,
+    -12
+   ],
+   "blender": [
+    -20,
+    12,
+    6
+   ],
+   "pairs": 11,
+   "kinds": {
+    "concrete<->plaster": 4,
+    "concrete": 7
+   },
+   "facing": {
+    "z+": 5,
+    "z-": 2,
+    "y+": 1,
+    "y-": 1,
+    "x-": 1,
+    "x+": 1
+   }
+  },
+  {
+   "three": [
+    -20,
+    6,
+    -10
+   ],
+   "blender": [
+    -20,
+    10,
+    6
+   ],
+   "pairs": 11,
+   "kinds": {
+    "concrete<->plaster": 4,
+    "concrete": 7
+   },
+   "facing": {
+    "z-": 5,
+    "z+": 2,
+    "y+": 1,
+    "y-": 1,
+    "x-": 1,
+    "x+": 1
+   }
+  },
+  {
+   "three": [
+    -40,
+    -2,
+    30
+   ],
+   "blender": [
+    -40,
+    -30,
+    -2
+   ],
+   "pairs": 11,
+   "kinds": {
+    "other<->plaster": 6,
+    "other": 5
+   },
+   "facing": {
+    "z+": 3,
+    "z-": 2,
+    "y-": 2,
+    "x-": 2,
+    "x+": 2
+   }
+  },
+  {
+   "three": [
+    -20,
+    0,
+    -16
+   ],
+   "blender": [
+    -20,
+    16,
+    0
+   ],
+   "pairs": 11,
+   "kinds": {
+    "other": 4,
+    "other<->plaster": 6,
+    "plaster": 1
+   },
+   "facing": {
+    "y+": 1,
+    "y-": 6,
+    "x-": 2,
+    "x+": 2
+   }
+  },
+  {
+   "three": [
+    -8,
+    2,
+    38
+   ],
+   "blender": [
+    -8,
+    -38,
+    2
+   ],
+   "pairs": 10,
+   "kinds": {
+    "concrete": 8,
+    "concrete<->plaster": 1,
+    "dark": 1
+   },
+   "facing": {
+    "y+": 3,
+    "x+": 4,
+    "x-": 3
+   }
+  },
+  {
+   "three": [
+    -20,
+    2,
+    50
+   ],
+   "blender": [
+    -20,
+    -50,
+    2
+   ],
+   "pairs": 10,
+   "kinds": {
+    "concrete": 4,
+    "concrete<->dark": 4,
+    "dark": 2
+   },
+   "facing": {
+    "z+": 4,
+    "z-": 4,
+    "y+": 2
+   }
+  },
+  {
+   "three": [
+    -48,
+    2,
+    52
+   ],
+   "blender": [
+    -48,
+    -52,
+    2
+   ],
+   "pairs": 10,
+   "kinds": {
+    "concrete<->plaster": 2,
+    "concrete": 8
+   },
+   "facing": {
+    "x-": 3,
+    "z+": 2,
+    "z-": 2,
+    "y+": 1,
+    "y-": 1,
+    "x+": 1
+   }
+  },
+  {
+   "three": [
+    -52,
+    2,
+    52
+   ],
+   "blender": [
+    -52,
+    -52,
+    2
+   ],
+   "pairs": 10,
+   "kinds": {
+    "concrete": 7,
+    "concrete<->plaster": 3
+   },
+   "facing": {
+    "x+": 3,
+    "y+": 2,
+    "y-": 1,
+    "z+": 1,
+    "z-": 3
+   }
+  },
+  {
+   "three": [
+    -52,
+    2,
+    12
+   ],
+   "blender": [
+    -52,
+    -12,
+    2
+   ],
+   "pairs": 10,
+   "kinds": {
+    "concrete<->plaster": 3,
+    "concrete": 5,
+    "concrete<->dark": 2
+   },
+   "facing": {
+    "x+": 3,
+    "y+": 1,
+    "z-": 6
+   }
+  },
+  {
+   "three": [
+    -38,
+    0,
+    6
+   ],
+   "blender": [
+    -38,
+    -6,
+    0
+   ],
+   "pairs": 10,
+   "kinds": {
+    "concrete<->plaster": 6,
+    "concrete": 4
+   },
+   "facing": {
+    "z-": 3,
+    "y+": 2,
+    "z+": 2,
+    "x+": 3
+   }
+  },
+  {
+   "three": [
+    -14,
+    0,
+    6
+   ],
+   "blender": [
+    -14,
+    -6,
+    0
+   ],
+   "pairs": 10,
+   "kinds": {
+    "concrete<->plaster": 4,
+    "concrete": 1,
+    "other<->plaster": 5
+   },
+   "facing": {
+    "z+": 4,
+    "x+": 5,
+    "y-": 1
+   }
+  },
+  {
+   "three": [
+    -24,
+    6,
+    6
+   ],
+   "blender": [
+    -24,
+    -6,
+    6
+   ],
+   "pairs": 10,
+   "kinds": {
+    "concrete<->plaster": 7,
+    "concrete": 2,
+    "plaster": 1
+   },
+   "facing": {
+    "z+": 1,
+    "x+": 1,
+    "x-": 1,
+    "y+": 7
+   }
+  },
+  {
+   "three": [
+    -38,
+    -4,
+    6
+   ],
+   "blender": [
+    -38,
+    -6,
+    -4
+   ],
+   "pairs": 10,
+   "kinds": {
+    "other<->plaster": 6,
+    "other": 2,
+    "concrete<->other": 2
+   },
+   "facing": {
+    "z-": 2,
+    "y-": 4,
+    "z+": 2,
+    "x+": 2
+   }
+  },
+  {
+   "three": [
+    -16,
+    0,
+    -6
+   ],
+   "blender": [
+    -16,
+    6,
+    0
+   ],
+   "pairs": 10,
+   "kinds": {
+    "other": 2,
+    "other<->plaster": 8
+   },
+   "facing": {
+    "x-": 10
+   }
+  },
+  {
+   "three": [
+    -20,
+    0,
+    -12
+   ],
+   "blender": [
+    -20,
+    12,
+    0
+   ],
+   "pairs": 10,
+   "kinds": {
+    "other": 2,
+    "other<->plaster": 8
+   },
+   "facing": {
+    "z+": 10
+   }
+  },
+  {
+   "three": [
+    -20,
+    0,
+    -10
+   ],
+   "blender": [
+    -20,
+    10,
+    0
+   ],
+   "pairs": 10,
+   "kinds": {
+    "other": 2,
+    "other<->plaster": 8
+   },
+   "facing": {
+    "z-": 10
+   }
+  },
+  {
+   "three": [
+    -8,
+    2,
+    22
+   ],
+   "blender": [
+    -8,
+    -22,
+    2
+   ],
+   "pairs": 10,
+   "kinds": {
+    "other": 10
+   },
+   "facing": {
+    "x-": 1,
+    "y-": 9
+   }
+  }
+ ]
+}

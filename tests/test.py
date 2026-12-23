@@ -9,7 +9,7 @@ with sync_playwright() as pw:
  p.add_init_script('''window.AudioContext=class extends window.AudioContext {
   constructor(...args){super(...args);window.testAudio=this}
  }''')
- p.goto('http://127.0.0.1:5186',wait_until='domcontentloaded')
+ p.goto(__import__('os').environ.get('TMOCA_URL','http://127.0.0.1:5186'),wait_until='domcontentloaded')
  p.wait_for_function("window.stats&&document.querySelector('#meter').hidden&&stats.frames.length>2")
  # A fixed summer noon with simulated weather, so that the result does not depend on when the test runs.
  p.evaluate("()=>{Object.assign(environment.settings,{mode:'manual',ms:Date.UTC(2026,5,21,8,30),weather:'clear'});environment.wake()}")

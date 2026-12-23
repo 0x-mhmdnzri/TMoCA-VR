@@ -18,7 +18,7 @@ Two kinds of motion are kept apart.
 | `isOpen(el)` | True while shown or fading in. Callers use it instead of `!el.hidden` so a closing panel counts as closed. |
 | `approach(obj, key, goal, s)` / `moving(obj)` | Ease one numeric field. Used for the lamp level, so dependent lighting updates from one source. |
 
-Ownership: a `WeakMap` holds at most one tween per element or object. A new request kills the previous tween, so repeated toggles cannot stack. Entries disappear with their elements. GSAP keeps its own requestAnimationFrame ticker for DOM tweens. With its default `autoSleep` of 120 it stops after about 120 idle frames, so it does not run as a second loop while nothing is fading.
+Ownership: a `WeakMap` holds at most one tween per element or object. A new request kills the previous tween, so repeated toggles cannot stack. Entries disappear with their elements. GSAP keeps its own requestAnimationFrame ticker for DOM tweens. With its default `autoSleep` of 120 it stops after about 120 idle frames, so it does not run as a second loop while nothing is fading. Lag smoothing is off (`gsap.ticker.lagSmoothing(0)`), so a fade lasts its stated time in wall-clock seconds even when frames are slow.
 
 Reduced motion: when `prefers-reduced-motion: reduce` matches, every duration is zero and end states apply at once.
 

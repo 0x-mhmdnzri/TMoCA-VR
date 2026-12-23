@@ -1,0 +1,15 @@
+{
+ "engine": "CYCLES",
+ "frames_per_camera": 1,
+ "device": "CPU",
+ "res": [
+  1280,
+  720
+ ],
+ "view": "AgX",
+ "ok": true,
+ "files": [
+  "reports\\BLENDER_REFERENCE_RENDERS\\tochal-dem-cycles.png"
+ ],
+ "sec_per_image": 30.664
+}

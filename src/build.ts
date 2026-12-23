@@ -1001,7 +1001,7 @@ function annexLevels(){
  return groups
 }
 export function build(){
- atrium();lowerHall();galleries();annexLevels();court();exterior();hang();scene.add(art);nightLights();fixtures(scene,dark)
+ atrium();lowerHall();galleries();annexLevels();court();exterior();hang(scene);scene.add(art);nightLights();fixtures(scene,dark)
  // The quarter and everything planted arrive after the museum. Their own materials take open-air light from the reserved patch.
  new T.FileLoader(manager).load('context.json',raw=>{
   scene.add(city(JSON.parse(String(raw)),manager,paving.map!));grow(scene,manager);if(!software)sow(scene)

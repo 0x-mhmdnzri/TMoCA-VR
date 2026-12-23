@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {aim} from './fixtures'
+import {aim,addAccent} from './fixtures'
 import {cells,edgeWalls,ceiling,elevation,room} from './layout'
 import type {ArtworkSlot} from './artworks/types'
 // Display places on the gallery walls. Their content lives in public/artworks and src/artworks; nothing here is a collection work.
@@ -23,7 +23,19 @@ export function paint(i:number){
 }
 export const slots:ArtworkSlot[]=[]
 // Same walls, spacing and heights as the earlier fixed hanging, so lamps aimed at works keep their places.
-export function hang(){
+// A beam reaches the work when nothing of the built museum lies between the head and the point in front of the wall.
+function sight(root:T.Object3D|undefined){
+ if(!root)return ()=>()=>true
+ root.updateMatrixWorld(true)
+ const solid:T.Mesh[]=[];root.traverse(o=>{const m=o as T.Mesh;if(m.isMesh&&m.visible&&!(Array.isArray(m.material)?m.material:[m.material]).some(q=>q.transparent))solid.push(m)})
+ const ray=new T.Raycaster(),from=new T.Vector3(),to=new T.Vector3()
+ return (x:number,y:number,z:number)=>(hx:number,hy:number,hz:number)=>{
+  to.set(x,y,z);from.set(hx,hy,hz);const length=from.distanceTo(to);ray.set(from,to.sub(from).normalize());ray.near=.12;ray.far=length-.12
+  return ray.intersectObjects(solid,false).length===0
+ }
+}
+export function hang(root?:T.Object3D){
+ const see=sight(root)
  let seed=41
  const rand=()=>(seed=seed*16807%2147483647)/2147483647
  const hall={id:'1',x:-1,r:1,z:-1,b:1,y:0,dy:0,dx:0}
@@ -42,7 +54,9 @@ export function hang(){
    // The staff door to the interpretive levels takes this place on Gallery 9's north wall.
    if(c.id==='9'&&!vert&&f===c.z&&Math.abs(t+15.3)<1)continue
    const [px,pz]=at(.5),y=elevation(c,px,pz)+1.62,[wx,wz]=at(.2)
-   const lampAt=aim(wx,y,wz,vert?side:0,vert?0:side)
+   const nx=vert?side:0,nz=vert?0:side
+   const clear=see(wx,y,wz)
+   let lampAt=aim(wx,y,wz,nx,nz,false,clear);if(lampAt<0)lampAt=aim(wx,y,wz,nx,nz,true,clear);if(lampAt<0)lampAt=addAccent(wx,y,wz,nx,nz,ceiling(c),clear)
    const index=(perRoom.get(gallery)??0)+1;perRoom.set(gallery,index)
    const id=`G${gallery}-${String(index).padStart(2,'0')}`,q=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),vert?side*Math.PI/2:side>0?0:Math.PI)
    // The wall surface is found again at display time; this point lies on the old frame line.

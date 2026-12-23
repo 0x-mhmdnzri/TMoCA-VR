@@ -1,7 +1,11 @@
 {
  "note": "Every material in the built scene with its parameters and maps. The scene builds its materials per batch without names, so label is the colour map, else the base colour. Values are chosen by eye against photographs and are not measured reflectances. No reference photograph is used as a texture (AGENT.md).",
- "courtWater": {"ior": 1.333, "verticalDepthMetres": 1.245, "path": "Refracted ray to inferred basin bed or inner wall on detailed profiles"},
- "count": 198,
+ "courtWater": {
+  "ior": 1.333,
+  "verticalDepthMetres": 1.245,
+  "path": "Refracted ray to inferred basin bed or inner wall on detailed profiles"
+ },
+ "count": 209,
  "materials": [
   {
    "label": "#000000",
@@ -22,6 +26,22 @@
    "repeat": null
   },
   {
+   "label": "#000000",
+   "name": null,
+   "type": "MeshBasicMaterial",
+   "meshes": 1,
+   "groups": [
+    "Fixtures"
+   ],
+   "color": "000000",
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {},
+   "repeat": null
+  },
+  {
    "label": "#17140f",
    "name": null,
    "type": "MeshStandardMaterial",
@@ -37,22 +57,6 @@
    "maps": {
     "lightMap": "other"
    },
-   "repeat": null
-  },
-  {
-   "label": "#1e1d1d",
-   "name": null,
-   "type": "MeshBasicMaterial",
-   "meshes": 13,
-   "groups": [
-    "Group"
-   ],
-   "color": "1e1d1d",
-   "roughness": null,
-   "metalness": null,
-   "opacity": 1,
-   "emissive": null,
-   "maps": {},
    "repeat": null
   },
   {
@@ -356,6 +360,24 @@
    "repeat": null
   },
   {
+   "label": "#958973",
+   "name": null,
+   "type": "MeshLambertMaterial",
+   "meshes": 1,
+   "groups": [
+    "Mapped context"
+   ],
+   "color": "958973",
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "lightMap": "other"
+   },
+   "repeat": null
+  },
+  {
    "label": "#a3a8a5",
    "name": null,
    "type": "MeshStandardMaterial",
@@ -560,22 +582,6 @@
    "repeat": null
   },
   {
-   "label": "#fff9da",
-   "name": null,
-   "type": "MeshBasicMaterial",
-   "meshes": 1,
-   "groups": [
-    "Fixtures"
-   ],
-   "color": "fff9da",
-   "roughness": null,
-   "metalness": null,
-   "opacity": 1,
-   "emissive": null,
-   "maps": {},
-   "repeat": null
-  },
-  {
    "label": "#ffffff",
    "name": null,
    "type": "MeshBasicMaterial",
@@ -607,6 +613,22 @@
    "maps": {
     "lightMap": "other"
    },
+   "repeat": null
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshBasicMaterial",
+   "meshes": 13,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {},
    "repeat": null
   },
   {
@@ -896,7 +918,7 @@
    "metalness": 0,
    "transmission": 0.92,
    "ior": 1.333,
-   "thickness": 0.96,
+   "thickness": 1.2449999999999999,
    "attenuationDistance": 1.45,
    "attenuationColor": "538f89",
    "opacity": 1,
@@ -3409,6 +3431,78 @@
    "repeat": null
   },
   {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Park birds"
+   ],
+   "color": "ffffff",
+   "roughness": 0.84,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "lightMap": "other"
+   },
+   "repeat": null
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Park birds"
+   ],
+   "color": "ffffff",
+   "roughness": 0.84,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "lightMap": "other"
+   },
+   "repeat": null
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Park birds"
+   ],
+   "color": "ffffff",
+   "roughness": 0.84,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "lightMap": "other"
+   },
+   "repeat": null
+  },
+  {
+   "label": "#ffffff",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Park birds"
+   ],
+   "color": "ffffff",
+   "roughness": 0.84,
+   "metalness": 0,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "lightMap": "other"
+   },
+   "repeat": null
+  },
+  {
    "label": "ReflectorShader",
    "name": "ReflectorShader",
    "type": "ShaderMaterial",
@@ -3430,7 +3524,7 @@
    "type": "ShaderMaterial",
    "meshes": 519,
    "groups": [
-    "Group"
+    "Distant skyline"
    ],
    "color": null,
    "roughness": null,
@@ -3874,7 +3968,7 @@
    "label": "other",
    "name": null,
    "type": "MeshLambertMaterial",
-   "meshes": 1,
+   "meshes": 20,
    "groups": [
     "Planting"
    ],
@@ -3896,7 +3990,7 @@
    "label": "other",
    "name": null,
    "type": "MeshLambertMaterial",
-   "meshes": 1,
+   "meshes": 19,
    "groups": [
     "Planting"
    ],
@@ -3918,7 +4012,139 @@
    "label": "other",
    "name": null,
    "type": "MeshLambertMaterial",
-   "meshes": 1,
+   "meshes": 19,
+   "groups": [
+    "Planting"
+   ],
+   "color": "ffffff",
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "other",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "other",
+   "name": null,
+   "type": "MeshLambertMaterial",
+   "meshes": 15,
+   "groups": [
+    "Planting"
+   ],
+   "color": "ffffff",
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "other",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "other",
+   "name": null,
+   "type": "MeshLambertMaterial",
+   "meshes": 15,
+   "groups": [
+    "Planting"
+   ],
+   "color": "ffffff",
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "other",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "other",
+   "name": null,
+   "type": "MeshLambertMaterial",
+   "meshes": 15,
+   "groups": [
+    "Planting"
+   ],
+   "color": "ffffff",
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "other",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "other",
+   "name": null,
+   "type": "MeshLambertMaterial",
+   "meshes": 15,
+   "groups": [
+    "Planting"
+   ],
+   "color": "ffffff",
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "other",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "other",
+   "name": null,
+   "type": "MeshLambertMaterial",
+   "meshes": 14,
+   "groups": [
+    "Planting"
+   ],
+   "color": "ffffff",
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "other",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "other",
+   "name": null,
+   "type": "MeshLambertMaterial",
+   "meshes": 14,
    "groups": [
     "Planting"
    ],

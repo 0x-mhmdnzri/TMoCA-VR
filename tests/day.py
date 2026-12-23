@@ -5,7 +5,7 @@ import json,math
 rows=[]
 with sync_playwright() as pw:
  b=pw.chromium.launch(channel='chrome',headless=True,args=['--enable-unsafe-swiftshader','--use-angle=swiftshader']);p=b.new_page(viewport=dict(width=200,height=120));p.set_default_timeout(120000)
- p.route('**/*open-meteo*/**',lambda r:r.abort());p.goto('http://127.0.0.1:5186',wait_until='domcontentloaded');p.wait_for_function("window.stats&&document.querySelector('#meter').hidden")
+ p.route('**/*open-meteo*/**',lambda r:r.abort());p.goto(__import__('os').environ.get('TMOCA_URL','http://127.0.0.1:5186'),wait_until='domcontentloaded');p.wait_for_function("window.stats&&document.querySelector('#meter').hidden")
  p.evaluate("scene.visible=false")                          # only the state is under test; pictures are checked elsewhere
  for label,month,day in (('spring equinox',3,20),('summer solstice',6,21),('autumn equinox',9,23),('winter solstice',12,21)):
   for weather in ('clear','overcast'):

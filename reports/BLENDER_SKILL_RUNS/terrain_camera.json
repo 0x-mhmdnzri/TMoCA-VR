@@ -1,0 +1,36 @@
+{
+ "ok": true,
+ "pass": true,
+ "camera": "TochalView",
+ "created": true,
+ "method": "boxes",
+ "fill": 1.0,
+ "min_fill": null,
+ "underfilled": false,
+ "subjects": [
+  "Terrain"
+ ],
+ "safe": [
+  0.05,
+  0.05,
+  0.95,
+  0.95
+ ],
+ "bounds": [
+  0.05,
+  0.372656,
+  0.95,
+  0.677032
+ ],
+ "tightest_frames": {
+  "left": 1,
+  "bottom": 1,
+  "right": 1,
+  "top": 1
+ },
+ "samples": 1,
+ "failed_count": 0,
+ "failures": [],
+ "warnings": [],
+ "saved": "masters\\blender\\tochal-cam.blend"
+}

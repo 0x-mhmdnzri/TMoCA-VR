@@ -1,0 +1,16 @@
+{
+ "ok": true,
+ "object": "Terrain",
+ "size_m": 15360.0,
+ "res": 513,
+ "cell_m": 30.0,
+ "tris": 524288,
+ "height_range_m": [
+  0.0,
+  2438.2
+ ],
+ "slope_mean_deg": 26.01,
+ "rock_pct": 13.7,
+ "material": "M_Terrain",
+ "saved": "masters\\blender\\tochal.blend"
+}

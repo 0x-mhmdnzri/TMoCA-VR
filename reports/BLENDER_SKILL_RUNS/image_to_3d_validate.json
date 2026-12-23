@@ -1,0 +1,9 @@
+{
+  "blend": "masters\\blender\\tochal.blend",
+  "summary": {
+    "tris_by_lod": {},
+    "fail": [],
+    "warn": []
+  },
+  "objects": []
+}

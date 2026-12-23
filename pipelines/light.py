@@ -1,6 +1,6 @@
 """Bake the transport of light to every static surface, one page per kind of light, so that any hour can be put together at run time:
 sky, window panels, gallery heads, heads aimed at works, outside lamps, and the bounce of sunlight from seven directions.
-Needs numpy numba scipy embreex opencv-python-headless playwright, Chrome, and the built site on 127.0.0.1:5186.
+Needs numpy numba scipy embreex opencv-python-headless playwright, Chrome, and the built site on 127.0.0.1:5186 (or set TMOCA_URL).
   python pipelines/light.py trace   read the geometry from the browser and trace (cached in reports/light.npz)
   python pipelines/light.py mix     write public/light-a.webp, light-b.webp, light-hue.webp and src/light.json from the trace
 Pages hold irradiance for one unit of source; src/environment.ts decides the strength and colour. Nothing was measured on site."""
@@ -27,7 +27,7 @@ def read():
     from playwright.sync_api import sync_playwright
     with sync_playwright() as pw:
         b=pw.chromium.launch(channel='chrome',headless=True,args=['--enable-unsafe-swiftshader','--use-angle=swiftshader']);p=b.new_page(viewport=dict(width=320,height=200));p.set_default_timeout(240000)
-        p.goto('http://127.0.0.1:5186',wait_until='domcontentloaded');p.wait_for_function("window.light&&window.stats&&document.querySelector('#meter').hidden");d=p.evaluate(DUMP);b.close()
+        p.goto(os.environ.get('TMOCA_URL','http://127.0.0.1:5186'),wait_until='domcontentloaded');p.wait_for_function("window.light&&window.stats&&document.querySelector('#meter').hidden");d=p.evaluate(DUMP);b.close()
     f=lambda s,k:np.frombuffer(base64.b64decode(s),'f4').reshape(-1,3,k)
     tris=dict(p=[],n=[],u=[],a=[],kind=[])
     for m in d['out']:
@@ -159,7 +159,8 @@ def dim(t,spots):
     """Dimmer per head: compare the light arriving on the floor below it, from all heads in view, with LEVEL."""
     S=scene(t['p'][t['kind']==0]);power=np.ones(len(spots));wide=spots[:,6]==0
     # A head aimed at a work gives about two and a half times the general light on it; outside lamps are set by eye.
-    aim=spots[spots[:,6]==1];d=S.run((aim[:,:3]+aim[:,3:6]*.05).astype('f4'),aim[:,3:6].astype('f4'),query='DISTANCE');power[spots[:,6]==1]=np.clip(np.minimum(d,6)**2*.34,.3,2.6);power[spots[:,6]==2]=1.5
+    # The dimmer grows with the square of the throw, so a work 7 m from its head gets the same light as one at 3.3 m (2.6 there).
+    aim=spots[spots[:,6]==1];d=S.run((aim[:,:3]+aim[:,3:6]*.05).astype('f4'),aim[:,3:6].astype('f4'),query='DISTANCE');power[spots[:,6]==1]=np.clip(np.minimum(d,8)**2*.24,.3,15);power[spots[:,6]==2]=1.5
     org=spots[wide,:3].copy();org[:,1]-=.05;h=S.run(org,np.tile(np.array([0,-1,0],'f4'),(len(org),1)),query='DISTANCE')
     floor=org.copy();floor[:,1]-=np.minimum(h,20)-.03;got=np.zeros(len(org))
     for q in org:

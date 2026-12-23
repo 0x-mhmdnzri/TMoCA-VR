@@ -1,0 +1,61 @@
+{
+ "ok": true,
+ "pass": true,
+ "errors": [],
+ "file": "masters\\blender\\export\\tochal.glb",
+ "bytes": 14713948,
+ "frame": 1,
+ "source": {
+  "meshes": 1,
+  "tris": 524288,
+  "materials": 1,
+  "skinned": 0,
+  "morphs": 0,
+  "morph_names": [],
+  "dimensions_m": [
+   15360.0,
+   15360.0,
+   2438.1999512
+  ],
+  "center_m": [
+   0.0,
+   0.0,
+   1219.0999755859375
+  ],
+  "uv_issues": null,
+  "empty_meshes": [],
+  "missing_uv": [],
+  "missing_material": []
+ },
+ "imported": {
+  "meshes": 1,
+  "tris": 524288,
+  "materials": 1,
+  "skinned": 0,
+  "morphs": 0,
+  "morph_names": [],
+  "dimensions_m": [
+   15360.0,
+   15360.0,
+   2438.1999512
+  ],
+  "center_m": [
+   0.0,
+   0.0,
+   1219.0999755859375
+  ],
+  "uv_issues": null,
+  "empty_meshes": [],
+  "missing_uv": [],
+  "missing_material": [],
+  "images": 0,
+  "missing_images": [],
+  "armatures": 0,
+  "bones": 0,
+  "actions": 0,
+  "clips": [],
+  "clip_ranges": {},
+  "fps": 24.0
+ },
+ "positions": null
+}

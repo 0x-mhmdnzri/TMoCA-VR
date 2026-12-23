@@ -1,0 +1,12 @@
+{
+ "ok": true,
+ "camera": "LD_Cam",
+ "lens": 50.0,
+ "distance": 270.497,
+ "lights": 3,
+ "frames": 1,
+ "pivot": "LD_Pivot",
+ "collection": "LD_Lookdev",
+ "note": "frame N+1 == frame 1, so 1..N loops seamlessly",
+ "saved": "masters\\blender\\study-lookdev.blend"
+}

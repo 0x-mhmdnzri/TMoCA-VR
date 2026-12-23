@@ -1,0 +1,11 @@
+{
+ "ok": true,
+ "material": "M_Concrete_Lookdev",
+ "maps": {
+  "preset": "concrete"
+ },
+ "assigned": [
+  "stone"
+ ],
+ "saved": "masters\\blender\\study-material.blend"
+}

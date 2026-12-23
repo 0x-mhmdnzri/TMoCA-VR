@@ -8,7 +8,7 @@ with sync_playwright() as pw:
     b=pw.chromium.launch(channel='chrome',headless=True,args=[] if '--gpu' in sys.argv else ['--enable-unsafe-swiftshader','--use-angle=swiftshader']);p=b.new_page(viewport=dict(width=800,height=500));p.set_default_timeout(400000)
     # Without a GPU the page takes its simplified software path; report the materials of the normal path.
     if '--gpu' not in sys.argv:p.add_init_script("for(const C of [WebGLRenderingContext,WebGL2RenderingContext]){const g=C.prototype.getParameter;C.prototype.getParameter=function(x){return x===0x9246?'ANGLE (generic GPU)':g.call(this,x)}}")
-    p.route('**/*open-meteo*/**',lambda r:r.abort());p.goto('http://127.0.0.1:5186',wait_until='domcontentloaded')
+    p.route('**/*open-meteo*/**',lambda r:r.abort());p.goto(__import__('os').environ.get('TMOCA_URL','http://127.0.0.1:5186'),wait_until='domcontentloaded')
     p.wait_for_function("window.stats&&document.querySelector('#meter').hidden&&window.shelf&&shelf.shown.size>0")
     d=p.evaluate("""()=>{
      const slots=shelf.all(),plaques=slots.map(s=>[s.id,shelf.registry.catalogue.plaques[s.id]??null])
@@ -42,6 +42,6 @@ def source(f):
     return dict(kind='unknown',by=None)
 maps=sorted({v for m in d['materials'] for v in m['maps'].values()})
 dump(dict(note='Every material in the built scene with its parameters and maps. The scene builds its materials per batch without names, so label is the colour map, else the base colour. Values are chosen by eye against photographs and are not measured reflectances. '
- 'No reference photograph is used as a texture (AGENT.md).',count=len(d['materials']),materials=sorted([{'label':m['name'] or (m['maps'].get('map','').rsplit('.',1)[0] if m['maps'].get('map') and '(' not in m['maps']['map'] else None) or ('#'+m['color'] if m['color'] else m['type']),**m} for m in d['materials']],key=lambda m:(m['label'],-m['meshes']))),'MATERIAL_LIBRARY.json')
+ 'No reference photograph is used as a texture (AGENT.md).',courtWater=dict(ior=1.333,verticalDepthMetres=1.245,path='Refracted ray to inferred basin bed or inner wall on detailed profiles'),count=len(d['materials']),materials=sorted([{'label':m['name'] or (m['maps'].get('map','').rsplit('.',1)[0] if m['maps'].get('map') and '(' not in m['maps']['map'] else None) or ('#'+m['color'] if m['color'] else m['type']),**m} for m in d['materials']],key=lambda m:(m['label'],-m['meshes']))),'MATERIAL_LIBRARY.json')
 dump(dict(note='Source of each texture file the scene loads. "hd" is the Cinematic Ultra map that replaces it when that profile is on.',maps={f:source(f) for f in maps}),'TEXTURE_SOURCE_MAPPING.json')
 print(len(d['slots']),'slots',len(d['artworks']),'works',len(d['materials']),'materials',len(maps),'maps')

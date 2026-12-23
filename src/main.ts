@@ -11,6 +11,8 @@ import {ArtworkSlotManager,surfaces,configure} from './artworks/display'
 import {ArtworkInteractionSystem} from './artworks/interact'
 import {ArtworkUploadService} from './artworks/curator'
 import {portraits,tend,perches} from './trees'
+import {localElevation} from './geography'
+import {seatPark} from './park'
 import {mow,survey} from './grass'
 import {season,wind} from './nature'
 import {tick,exposure as adapted,settings as sky,state as air,wake} from './environment'
@@ -169,6 +171,7 @@ $('photo').onchange=()=>{
 manager.onProgress=(_,a,b)=>$('meter').style.width=100*a/b+'%'
 manager.onLoad=()=>{
  hide($('meter'),MOTION.cover);if(!scene.getObjectByName('Planting'))return
+ seatPark(localElevation())
  portraits(renderer,light);if(!software)survey(renderer,scene,m=>m.name==='grass'||m.name==='terrain');ready=true;atlas.toggle.disabled=false;tend(rig.position);renderer.shadowMap.needsUpdate=true;invalidate()
 }
 late.run=simplify
@@ -225,7 +228,7 @@ function walkTour(dt:number){
 
 function movedFloor(y:number,target:number,dt:number){return Math.abs(y-target)>.32?target:T.MathUtils.damp(y,target,15,dt)}
 let pose='',restAt=0
-let again=false
+let again=false,lastLeafShadow=-Infinity
 const still0=new T.Vector3(0,0,-1),trail=new T.Vector3(),trail2=new T.Vector3()
 const stats={ahead:aheadStats,ratio:1,frames:[] as number[],calls:0,tris:0}
 Object.assign(window,{environment:{settings:sky,state:air,wake},tune:{adapted,dust},exposureNow:()=>renderer.toneMappingExposure,renderer,camera,scene,go,rig,stats,move,floor,stops,pose:(x:number,y:number,z:number,a:number,t:number)=>{leg=-1;velocity.set(0,0,0);rig.position.set(x,y,z);eyeY=y;look=a;pitch=t;const g=floor(x,z,y);if(g){here=g.id;label()}invalidate()}})
@@ -329,6 +332,11 @@ renderer.setAnimationLoop(()=>{
  rainRate.value=Math.min(1,air.weather.rain*.5)
  if(detailed()&&['pool','1','ramp','court','entry','terrace','garden','air'].includes(here)&&now-wind.value.w*1000>40){
   wind.value.w=now/1000;invalidate()
+  // Sun pose can stay constant for minutes while the crowns move.
+  if(outside()&&air.sun.el>0&&air.weather.wind>.1&&now-lastLeafShadow>125){
+   renderer.shadowMap.needsUpdate=true
+   lastLeafShadow=now
+  }
  }
  caustic.value=(1-air.night)*air.blocked*Math.sqrt(Math.max(0,air.direction.y))
  if(works&&shelf&&!renderer.xr.isPresenting&&(moved||pointerMoved)){
@@ -340,10 +348,17 @@ renderer.setAnimationLoop(()=>{
  if(!renderer.xr.isPresenting&&!moved&&!changed&&!take())return
  if(moved)adapt(gap)
  const open=['court','terrace','5','cafe'].includes(here)||here==='3'&&rig.position.y<-1.4||here==='1'&&rig.position.z-rig.position.x>14
- planting??=scene.getObjectByName('Planting');if(planting)planting.visible=open||['entry','garden','air'].includes(here)
+ planting??=scene.getObjectByName('Planting')
  if(ready){if(renderer.shadowMap.needsUpdate){tend(rig.position);again=true}else if(renderer.xr.isPresenting)tend(rig.position,still0,Math.PI);else{tend(rig.position,camera.getWorldDirection(trail2),Math.atan(Math.tan(camera.fov*Math.PI/360)*Math.hypot(1,camera.aspect)));if(again){again=false;invalidate()}}
  if(!software)mow(rig.position.x,rig.position.z,grassReach())}
- if(ready)reflectGlass(renderer,scene,physicalGlass,localReflections()?(outside()?'entry':'atrium'):'')
+ if(ready)reflectGlass(renderer,scene,physicalGlass,localReflections()?(outside()?'entry':'atrium'):'',()=>{
+  // A cube sees all six directions, including behind the visitor.
+  cull(true)
+  if(planting)planting.visible=true
+  tend(rig.position)
+  again=true
+ })
+ if(planting)planting.visible=open||['entry','garden','air'].includes(here)
  cull(here==='air',open)
  const wet=air.weather.snow>.05?2:air.weather.rain>.05?1:0;if(fall(scene,camera.getWorldPosition(trail2),wet&&detailed()&&outside()?wet:0,air.sky))invalidate()
  stats.ratio=renderer.getPixelRatio()

@@ -30,3 +30,9 @@ The warm shaft contribution now fades with the distance to the actual depth samp
 The Radeon run of tests/volume.py with --gpu passed at 800 × 512. In the winter-noon atrium, 9.06 percent of pixels brightened by more than two display levels. In gallery 2 at night the share was 43.41 percent. Both fractions increased at eightfold dust density. Mean change in the atrium was −3.884 levels, near the test limit of four. The check exercises the scattering pass. It does not verify a measured photometric contrast ratio or establish alignment of every scoop.
 
 The additional forced-desktop SwiftShader run was stopped after more than 13 minutes without a result. The ordinary software path was checked separately by tests/test.py. It omits the desktop scattering pass.
+
+The volumetric scallop angle now uses a plane perpendicular to each lamp aim. The authored core, halo, fixture registry and baked channels are unchanged. This adjustment does not measure the wall contrast.
+
+Sun and accent dust now use drifting world-space cells with a smooth radial falloff instead of binary cell flashes. Ray marching can still undersample particles at long distances. The previous cylinder-specific bake filter remains in place.
+
+On the Radeon Pro 560X at 800 × 512 with High explicitly selected, the normal dust pass changed mean display levels by −0.839 in the atrium and +1.696 in gallery 2. The fractions brightening by more than two levels were 16.73% and 36.20%. At eightfold density they reached 33.07% and 69.81%. These results are image differences, not photometry.

@@ -97,3 +97,13 @@ The 1920 × 1080 pan check on the Radeon Pro 560X ranged from 3.64 fps in the co
 The run with six tiles used the software path, so bloom and the volume pass were not in the frame. On the desktop path these passes run per tile, and their seams were not checked. The 7680 × 4320 crop at 100 percent shows the DEM ridges, drainage lines and the snow edge on the Tochal massif behind the OSM envelopes. No upscaling or sharpening is applied. The frames stay local in reports/BEFORE_AFTER_COMPARISONS/still/.
 
 A fresh checkout had no public/tehran-*.bin or skyline.bin. The dev server then returned index.html, and terrain loading threw a page error. The loader now checks the byte length and continues without terrain, with a console warning. The rebuilt grids match the figures above: 3953.2 m maximum on the 30 m grid, 5588.1 m on the 120 m grid, and 44,577 envelopes, 6,077 of them with heights.
+
+## Terrain and sky revision
+
+The baseline Radeon capture showed a narrow, even snow edge and isolated soft cloud patches. The DEM and projection stay unchanged (60° vertical, 0.045–180000 m, logarithmic depth). Adaptive no longer suppresses the entire skyline at an indoor position threshold. This may increase indoor draw cost. Procedural folded bedding now varies across several scales, with pixel-footprint filtering, exposed facets and a broken seasonal snow boundary. Software omits the two finest scales. Cirrus has wind shear and fine streaks. These are visual estimates. The 30 m and 120 m source grids do not resolve individual rocks.
+
+The comparison script selects Balanced and checks the WebGL drawing buffer. Earlier Adaptive viewport screenshots could include upscaling.
+
+Nine pairs of 3840 × 2160 Chrome captures use the Balanced profile at 09:00 UTC on 21 December 2026. The simulated weather is TEHRAN_CRYSTAL_CLEAR_ULTRA. See `realism-comparison.json` and open `tests/compare.html` locally for an interactive split. The fixed Alborz strip's mean absolute horizontal Sobel response changed from 3.47 to 3.58. Standard deviation changed from 13.97 to 13.85. The strip also includes sky and city. These values do not demonstrate greater geographic accuracy. The six frame samples at each stop include transitions and concurrent work. They are unsuitable for throughput estimates. These captures precede the last perch and bird lighting adjustments.
+
+The aerial image still has large open areas with simplified ground, and distant windows follow generated patterns. No new survey data was added.

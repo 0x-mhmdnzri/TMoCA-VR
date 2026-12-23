@@ -1,9 +1,8 @@
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {software} from './device'
-import {plant} from './trees'
+import {parkPath,plantPark,type MapData} from './park'
 type Point=[number,number]
-type MapData={park:Point[],blocks:[number,Point[]][],roads:[number,Point[]][]}
 
 export const town={lit:{value:0}}                                     // share of flats with a light on, set by environment.ts
 const inside=(x:number,z:number,ring:Point[])=>{
@@ -14,10 +13,10 @@ const inside=(x:number,z:number,ring:Point[])=>{
 const FLOOR=3.15,DETAIL=software?120:235
 // Footprints are OpenStreetMap's (alignment in pipelines/context.py). Heights, bays, openings and cladding are estimates after street
 // photographs of the quarter: four and five storeys of stone, buff brick or plaster. See reports/SURROUNDING_ARCHITECTURE_REPORT.md.
-export function city(data:MapData,manager:T.LoadingManager){
+export function city(data:MapData,manager:T.LoadingManager,paving:T.Texture){
  const group=new T.Group()
  group.name='Mapped context'
- const far:T.BufferGeometry[]=[],roofs:T.BufferGeometry[]=[],roads:T.BufferGeometry[]=[]
+ const far:T.BufferGeometry[]=[],roofs:T.BufferGeometry[]=[],roads:T.BufferGeometry[]=[],paths:T.BufferGeometry[]=[]
  const bays:{m:T.Matrix4,c:T.Color,kind:number,wall:number}[]=[],boxes:{m:T.Matrix4,c:T.Color}[]=[]
  const up=new T.Vector3(0,1,0),put=(x:number,y:number,z:number,turn:number,w:number,h:number,d:number)=>new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion().setFromAxisAngle(up,turn),new T.Vector3(w,h,d))
  const paint=(g:T.BufferGeometry,c:T.Color,low=1)=>{
@@ -69,7 +68,8 @@ export function city(data:MapData,manager:T.LoadingManager){
   if(Math.hypot(mx,mz)<38||Math.hypot(mx,mz)>330)continue
   const g=new T.PlaneGeometry(length+.3,width).rotateX(-Math.PI/2)
   g.rotateY(-Math.atan2(v-z,u-x)).translate(mx,-.021+width*.001,mz)
-  roads.push(paint(g,new T.Color(width<3?0xb7ad9a:0x57595b)).toNonIndexed())
+  if(width<3&&inside(mx,mz,data.park))paths.push(g.toNonIndexed())
+  else roads.push(paint(g,new T.Color(width<3?0xb7ad9a:0x57595b)).toNonIndexed())
  }
  const plain=(list:T.BufferGeometry[])=>{if(list.length)group.add(new T.Mesh(mergeGeometries(list),new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide})))}
  plain(roofs.map(g=>g.index?g.toNonIndexed():g));plain(roads)
@@ -87,7 +87,8 @@ export function city(data:MapData,manager:T.LoadingManager){
   group.add(new T.Mesh(mergeGeometries(far),m))
  }
  facades(bays,boxes,group,manager)
- trees(data)
+ plantPark(data)
+ if(paths.length)group.add(new T.Mesh(mergeGeometries(paths),parkPath(paving)))
  return group
 }
 // One storey-high bay, one unit wide and high, facing +z. The opening is cut through the wall and the glass stands .24 m behind it.
@@ -145,29 +146,4 @@ function facades(bays:{m:T.Matrix4,c:T.Color,kind:number,wall:number}[],boxes:{m
   if(shapes[k][1])instanced(shapes[k][1]!,glass,bays.filter(b=>b.kind===k).map(b=>({m:b.m,c:new T.Color(1,1,1)})))
  }
  instanced(new T.BoxGeometry(1,1,1),new T.MeshLambertMaterial(),boxes)
-}
-
-// Individual trunks are inferred. Restrict planting to the surveyed park
-// boundary, leaving mapped paths and building footprints clear.
-function trees(data:MapData){
- let seed=6048
- const random=()=>{seed=seed*16807%2147483647;return seed/2147483647}
- const trunks:Point[]=[]
- const segments=data.roads.flatMap(([w,p])=>p.slice(1).map(([a,b],i)=>{
-  const [u,v]=p[i],dx=a-u,dz=b-v
-  return {u,v,dx,dz,rr:(w/2+1.6)**2,inv:1/Math.max(.001,dx*dx+dz*dz)}
- }))
- for(let i=0;i<4600;i++){
-  const x=random()*600-300,z=random()*600-300,r=Math.hypot(x,z)
-  if(r<82||r>295||(x+z)*Math.SQRT1_2>40||!inside(x,z,data.park))continue
-  if(Math.sin(x*.066)*Math.cos(z*.095)>.46&&random()<.86)continue
-  if(segments.some(({u,v,dx,dz,rr,inv})=>{
-   const t=T.MathUtils.clamp(((x-u)*dx+(z-v)*dz)*inv,0,1)
-   return (x-u-dx*t)**2+(z-v-dz*t)**2<rr
-  }))continue
-  if(data.blocks.some(([,ring])=>inside(x,z,ring)))continue
-  trunks.push([x,z])
- }
- // About a third are pines, after the aerial and street photographs.
- trunks.forEach(([x,z],i)=>plant((['plane','broad','pine','plane','broad','pine','plane'] as const)[i%7],x,-.02,z,.8+.5*random()))
 }

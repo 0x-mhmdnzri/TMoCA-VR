@@ -3,10 +3,30 @@ from pathlib import Path
 import json, math
 import cv2
 import numpy as np
-from scipy.optimize import linear_sum_assignment
+from scipy.optimize import linear_sum_assignment, least_squares
 
 out=Path('reports/REFERENCE_RENDER_VALIDATION')
 results={}
+def standing_fit(obj, obs, eye, w, h, pose):
+    """Refit the actual no-roll visitor camera at a fixed estimated eye level."""
+    def residual(v):
+        x,z,yaw,pitch,fov=v
+        yaw_matrix=cv2.Rodrigues(np.array([0.,yaw,0.]))[0]
+        pitch_matrix=cv2.Rodrigues(np.array([pitch,0.,0.]))[0]
+        q=(obj-[x,eye,z])@yaw_matrix@pitch_matrix
+        focal=.5*h/math.tan(math.radians(fov)*.5)
+        pixels=[w/2,h/2]+q[:,:2]*[focal,-focal]/np.maximum(-q[:,2,None],.05)
+        return (pixels-obs).ravel()
+    x,_,z,yaw,pitch,fov=pose
+    start=[x,z,yaw,pitch,fov]
+    solution=least_squares(residual,start,bounds=([-np.inf]*3+[-math.pi/2,30],
+                           [np.inf]*3+[math.pi/2,101]),loss='soft_l1',f_scale=5)
+    x,z,yaw,pitch,fov=solution.x
+    errors=np.linalg.norm(solution.fun.reshape(-1,2),axis=1)
+    return dict(eyePose=np.round([x,eye,z,yaw,pitch,fov],5).tolist(),
+                rmsPx=round(float(np.sqrt(np.mean(errors**2))),2),
+                pointErrorsPx=errors.round(2).tolist())
+
 def fit(photo,world,image,eye,note):
     h,w=cv2.imread(f'public/ref{photo}.jpg').shape[:2]
     obj=np.array(world,float)
@@ -28,6 +48,7 @@ def fit(photo,world,image,eye,note):
         rms,fov,c,R=min(candidates,key=lambda a:a[0])
         forward=R[2]
         pose=[*c,math.atan2(-forward[0],-forward[2]),math.asin(forward[1]),fov]
+        result['standing']=standing_fit(obj,obs,eye,w,h,pose)
         result.update(candidate=np.round(pose,4).tolist(),rmsPx=round(rms,2),eyeOffsetM=round(c[1]-eye,3),
                       worldToOpenCV=R.round(6).tolist())
     result['status']='diagnostic only'

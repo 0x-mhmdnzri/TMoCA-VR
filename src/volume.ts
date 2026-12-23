@@ -16,6 +16,13 @@ const u={projectionY:{value:1},grade,cinematic,cones:{value:cones},clock:{value:
 const march=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:u,vertexShader:vs,fragmentShader:`
  #include <packing>
  varying vec2 st;uniform vec4 cones[4];uniform float clock,depthScale;uniform sampler2D depth,shadow;uniform mat4 shadowMatrix,inverse;uniform vec3 eyeAt,toSun,sunlight,ambient,lampColour;uniform vec2 density;uniform int steps,n;uniform vec4 at[${MAX}],aim[${MAX}],room[${MAX}];
+ // Smooth, drifting particles in world space. The envelope goes to zero
+ // at every cell face so particles neither jump nor switch on at a boundary.
+ float moteAt(vec3 p){
+  vec3 cell=floor(p),q=fract(p)-.5;
+  float h=fract(sin(dot(cell,vec3(12.1,37.4,78.2)))*417.3);
+  return smoothstep(.953,1.,h)*(1.-smoothstep(.015,.245,dot(q,q)));
+ }
  float hg(float c,float g){return .0795775*(1.-g*g)/pow(1.+g*g-2.*g*c,1.5);}
  void main(){
  vec4 h=inverse*vec4(st*2.-1.,0.,1.);
@@ -31,7 +38,7 @@ const march=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:u,ve
  vec4 c=shadowMatrix*vec4(p,1.);if(c.x>0.&&c.x<1.&&c.y>0.&&c.y<1.&&c.z>0.&&c.z<1.){
    float beam=step(c.z-.0015,unpackRGBAToDepth(texture2D(shadow,c.xy)));
    if(beam>0.){
-   float speck=step(.998,fract(sin(dot(floor(p*41.+vec3(clock,.6*clock,0.)),vec3(19.,48.,13.)))*413.));
+   float speck=moteAt(p*16.+vec3(clock,.6*clock,0.));
    L+=sunlight*(sunPhase*(1.+4.*speck)+vec3(.009,.005,.002)*(1.-smoothstep(.1,1.5,surface-(float(i)+jitter)*ds)));
    }
  }
@@ -43,8 +50,12 @@ const march=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:u,ve
   if(down<=limits.x-limits.z)continue; // Both core and halo vanish here.
   float core=smoothstep(limits.x,limits.y,down);
   float halo=smoothstep(limits.x-limits.z,limits.y,down);
-  float scallop=1.+.055*cos(6.*atan(d.z,d.x+.00001))*(1.-core);
-  float mote=core>0.?step(.994,fract(sin(dot(floor(p*32.+vec3(0.,clock,0.)),vec3(12.1,37.4,78.2)))*417.3)):0.;
+  // Azimuth is around the optical axis even on tilted track heads.
+  vec3 axis=aim[k].xyz;
+  vec3 tangent=normalize(cross(axis,abs(axis.y)<.95?vec3(0.,1.,0.):vec3(1.,0.,0.)));
+  vec2 radial=vec2(dot(d,tangent),dot(d,cross(axis,tangent)));
+  float scallop=1.+.055*cos(6.*atan(radial.y,radial.x+.00001))*(1.-core);
+  float mote=core>0.?moteAt(p*18.+vec3(0.,clock,0.)):0.;
   // The flat core and halo carry far more energy than the old squared falloff; .25 keeps the room from fogging (tests/volume.py).
   L+=lampColour*limits.w*.25*(.83*core+.17*halo)*scallop*(1.+mote*3.*core)*hg(dot(ray,-d/r),.45)/r2*(1.-r/7.);
  }
@@ -81,12 +92,17 @@ const finish=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:u,v
   float focus=metres(vec2(.5));
   float radius=min(5.,6.*abs(1./max(z,.3)-1./max(focus,.3)));
   vec2 shift=(st-.5)*texel*.4;
+  float weights=1.;
   for(int i=0;i<12;i++){
    float phi=float(i)*2.39996;
    vec2 uv=st+texel*.5*radius*sqrt((float(i)+.5)/12.)*vec2(cos(phi),sin(phi));
-   imageColour+=vec3(texture2D(colour,uv+shift).r,texture2D(colour,uv).g,texture2D(colour,uv-shift).b);
+   // Keep a focused foreground silhouette out of a distant blur disc.
+   float sampleZ=metres(uv);
+   float edge=1.-smoothstep(.02,.15,(z-sampleZ)/max(z,.3));
+   weights+=edge;
+   imageColour+=edge*vec3(texture2D(colour,uv+shift).r,texture2D(colour,uv).g,texture2D(colour,uv-shift).b);
   }
-  imageColour*=(1.-.29*dot(st-.5,st-.5))/13.;
+  imageColour*=(1.-.29*dot(st-.5,st-.5))/weights;
  }
  vec3 c=imageColour*contact(z)*a.a+a.rgb,b=vec3(0.);
  for(int i=0;i<4;i++){float l=2.+float(i);vec2 o=texel*exp2(l)*.5;b+=(textureLod(soft,st+o*vec2(1,.4),l).rgb+textureLod(soft,st+o*vec2(-.4,1),l).rgb+textureLod(soft,st-o*vec2(1,.4),l).rgb+textureLod(soft,st-o*vec2(-.4,1),l).rgb)*.0625;}

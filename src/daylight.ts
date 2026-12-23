@@ -49,7 +49,18 @@ const march=`
  ${shape}
  void main(){
   float a0=st.x*3.14159265,e=(st.y*.5+.5)*1.57079633;vec3 d=vec3(sin(a0)*cos(e),sin(e),cos(a0)*cos(e)),c=vec3(0.);float through=1.;
-  if(cirrus>.01){vec2 p=d.xz/(d.y+.08)*1.6+drift*.4;float w=field(vec3(p*vec2(1.,2.6),1.))*.6+field(vec3(p*vec2(3.1,7.),5.))*.4,k=smoothstep(1.-.75*cirrus,1.25-.5*cirrus,w+.25)*.55*smoothstep(.03,.3,d.y);c=(bounce*1.15+sunlight*.16*(1.+2.*pow(max(dot(d,toSun),0.),8.)))*k;through=1.-k;}
+  if(cirrus>.01){
+   // Wind-sheared ice streaks within sparse high cloud patches.
+   vec2 p=d.xz/(d.y+.08)*1.6+drift*.4;
+   float warp=field(vec3(p*1.7,4.));
+   p.y+=.16*warp+.21*p.x;
+   float mass=.6*field(vec3(p*vec2(1.,2.6),1.))+.4*field(vec3(p*vec2(3.1,7.),5.));
+   float threads=field(vec3(p*vec2(4.,43.),8.));
+   float k=smoothstep(.74-.75*cirrus,1.-.5*cirrus,mass+.12*(threads-.5))
+          *(.21+.53*threads)*smoothstep(.03,.3,d.y);
+   c=(bounce*1.15+sunlight*.16*(1.+2.*pow(max(dot(d,toSun),0.),8.)))*k;
+   through=1.-k;
+  }
   float tr=1.,ds=1./float(steps),start=.25+.5*fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))),facing=max(dot(d,toSun),0.),hg=.45+1.32*pow(facing,5.);vec3 cloud=vec3(0.);
   for(int i=0;i<40;i++){
    if(i>=steps||tr<.015||cover<.01||d.y<.02)break;

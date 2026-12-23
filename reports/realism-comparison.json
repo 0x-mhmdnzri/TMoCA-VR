@@ -1,0 +1,108 @@
+{
+ "native-before": {
+  "renderer": "ANGLE (AMD, ANGLE Metal Renderer: AMD Radeon Pro 560X, Unspecified Version)",
+  "frameMedianMs": {
+   "alborz": 235.4,
+   "air": 319.7,
+   "entry": 112.3,
+   "garden": 17.1,
+   "court": 109.7,
+   "1": 338.0,
+   "pool": 120.2,
+   "5": 262.4,
+   "9": 270.8
+  },
+  "profile": "balanced",
+  "alborz": {
+   "lumaMean": 113.34,
+   "clippedFraction": 0.0,
+   "ridgeBandStdDev": 13.97,
+   "ridgeBandMeanAbsSobelX": 3.47
+  },
+  "air": {
+   "lumaMean": 91.39,
+   "clippedFraction": 0.0
+  },
+  "entry": {
+   "lumaMean": 60.3,
+   "clippedFraction": 0.0
+  },
+  "garden": {
+   "lumaMean": 89.35,
+   "clippedFraction": 0.0
+  },
+  "court": {
+   "lumaMean": 115.22,
+   "clippedFraction": 0.0
+  },
+  "1": {
+   "lumaMean": 78.53,
+   "clippedFraction": 0.0
+  },
+  "pool": {
+   "lumaMean": 98.76,
+   "clippedFraction": 0.0
+  },
+  "5": {
+   "lumaMean": 66.82,
+   "clippedFraction": 0.0
+  },
+  "9": {
+   "lumaMean": 82.53,
+   "clippedFraction": 0.0
+  }
+ },
+ "native-final": {
+  "renderer": "ANGLE (AMD, ANGLE Metal Renderer: AMD Radeon Pro 560X, Unspecified Version)",
+  "frameMedianMs": {
+   "alborz": 140.1,
+   "air": 163.0,
+   "entry": 29.8,
+   "garden": 215.3,
+   "court": 95.4,
+   "1": 379.6,
+   "pool": 239.7,
+   "5": 300.3,
+   "9": 319.0
+  },
+  "profile": "balanced",
+  "alborz": {
+   "lumaMean": 114.02,
+   "clippedFraction": 0.0,
+   "ridgeBandStdDev": 13.85,
+   "ridgeBandMeanAbsSobelX": 3.58
+  },
+  "air": {
+   "lumaMean": 93.41,
+   "clippedFraction": 0.0
+  },
+  "entry": {
+   "lumaMean": 62.9,
+   "clippedFraction": 0.0
+  },
+  "garden": {
+   "lumaMean": 90.1,
+   "clippedFraction": 0.0
+  },
+  "court": {
+   "lumaMean": 115.28,
+   "clippedFraction": 0.0
+  },
+  "1": {
+   "lumaMean": 78.26,
+   "clippedFraction": 0.0
+  },
+  "pool": {
+   "lumaMean": 98.62,
+   "clippedFraction": 0.0
+  },
+  "5": {
+   "lumaMean": 66.76,
+   "clippedFraction": 0.0
+  },
+  "9": {
+   "lumaMean": 82.51,
+   "clippedFraction": 0.0
+  }
+ }
+}

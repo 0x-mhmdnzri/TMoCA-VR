@@ -3,7 +3,8 @@ import base64,json,subprocess,sys,textwrap
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from PIL import Image,ImageDraw,ImageFont
-out=Path('reports/BEFORE_AFTER_COMPARISONS/film-integration')
+study=Path('reports/BEFORE_AFTER_COMPARISONS/film-integration')
+out=study.with_name('film-realism')
 out.mkdir(parents=True,exist_ok=True)
 fps=24
 def capture(url):
@@ -21,6 +22,9 @@ def capture(url):
   p.goto(url,wait_until='domcontentloaded')
   p.wait_for_function('window.stats&&document.querySelector("#meter").hidden')
   p.evaluate("""()=>{Object.assign(environment.settings,{mode:'manual',weather:'TEHRAN_CRYSTAL_CLEAR_ULTRA',ms:Date.UTC(2026,5,21,9)})
+   const q=document.querySelector('#quality')
+   q.selectedIndex=1
+   q.dispatchEvent(new Event('change'))
    environment.wake();document.querySelector('#cinema').click()
    const now=performance.now.bind(performance)
    window.clockMs=now()
@@ -39,6 +43,8 @@ def capture(url):
      return document.querySelector('canvas').toDataURL('image/jpeg',.95)
     }""",[shot,start+j/fps])
     assert not errors,errors
+    if shot==7 and j==0:
+     assert p.evaluate("scene.getObjectByName('Park birds')?.visible"),'Bird landing requires detailed graphics'
     if j>=0:(out/f'frame-{index*48+j:04}.jpg').write_bytes(base64.b64decode(data.split(',')[1]))
   browser.close()
 
@@ -69,7 +75,7 @@ def edit():
    k=j%48
    proc.stdin.write(Image.blend(black,im,min(1,(k+1)/6,(48-k)/6)).tobytes())
  show(card('Cycles    /    Study frames','Offline lighting studies     •     Inferred architecture'),36)
- for name in ['1','pool','entry']:show(Image.open(out/f'cycles-{name}.png'),36)
+ for name in ['1','pool','entry']:show(Image.open(study/f'cycles-{name}.png'),36)
  creditRows=[row for line in lines for row in textwrap.wrap(line,92)]
  for start in range(0,len(creditRows),13):
   show(card('Sources and licences    /    Private review','\n'.join(creditRows[start:start+13])),120)

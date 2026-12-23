@@ -2,6 +2,7 @@ import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {flat} from './light'
 import {software} from './device'
+import {sky} from './daylight'
 import {atlas,barkOf,foliage,closeLeaves} from './nature'
 // Branching trees. Forms follow photographs (reports/TREE_RECONSTRUCTION_REPORT.md): oriental plane, Tehran pine, a dense broadleaf of
 // unnamed species, clipped bushes and the street hedge. Sizes are estimates against the building.
@@ -12,15 +13,20 @@ const forms:Record<'plane'|'pine'|'broad',Form>={
  pine:{cell:1,bole:6.2,r:.17,limbs:software?25:32,limb:2.15,tilt:1.25,kids:4,twigs:0,cards:13,card:.62,up:.34,height:10.2,bark:1,deciduous:false,variants:software?3:8},
  broad:{cell:2,bole:1.9,r:.17,limbs:7,limb:3.1,tilt:.75,kids:6,twigs:4,cards:13,card:.5,up:.16,height:6.6,bark:1,deciduous:true,variants:software?2:8}
 }
-type Plant={kind:Kind,x:number,y:number,z:number,scale:number,turn:number,tone:number,variant:number}
+type Plant={park:boolean,kind:Kind,x:number,y:number,z:number,scale:number,turn:number,tone:number,variant:number}
 const garden:Plant[]=[]
 export const perches:{point:T.Vector3,direction:T.Vector3,outward:T.Vector3}[]=[]
 let count=0
-export function plant(kind:Kind,x:number,y:number,z:number,scale=1,turn?:number){
+export function plant(kind:Kind,x:number,y:number,z:number,scale=1,turn?:number,park=false){
  const h=(k:number)=>{const v=Math.sin(count*12.9898+k*78.233)*43758.5453;return v-Math.floor(v)}
- count++;garden.push({kind,x,y,z,scale,turn:turn??h(1)*6.283,tone:h(2),variant:Math.floor(h(3)*8)})
+ count++;garden.push({park,kind,x,y,z,scale,turn:turn??h(1)*6.283,tone:h(2),variant:Math.floor(h(3)*8)})
 }
-export const planted=()=>garden
+// Keep dense park growth out of the per-frame mesh and perch rebuilds.
+const grove:Plant[]=[]
+export function plantGrove(kind:'plane'|'broad'|'pine',x:number,z:number,scale:number,turn:number,tone:number){
+ grove.push({kind,x,y:0,z,scale,turn,tone,variant:0,park:true})
+}
+export const planted=()=>garden.concat(grove)
 const V=T.Vector3,UP=new V(0,1,0)
 class Soup{
  p:number[]=[];n:number[]=[];u:number[]=[];c:number[]=[];s:number[]=[]
@@ -73,6 +79,7 @@ function shape(f:Form,seed:number,detail:number){
  }
  }
  const cx=f.cell%2*.5,cy=(f.cell>>1)*.5,each=Math.max(1,Math.round(f.cards*detail*(f.twigs?.5:1))),size=f.card*(detail>.6?1:detail>.2?1.5:2.1)
+ const tip=tips.reduce((a,b)=>a.p.x>b.p.x?a:b)
  let reach=0;for(const t of tips)reach=Math.max(reach,t.p.distanceTo(middle))
  for(const t of tips)for(let i=0;i<each;i++){
  const e=new V(rand()-.5,rand()-.5,rand()-.5),d=t.d.clone().multiplyScalar(pine?.8:.55).add(e.clone().multiplyScalar(pine?1.5:2)).addScaledVector(UP,pine?.45:-.12).normalize(),w=d.clone().cross(new V(rand()-.5,rand()-.5,rand()-.5)).normalize()
@@ -85,15 +92,20 @@ function shape(f:Form,seed:number,detail:number){
    for(const point of [stem,edge,end])blades.push(point,n,0,0,shade,[(stem.y/f.height)**2,t.flex,t.phase,point===stem?0:1])
   }
  }
+ // Leave an exposed landing tip. Keep individual leaves and wood, but
+ // reject large foliage cards that would cut through a perched bird.
+ if(detail>.6&&o.x>tip.p.x-s-.4){
+  const centre=o.clone().addScaledVector(d,s*.5)
+  if(centre.distanceToSquared(tip.p)<(.34+.61*s)**2)continue
+ }
  // A card bends along its middle so that it never vanishes edge-on.
  const fold=w.clone().cross(d).multiplyScalar(s*.16)
  const at=(x:number,y:number)=>o.clone().addScaledVector(w,(x-.5)*s).addScaledVector(d,y*s).addScaledVector(fold,Math.abs(x-.5)*2+y*y*.8)
  for(const [x0,x1] of [[0,.5],[.5,1]])for(const [x,y] of [[x0,0],[x1,0],[x1,1],[x0,0],[x1,1],[x0,1]])green.push(at(x,y),n,cx+.5*x,cy+.5*(1-y),shade,[(o.y/f.height)**2,t.flex,(t.phase+key*.13)%1,y])
  }
  if(detail>.6){
-  const tip=tips.reduce((a,b)=>a.p.x>b.p.x?a:b)
   for(const p of garden){
-   if(p.kind==='hedge'||p.kind==='bush'||forms[p.kind]!==f||91+p.variant%f.variants*977+f.cell*31!==seed)continue
+   if(p.park||p.kind==='hedge'||p.kind==='bush'||forms[p.kind]!==f||91+p.variant%f.variants*977+f.cell*31!==seed)continue
    if(p.x>17&&p.x<90&&Math.abs(p.z)<70)
     perches.push({outward:new V(tip.p.x,0,tip.p.z).normalize().applyAxisAngle(UP,p.turn),direction:tip.d.clone().multiply(new V(1,.92+.2*p.tone,1)).applyAxisAngle(UP,p.turn).normalize(),
      point:tip.p.clone().multiply(new V(1,.92+.2*p.tone,1)).multiplyScalar(p.scale).applyAxisAngle(UP,p.turn).add(new V(p.x,p.y,p.z))})
@@ -136,7 +148,8 @@ function fadeMesh(mesh:T.InstancedMesh){
 type Stand={mesh:T.InstancedMesh,kind:Kind,variant:number,level:number}
 const stands:Stand[]=[],at=new T.Vector3(1e9,0,0)
 const group=new T.Group();group.name='Planting'
-let far:{mesh:T.InstancedMesh,kind:'plane'|'pine'|'broad'}[]=[]
+const portraitCount=software?1:3
+const far:Stand[]=[]
 export const proxies=()=>garden.filter(p=>p.kind!=='hedge')
 // Distances for full and lighter trees; Cinematic Ultra pushes them out.
 export const reach={blades:false,near:26,mid:software?20:78}
@@ -161,25 +174,78 @@ const variants=(k:Kind)=>k==='bush'||k==='hedge'?1:forms[k].variants
 const M=new T.Matrix4(),Q=new T.Quaternion(),S=new V(),O=new V(),tint=new T.Color()
 // Plants outside the view are left out, except when shadows are drawn (no view given).
 const facing=new V()
+// Static batches share the seasonal tree portraits. Taller trees are first in
+// each batch, so distance changes only the draw count, never the instance data.
+const tiles:{mesh:T.InstancedMesh,centre:T.Vector3,heights:Float32Array}[]=[]
+function growTiles(){
+ const cells=new Map<string,Plant[]>()
+ for(const t of grove){
+  if(!Number.isFinite(t.y))continue
+  const key=t.kind+':'+Math.floor(t.x/96)+':'+Math.floor(t.z/96)
+  if(!cells.has(key))cells.set(key,[])
+  cells.get(key)!.push(t)
+ }
+ for(const trees of cells.values()){
+  const first=trees[0]
+  const source=far.find(s=>s.kind===first.kind&&s.variant===Math.floor(first.tone*portraitCount))!
+  const geometry=source.mesh.geometry.clone()
+  if(!software)geometry.setAttribute('lodFade',new T.InstancedBufferAttribute(new Float32Array(trees.length).fill(1),1))
+  const mesh=new T.InstancedMesh(geometry,source.mesh.material,trees.length)
+  mesh.name='Laleh grove'
+  trees.sort((a,b)=>b.scale-a.scale)
+  const heights=new Float32Array(trees.length)
+  trees.forEach((t,i)=>{
+   heights[i]=t.scale
+   const width=.88+.37*t.tone
+   M.compose(O.set(t.x,t.y,t.z),Q.setFromAxisAngle(UP,t.turn),S.set(width,1,width).multiplyScalar(t.scale))
+   mesh.setMatrixAt(i,M)
+   mesh.setColorAt(i,tint.setRGB(.72+.38*t.tone,.8+.29*t.tone,.72+.25*t.tone))
+  })
+  mesh.computeBoundingSphere()
+  tiles.push({mesh,centre:mesh.boundingSphere!.center,heights})
+  group.add(mesh)
+ }
+}
+function thinTiles(eye:T.Vector3){
+ for(const {mesh,centre,heights} of tiles){
+  const distance=Math.max(0,eye.distanceTo(centre)-mesh.boundingSphere!.radius)
+  const cutoff=Math.min(1.03,distance/(software?85:245))
+  let lo=0,hi=heights.length
+  while(lo<hi){
+   const m=(lo+hi)>>1
+   if(heights[m]>=cutoff)lo=m+1
+   else hi=m
+  }
+  mesh.count=lo
+  mesh.visible=lo>0
+ }
+}
 export function tend(eye:T.Vector3,view?:T.Vector3,spread=0){
  if(view&&eye.distanceToSquared(at)<.25&&view.angleTo(facing)<.12)return false
+ thinTiles(eye)
  at.copy(eye);if(view)facing.copy(view);else facing.set(0,0,0)
  const limit=Math.cos(Math.min(Math.PI,spread+.2)),vx=view?.x??0,vz=view?.z??0,flatView=Math.hypot(vx,vz)
  for(const s of stands)s.mesh.count=0
  for(const f of far)f.mesh.count=0
  for(const p of garden){
+ if(p.park&&!Number.isFinite(p.y))continue
  const d=Math.hypot(p.x-eye.x,p.y-eye.y,p.z-eye.z),small=p.kind==='bush'||p.kind==='hedge',level=d<reach.near?0:d<reach.mid||small?1:2
  if(view&&d>9&&flatView>.5&&((p.x-eye.x)*vx+(p.z-eye.z)*vz)/flatView<limit*Math.hypot(p.x-eye.x,p.z-eye.z)-4.5)continue
- M.compose(O.set(p.x,p.y,p.z),Q.setFromAxisAngle(UP,p.turn),S.setScalar(p.scale).multiply(O.set(1,small?1:.92+.2*p.tone,1)));M.setPosition(p.x,p.y,p.z)
+ const width=p.park?1.14+.4*((p.tone*11)%1):1
+ M.compose(O.set(p.x,p.y,p.z),Q.setFromAxisAngle(UP,p.turn),S.set(width,small?1:.92+.2*p.tone,width).multiplyScalar(p.scale))
  tint.setRGB(.86+.3*p.tone,.9+.16*p.tone,.82+.2*((p.tone*7)%1))
+ if(p.park)tint.multiplyScalar(.82+.38*((p.tone*13)%1))
  if(small&&d>(software?45:125))continue
- const first=software?0:1-T.MathUtils.smoothstep(d,reach.near-3,reach.near+3)
- const last=small||!far.length?0:software?+(level===2):T.MathUtils.smoothstep(d,reach.mid-6,reach.mid+6)
+ const near=p.park?Math.min(14,reach.near):reach.near
+ const mid=p.park?Math.min(39,reach.mid):reach.mid
+ const first=software?0:1-T.MathUtils.smoothstep(d,near-3,near+3)
+ const last=small||!far.length?0:software?+(level===2):T.MathUtils.smoothstep(d,mid-6,mid+6)
  for(const lod of [0,1,2,3]){
  const fraction=lod===3?(reach.blades?1-T.MathUtils.smoothstep(d,3,5):0):lod===0?first:lod===2?-last:first>0?first-1:1-last
  if(!fraction)continue
- for(const s of lod===2?far as unknown as Stand[]:stands){
- if(s.kind!==p.kind||s.level!==undefined&&(s.level!==lod||s.variant!==p.variant%variants(p.kind)))continue
+ const variant=p.variant%(lod===2?portraitCount:variants(p.kind))
+ for(const s of lod===2?far:stands){
+ if(s.kind!==p.kind||s.level!==lod||s.variant!==variant)continue
  if(!software)s.mesh.geometry.getAttribute("lodFade").setX(s.mesh.count,fraction)
  s.mesh.setMatrixAt(s.mesh.count,M);s.mesh.setColorAt(s.mesh.count++,tint)
  }
@@ -188,12 +254,12 @@ export function tend(eye:T.Vector3,view?:T.Vector3,spread=0){
  for(const {mesh} of [...stands,...far]){if(!software)mesh.geometry.getAttribute("lodFade").needsUpdate=true;mesh.visible=mesh.count>0;mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true}
  return true
 }
-// Draw one tree of each kind from the side and from above; distant trees are crossed cards cut from that picture.
+// Reuse side and overhead views of several grown crowns for the distant park.
 export function portraits(renderer:T.WebGLRenderer,light:{map:T.Texture|null}){
  const size=software?256:512,made=far.length>0
- for(const kind of ['plane','pine','broad'] as const){
- const f=forms[kind],own=stands.filter(s=>s.kind===kind&&s.variant===0&&s.level===(software?1:0));if(!own.length)continue
- let entry=far.find(x=>x.kind===kind),target=(entry?.mesh.userData.target??new T.WebGLRenderTarget(size*2,size,{generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter,colorSpace:T.LinearSRGBColorSpace})) as T.WebGLRenderTarget
+ for(const kind of ['plane','pine','broad'] as const)for(let variant=0;variant<portraitCount;variant++){
+ const f=forms[kind],own=stands.filter(s=>s.kind===kind&&s.variant===variant&&s.level===(software?1:0));if(!own.length)continue
+ let entry=far.find(x=>x.kind===kind&&x.variant===variant),target=(entry?.mesh.userData.target??new T.WebGLRenderTarget(size*2,size,{generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter,colorSpace:T.LinearSRGBColorSpace})) as T.WebGLRenderTarget
  const studio=new T.Scene(),w=f.height*.62
  for(const s of own){const src=s.mesh.material as T.MeshStandardMaterial,m=new T.MeshBasicMaterial({map:src.map,alphaTest:src.alphaTest,vertexColors:true,side:T.DoubleSide,color:src.color});m.onBeforeCompile=(sh,r)=>{src.onBeforeCompile(sh,r);sh.fragmentShader=sh.fragmentShader.replace('nonPerturbedNormal=normal;','').replace('#include <opaque_fragment>','#include <opaque_fragment>')};m.customProgramCacheKey=()=>'studio'+src.customProgramCacheKey();studio.add(new T.Mesh(s.mesh.geometry,m))}
  const side=new T.OrthographicCamera(-w,w,f.height*1.12,-f.height*.12,-20,40),above=new T.OrthographicCamera(-w,w,w,-w,0,60);above.position.y=30;above.rotation.x=-Math.PI/2
@@ -209,9 +275,21 @@ export function portraits(renderer:T.WebGLRenderer,light:{map:T.Texture|null}){
  for(let k=0;k<4;k++){uv.setX(k,uv.getX(k)/2+(i===2?.5:0));O.set(p.getX(k),p.getY(k)-f.height*.45,p.getZ(k)).normalize();n.setXYZ(k,O.x,O.y+.4,O.z)}
  cards.push(g)
  }
- const n=garden.filter(p=>p.kind===kind).length,mesh=new T.InstancedMesh(mergeGeometries(cards),new T.MeshLambertMaterial({map:target.texture,alphaTest:.3,side:T.DoubleSide,lightMap:light.map,lightMapIntensity:1}),n)
- ;(mesh.material as T.MeshLambertMaterial).onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\n normal=normalize(vNormal);')}
- flat(mesh.geometry);mesh.frustumCulled=false;mesh.userData.target=target;mesh.setColorAt(0,new T.Color(1,1,1));fadeMesh(mesh);group.add(mesh);far.push({mesh,kind})
+ const n=garden.filter(p=>p.kind===kind&&p.variant%portraitCount===variant).length,mesh=new T.InstancedMesh(mergeGeometries(cards),new T.MeshLambertMaterial({map:target.texture,alphaTest:.3,side:T.DoubleSide,lightMap:light.map,lightMapIntensity:1}),n)
+ ;(mesh.material as T.MeshLambertMaterial).onBeforeCompile=s=>{
+  s.uniforms.parkSky=sky.haze
+  s.fragmentShader='uniform vec3 parkSky;\n'+s.fragmentShader
+   .replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\n normal=normalize(vNormal);')
+   .replace('#include <color_fragment>',`#include <color_fragment>
+    float leafLuma=dot(diffuseColor.rgb,vec3(.25,.63,.12));
+    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(leafLuma),.23)*vec3(1.,.94,1.12);`)
+   .replace('#include <opaque_fragment>',`
+    float distanceM=length(vViewPosition);
+    outgoingLight=mix(outgoingLight,parkSky,.052*smoothstep(30.,420.,distanceM));
+    #include <opaque_fragment>`)
  }
+ flat(mesh.geometry);mesh.frustumCulled=false;mesh.userData.target=target;mesh.setColorAt(0,new T.Color(1,1,1));fadeMesh(mesh);group.add(mesh);far.push({mesh,kind,level:2,variant})
+ }
+ if(!made)growTiles()
  tend(at.clone());return made
 }

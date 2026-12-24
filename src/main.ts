@@ -15,6 +15,7 @@ import {localElevation} from './geography'
 import {seatPark} from './park'
 import {mow,survey} from './grass'
 import {season,wind} from './nature'
+import {stride} from './walk'
 import {tick,exposure as adapted,settings as sky,state as air,wake} from './environment'
 import {flock} from './birds'
 import {rainRate} from './liquids'
@@ -125,7 +126,7 @@ const pointer=new T.Vector2(),aimRay=new T.Raycaster()
 async function museumWorks(){
  const r=await repositories(),registry=new ArtworkRegistry(r.served,r.edits);await registry.refresh()
  configure(renderer);surfaces(zones)
- shelf=new ArtworkSlotManager(registry,slots);shelf.english=en;shelf.setLight(light.map);art.add(shelf.root)
+ shelf=new ArtworkSlotManager(registry,slots);shelf.english=en;shelf.onChange=invalidate;shelf.setLight(light.map);art.add(shelf.root)
  await shelf.build()
  works=new ArtworkInteractionSystem(shelf,camera,scene);works.english=en
  if(r.curator&&r.edits?.writable){const up=new ArtworkUploadService(registry,r.edits,shelf,r.remote),w=works;w.onEdit=id=>{w.close();up.edit(id)}}
@@ -198,7 +199,7 @@ atlas.toggle.onclick=()=>{
  if(renderer.xr.isPresenting||cinema.on)return
  atlas.open(rig.position,look,here==='air'?here:floor(rig.position.x,rig.position.z,rig.position.y)?.id??here)
 }
-build();void museumWorks();simplify();start();translate();controls(()=>{wake();invalidate()},view);go('entry');quality(graphics.selectedIndex)
+build();void museumWorks();simplify();start();translate();controls(()=>{wake(false);invalidate()},view);go('entry');quality(graphics.selectedIndex)
 $('ref').src='ref15.jpg'
 // Eyes adapt gently between daylight and the galleries.
 const outside=()=>['entry','garden','court','terrace','air'].includes(here)&&!(here==='entry'&&(rig.position.x+rig.position.z)*Math.SQRT1_2<24.2)
@@ -302,9 +303,8 @@ renderer.setAnimationLoop(()=>{
  if(cinema.on&&!renderer.xr.isPresenting){film(dt);invalidate()}else if(renderer.xr.isPresenting)updateXR(dt);else{
  const dir=new T.Vector3(step('KeyD','ArrowRight')-step('KeyA','ArrowLeft')+stick.x,0,step('KeyS','ArrowDown')-step('KeyW','ArrowUp')+stick.y).clampLength(0,1).applyAxisAngle(new T.Vector3(0,1,0),look)
  if(leg>=0)walkTour(dt);
- // Speeding up takes about a tenth of a second; stopping is quicker (time constant 70 ms, about 0.1 m of glide at walking pace).
- const stopping=dir.lengthSq()<1e-6
- velocity.lerp(dir.multiplyScalar(+$('speed').value*(keys.has('ShiftLeft')||keys.has('ShiftRight')?2.2:1)),1-Math.exp(-dt*(stopping?14:9)))
+ // Speeding up takes about a tenth of a second; stopping is quicker (src/walk.ts, checked at 30 to 144 Hz by tests/motion.mjs).
+ dir.multiplyScalar(+$('speed').value*(keys.has('ShiftLeft')||keys.has('ShiftRight')?2.2:1));stride(velocity,dir.x,dir.z,dt)
  if(here!=='air')move(rig.position,velocity.x*dt,velocity.z*dt)
  eyeY=movedFloor(eyeY,rig.position.y,dt);camera.position.set(0,desktop.eye+eyeY-rig.position.y+atlas.height(now),0);camera.rotation.set(pitch,look,0)
  }

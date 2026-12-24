@@ -42,7 +42,7 @@ function atmosphere(el:number,aod:number){
 }
 // Opening hours given by travel guides: ten to six, to seven in the first half of the Iranian year. The museum may change them.
 export function isOpen(ms:number){const c=civil(ms),d=c.month*100+c.day;return c.hour>=10&&c.hour<(d>=321&&d<922?19:18)}
-let shown=new T.Vector3(),last='',timer=0,slow=0,beat=0,renderer:T.WebGLRenderer,mapped=false,mirror:T.Scene|null=null,pm:T.PMREMGenerator|null=null,gloss:T.WebGLRenderTarget|null=null,reflected=new T.Vector3(),reflectedAt=0,key0=''
+let shown=new T.Vector3(),last='',jump=true,clarity=-1,timer=0,slow=0,beat=0,renderer:T.WebGLRenderer,mapped=false,mirror:T.Scene|null=null,pm:T.PMREMGenerator|null=null,gloss:T.WebGLRenderTarget|null=null,reflected=new T.Vector3(),reflectedAt=0,key0=''
 let scene:T.Scene,pane:T.MeshStandardMaterial,windows:T.MeshBasicMaterial,lamp:T.DirectionalLight
 export function begin(o:{renderer:T.WebGLRenderer,scene:T.Scene,pane:T.MeshStandardMaterial,windows:T.MeshBasicMaterial,lamp:T.DirectionalLight,manager:T.LoadingManager}){
  ({renderer,scene,pane,windows,lamp}=o)
@@ -63,8 +63,13 @@ export function tick(dt:number,lively:boolean){
  if(settings.mode==='live')settings.ms=Date.now();else if(settings.mode==='fast')settings.ms+=dt*1000*settings.rate
  if(settings.weather==='live'&&Date.now()-state.asked>15*6e4&&!document.hidden)void ask()
  timer+=dt;slow+=dt
- const w=state.weather,goal=target();let moving=false
- for(const k of Object.keys(goal) as (keyof Weather)[]){if(typeof goal[k]!=='number'||!(k in presets.clear))continue;const d=goal[k]-w[k];if(Math.abs(d)>1e-3*Math.max(1,Math.abs(goal[k]))){w[k]+=last===''||!lively?d:d*(1-Math.exp(-dt*.8));moving=true}else w[k]=goal[k]}
+ // Weather eases towards its goal with a 1.25 s time constant, in XR and on the lighter profiles too (their sky is redrawn at most
+ // twice a second). Only the first frame, wake(true) and the software renderer, where each sky redraw takes seconds, jump straight there.
+ const w=state.weather,goal=target(),now=jump||software,ease=1-Math.exp(-dt*.8);let moving=false
+ for(const k of Object.keys(goal) as (keyof Weather)[]){if(typeof goal[k]!=='number'||!(k in presets.clear))continue;const d=goal[k]-w[k];if(Math.abs(d)>1e-3*Math.max(1,Math.abs(goal[k]))){w[k]+=now?d:d*ease;moving=true}else w[k]=goal[k]}
+ // The crystal-clear profile removes fog and cloud; it fades in and out with the weather instead of switching.
+ const clear=settings.weather===CRYSTAL?1:0;if(clarity<0||now||Math.abs(clear-clarity)<1e-3)clarity=clear;else{clarity+=(clear-clarity)*ease;moving=true}
+ jump=false
  if(lively){const g=vector(0,w.from+180),v=dt*(.0022*Math.max(1,w.wind)+(settings.mode==='fast'?settings.rate*2e-5:0));sky.drift.value.x-=g[0]*v;sky.drift.value.y-=g[2]*v}
  if(lively&&w.cloud>.01&&(beat+=dt)>.12){beat=0;drawClouds(renderer)}
  // Keep refreshing until the lamps have reached the eased value, including the frame after the tween ends.
@@ -82,14 +87,14 @@ function refresh(s:ReturnType<typeof solar>,dir:T.Vector3,lively:boolean){
  if(ms<state.day.start||ms>=state.day.start+864e5)state.day=events(ms)
  state.sun=s;state.moon=m
  const a=atmosphere(s.el,w.aod),up=Math.max(0,s.direction[1]),day=step(s.el,-.6,.5),k=press(LUM(a.sky)),pressed=(v:C)=>v.map(x=>x*k) as C
- sky.toSun.value.copy(dir);sky.toMoon.value.fromArray(m.direction);sky.lit.value.copy(dir);sky.cover.value=settings.weather===CRYSTAL?0:w.cloud<.02?0:Math.max(w.low,w.cloud*.85);sky.cirrus.value=w.high*(1-.4*w.low)
+ sky.toSun.value.copy(dir);sky.toMoon.value.fromArray(m.direction);sky.lit.value.copy(dir);sky.cover.value=(1-clarity)*step(w.cloud,.005,.03)*Math.max(w.low,w.cloud*.85);sky.cirrus.value=w.high*(1-.4*w.low)
  const useMoon=s.el<-4&&m.el>1;state.direction.copy(useMoon?sky.toMoon.value:dir);state.blocked=cover>.01?shade(state.direction)*(1-.97*step(cover,.82,.99)):1
  // Sun, or the moon once the sun is well down.
  const moonshine=.011*m.fraction**1.4*Math.max(0,Math.min(1,m.el/25)),sunE=a.sun.map(v=>v*day) as C
  if(useMoon)state.direct.setRGB(.72*moonshine,.84*moonshine,moonshine);else state.direct.setRGB(...sunE)
  state.direct.multiplyScalar(state.blocked)
  // Sky brightness under cloud: about a third of the global light comes through a full overcast and arrives without colour.
- const global=LUM(sunE)*up+Math.PI*LUM(a.sky)*k,grey=global*(w.rain>0?.2:.28)/Math.PI,c3=cover**1.6,broken=1+.5*cover*(1-cover)
+ const wet=clamp(w.rain/.5,0,1),snowing=clamp(w.snow/.3,0,1),global=LUM(sunE)*up+Math.PI*LUM(a.sky)*k,grey=global*(.28-.08*wet)/Math.PI,c3=cover**1.6,broken=1+.5*cover*(1-cover)
  const glow=(show?.035:1)*.0026*(1+2.4*c3)*(1+.8*w.aod),night=1-step(s.el,-9,-1);state.night=night
  const floor=[.0009,.00115,.0016].map(v=>v*(show?.5:1)+moonshine*.06*v/.0016*1)
  const open=pressed(a.sky).map((v,i)=>v*broken*(1-c3)+grey*[.96,1,1.05][i]*c3+floor[i]+glow*[1,.66,.4][i]*.75) as C
@@ -105,9 +110,9 @@ function refresh(s:ReturnType<typeof solar>,dir:T.Vector3,lively:boolean){
  const cold=step(day0,335,366)+1-step(day0,60,110);sky.snowline.value=settings.mountain==='summer'?0:settings.mountain==='winter'?1:settings.mountain==='showcase'?1.25:clamp(cold+w.snow*.2,0,1)
  visibility.value=w.visibility
  state.fog=332*clamp(w.visibility/11000,.42,1)
- const fog=scene.fog instanceof T.Fog?scene.fog:new T.Fog(0xffffff)
- scene.fog=settings.weather===CRYSTAL?null:fog
- fog.far=state.fog;fog.near=54*clamp(w.visibility/11000,.3,1);state.haze.copy(sky.haze.value).add(C1.copy(sky.glow.value).multiplyScalar(1.2));fog.color.copy(state.haze)
+ const fog=scene.fog instanceof T.Fog?scene.fog:new T.Fog(0xffffff),thin=1/Math.max(1e-3,1-clarity)
+ scene.fog=clarity>.999?null:fog
+ fog.far=state.fog*thin;fog.near=54*clamp(w.visibility/11000,.3,1)*thin;state.haze.copy(sky.haze.value).add(C1.copy(sky.glow.value).multiplyScalar(1.2));fog.color.copy(state.haze)
  // Stars: a city sky shows those brighter than about magnitude 3.4; the astronomy view shows the whole list.
  const seen=step(-s.el,show?7:8,show?15:14)*(1-c3)*(show?1:1-.45*m.fraction*Math.max(0,m.direction[1]));stars.visible=seen>.01;stars.material.uniforms.gain.value=seen*(show?.14:.075);stars.material.uniforms.limit.value=show?5.6:3.4;stars.material.uniforms.ratio.value=renderer.getPixelRatio()
  ;(stars.material.uniforms.turn.value as T.Matrix3).fromArray(celestial(ms)).transpose()
@@ -128,7 +133,7 @@ function refresh(s:ReturnType<typeof solar>,dir:T.Vector3,lively:boolean){
  const hour=c.hour;town.lit.value=s.el<0?(hour>16&&hour<23?.42:hour<6&&hour>.5?.07:.22)*step(-s.el,0,5):0
  lamp.color.copy(state.direct);lamp.intensity=1;lamp.position.copy(lamp.target.position).addScaledVector(state.direction,92)
  // Seasons, wind and wet ground.
- const y=seasonal(day0),to=vector(0,w.from+180);season.value.set(y.leaves,y.autumn,y.dry,w.rain>0?1:w.snow>0?.4:0);snow.value=w.snow>0?.85:0;wind.value.set(to[0],to[2],w.wind,wind.value.w)
+ const y=seasonal(day0),to=vector(0,w.from+180);season.value.set(y.leaves,y.autumn,y.dry,Math.max(wet,.4*snowing));snow.value=.85*snowing;wind.value.set(to[0],to[2],w.wind,wind.value.w)
  const live=lively;dome.visible=live;panorama.visible=!live;reflect(live)
 }
 // Reflections follow the sky, at most twice a second.
@@ -140,7 +145,9 @@ function reflect(live:boolean){
  if(!mirror){mirror=new T.Scene();const p=new T.Mesh(panorama.geometry,panorama.material);p.frustumCulled=false;mirror.add(p);pm=new T.PMREMGenerator(renderer)}
  const next=pm!.fromScene(mirror,0,1,1000);scene.environment=pane.envMap=next.texture;pane.envMapIntensity=.9;scene.environmentIntensity=.8;gloss?.dispose();gloss=next
 }
-export const wake=()=>{last=''}
+// wake() redraws at once. wake(true), the default for scripts and tests, also lets the weather jump to its goal;
+// the settings menu passes false so a new weather eases in.
+export const wake=(snap=true)=>{last='';if(snap)jump=true}
 // Adaptation: brighter surroundings close the iris, but not completely, so that night still looks like night.
 export function exposure(id:string,outside:boolean){
  const open=Math.PI*.82*LUM(state.sky.toArray())+LUM(state.direct.toArray())*Math.max(.15,state.direction.y)+.06*weights[4].y+.22*LUM(sky.sunlight.value.toArray())*state.weather.cloud*(1-state.weather.cloud**2)

@@ -36,11 +36,13 @@ export function hide(el:HTMLElement,duration=MOTION.panelOut){
 export const toggle=(el:HTMLElement,on=!isOpen(el))=>on?show(el):hide(el)
 
 /** Ease a numeric field towards a goal; returns true while it is still moving. */
-export function approach<T extends object>(target:T,key:keyof T&string,goal:number,duration:number){
+export function approach<T extends object>(target:T,key:keyof T&string,goal:number,duration:number,onUpdate?:()=>void){
  const t=owned.get(target)
  if((target as Record<string,number>)[key]===goal&&!t?.isActive())return false
  if(t?.isActive()&&(t.vars as Record<string,unknown>)[key]===goal)return true
- claim(target,gsap.to(target,{[key]:goal,duration:time(duration),ease:'power1.out',overwrite:true}))
+ claim(target,gsap.to(target,{[key]:goal,duration:time(duration),ease:'power1.out',overwrite:true,onUpdate}))
  return true
 }
 export const moving=(target:object)=>!!owned.get(target)?.isActive()
+/** Stop and forget whatever tween an element or object owns, for components that are being removed. */
+export function release(target:object){owned.get(target)?.kill();owned.delete(target)}

@@ -23,3 +23,14 @@ Ownership: a `WeakMap` holds at most one tween per element or object. A new requ
 Reduced motion: when `prefers-reduced-motion: reduce` matches, every duration is zero and end states apply at once.
 
 Never animated by this module: the XR camera, the rig position, the look angles, the sun direction and shadows. A change of time or weather drives the physical inputs (`settings`), and the environment derives sky, light and shadow from them.
+
+## Lifecycle
+
+- `release(target)` kills and forgets a target's tween. ArtworkSlotManager calls it before it disposes a rebuilt slot's material.
+- `approach(target, key, goal, duration, onUpdate)` takes an optional per-step callback. The artwork highlight uses it to request frames from the on-demand renderer.
+- `gsap.context()` and timelines are not used. Each transition owns one value on one target, so a context would only wrap the WeakMap ownership that already exists. No coordinated multi-target sequence exists yet that would need a timeline.
+- Environmental transitions: weather, crystal-clear clarity, snow and wetness ease in the render loop, not through GSAP. The astronomical state stays authoritative and is never tweened.
+
+## Frame-rate independence (brief §29)
+
+The walk smoothing now lives in src/walk.ts (`stride`). main.ts calls it once per frame. `tests/motion.mjs` runs as part of `npm test`. It holds W for 1.5 s at 1.4 m/s, releases, and integrates position exactly as main.ts does, at 30, 60, 90, 120 and 144 Hz against a 1 kHz reference. At every rate, the distance while pressed and the stopping point agree within 3 cm. The speed never exceeds the commanded 1.4 m/s, so there is no overshoot. The visitor is still after 1.5 s of release; the glide is 0.10 m. The frame step stays clamped at 0.2 s, so a suspended tab or a loading stall cannot throw the visitor forward, and `move()` subdivides each step into 7 cm pieces against collision. This is a numerical check of the code, not a measurement on 30–144 Hz displays.

@@ -3,6 +3,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {computeBoundsTree,acceleratedRaycast} from 'three-mesh-bvh'
 import {software} from '../device'
 import {paint,PLACEHOLDERS} from '../art'
+import {approach,release as untween} from '../transitions'
 import type {Artwork,ArtworkPlaque,ArtworkSlot,FrameStyle} from './types'
 import type {ArtworkRegistry} from './data'
 ;(T.BufferGeometry.prototype as unknown as {computeBoundsTree:typeof computeBoundsTree}).computeBoundsTree=computeBoundsTree
@@ -177,7 +178,7 @@ export class ArtworkSlotManager{
  // Build or rebuild one slot from its data. Old textures and geometry are freed.
  async place(slot:ArtworkSlot,redraw=true){
   const old=this.shown.get(slot.id)
-  if(old){this.root.remove(old.group);old.group.traverse(o=>{const m=o as T.Mesh;if(m.isMesh){m.geometry.dispose();const mm=m.material as T.Material;if(mm!==this.hitMat&&mm.userData.own)mm.dispose()}});if(old.url)release(old.url);this.targets.splice(0,this.targets.length,...this.targets.filter(t=>t.userData.slot!==slot.id))}
+  if(old){this.root.remove(old.group);old.group.traverse(o=>{const m=o as T.Mesh;if(m.isMesh){m.geometry.dispose();const mm=m.material as T.Material,g=this.glow.get(mm);if(g)untween(g);if(mm!==this.hitMat&&mm.userData.own)mm.dispose()}});if(old.url)release(old.url);this.targets.splice(0,this.targets.length,...this.targets.filter(t=>t.userData.slot!==slot.id))}
   this.shown.delete(slot.id)
   if(!slot.isEnabled){if(redraw)this.plaques();return}
   const at=anchor(slot);if(!at){console.warn('no wall behind',slot.id);return}
@@ -237,7 +238,15 @@ export class ArtworkSlotManager{
  // Draw only nearby works; the rest wait.
  cull(eye:T.Vector3){for(const s of this.shown.values()){const d=s.group.position.distanceTo(eye);s.group.visible=d<38&&Math.abs(s.group.position.y-eye.y-1.6)<4.5}}
  // Subtle cue: the plaque face and frame lift a little in brightness while targeted.
- highlight(id:string|null){for(const s of this.shown.values()){const on=s.slot.id===id;const m=s.image.material as T.MeshStandardMaterial;m.color.setScalar(on?1.06:1)}}
+ // Called while a highlight eases, so an on-demand renderer draws the frames in between.
+ onChange:()=>void=()=>{}
+ private glow=new WeakMap<T.Material,{v:number}>()
+ // The work under the visitor's aim brightens by 6 % over 0.15 s and settles back the same way; nothing moves.
+ highlight(id:string|null){for(const s of this.shown.values()){
+  const m=s.image.material as T.MeshStandardMaterial,goal=s.slot.id===id?1.06:1
+  let g=this.glow.get(m);if(!g){g={v:m.color.r};this.glow.set(m,g)}
+  approach(g,'v',goal,.15,()=>{m.color.setScalar(g!.v);this.onChange()})
+ }}
 }
 function shadowTexture(){
  const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d')!,img=g.createImageData(128,128)

@@ -12,7 +12,7 @@ Round of 23 December 2026. This audit covers the 39-section brief "Extreme Cinem
 | Lighting and look-dev | Partial | LIGHTING_LOOKDEV_REPORT.md. Accent coverage fixed and rebaked; gallery contrast measured before and after. The 3:1–5:1 target is reported per slot, not met everywhere. |
 | Blender export | Done for the terrain | BLENDER_EXPORT_VALIDATION.md. GLB round trip passed. The museum is not exported through Blender (generated in build.ts). |
 | Asset QA | Done (verdict: rejected) | ASSET_QA_REPORT.md |
-| GSAP | Done | GSAP_INTEGRATION_REPORT.md, MOTION_ARCHITECTURE.md. GSAP 3.15.1 is bundled, not loaded from a CDN. It drives panel fades and lamp easing only. Reduced motion is honoured. |
+| GSAP and environmental transitions (§21–29) | Done | GSAP_INTEGRATION_REPORT.md, MOTION_ARCHITECTURE.md. GSAP 3.15.1 is bundled, not loaded from a CDN. It drives panel fades, lamp easing and artwork highlight. Reduced motion is honoured. Weather from the menu, crystal-clear fog and cloud, snow and wet ground now ease instead of switching. Not checked at 30–144 Hz on real displays. |
 | Head pose, mouse look and locomotion | Done | No tween targets the camera or the XR rig (WEBXR_MOTION_VALIDATION.md). The walk uses exponential velocity smoothing, with a faster stop (rate 14) than start (rate 9). No forced camera; the cinematic view is opt-in (V key). |
 | WebXR | Open | Code read only. No headset, no emulator. |
 | CINEMATIC_PHOTOREALISM_ULTRA profile | Done | CINEMATIC_PHOTOREALISM_ULTRA.json maps to profile 4 in render.ts, with no automatic downgrade. GPU frame time not measured. |

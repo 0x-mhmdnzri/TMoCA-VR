@@ -5,7 +5,7 @@ with sync_playwright() as pw:
  b=pw.chromium.launch(channel='chrome',headless=True,args=['--enable-unsafe-swiftshader','--use-angle=swiftshader'])
  p=b.new_page(viewport=dict(width=1280,height=720));errors=[]
  p.on('pageerror',lambda e:errors.append(str(e)));p.on('console',lambda m:errors.append(m.text) if m.type=='error' or 'light pages' in m.text else None)
- p.set_default_timeout(120000)
+ p.set_default_timeout(int(__import__('os').environ.get('TMOCA_TIMEOUT','120000')))  # raise on slow software renderers
  p.add_init_script('''window.AudioContext=class extends window.AudioContext {
   constructor(...args){super(...args);window.testAudio=this}
  }''')

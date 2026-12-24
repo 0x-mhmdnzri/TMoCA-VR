@@ -21,7 +21,7 @@ All of it goes through src/transitions.ts, described in MOTION_ARCHITECTURE.md.
 - Walking, running, collision and floor following. They stay in the render loop in src/main.ts with delta-time smoothing.
 - Mouse look and touch look. Input sets the angles directly.
 - The WebXR head pose and projection. src/xr.ts is unchanged.
-- The sun, moon, sky, weather and exposure. Weather already eased with a 1.25 s time constant and exposure with 0.4 s / 0.8 s constants. Neither was replaced.
+- The sun, moon, sky, weather and exposure. Exposure eases with 0.4 s / 0.8 s constants. Weather eases with a 1.25 s time constant, but see problem 4.
 - The camera when an artwork or plaque is chosen. Interaction still never moves or turns the visitor.
 
 ## Problems found while integrating
@@ -30,6 +30,14 @@ All of it goes through src/transitions.ts, described in MOTION_ARCHITECTURE.md.
 2. Keys were swallowed after choosing a place. The keyboard handler ignores keys while a `select` has focus. An instantly hidden menu lost focus at once. A fading one kept it for 140 ms, so W pressed straight after a choice did nothing (tests/test.py line 36). `hide()` now blurs any focused element inside the panel when the fade starts.
 
 3. Fades took minutes on slow frames. GSAP's default lag smoothing (`lagSmoothing(500, 33)`) counts any frame longer than 500 ms as 33 ms. The software path draws one frame every few seconds, so the 0.35 s loading-cover fade needed about eleven frames. The page then reported ready only after several minutes, which made pipelines/registers.py time out at 400 s. `gsap.ticker.lagSmoothing(0)` in src/transitions.ts makes fades follow wall-clock time. After the fix, the same headless page was ready 179 s after loading, and registers.py completed. On a normal display frames are far below 500 ms, so the setting changes nothing there.
+
+4. Weather picked in the menu never eased. The settings callback called `wake()`, which emptied the refresh key. The weather loop applied the whole change in one frame whenever that key was empty, and also on every profile except Ultra, High and Cinematic Ultra, and in XR. Now `wake(false)` from the menu only forces a redraw. The weather eases on every path except the software renderer, where each sky redraw takes seconds. Scripts and tests still call `wake()` and get the instant jump they rely on. Three other switches were instant and now follow the eased weather:
+   - the fog and cloud removal of the crystal-clear profile, through an eased `clarity` value;
+   - the snow cover, `.85 × clamp(snow / 0.3)`;
+   - wet ground, `clamp(rain / 0.5)`.
+
+   A headless run with the full path forced (`?gpu`) changed crystal → overcast with cloud cover rising 0.02 → 0.16 → 0.29 → 0.39 → … → 0.77 over 11 frames, where it had previously jumped to 1 in one.
+5. Selection feedback was instant. The 6 % brightening of the work under the visitor's aim now eases over 0.15 s through `approach()`, with an `onUpdate` that asks the on-demand renderer for a frame. Its tween is released when the slot is rebuilt (`release()` in src/transitions.ts).
 
 ## Checks run
 

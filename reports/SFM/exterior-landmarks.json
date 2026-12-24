@@ -1,0 +1,176 @@
+{
+ "note": "Pixel positions of corners marked by eye on grid overlays of the registered photographs (image pixels, origin top left). Expected precision 2 to 5 px. Points hidden or out of frame are left out.",
+ "points": {
+  "opening_top_left": {
+   "TMoCA-0019.jpg": [
+    280,
+    242
+   ],
+   "TMoCA-0012.jpg": [
+    212,
+    557
+   ],
+   "TMoCA-0057.jpg": [
+    279,
+    421.5
+   ],
+   "TMoCA-0025.jpg": [
+    341,
+    302.9
+   ],
+   "TMoCA-0001.jpg": [
+    333.8,
+    211.3
+   ],
+   "TMoCA-0022.jpg": [
+    228,
+    352
+   ]
+  },
+  "opening_top_right": {
+   "TMoCA-0019.jpg": [
+    649,
+    242
+   ],
+   "TMoCA-0012.jpg": [
+    1133,
+    557
+   ],
+   "TMoCA-0057.jpg": [
+    617.6,
+    420
+   ],
+   "TMoCA-0025.jpg": [
+    754.7,
+    296
+   ],
+   "TMoCA-0001.jpg": [
+    515.7,
+    211.3
+   ],
+   "TMoCA-0022.jpg": [
+    746,
+    348
+   ]
+  },
+  "opening_bottom_left": {
+   "TMoCA-0019.jpg": [
+    280,
+    426
+   ],
+   "TMoCA-0057.jpg": [
+    272.6,
+    597
+   ],
+   "TMoCA-0025.jpg": [
+    341,
+    515.9
+   ]
+  },
+  "opening_bottom_right": {
+   "TMoCA-0019.jpg": [
+    649,
+    426
+   ],
+   "TMoCA-0057.jpg": [
+    620,
+    597
+   ],
+   "TMoCA-0025.jpg": [
+    757.6,
+    513
+   ],
+   "TMoCA-0001.jpg": [
+    514.7,
+    301.9
+   ]
+  },
+  "front_top_left": {
+   "TMoCA-0019.jpg": [
+    129,
+    188
+   ],
+   "TMoCA-0057.jpg": [
+    143.5,
+    379
+   ],
+   "TMoCA-0025.jpg": [
+    180,
+    249.7
+   ]
+  },
+  "front_top_right": {
+   "TMoCA-0019.jpg": [
+    817,
+    184
+   ],
+   "TMoCA-0057.jpg": [
+    767,
+    366
+   ],
+   "TMoCA-0025.jpg": [
+    948.6,
+    219.6
+   ],
+   "TMoCA-0001.jpg": [
+    590,
+    185.8
+   ]
+  },
+  "scoop_top_left": {
+   "TMoCA-0019.jpg": [
+    472,
+    13
+   ],
+   "TMoCA-0012.jpg": [
+    523,
+    193
+   ],
+   "TMoCA-0057.jpg": [
+    460,
+    271.7
+   ],
+   "TMoCA-0025.jpg": [
+    584,
+    74.3
+   ],
+   "TMoCA-0001.jpg": [
+    372.2,
+    82.3
+   ],
+   "TMoCA-0022.jpg": [
+    387,
+    46
+   ]
+  },
+  "scoop_top_right": {
+   "TMoCA-0019.jpg": [
+    606,
+    13
+   ],
+   "TMoCA-0012.jpg": [
+    759,
+    193
+   ],
+   "TMoCA-0057.jpg": [
+    556,
+    270.7
+   ],
+   "TMoCA-0025.jpg": [
+    721,
+    68.5
+   ],
+   "TMoCA-0001.jpg": [
+    444.1,
+    82.9
+   ],
+   "TMoCA-0022.jpg": [
+    561,
+    46
+   ]
+  }
+ },
+ "exclude": {
+  "TMoCA-0012.jpg": "Pairs that include it miss the scoop corner by 200 to 2,000 px while the other five photos agree within about 30 px. Its verticals are parallel although the camera looks up, which suggests perspective correction or cropping after capture; it is not a plain pinhole image."
+ }
+}

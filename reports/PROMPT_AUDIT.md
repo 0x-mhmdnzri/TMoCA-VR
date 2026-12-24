@@ -92,6 +92,7 @@ Chrome بدون پنجره روی AMD Radeon Pro 560X با نمای ۱۹۲۰ د�
 - **ثبت‌ها**: VEGETATION_INVENTORY فقط موقعیت گیاهان خارج از پارک لاله را فهرست می‌کند. پارک با تعداد ثبت می‌شود و حجم فایل از ۱۷ به ۰٫۴ مگابایت رسید. مقدار courtWater در MATERIAL_LIBRARY حفظ شد.
 - **گزارش‌های تازه**: PHOTOREALISM_AUDIT، ARCHITECTURAL_RECONSTRUCTION_REPORT، LIGHTING_LOOKDEV_REPORT، TEXTURE_BAKING_REPORT، BLENDER_EXPORT_VALIDATION، ASSET_QA_REPORT، GSAP_INTEGRATION_REPORT، MOTION_ARCHITECTURE، WEBXR_MOTION_VALIDATION، CINEMATIC_PHOTOREALISM_ULTRA.json، REFERENCE_IMAGE_MANIFEST.json، PHOTOGRAPHIC_VALIDATION/ و FINAL_VISUAL_QUALITY_REPORT.
 - **گذارهای محیطی**: آب‌وهوای انتخاب‌شده در منو قبلاً در یک فریم عوض می‌شد، چون فراخوانی wake کلید تازه‌سازی را خالی می‌کرد. اکنون با ثابت زمانی ۱٫۲۵ ثانیه تدریجی است. مه و ابر حالت شفاف، برف و خیسی زمین هم دیگر ناگهانی عوض نمی‌شوند. روشن‌شدن اثر زیر نگاه بازدیدکننده در ۰٫۱۵ ثانیه با GSAP انجام می‌شود. آزمون tests/motion.mjs مسیر راه رفتن را در ۳۰ تا ۱۴۴ هرتز با اختلاف کمتر از ۳ سانتی‌متر تأیید می‌کند.
+- **بازیابی دوربین با COLMAP (۲۴ دسامبر)**: از ۳۷ عکس نمای ورودی ۱۰ عکس ثبت شد و ۷ عکس فاصلهٔ کانونی قابل‌قبول داشتند. تناسب‌های نما بدون نیاز به مقیاس با مدل حدود ۳ درصد اختلاف دارند. عمق نورگیر پشت نما و عکس‌های سرسرا قابل تعیین نبود (reports/SFM/README.md). هندسه تغییر نکرد.
 - **همچنان باز**: هدست (۲۶)، پذیرش نهایی (۳۰) و ثبت دوربین مرجع (P9).
 
 با تغییر بخش ۲ به «اجرا»، شمارش ۱۶ اجرا، ۲۱ بخشی و ۳ باز است. حاصل با همان روش امتیازدهی ۲۶٫۵ از ۴۰ است.

@@ -1,0 +1,499 @@
+{
+ "group": "exterior",
+ "generated_by": "pipelines/sfm.py",
+ "colmap": "4.2.1",
+ "device": "cpu",
+ "photos": 36,
+ "near_duplicates_dropped": [
+  [
+   "TMoCA-0024",
+   "TMoCA-0023"
+  ]
+ ],
+ "seconds": {
+  "features": 42,
+  "matching": 164,
+  "mapping": 10
+ },
+ "verified_pairs": [
+  [
+   "TMoCA-0054.jpg",
+   "TMoCA-0056.jpg",
+   1625
+  ],
+  [
+   "TMoCA-0022.jpg",
+   "TMoCA-0023.jpg",
+   1402
+  ],
+  [
+   "TMoCA-0022.jpg",
+   "TMoCA-0025.jpg",
+   419
+  ],
+  [
+   "TMoCA-0025.jpg",
+   "TMoCA-0023.jpg",
+   400
+  ],
+  [
+   "TMoCA-0025.jpg",
+   "TMoCA-0057.jpg",
+   290
+  ],
+  [
+   "TMoCA-0019.jpg",
+   "TMoCA-0023.jpg",
+   285
+  ],
+  [
+   "TMoCA-0023.jpg",
+   "TMoCA-0057.jpg",
+   281
+  ],
+  [
+   "TMoCA-0023.jpg",
+   "TMoCA-0060.jpg",
+   261
+  ],
+  [
+   "TMoCA-0019.jpg",
+   "TMoCA-0025.jpg",
+   238
+  ],
+  [
+   "TMoCA-0023.jpg",
+   "TMoCA-0069.jpg",
+   188
+  ],
+  [
+   "TMoCA-0019.jpg",
+   "TMoCA-0057.jpg",
+   181
+  ],
+  [
+   "TMoCA-0022.jpg",
+   "TMoCA-0057.jpg",
+   180
+  ],
+  [
+   "TMoCA-0012.jpg",
+   "TMoCA-0060.jpg",
+   179
+  ],
+  [
+   "TMoCA-0011.jpg",
+   "TMoCA-0060.jpg",
+   175
+  ],
+  [
+   "TMoCA-0001.jpg",
+   "TMoCA-0069.jpg",
+   171
+  ],
+  [
+   "TMoCA-0025.jpg",
+   "TMoCA-0060.jpg",
+   166
+  ],
+  [
+   "TMoCA-0011.jpg",
+   "TMoCA-0012.jpg",
+   162
+  ],
+  [
+   "TMoCA-0022.jpg",
+   "TMoCA-0060.jpg",
+   148
+  ],
+  [
+   "TMoCA-0012.jpg",
+   "TMoCA-0023.jpg",
+   134
+  ],
+  [
+   "TMoCA-0019.jpg",
+   "TMoCA-0022.jpg",
+   132
+  ],
+  [
+   "TMoCA-0057.jpg",
+   "TMoCA-0060.jpg",
+   129
+  ],
+  [
+   "TMoCA-0011.jpg",
+   "TMoCA-0023.jpg",
+   123
+  ],
+  [
+   "TMoCA-0001.jpg",
+   "TMoCA-0023.jpg",
+   120
+  ],
+  [
+   "TMoCA-0011.jpg",
+   "TMoCA-0025.jpg",
+   114
+  ],
+  [
+   "TMoCA-0011.jpg",
+   "TMoCA-0022.jpg",
+   112
+  ],
+  [
+   "TMoCA-0057.jpg",
+   "TMoCA-0069.jpg",
+   106
+  ],
+  [
+   "TMoCA-0025.jpg",
+   "TMoCA-0069.jpg",
+   105
+  ],
+  [
+   "TMoCA-0025.jpg",
+   "TMoCA-0012.jpg",
+   97
+  ],
+  [
+   "TMoCA-0022.jpg",
+   "TMoCA-0012.jpg",
+   92
+  ],
+  [
+   "TMoCA-0001.jpg",
+   "TMoCA-0057.jpg",
+   91
+  ],
+  [
+   "TMoCA-0012.jpg",
+   "TMoCA-0057.jpg",
+   81
+  ],
+  [
+   "TMoCA-0011.jpg",
+   "TMoCA-0057.jpg",
+   78
+  ],
+  [
+   "TMoCA-0019.jpg",
+   "TMoCA-0060.jpg",
+   68
+  ],
+  [
+   "TMoCA-0001.jpg",
+   "TMoCA-0022.jpg",
+   63
+  ],
+  [
+   "TMoCA-0070.jpg",
+   "TMoCA-0135.jpg",
+   60
+  ],
+  [
+   "TMoCA-0022.jpg",
+   "TMoCA-0069.jpg",
+   59
+  ],
+  [
+   "TMoCA-0011.jpg",
+   "TMoCA-0019.jpg",
+   55
+  ],
+  [
+   "TMoCA-0012.jpg",
+   "TMoCA-0069.jpg",
+   55
+  ],
+  [
+   "TMoCA-0069.jpg",
+   "TMoCA-0060.jpg",
+   52
+  ],
+  [
+   "TMoCA-0001.jpg",
+   "TMoCA-0025.jpg",
+   50
+  ],
+  [
+   "TMoCA-0011.jpg",
+   "TMoCA-0069.jpg",
+   48
+  ],
+  [
+   "TMoCA-0019.jpg",
+   "TMoCA-0012.jpg",
+   44
+  ],
+  [
+   "TMoCA-0019.jpg",
+   "TMoCA-0069.jpg",
+   41
+  ],
+  [
+   "TMoCA-0001.jpg",
+   "TMoCA-0019.jpg",
+   40
+  ],
+  [
+   "TMoCA-0001.jpg",
+   "TMoCA-0060.jpg",
+   36
+  ],
+  [
+   "TMoCA-0001.jpg",
+   "TMoCA-0012.jpg",
+   33
+  ]
+ ],
+ "models": [
+  {
+   "registered": 10,
+   "plausible": 7,
+   "points": 821,
+   "mean_reprojection_px": 0.845,
+   "mean_track_length": 3.79,
+   "cameras": [
+    {
+     "photo": "TMoCA-0001.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:1396102017015525213007964_%D9%85%D9%88%D8%B2%D9%87_%D9%87%D9%86%D8%B1%D9%87%D8%A7%DB%8C_%D9%85%D8%B9%D8%A7%D8%B5%D8%B1_%D8%AA%D9%87%D8%B1%D8%A7%D9%86.jpg",
+     "width": 800,
+     "height": 490,
+     "focal_px": 668.8,
+     "hfov_deg": 61.8,
+     "radial": null,
+     "centre": [
+      0.069,
+      0.0179,
+      1.007
+     ],
+     "forward": [
+      0.1693,
+      0.0982,
+      0.9807
+     ],
+     "observations": 103,
+     "plausible": true
+    },
+    {
+     "photo": "TMoCA-0011.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Museum_of_Contemporary_Art_(8754609022).jpg",
+     "width": 1024,
+     "height": 768,
+     "focal_px": 51901.8,
+     "hfov_deg": 1.1,
+     "radial": null,
+     "centre": [
+      -0.7076,
+      -0.0182,
+      -8.4158
+     ],
+     "forward": [
+      0.0831,
+      0.0023,
+      0.9965
+     ],
+     "observations": 213,
+     "plausible": false
+    },
+    {
+     "photo": "TMoCA-0012.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_d%27art_contemporain_de_T%C3%A9h%C3%A9ran_(1).jpg",
+     "width": 1280,
+     "height": 853,
+     "focal_px": 3185.0,
+     "hfov_deg": 22.7,
+     "radial": null,
+     "centre": [
+      0.1055,
+      0.0329,
+      1.0466
+     ],
+     "forward": [
+      0.1448,
+      -0.0155,
+      0.9893
+     ],
+     "observations": 205,
+     "plausible": true
+    },
+    {
+     "photo": "TMoCA-0019.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Tehran_DSC_1855_(49550761728).jpg",
+     "width": 960,
+     "height": 640,
+     "focal_px": 1070.1,
+     "hfov_deg": 48.3,
+     "radial": null,
+     "centre": [
+      0.1548,
+      0.0325,
+      1.1233
+     ],
+     "forward": [
+      0.0963,
+      0.1022,
+      0.9901
+     ],
+     "observations": 243,
+     "plausible": true
+    },
+    {
+     "photo": "TMoCA-0022.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Tehran_Museum_of_Contemporary_Art_1_-_(cropped).JPG",
+     "width": 960,
+     "height": 610,
+     "focal_px": 1551.1,
+     "hfov_deg": 34.4,
+     "radial": null,
+     "centre": [
+      0.1123,
+      0.0321,
+      1.1165
+     ],
+     "forward": [
+      0.1621,
+      0.0058,
+      0.9868
+     ],
+     "observations": 505,
+     "plausible": true
+    },
+    {
+     "photo": "TMoCA-0023.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Tehran_Museum_of_Contemporary_Art_1_edit.jpg",
+     "width": 960,
+     "height": 675,
+     "focal_px": 1114.9,
+     "hfov_deg": 46.6,
+     "radial": null,
+     "centre": [
+      0.1124,
+      0.0322,
+      1.1172
+     ],
+     "forward": [
+      0.1556,
+      0.0666,
+      0.9856
+     ],
+     "observations": 613,
+     "plausible": true
+    },
+    {
+     "photo": "TMoCA-0025.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Tehran_Museum_of_Contemporary_Art_2.JPG",
+     "width": 960,
+     "height": 599,
+     "focal_px": 1122.9,
+     "hfov_deg": 46.3,
+     "radial": null,
+     "centre": [
+      0.1761,
+      0.0391,
+      1.1607
+     ],
+     "forward": [
+      -0.0174,
+      0.0188,
+      0.9997
+     ],
+     "observations": 469,
+     "plausible": true
+    },
+    {
+     "photo": "TMoCA-0057.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Tehran_Museum_of_Contemporary_Art_5.jpg",
+     "width": 960,
+     "height": 720,
+     "focal_px": 521.0,
+     "hfov_deg": 85.3,
+     "radial": null,
+     "centre": [
+      0.1657,
+      0.0333,
+      1.3387
+     ],
+     "forward": [
+      0.1663,
+      -0.0647,
+      0.984
+     ],
+     "observations": 335,
+     "plausible": true
+    },
+    {
+     "photo": "TMoCA-0060.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Tehran_Museum_of_Contemporary_Art-1.jpg",
+     "width": 960,
+     "height": 1280,
+     "focal_px": 13935.7,
+     "hfov_deg": 3.9,
+     "radial": null,
+     "centre": [
+      -0.3513,
+      -0.2466,
+      -1.035
+     ],
+     "forward": [
+      0.2004,
+      0.1189,
+      0.9725
+     ],
+     "observations": 281,
+     "plausible": false
+    },
+    {
+     "photo": "TMoCA-0069.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:TMCA_(4324086027).jpg",
+     "width": 960,
+     "height": 720,
+     "focal_px": 76.1,
+     "hfov_deg": 162.0,
+     "radial": null,
+     "centre": [
+      0.1631,
+      0.0448,
+      1.5408
+     ],
+     "forward": [
+      0.2895,
+      0.2306,
+      0.929
+     ],
+     "observations": 146,
+     "plausible": false
+    }
+   ]
+  }
+ ],
+ "unregistered": [
+  "TMoCA-0004.jpg",
+  "TMoCA-0005.jpg",
+  "TMoCA-0013.jpg",
+  "TMoCA-0017.jpg",
+  "TMoCA-0020.jpg",
+  "TMoCA-0052.jpg",
+  "TMoCA-0053.jpg",
+  "TMoCA-0054.jpg",
+  "TMoCA-0056.jpg",
+  "TMoCA-0058.jpg",
+  "TMoCA-0059.jpg",
+  "TMoCA-0061.jpg",
+  "TMoCA-0062.jpg",
+  "TMoCA-0063.jpg",
+  "TMoCA-0064.jpg",
+  "TMoCA-0068.jpg",
+  "TMoCA-0070.jpg",
+  "TMoCA-0072.jpg",
+  "TMoCA-0080.jpg",
+  "TMoCA-0089.jpg",
+  "TMoCA-0092.jpg",
+  "TMoCA-0124.jpg",
+  "TMoCA-0135.jpg",
+  "TMoCA-6067.webp",
+  "TMoCA-6068.webp",
+  "TMoCA-7080.jpg"
+ ]
+}

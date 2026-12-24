@@ -137,7 +137,8 @@
     60,
     69
    ],
-   "limits": "11.8 m width from plan 87; 4.3 m height from people in 0069 and width ratios in 0019 and 0024. Door detail follows 0060; 0012 shows a later arrangement. Poster left blank. Persian sign uses a system font, not the original calligraphy."
+   "limits": "11.8 m width from plan 87; 4.3 m height from people in 0069 and width ratios in 0019 and 0024. Door detail follows 0060; 0012 shows a later arrangement. Poster left blank. Persian sign uses a system font, not the original calligraphy.",
+   "multiview_check": "reports/SFM/README.md (23-24 Dec 2026): COLMAP registered 7 usable photos of the entrance; corners triangulated from 5 of them give opening width / front width 0.542-0.545 (model 0.525), opening height / width 0.499-0.504 (model 0.500), front height / width 0.353-0.355 (model 0.364). Scale-free; the 11.8 m width is still assumed. Geometry not changed."
   },
   {
    "element": "four quarter-round light scoops on the atrium diagonals, glazed outwards",
@@ -155,7 +156,8 @@
     117,
     132
    ],
-   "limits": "outer width 4.6 m and top 12.8 m solved from 0019, 0024 and 0057; 0012, held out, gives a width within 2 percent of the model. Reach 4.5 m is an estimate. The solution assumes the 11.8 m front."
+   "limits": "outer width 4.6 m and top 12.8 m solved from 0019, 0024 and 0057; 0012, held out, gives a width within 2 percent of the model. Reach 4.5 m is an estimate. The solution assumes the 11.8 m front.",
+   "multiview_check": "reports/SFM/README.md: the scoop depth behind the facade could not be determined from the registered web photos (7.9 to 27 m across solver variants); no change."
   },
   {
    "element": "gallery quarter-vault side coves with clerestory glazing and dark coffered centre",

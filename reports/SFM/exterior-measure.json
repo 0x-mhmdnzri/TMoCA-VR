@@ -1,0 +1,230 @@
+{
+ "group": "exterior",
+ "cameras": [
+  "TMoCA-0001.jpg",
+  "TMoCA-0019.jpg",
+  "TMoCA-0022.jpg",
+  "TMoCA-0023.jpg",
+  "TMoCA-0025.jpg",
+  "TMoCA-0057.jpg"
+ ],
+ "excluded": {
+  "TMoCA-0012.jpg": "Pairs that include it miss the scoop corner by 200 to 2,000 px while the other five photos agree within about 30 px. Its verticals are parallel although the camera looks up, which suggests perspective correction or cropping after capture; it is not a plain pinhole image."
+ },
+ "bundle_adjustment": {
+  "sift_px_median_before": 0.64,
+  "sift_px_median_after": 0.41,
+  "focal": {
+   "TMoCA-0001.jpg": {
+    "before": 668.8,
+    "after": 982.5,
+    "hfov_after": 44.3
+   },
+   "TMoCA-0019.jpg": {
+    "before": 1070.1,
+    "after": 1448.0,
+    "hfov_after": 36.7
+   },
+   "TMoCA-0022.jpg": {
+    "before": 1551.1,
+    "after": 1906.2,
+    "hfov_after": 28.3
+   },
+   "TMoCA-0023.jpg": {
+    "before": 1114.9,
+    "after": 1357.3,
+    "hfov_after": 39.0
+   },
+   "TMoCA-0025.jpg": {
+    "before": 1122.9,
+    "after": 1328.3,
+    "hfov_after": 39.7
+   },
+   "TMoCA-0057.jpg": {
+    "before": 521.0,
+    "after": 483.7,
+    "hfov_after": 89.6
+   }
+  },
+  "status": "The maximum number of function evaluations is exceeded."
+ },
+ "landmarks": {
+  "opening_top_left": [
+   "TMoCA-0001.jpg",
+   "TMoCA-0019.jpg",
+   "TMoCA-0022.jpg",
+   "TMoCA-0025.jpg",
+   "TMoCA-0057.jpg"
+  ],
+  "opening_top_right": [
+   "TMoCA-0001.jpg",
+   "TMoCA-0019.jpg",
+   "TMoCA-0022.jpg",
+   "TMoCA-0025.jpg",
+   "TMoCA-0057.jpg"
+  ],
+  "opening_bottom_left": [
+   "TMoCA-0019.jpg",
+   "TMoCA-0025.jpg",
+   "TMoCA-0057.jpg"
+  ],
+  "opening_bottom_right": [
+   "TMoCA-0001.jpg",
+   "TMoCA-0019.jpg",
+   "TMoCA-0025.jpg",
+   "TMoCA-0057.jpg"
+  ],
+  "front_top_left": [
+   "TMoCA-0019.jpg",
+   "TMoCA-0025.jpg",
+   "TMoCA-0057.jpg"
+  ],
+  "front_top_right": [
+   "TMoCA-0001.jpg",
+   "TMoCA-0019.jpg",
+   "TMoCA-0025.jpg",
+   "TMoCA-0057.jpg"
+  ],
+  "scoop_top_left": [
+   "TMoCA-0001.jpg",
+   "TMoCA-0019.jpg",
+   "TMoCA-0022.jpg",
+   "TMoCA-0025.jpg",
+   "TMoCA-0057.jpg"
+  ],
+  "scoop_top_right": [
+   "TMoCA-0001.jpg",
+   "TMoCA-0019.jpg",
+   "TMoCA-0022.jpg",
+   "TMoCA-0025.jpg",
+   "TMoCA-0057.jpg"
+  ]
+ },
+ "reprojection_px": {
+  "opening_top_left": {
+   "TMoCA-0019.jpg": 2.15,
+   "TMoCA-0057.jpg": 1.68,
+   "TMoCA-0025.jpg": 1.48,
+   "TMoCA-0001.jpg": 1.87,
+   "TMoCA-0022.jpg": 3.02
+  },
+  "opening_top_right": {
+   "TMoCA-0019.jpg": 3.59,
+   "TMoCA-0057.jpg": 3.24,
+   "TMoCA-0025.jpg": 1.03,
+   "TMoCA-0001.jpg": 3.28,
+   "TMoCA-0022.jpg": 5.66
+  },
+  "opening_bottom_left": {
+   "TMoCA-0019.jpg": 2.61,
+   "TMoCA-0057.jpg": 1.21,
+   "TMoCA-0025.jpg": 2.81
+  },
+  "opening_bottom_right": {
+   "TMoCA-0019.jpg": 3.45,
+   "TMoCA-0057.jpg": 0.85,
+   "TMoCA-0025.jpg": 2.66,
+   "TMoCA-0001.jpg": 0.91
+  },
+  "front_top_left": {
+   "TMoCA-0019.jpg": 2.68,
+   "TMoCA-0057.jpg": 3.35,
+   "TMoCA-0025.jpg": 1.59
+  },
+  "front_top_right": {
+   "TMoCA-0019.jpg": 4.7,
+   "TMoCA-0057.jpg": 0.82,
+   "TMoCA-0025.jpg": 3.24,
+   "TMoCA-0001.jpg": 3.41
+  },
+  "scoop_top_left": {
+   "TMoCA-0019.jpg": 1.38,
+   "TMoCA-0057.jpg": 18.53,
+   "TMoCA-0025.jpg": 2.33,
+   "TMoCA-0001.jpg": 2.18,
+   "TMoCA-0022.jpg": 7.63
+  },
+  "scoop_top_right": {
+   "TMoCA-0019.jpg": 0.24,
+   "TMoCA-0057.jpg": 37.69,
+   "TMoCA-0025.jpg": 0.24,
+   "TMoCA-0001.jpg": 4.13,
+   "TMoCA-0022.jpg": 14.56
+  }
+ },
+ "max_reprojection_px": 37.69,
+ "checks": {
+  "front_edge_angle_to_opening_deg": 1.9
+ },
+ "measures": {
+  "front_width": {
+   "sfm_units": 0.1679,
+   "metres_if_front_is_11_8": 11.8,
+   "model": 11.8,
+   "ratio_to_model": 1.0
+  },
+  "opening_width": {
+   "sfm_units": 0.0911,
+   "metres_if_front_is_11_8": 6.4,
+   "model": 6.2,
+   "ratio_to_model": 1.033
+  },
+  "opening_height": {
+   "sfm_units": 0.0455,
+   "metres_if_front_is_11_8": 3.2,
+   "model": 3.1,
+   "ratio_to_model": 1.032
+  },
+  "front_height": {
+   "sfm_units": 0.0594,
+   "metres_if_front_is_11_8": 4.17,
+   "model": 4.3,
+   "ratio_to_model": 0.97
+  },
+  "scoop_width": {
+   "sfm_units": 0.0517,
+   "metres_if_front_is_11_8": 3.63,
+   "model": 4.6,
+   "ratio_to_model": 0.79
+  },
+  "scoop_top": {
+   "sfm_units": 0.125,
+   "metres_if_front_is_11_8": 8.78,
+   "model": 12.56,
+   "ratio_to_model": 0.699
+  },
+  "scoop_depth": {
+   "sfm_units": 0.1999,
+   "metres_if_front_is_11_8": 14.05,
+   "model": 16.74,
+   "ratio_to_model": 0.839
+  }
+ },
+ "proportions": {
+  "opening_width/front_width": {
+   "photos": 0.543,
+   "model": 0.525
+  },
+  "opening_height/opening_width": {
+   "photos": 0.5,
+   "model": 0.5
+  },
+  "front_height/front_width": {
+   "photos": 0.354,
+   "model": 0.364
+  },
+  "scoop_width/opening_width": {
+   "photos": 0.568,
+   "model": 0.742
+  },
+  "scoop_top/opening_width": {
+   "photos": 1.372,
+   "model": 2.026
+  },
+  "scoop_depth/opening_width": {
+   "photos": 2.194,
+   "model": 2.7
+  }
+ },
+ "note": "Distances come from COLMAP cameras and hand-marked corners. Metres assume the 11.8 m front width, which itself is inferred; proportions need no scale."
+}

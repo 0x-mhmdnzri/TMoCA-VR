@@ -1,0 +1,110 @@
+{
+ "group": "atrium",
+ "generated_by": "pipelines/sfm.py",
+ "colmap": "4.2.1",
+ "device": "cpu",
+ "photos": 32,
+ "near_duplicates_dropped": [],
+ "seconds": {
+  "features": 25,
+  "matching": 45,
+  "mapping": 0
+ },
+ "verified_pairs": [
+  [
+   "TMoCA-0076.jpg",
+   "TMoCA-0077.jpg",
+   313
+  ],
+  [
+   "TMoCA-7018.jpg",
+   "TMoCA-7035.jpg",
+   193
+  ],
+  [
+   "TMoCA-0099.jpg",
+   "TMoCA-0121.jpg",
+   181
+  ],
+  [
+   "TMoCA-0075.jpg",
+   "TMoCA-0078.jpg",
+   166
+  ],
+  [
+   "TMoCA-0099.jpg",
+   "TMoCA-0118.jpg",
+   129
+  ],
+  [
+   "TMoCA-0121.jpg",
+   "TMoCA-0118.jpg",
+   123
+  ],
+  [
+   "TMoCA-0078.jpg",
+   "TMoCA-0094.jpg",
+   91
+  ],
+  [
+   "TMoCA-6096.jpg",
+   "TMoCA-7035.jpg",
+   90
+  ],
+  [
+   "TMoCA-0077.jpg",
+   "TMoCA-0094.jpg",
+   80
+  ],
+  [
+   "TMoCA-0132.jpg",
+   "TMoCA-0094.jpg",
+   77
+  ],
+  [
+   "TMoCA-0076.jpg",
+   "TMoCA-0132.jpg",
+   71
+  ],
+  [
+   "TMoCA-0078.jpg",
+   "TMoCA-0096.jpg",
+   39
+  ]
+ ],
+ "models": [],
+ "unregistered": [
+  "TMoCA-0015.jpg",
+  "TMoCA-0066.jpg",
+  "TMoCA-0067.jpg",
+  "TMoCA-0071.jpg",
+  "TMoCA-0074.jpg",
+  "TMoCA-0075.jpg",
+  "TMoCA-0076.jpg",
+  "TMoCA-0077.jpg",
+  "TMoCA-0078.jpg",
+  "TMoCA-0079.jpg",
+  "TMoCA-0090.jpg",
+  "TMoCA-0094.jpg",
+  "TMoCA-0096.jpg",
+  "TMoCA-0097.jpg",
+  "TMoCA-0099.jpg",
+  "TMoCA-0100.jpg",
+  "TMoCA-0110.jpg",
+  "TMoCA-0112.jpg",
+  "TMoCA-0115.jpg",
+  "TMoCA-0116.jpg",
+  "TMoCA-0117.jpg",
+  "TMoCA-0118.jpg",
+  "TMoCA-0119.jpg",
+  "TMoCA-0121.jpg",
+  "TMoCA-0129.jpg",
+  "TMoCA-0131.jpg",
+  "TMoCA-0132.jpg",
+  "TMoCA-6073.webp",
+  "TMoCA-6091.jpg",
+  "TMoCA-6096.jpg",
+  "TMoCA-7018.jpg",
+  "TMoCA-7035.jpg"
+ ]
+}

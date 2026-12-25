@@ -189,7 +189,7 @@
 
 - **نام فایل‌های اصلی را تغییر ندهید.** برای هر بخش یک پوشه بسازید:
   ```
-  masters/field/2027-MM-DD/K/  A/  B/  C/  D/  E/  F/  video/
+  masters/field/2027-MM-DD/K-first/  K-last/  A/  B/  C/  D/  E/  F/  video/
   masters/field/2027-MM-DD/measurements.csv
   masters/field/2027-MM-DD/log.csv
   ```
@@ -221,11 +221,21 @@
 
 ## ۱۰. پردازش و معیار پذیرش
 
-`pipelines/sfm.py` فعلاً عکس‌ها را فقط از `../TMoCA/index.csv` انتخاب می‌کند. برای عکس‌های میدانی سه کار لازم است:
+ابزارهای پردازش ساخته و آزمایش شده‌اند (۲۵ دسامبر). نتیجهٔ آزمایش‌ها در [README.md](README.md) آمده است.
 
-1. **گزینهٔ خواندن از پوشه.** این گزینه هنوز ساخته نشده.
-2. **دوربین مشترک.** یک دوربین مشترک با مدل OPENCV و ضرایب ثابت‌شده از کالیبراسیون K، به‌جای دوربین جدا برای هر عکس.
-3. **مقیاس.** قید مقیاس از M1 و M4 در `sfm_measure.py`.
+```
+# ۱. کالیبراسیون از عکس‌های K (اول و آخر)، و مقایسهٔ این دو
+python pipelines/calibrate.py masters/field/<date>/K-first calib-first.json --board=9x6 --square=0.025
+python pipelines/calibrate.py masters/field/<date>/K-last  calib-last.json
+python pipelines/calibrate.py --compare calib-first.json calib-last.json        # کمتر از ۰٫۵٪
+# ۲. حل دوربین‌ها با کالیبراسیون ثابت، یک دوربین مشترک برای هر دستگاه و لنز
+python pipelines/sfm.py folder masters/field/<date>/A field-entrance --calibration=calib-first.json
+# ۳. مقیاس از اندازه‌های متر (M1 تا M9) و گوشه‌های علامت‌خورده
+python pipelines/sfm_scale.py field-entrance lengths.json
+```
+
+- اگر عکس شطرنجی گرفته نشد، `--trust-exif` فاصلهٔ کانونی EXIF را ثابت نگه می‌دارد. این گزینه فقط برای عکس‌هایی است که پس از عکاسی تغییر نکرده‌اند.
+- در `lengths.json` نوع هر طول `"kind": "measured"` است. فقط این طول‌ها در معیار پذیرش حساب می‌شوند.
 
 **معیار پذیرش.** فقط وقتی همهٔ این شرط‌ها برقرار باشد، عددی از INFERRED به MEASURED تغییر می‌کند:
 

@@ -9,6 +9,11 @@ Round of 24 December 2026, method 1 of the image-to-3D plan: recover the cameras
 | `exterior-landmarks.json` | Corners marked by eye on grid overlays (2–5 px), and the excluded photo with the reason |
 | `pipelines/sfm_measure.py` | Triangulation of the marks, bundle adjustment with the marks as extra tracks, comparison with build.ts |
 | `exterior-measure.json` | Result of the last run |
+| `pipelines/sfm.py folder <dir> <name>` | Any folder of photos (field capture, new Commons files): EXIF orientation, one shared camera per device and lens, focal prior from EXIF, `--calibration`, `--trust-exif` |
+| `pipelines/calibrate.py` | Checkerboard intrinsics (OpenCV) for `--calibration`; `--compare` for first against last; `--selftest` |
+| `pipelines/sfm_scale.py` | Metric scale from tape or laser lengths between marked points, each length predicted by the others |
+| `pipelines/sfm_geom.py` | Shared projection and triangulation (lens distortion removed) |
+| `commons-2026-12-25*.json` | Folder-mode test on the 10 new Commons photos |
 
 ## Entrance and facade: 37 photos
 
@@ -46,3 +51,24 @@ Nothing registered. Only 12 pairs passed geometric verification, the best with 3
 3. **A planned capture on site** (method 3 of the plan; shot list, settings and acceptance criteria in [FIELD_CAPTURE_PLAN.md](FIELD_CAPTURE_PLAN.md), in Persian). Roughly 100 photos or a video walk around the entrance, the forecourt and the atrium with one phone. This would fix both the focal-length ambiguity and the atrium. A LiDAR phone could add metric scale.
 
 Until then, the only new evidence is the facade proportions. They agree with the model within about 3 %.
+
+## Tools for the field capture (25 December 2026)
+
+The processing steps of [FIELD_CAPTURE_PLAN.md](FIELD_CAPTURE_PLAN.md) §10 now exist. Each was run as described here.
+
+**Calibration (`calibrate.py --selftest`).** 16 synthetic checkerboard views were rendered with a known camera: fx 1650 px, principal point (1012, 744), k1 −0.08, k2 0.03.
+- Recovered: fx within 0.03 %, principal point within 1.4 px, k1 within 0.002, RMS 0.13 px.
+- The same views written as PNG files and calibrated through the normal folder path give the same fx.
+- No real checkerboard photos exist yet.
+
+**Folder mode on the 10 new Commons photos** (`masters/sfm-input/commons-2026-12-25`, credits and licences in its `sources.json`; none shows the entrance off axis):
+- **Guided matching crash.** Guided matching crashed pycolmap 4.2.1 twice on these full-size photos; plain matching did not. Folder mode therefore matches without guidance. Dataset mode is unchanged.
+- **Free focal (`commons-2026-12-25.json`).** Three garden photos from one phone (SM-A315F, 4.6 mm, EXIF orientation 6) registered with 108 points. Their shared focal length ran from the EXIF 2,534 px to 24,822 px (4° across), with radial k = 22.9. The three stand close together, so a free focal length is poorly constrained. Such a camera is now marked not plausible: its focal length moved more than 25 % from its start.
+- **`--trust-exif` (`commons-2026-12-25-exif.json`).** Three photos without a 35 mm-equivalent focal length were left out. The same three garden photos registered with the focal length fixed at 2,534 px (39° across): 80 points, 1.35 px mean error, 16–28° between viewing directions. This is a plausible small model of the garden side. It measures nothing on the entrance.
+- **`--calibration`.** Run with a stand-in file whose values equal the EXIF focal length. This is a code-path test only, and its report was deleted. The camera took the OPENCV intrinsics, the solver kept them fixed, and the same three photos registered (78 points, 1.36 px).
+- **Dataset mode after the refactor.** `sfm.py atrium` ran again with the same 32 photos and the same 12 verified pairs. RANSAC gives slightly different inlier counts per run (for example 193 against 186), and this run kept a two-photo model with 17 points. That is no usable reconstruction, so the committed `atrium.json` from the documented run was kept.
+
+**Scale (`sfm_scale.py`).** Run on the entrance model with the landmark corners:
+- **Model dimensions (kind "model").** Front width 11.8 m, opening 6.2 × 3.1 m. Predicted from each other, the lengths miss by −0.6 %, +2.7 % and −2.0 %. The plan's 1 % rule would reject this scale, which matches the ~3 % found earlier.
+- **Synthetic lengths (model units × 40, kind "measured").** These were accepted with zero error. Making one of them 2 % longer led to rejection.
+- `sfm_measure.py` was rerun after moving its triangulation into `sfm_geom.py`. Its output file is byte-identical.

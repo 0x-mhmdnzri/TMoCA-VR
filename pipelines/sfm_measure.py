@@ -7,6 +7,7 @@ from itertools import combinations
 from pathlib import Path
 import numpy as np
 import pycolmap
+import sfm_geom
 
 ROOT = Path(__file__).resolve().parent.parent
 group = sys.argv[1] if len(sys.argv) > 1 else 'exterior'
@@ -22,28 +23,13 @@ byname = {im.name: im for im in rec.images.values() if im.has_pose}
 
 
 def projector(name):
-    im = byname[name]; cam = rec.cameras[im.camera_id]
-    K = cam.calibration_matrix(); Rt = im.cam_from_world().matrix()
-    return K @ Rt
+    return sfm_geom.projector(rec, byname[name])
 
 
 def triangulate(obs):
     """Linear DLT over all views, then Gauss-Newton on reprojection error; returns point, per-view residuals (px)."""
-    Ps = [(projector(n), np.array(xy, float)) for n, xy in obs.items()]
-    A = []
-    for P, (u, v) in Ps:
-        A += [u * P[2] - P[0], v * P[2] - P[1]]
-    X = np.linalg.svd(np.array(A))[2][-1]; X = X[:3] / X[3]
-    for _ in range(20):
-        J, r = [], []
-        for P, uv in Ps:
-            h = P @ np.append(X, 1); p = h[:2] / h[2]; r += list(p - uv)
-            for k in range(2):
-                J.append((P[k, :3] * h[2] - P[2, :3] * h[k]) / h[2] ** 2)
-        J, r = np.array(J), np.array(r)
-        X = X - np.linalg.lstsq(J, r, rcond=None)[0]
-    res = {n: round(float(np.hypot(*((P @ np.append(X, 1))[:2] / (P @ np.append(X, 1))[2] - uv))), 2) for (n, _), (P, uv) in zip(obs.items(), Ps)}
-    return X, res
+    X, res = sfm_geom.triangulate([(projector(n), np.array(xy, float)) for n, xy in obs.items()])
+    return X, {n: round(r, 2) for n, r in zip(obs, res)}
 
 
 def refine():

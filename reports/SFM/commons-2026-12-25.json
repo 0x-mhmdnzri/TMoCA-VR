@@ -1,0 +1,154 @@
+{
+ "group": "commons-2026-12-25",
+ "generated_by": "pipelines/sfm.py",
+ "colmap": "4.2.1",
+ "device": "cpu",
+ "camera_model": "SIMPLE_RADIAL",
+ "intrinsics_fixed": false,
+ "photos": 10,
+ "input": "commons-2026-12-25",
+ "cameras": {
+  "cam01": "unknown|None|4001x2667",
+  "cam02": "NIKON D500|80.0|5568x3712",
+  "cam03": "unknown|None|4048x3036",
+  "cam04": "SM-A526B|1.74|1560x1908",
+  "cam05": "Canon EOS 400D DIGITAL|100.0|3888x2592",
+  "cam06": "SM-A315F|4.6|1800x4000"
+ },
+ "calibration": null,
+ "seconds": {
+  "features": 79,
+  "matching": 142,
+  "mapping": 4
+ },
+ "verified_pairs": [
+  [
+   "cam06/F0008.jpg",
+   "cam06/F0007.jpg",
+   2046
+  ],
+  [
+   "cam06/F0009.jpg",
+   "cam06/F0007.jpg",
+   911
+  ],
+  [
+   "cam06/F0008.jpg",
+   "cam06/F0009.jpg",
+   133
+  ]
+ ],
+ "models": [
+  {
+   "registered": 3,
+   "plausible": 0,
+   "points": 108,
+   "mean_reprojection_px": 1.061,
+   "mean_track_length": 2.9,
+   "cameras": [
+    {
+     "photo": "cam06/F0007.jpg",
+     "file": "C06.jpg",
+     "camera": "cam06",
+     "source": {
+      "title": "موزه هنرهای معاصر خیابان کارگر-1.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:%D9%85%D9%88%D8%B2%D9%87_%D9%87%D9%86%D8%B1%D9%87%D8%A7%DB%8C_%D9%85%D8%B9%D8%A7%D8%B5%D8%B1_%D8%AE%DB%8C%D8%A7%D8%A8%D8%A7%D9%86_%DA%A9%D8%A7%D8%B1%DA%AF%D8%B1-1.jpg",
+      "author": "Fatemehalm",
+      "license": "CC BY-SA 4.0",
+      "date": "2023-09-28 12:54:41"
+     },
+     "prior_focal_px": 2534.3,
+     "focal_vs_prior": 8.7942,
+     "width": 1800,
+     "height": 4000,
+     "focal_px": 24821.5,
+     "hfov_deg": 4.2,
+     "radial": 22.8571,
+     "centre": [
+      -1.5386,
+      -0.1859,
+      0.1584
+     ],
+     "forward": [
+      0.2068,
+      0.2415,
+      0.9481
+     ],
+     "observations": 108,
+     "plausible": false
+    },
+    {
+     "photo": "cam06/F0008.jpg",
+     "file": "C07.jpg",
+     "camera": "cam06",
+     "source": {
+      "title": "موزه هنرهای معاصر خیابان کارگر-2.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:%D9%85%D9%88%D8%B2%D9%87_%D9%87%D9%86%D8%B1%D9%87%D8%A7%DB%8C_%D9%85%D8%B9%D8%A7%D8%B5%D8%B1_%D8%AE%DB%8C%D8%A7%D8%A8%D8%A7%D9%86_%DA%A9%D8%A7%D8%B1%DA%AF%D8%B1-2.jpg",
+      "author": "Fatemehalm",
+      "license": "CC BY-SA 4.0",
+      "date": "2023-09-28 12:53:37"
+     },
+     "prior_focal_px": 2534.3,
+     "focal_vs_prior": 8.7942,
+     "width": 1800,
+     "height": 4000,
+     "focal_px": 24821.5,
+     "hfov_deg": 4.2,
+     "radial": 22.8571,
+     "centre": [
+      -2.2969,
+      -1.0661,
+      -3.8548
+     ],
+     "forward": [
+      0.1567,
+      0.2426,
+      0.9574
+     ],
+     "observations": 97,
+     "plausible": false
+    },
+    {
+     "photo": "cam06/F0009.jpg",
+     "file": "C08.jpg",
+     "camera": "cam06",
+     "source": {
+      "title": "موزه هنرهای معاصر خیابان کارگر-3.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:%D9%85%D9%88%D8%B2%D9%87_%D9%87%D9%86%D8%B1%D9%87%D8%A7%DB%8C_%D9%85%D8%B9%D8%A7%D8%B5%D8%B1_%D8%AE%DB%8C%D8%A7%D8%A8%D8%A7%D9%86_%DA%A9%D8%A7%D8%B1%DA%AF%D8%B1-3.jpg",
+      "author": "Fatemehalm",
+      "license": "CC BY-SA 4.0",
+      "date": "2023-09-28 12:44:49"
+     },
+     "prior_focal_px": 2534.3,
+     "focal_vs_prior": 8.7942,
+     "width": 1800,
+     "height": 4000,
+     "focal_px": 24821.5,
+     "hfov_deg": 4.2,
+     "radial": 22.8571,
+     "centre": [
+      3.8355,
+      1.252,
+      3.6964
+     ],
+     "forward": [
+      -0.1247,
+      0.189,
+      0.974
+     ],
+     "observations": 108,
+     "plausible": false
+    }
+   ]
+  }
+ ],
+ "unregistered": [
+  "cam01/F0001.jpg",
+  "cam02/F0002.jpg",
+  "cam03/F0003.jpg",
+  "cam04/F0004.jpg",
+  "cam05/F0005.jpg",
+  "cam06/F0006.jpg",
+  "cam06/F0010.jpg"
+ ]
+}

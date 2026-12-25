@@ -41,8 +41,8 @@ Nothing registered. Only 12 pairs passed geometric verification, the best with 3
 
 ## What would make the measurement work
 
-1. **Photos off the axis.** Views of the entrance from 30–60° to either side of the forecourt, with the scoops in frame, would give the depth that is missing. The Commons collection has none that registered. Searching for more is possible, but each must keep its credit and licence.
+1. **Photos off the axis.** Views of the entrance from 30–60° to either side of the forecourt, with the scoops in frame, would give the depth that is missing. The Commons collection has none that registered. A further Commons search on 25 December 2026 (museum categories, monument ID 7068, name searches) found 10 photos not yet in the dataset; none shows the entrance off axis.
 2. **Photos with known optics.** Original files with EXIF focal length, uncorrected and uncropped.
-3. **A planned capture on site** (method 3 of the plan). Roughly 100 photos or a video walk around the entrance, the forecourt and the atrium with one phone. This would fix both the focal-length ambiguity and the atrium. A LiDAR phone could add metric scale.
+3. **A planned capture on site** (method 3 of the plan; shot list, settings and acceptance criteria in [FIELD_CAPTURE_PLAN.md](FIELD_CAPTURE_PLAN.md), in Persian). Roughly 100 photos or a video walk around the entrance, the forecourt and the atrium with one phone. This would fix both the focal-length ambiguity and the atrium. A LiDAR phone could add metric scale.
 
 Until then, the only new evidence is the facade proportions. They agree with the model within about 3 %.

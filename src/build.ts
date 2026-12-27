@@ -1,7 +1,7 @@
 import {Wall,walls as opaqueWalls} from './visibility'
 import {sky as daylight} from './daylight'
 import {chart,flat,sheets,spots,used} from './light'
-import {basinSurface,oilFilm} from './liquids'
+import {basinSurface,oilFilm,basinMirror} from './liquids'
 import {glazing} from './glazing'
 import {mineralDetail} from './mineral'
 import {city} from './context'
@@ -62,6 +62,11 @@ function surface(n:string){
   m.roughness=.64
   m.color.setScalar(1.34)
  }
+ // Cavity occlusion from the height of each procedural map (pipelines/textures.py): it scales the baked and sky light in joints
+ // and pits, below the resolution of the light atlas.
+ if(['rubble','sett','paving','lawn','copper'].includes(n)){m.aoMap=tex('-ao');m.aoMapIntensity=software?0:n==='rubble'?.45:1}   // rubble at 1 outlined every stone in shade (realism-12 court still)
+ // Aged copper: the panel colour is in the map; bare oxidised metal between rougher patina.
+ if(n==='copper'){m.metalness=.55;m.normalScale.setScalar(.6)}
  // The patch text is the same for every material, so the key must carry the name.
  m.customProgramCacheKey=()=>'surface '+n
  if(['lawn','concrete','rubble','sett','paving'].includes(n))m.onBeforeCompile=shader=>{
@@ -148,8 +153,21 @@ const mat=(color:number,metalness=0,roughness=.65)=>new T.MeshStandardMaterial({
 const dark=mat(0x302d28,.48),oak=surface('oak'),zinc=mat(0xa3a8a5,.4,.55),brass=mat(0xc89758,.66,.28),cloth=mat(0x64382d),grass=surface('lawn')
 // Opaque glazing; render.ts gives it the sky to reflect.
 export const pane=mat(0x8fa3ad,.85,.1)
-const opal=mat(0xe4e7e0,0,.45),copper=mat(0x8a5638,.35,.5),plaque=mat(0x93ab9a,0,.25),steel=mat(0xb9bcbc,.9,.3),red=mat(0xb3201c,0,.5)
+const opal=mat(0xe4e7e0,0,.45),copper=surface('copper'),plaque=mat(0x93ab9a,0,.25),steel=mat(0xb9bcbc,.9,.3),red=mat(0xb3201c,0,.5)
 const kerb=mat(0xb9b1a1,0,.9)
+// Grazing-angle brightening on stone, concrete and metal edges: a Fresnel-shaped share of the light already arriving at the point
+// (sky and baked bounce), so it fades in recesses, indoors and at night instead of glowing on its own.
+function rim(m:T.MeshStandardMaterial,k:number){
+ if(software)return
+ const base=m.onBeforeCompile,key=m.customProgramCacheKey
+ m.onBeforeCompile=(sh,r)=>{base.call(m,sh,r);sh.fragmentShader=sh.fragmentShader.replace('#include <aomap_fragment>',`
+  #if defined( RE_IndirectDiffuse )
+  reflectedLight.indirectSpecular+=irradiance*RECIPROCAL_PI*pow(1.-saturate(dot(geometryNormal,geometryViewDir)),4.)*${k.toFixed(2)};
+  #endif
+  #include <aomap_fragment>`)}
+ m.customProgramCacheKey=()=>key.call(m)+' rim'+k
+}
+for(const [m,k] of [[rubble,.35],[concrete,.3],[copper,.45],[zinc,.45]] as const)rim(m,k)
 // Interpretive levels: laminate desk tops, glazed partitions (charted, so they take the light of the room, not of the sky).
 const board=surface('board'),partition=new T.MeshStandardMaterial({color:0xc9d6d4,transparent:true,opacity:.16,roughness:.05,metalness:0,depthWrite:false,side:T.DoubleSide})
 // Step edges lie flush with the paving they border.
@@ -222,9 +240,14 @@ function caustics(x:number,y:number,z:number,size:number,depth:number){
     #include <logdepthbuf_fragment>
     float depth=surface-spot.y;
     if(depth<.001||strength<=0.)discard;
-    vec3 ray=refract(-sun,vec3(0.,1.,0.),1./1.333);
-    vec2 p=(spot.xz+depth*ray.xz/min(-.01,ray.y))*2.4;
-    float c=pow(1.-smoothstep(0.,.1,web(p+vec2(.13*sin(wind.w*.4),0.))),4.)*.6+pow(1.-smoothstep(0.,.08,web(p*1.7+3.1)),4.)*.4;
+    // Water disperses slightly (n 1.331 red to 1.338 blue): each channel is focused from its own refracted ray, so the bright
+    // lines carry faint colour fringes that widen with depth.
+    vec3 c;
+    for(int k=0;k<3;k++){
+     vec3 ray=refract(-sun,vec3(0.,1.,0.),1./(k==0?1.331:k==1?1.333:1.338));
+     vec2 p=(spot.xz+depth*ray.xz/min(-.01,ray.y))*2.4;
+     c[k]=pow(1.-smoothstep(0.,.1,web(p+vec2(.13*sin(wind.w*.4),0.))),4.)*.6+pow(1.-smoothstep(0.,.08,web(p*1.7+3.1)),4.)*.4;
+    }
   gl_FragColor=vec4(vec3(1.,.97,.88)*c*strength*exp(-depth*.8)*.28,1.);}`})
  // Uncharted light overlay just inside the concrete shell.
  const shell=new T.Mesh(new T.BoxGeometry(size,depth,size),m)
@@ -772,6 +795,12 @@ function court(){
  wallLines.push([bx+s*(b-.2),bz-b+.2,bx+s*(b-.2),bz+b-.2,low,rim+.1,.2],[bx-b+.2,bz+s*(b-.2),bx+b-.2,bz+s*(b-.2),low,rim+.1,.2])
  }
  box(bx,rim-.3,bz,2*b-.8,.04,2*b-.8,water)
+ if(!software){
+  // Planar reflection over the water for Cinematic Ultra; render.ts shows it only near the court.
+  const mirror=new Reflector(new T.PlaneGeometry(2*b-.8,2*b-.8),{textureWidth:1024,textureHeight:1024,clipBias:.003,shader:basinMirror})
+  const ms=mirror.material as T.ShaderMaterial;ms.uniforms.wind=wind;ms.transparent=true;ms.depthWrite=false
+  mirror.rotation.x=-P/2;mirror.position.set(bx,rim-.3+.021,bz);mirror.renderOrder=2;mirror.name='basin mirror';mirror.visible=false;scene.add(mirror)
+ }
  // The basin bed under the water, for the refraction to show. Its own uncharted material keeps the light atlas and its layout unchanged.
  const bed=concrete.clone();bed.onBeforeCompile=concrete.onBeforeCompile;bed.customProgramCacheKey=concrete.customProgramCacheKey;bed.color.setRGB(.55,.52,.47);free.add(bed);names.set(bed,'basin bed')
  box(bx,low+.005,bz,2*b-.8,.01,2*b-.8,bed)
@@ -869,12 +898,15 @@ function exterior(){
  for(const s of [L+.12,R-.12]){
  const inner=s<0?1:-1,end=43.4
  for(let t=FACE+(s<0?1.1:.5),j=0;t<=end;t+=1.7,j++){
- toned(()=>block(t,s,.6,.24,1.2,.24,concrete),[1,.88,.74]);lantern(t,s,1.2,.25)
+ // Photo 0019: grey exposed aggregate, cooler than the facade concrete.
+ toned(()=>block(t,s,.6,.24,1.2,.24,concrete),[.86,.84,.8]);lantern(t,s,1.2,.25)
  if(t+1.7>end)break
- const m=t+.85;toned(()=>block(m,s+inner*.2,.36,.17,.72,.17,concrete),[1,.88,.74]);lantern(m,s+inner*.2,.72,.17)
+ const m=t+.85;toned(()=>block(m,s+inner*.2,.36,.17,.72,.17,concrete),[.86,.84,.8]);lantern(m,s+inner*.2,.72,.17)
+ // Photo 0019 (seen with the camera of pipelines/pnp.py): square frames of stout dark members, three uprights and four rails per
+ // half, not a light lattice. Member size about a quarter of the lantern head, so 7 cm; spacing estimated.
  for(const [o,h] of [[-.42,1.02],[.42,.9]]){
- for(const k of [-.36,-.12,.12,.36])block(m+o+k,s,h/2+.04,.05,h,.05,dark)
- for(const y of [.14,h*.42,h*.72,h])block(m+o,s,y,.045,.05,.78,dark)
+ for(const k of [-.355,0,.355])block(m+o+k,s,h/2+.04,.07,h,.07,dark)
+ for(const y of [.14,h*.42,h*.72,h])block(m+o,s,y,.065,.07,.78,dark)
  }
  }
  wallLines.push([...place(FACE,s),...place(end,s),0,1.1,.08])

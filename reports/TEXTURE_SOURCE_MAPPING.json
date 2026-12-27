@@ -62,6 +62,18 @@
    "kind": "surface scan, Poly Haven CC0",
    "by": "reports/OFFICE_STUDY.md"
   },
+  "copper-n.jpg": {
+   "kind": "unknown",
+   "by": null
+  },
+  "copper-r.jpg": {
+   "kind": "unknown",
+   "by": null
+  },
+  "copper.jpg": {
+   "kind": "unknown",
+   "by": null
+  },
   "data (generated in the page)": {
    "kind": "runtime generated",
    "by": "Three.js"

@@ -7,6 +7,29 @@ import {begin} from './environment'
 import {scene,pane,sky,zones,manager,optics} from './build'
 import {terrainQuality} from './geography'
 import {software} from './device'
+// Contact-hardening sun shadows (PCSS) for Cinematic Ultra. The penumbra of a directional light grows with the distance between
+// blocker and receiver times the sun's angular diameter (0.53 degrees). The light's shadow.radius, unused by PCF soft, carries the
+// switch and the scale: above 1.5 it is the penumbra width in texels per unit of light-space depth; at 1 the stock filter runs.
+{
+ const chunk=T.ShaderChunk.shadowmap_pars_fragment,key='#elif defined( SHADOWMAP_TYPE_PCF_SOFT )',at=chunk.indexOf(key),end=chunk.indexOf('#elif defined( SHADOWMAP_TYPE_VSM )',at)
+ const pcss=`
+ float sunPCSS(sampler2D map,vec2 size,float scale,vec3 c){
+  vec2 texel=1./size;float search=min(scale*.12,28.),sum=0.,found=0.;
+  for(int i=0;i<16;i++){float r=sqrt((float(i)+.5)/16.),a=float(i)*2.39996;vec2 uv=c.xy+vec2(cos(a),sin(a))*r*search*texel;
+   float d=unpackRGBAToDepth(texture2D(map,uv));if(d<c.z){sum+=d;found+=1.;}}
+  if(found<1.)return 1.;
+  float width=clamp((c.z-sum/found)*scale*.5,1.,24.),lit=0.;            // disc radius: half the penumbra width
+  for(int i=0;i<24;i++){float r=sqrt((float(i)+.5)/24.),a=float(i)*2.39996;lit+=texture2DCompare(map,c.xy+vec2(cos(a),sin(a))*r*width*texel,c.z);}
+  return lit/24.;
+ }
+ float getShadow(`
+ if(at>0&&end>at&&!chunk.includes('sunPCSS')){
+  const body=chunk.slice(at+key.length,end)
+  T.ShaderChunk.shadowmap_pars_fragment=chunk.slice(0,at).replace('float getShadow(',pcss.trim())+key+`
+   if(shadowRadius>1.5)shadow=sunPCSS(shadowMap,shadowMapSize,shadowRadius,shadowCoord.xyz);else{`+body+`}
+  `+chunk.slice(end)
+ }
+}
 export const renderer=new T.WebGLRenderer({logarithmicDepthBuffer:true,antialias:!software,powerPreference:'high-performance'})
 renderer.xr.enabled=true;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.02
 renderer.shadowMap.type=software?T.BasicShadowMap:T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false
@@ -62,6 +85,8 @@ export function quality(i:number){
  // The offset must span the filter: about two and a half shadow texels, or grazing beams stripe themselves.
  sun.shadow.normalBias=software?.2:1.65*152/size;           // software: .09 left light speckle on the zinc vaults; .2 and .35 give the same clean result
  sun.shadow.mapSize.set(size,size);sun.shadow.map?.dispose();sun.shadow.map=null
+ // PCSS scale: light-space depth spans the shadow camera's 185 m; one texel covers 152 m / size; the sun subtends tan(0.53 deg) = .0093.
+ sun.shadow.radius=i===4&&!software?185*.0093*size/152:1
  renderer.shadowMap.needsUpdate=true
  scene.getObjectByName('oil')!.visible=detailed()
  // The oil mirror sharpens with Cinematic Ultra.
@@ -84,9 +109,12 @@ let low=1
 window.onresize=resize
 // Retain adjacent zones in a buffer around the visitor. The shadow pass sees all zones.
 const bounds=new Map<T.Group,T.Box3>()
-let context:T.Object3D|undefined
+let context:T.Object3D|undefined,basin:T.Object3D|undefined
 export function cull(all=false,open=false){
  context??=scene.getObjectByName('Mapped context')
+ // The court basin's planar reflection renders the scene once more: only on Cinematic Ultra and within sight of the court.
+ basin??=scene.getObjectByName('basin mirror')
+ if(basin)basin.visible=localReflections()&&!all&&rig.position.distanceTo(basin.position)<38
  // The depth buffer occludes the horizon. A room threshold cannot
  // distinguish a solid wall from glazing or a view through an open door.
  if(context)context.visible=all||open||rig.position.x>13||rig.position.z>72

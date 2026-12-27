@@ -62,7 +62,9 @@ const march=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:u,ve
  got+=tr*L*(1.-step0);tr*=step0;
  }
  gl_FragColor=vec4(got,tr);}`})
-const halve=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:u,vertexShader:vs,fragmentShader:'varying vec2 st;uniform sampler2D colour;void main(){vec3 c=min(texture2D(colour,st).rgb,vec3(24.));gl_FragColor=vec4(c,1.);}'})
+// Only light above scene white spreads (lamps, glints, sky through glass): a soft knee from 0.8 to 1.6 in linear units before the
+// tone curve, so the rest of the frame keeps its contrast instead of being veiled.
+const halve=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:u,vertexShader:vs,fragmentShader:'varying vec2 st;uniform sampler2D colour;void main(){vec3 c=min(texture2D(colour,st).rgb,vec3(24.));float l=max(c.r,max(c.g,c.b)),k=clamp(l-.8,0.,.8),over=max(k*k/3.2,l-1.6)/max(l,1e-4);gl_FragColor=vec4(c*over,1.);}'})
 const finish=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:u,vertexShader:vs,fragmentShader:`
  varying vec2 st;uniform sampler2D colour,air,soft,depth;uniform vec2 texel;uniform float depthScale;
  uniform float projectionY;uniform bool cinematic;uniform float grade;
@@ -106,7 +108,7 @@ const finish=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:u,v
  }
  vec3 c=imageColour*contact(z)*a.a+a.rgb,b=vec3(0.);
  for(int i=0;i<4;i++){float l=2.+float(i);vec2 o=texel*exp2(l)*.5;b+=(textureLod(soft,st+o*vec2(1,.4),l).rgb+textureLod(soft,st+o*vec2(-.4,1),l).rgb+textureLod(soft,st-o*vec2(1,.4),l).rgb+textureLod(soft,st-o*vec2(-.4,1),l).rgb)*.0625;}
- gl_FragColor=vec4(mix(c,b,.017),1.);
+ gl_FragColor=vec4(c+b*.1,1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
  if(grade>0.){

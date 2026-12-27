@@ -5,7 +5,7 @@
   "verticalDepthMetres": 1.245,
   "path": "Refracted ray to inferred basin bed or inner wall on detailed profiles"
  },
- "count": 209,
+ "count": 206,
  "materials": [
   {
    "label": "#000000",
@@ -26,22 +26,6 @@
    "repeat": null
   },
   {
-   "label": "#000000",
-   "name": null,
-   "type": "MeshBasicMaterial",
-   "meshes": 1,
-   "groups": [
-    "Fixtures"
-   ],
-   "color": "000000",
-   "roughness": null,
-   "metalness": null,
-   "opacity": 1,
-   "emissive": null,
-   "maps": {},
-   "repeat": null
-  },
-  {
    "label": "#17140f",
    "name": null,
    "type": "MeshStandardMaterial",
@@ -57,6 +41,22 @@
    "maps": {
     "lightMap": "other"
    },
+   "repeat": null
+  },
+  {
+   "label": "#1d1a1a",
+   "name": null,
+   "type": "MeshBasicMaterial",
+   "meshes": 13,
+   "groups": [
+    "Group"
+   ],
+   "color": "1d1a1a",
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {},
    "repeat": null
   },
   {
@@ -302,24 +302,6 @@
    "opacity": 1,
    "emissive": null,
    "maps": {},
-   "repeat": null
-  },
-  {
-   "label": "#8a5638",
-   "name": null,
-   "type": "MeshStandardMaterial",
-   "meshes": 1,
-   "groups": [
-    "Group"
-   ],
-   "color": "8a5638",
-   "roughness": 0.5,
-   "metalness": 0.35,
-   "opacity": 1,
-   "emissive": null,
-   "maps": {
-    "lightMap": "other"
-   },
    "repeat": null
   },
   {
@@ -582,6 +564,22 @@
    "repeat": null
   },
   {
+   "label": "#fff9da",
+   "name": null,
+   "type": "MeshBasicMaterial",
+   "meshes": 1,
+   "groups": [
+    "Fixtures"
+   ],
+   "color": "fff9da",
+   "roughness": null,
+   "metalness": null,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {},
+   "repeat": null
+  },
+  {
    "label": "#ffffff",
    "name": null,
    "type": "MeshBasicMaterial",
@@ -613,22 +611,6 @@
    "maps": {
     "lightMap": "other"
    },
-   "repeat": null
-  },
-  {
-   "label": "#ffffff",
-   "name": null,
-   "type": "MeshBasicMaterial",
-   "meshes": 13,
-   "groups": [
-    "Group"
-   ],
-   "color": "ffffff",
-   "roughness": null,
-   "metalness": null,
-   "opacity": 1,
-   "emissive": null,
-   "maps": {},
    "repeat": null
   },
   {
@@ -3431,75 +3413,19 @@
    "repeat": null
   },
   {
-   "label": "#ffffff",
-   "name": null,
-   "type": "MeshStandardMaterial",
+   "label": "BasinMirror",
+   "name": "BasinMirror",
+   "type": "ShaderMaterial",
    "meshes": 1,
    "groups": [
-    "Park birds"
+    "basin mirror"
    ],
-   "color": "ffffff",
-   "roughness": 0.84,
-   "metalness": 0,
+   "color": null,
+   "roughness": null,
+   "metalness": null,
    "opacity": 1,
    "emissive": null,
-   "maps": {
-    "lightMap": "other"
-   },
-   "repeat": null
-  },
-  {
-   "label": "#ffffff",
-   "name": null,
-   "type": "MeshStandardMaterial",
-   "meshes": 1,
-   "groups": [
-    "Park birds"
-   ],
-   "color": "ffffff",
-   "roughness": 0.84,
-   "metalness": 0,
-   "opacity": 1,
-   "emissive": null,
-   "maps": {
-    "lightMap": "other"
-   },
-   "repeat": null
-  },
-  {
-   "label": "#ffffff",
-   "name": null,
-   "type": "MeshStandardMaterial",
-   "meshes": 1,
-   "groups": [
-    "Park birds"
-   ],
-   "color": "ffffff",
-   "roughness": 0.84,
-   "metalness": 0,
-   "opacity": 1,
-   "emissive": null,
-   "maps": {
-    "lightMap": "other"
-   },
-   "repeat": null
-  },
-  {
-   "label": "#ffffff",
-   "name": null,
-   "type": "MeshStandardMaterial",
-   "meshes": 1,
-   "groups": [
-    "Park birds"
-   ],
-   "color": "ffffff",
-   "roughness": 0.84,
-   "metalness": 0,
-   "opacity": 1,
-   "emissive": null,
-   "maps": {
-    "lightMap": "other"
-   },
+   "maps": {},
    "repeat": null
   },
   {
@@ -3745,6 +3671,30 @@
     "map": "concrete_wall_009_diff.jpg",
     "normalMap": "concrete_wall_009_nor_gl.jpg",
     "roughnessMap": "concrete_wall_009_rough.jpg",
+    "lightMap": "other"
+   },
+   "repeat": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "copper",
+   "name": null,
+   "type": "MeshStandardMaterial",
+   "meshes": 1,
+   "groups": [
+    "Group"
+   ],
+   "color": "ffffff",
+   "roughness": 1,
+   "metalness": 0.55,
+   "opacity": 1,
+   "emissive": null,
+   "maps": {
+    "map": "copper.jpg",
+    "normalMap": "copper-n.jpg",
+    "roughnessMap": "copper-r.jpg",
     "lightMap": "other"
    },
    "repeat": [

@@ -1,7 +1,7 @@
 import * as T from 'three'
 // Diagnostic views for finding why a surface looks artificial. Hidden from visitors: ?inspect or ?curator in the address.
 // Baked = everything in the light pages (sky, windows, lamps and their bounces) without the live sun; live = the sun and gloss only.
-export const MODES=['off','live light only','baked light only','albedo','normals','roughness','baked irradiance','depth','wireframe','uv','material id','geometry confidence'] as const
+export const MODES=['off','live light only','baked light only','albedo','normals','roughness','ambient occlusion','baked irradiance','depth','wireframe','uv','material id','geometry confidence'] as const
 export type Mode=typeof MODES[number]
 export const inspection={mode:'off' as Mode}
 const originals=new Map<T.Mesh,T.Material|T.Material[]>()
@@ -35,6 +35,7 @@ function replacement(mesh:T.Mesh,m:T.MeshStandardMaterial,mode:Mode,light:T.Text
  else if(mode==='geometry confidence')r=new T.MeshBasicMaterial({color:layer(mesh)[1] as number,transparent:true,opacity:.92})
  else if(instanced)r=new T.MeshBasicMaterial({color:0x777777})
  else if(mode==='roughness'){const s=raw('gl_FragColor=vec4(vec3(k*texture2D(tex,vUv).g),1.);');s.uniforms.tex.value=m.roughnessMap??blank();s.uniforms.k.value=m.roughness??1;r=s}
+ else if(mode==='ambient occlusion'){const s=raw('gl_FragColor=vec4(vec3((texture2D(tex,vUv).r-1.)*k+1.),1.);');s.uniforms.tex.value=m.aoMap??blank();s.uniforms.k.value=m.aoMap?m.aoMapIntensity:0;r=s}
  else if(mode==='baked irradiance'){const s=raw('vec3 e=texture2D(tex,vUv1).rgb;gl_FragColor=vec4(e/(1.+e),1.);');s.uniforms.tex.value=light;r=mesh.geometry.getAttribute('uv1')?s:null}
  else if(mode==='uv'){r=mesh.geometry.getAttribute('uv')?raw('gl_FragColor=vec4(fract(vUv),.0,1.);'):null}
  if(r)made.set(key,r)

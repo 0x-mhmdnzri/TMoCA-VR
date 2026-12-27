@@ -43,3 +43,26 @@ export function oilFilm(m:T.ShaderMaterial){
  vec2 d=vec2(.00042,0.);
  vec4 base=.5*texture2D(tDiffuse,p)+.125*(texture2D(tDiffuse,p+d)+texture2D(tDiffuse,p-d)+texture2D(tDiffuse,p+d.yx)+texture2D(tDiffuse,p-d.yx));`)
 }
+// Court basin mirror for Cinematic Ultra: the Reflector's mirrored view, weighted by water's Fresnel reflectance (F0 .02, Schlick)
+// and laid over the transmissive surface, so the refracted bed shows where the reflection is weak. Wind ripples bend the lookup.
+export const basinMirror={name:'BasinMirror',uniforms:{color:{value:null},tDiffuse:{value:null},textureMatrix:{value:null},wind:{value:null}},
+ vertexShader:`
+ uniform mat4 textureMatrix;varying vec4 vUv;varying vec3 wp;
+ #include <common>
+ #include <logdepthbuf_pars_vertex>
+ void main(){vUv=textureMatrix*vec4(position,1.);wp=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+ #include <logdepthbuf_vertex>
+ }`,
+ fragmentShader:`
+ uniform sampler2D tDiffuse;uniform vec4 wind;varying vec4 vUv;varying vec3 wp;
+ #include <logdepthbuf_pars_fragment>
+ void main(){
+ #include <logdepthbuf_fragment>
+  vec3 v=normalize(cameraPosition-wp);
+  float calm=min(wind.z,6.)/6.;
+  vec2 slope=vec2(sin(wp.x*7.1+wind.w*1.3)+sin(wp.z*9.7-wind.w*1.1),sin(wp.z*6.3+wind.w*1.7)+sin(wp.x*8.9+wind.w*.9))*(.0015+.004*calm);
+  float f=.02+.98*pow(1.-clamp(v.y,0.,1.),5.);
+  gl_FragColor=vec4(texture2D(tDiffuse,vUv.xy/vUv.w+slope).rgb,f);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+ }`}

@@ -68,6 +68,13 @@ export function closeLeaves(){
    if(material===m)s.fragmentShader='uniform vec4 season;\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
     diffuseColor.rgb*=mix(vec3(1.),vec3(1.7,.84,.35),season.y);
     if(!gl_FrontFacing)diffuseColor.rgb*=vec3(1.18,1.14,.95);`)
+    // Light through the leaf, as on the crown cards: directLight.color already carries the shadow here.
+    .replace('#include <lights_fragment_end>',`
+    #if NUM_DIR_LIGHTS>0
+    {float through=saturate(.25-dot(normal,directLight.direction)),ahead=pow(saturate(dot(-normalize(vViewPosition),directLight.direction)),6.);
+    reflectedLight.directDiffuse+=directLight.color*BRDF_Lambert(diffuseColor.rgb)*vec3(1.25,1.3,.5)*(through*.75+ahead*.5);}
+    #endif
+    #include <lights_fragment_end>`)
   }
  }
  return {m,depth}

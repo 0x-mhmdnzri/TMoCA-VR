@@ -1,14 +1,14 @@
 {
  "atrium, winter noon": {
-  "mean_change_normal": -0.885,
-  "share_brighter_by_2_normal": 0.1583,
-  "mean_change_eightfold": -7.087,
-  "share_brighter_by_2_eightfold": 0.3274
+  "mean_change_normal": -0.963,
+  "share_brighter_by_2_normal": 0.1582,
+  "mean_change_eightfold": -7.64,
+  "share_brighter_by_2_eightfold": 0.3137
  },
  "gallery 2, night, lamps on": {
-  "mean_change_normal": -0.044,
-  "share_brighter_by_2_normal": 0.0467,
-  "mean_change_eightfold": 0.351,
-  "share_brighter_by_2_eightfold": 0.6529
+  "mean_change_normal": -0.055,
+  "share_brighter_by_2_normal": 0.0489,
+  "mean_change_eightfold": 0.159,
+  "share_brighter_by_2_eightfold": 0.6456
  }
 }

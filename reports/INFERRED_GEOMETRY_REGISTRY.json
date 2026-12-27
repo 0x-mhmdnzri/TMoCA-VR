@@ -157,7 +157,7 @@
     132
    ],
    "limits": "outer width 4.6 m and top 12.8 m solved from 0019, 0024 and 0057; 0012, held out, gives a width within 2 percent of the model. Reach 4.5 m is an estimate. The solution assumes the 11.8 m front.",
-   "multiview_check": "reports/SFM/README.md: the scoop depth behind the facade could not be determined from the registered web photos (7.9 to 27 m across solver variants); no change."
+   "multiview_check": "reports/SFM/README.md: the scoop depth behind the facade could not be determined from the registered web photos (7.9 to 27 m across solver variants). Method 2 (pnp.json, 27 Dec 2026): cameras solved from all eight marked corners fit 0019, 0025 and 0057 within 7-8.4 px with the model scoop in place; facade-only cameras are too poorly conditioned to reject it; 0057 shows some tension. Not determined; no change. The build.ts comment says 12.8 m to the top, the code builds 12.56 m."
   },
   {
    "element": "gallery quarter-vault side coves with clerestory glazing and dark coffered centre",

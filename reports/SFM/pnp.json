@@ -1,0 +1,221 @@
+{
+ "generated_by": "pipelines/pnp.py",
+ "method": "single-view calibration from the six coplanar facade corners (OpenCV calibrateCamera, square pixels, centred principal point, no distortion); 3 px Gaussian mark noise for the bands",
+ "caution": "The 3D points are model values (build.ts), so the result tests consistency, not truth. Scale follows the inferred 11.8 m front.",
+ "summary": {
+  "model": {
+   "scoop_depth_behind_facade_m": 16.59,
+   "scoop_top_m": 12.56
+  },
+  "photos_consistent_with_model": [
+   "TMoCA-0019.jpg",
+   "TMoCA-0025.jpg",
+   "TMoCA-0057.jpg"
+  ],
+  "joint_triangulation": {
+   "photos": [
+    "TMoCA-0019.jpg",
+    "TMoCA-0025.jpg",
+    "TMoCA-0057.jpg"
+   ],
+   "depth_behind_facade_m": 10.55,
+   "width_m": 3.07,
+   "top_m": 11.75,
+   "worst_residual_px": 28.4,
+   "depth_p5_p95_m": [
+    "unbounded",
+    13.5
+   ],
+   "width_p5_p95_m": [
+    1.9,
+    "unbounded"
+   ],
+   "top_p5_p95_m": [
+    "unbounded",
+    13.0
+   ],
+   "trials": 400
+  },
+  "narrowest_depth_band_m": [
+   14.9,
+   35.5
+  ],
+  "verdict": "Facade-only cameras are poorly conditioned (near-frontal planar views): their focal bands span 0019 [0, 3846], 0025 [591, 1983], 0057 [977, 1560] px, so the scoop misses they predict are not evidence. Solved from all eight corners, every photo fits 0019 6.97 px, 0025 8.43 px, 0057 7.26 px RMS with the model scoop in place. The photos therefore do not reject the model scoop, and they do not determine it either (joint triangulation unbounded). The forecourt lantern rows, projected with the eight-corner camera of 0019, run towards the viewer as in the photo; with the facade-only camera they run the wrong way (checked by eye on local overlays)."
+ },
+ "photos": [
+  {
+   "photo": "TMoCA-0001.jpg",
+   "excluded_from_sfm": false,
+   "width": 800,
+   "height": 490,
+   "facade_points": 4,
+   "note": "fewer than five facade corners marked: camera not solved"
+  },
+  {
+   "photo": "TMoCA-0012.jpg",
+   "excluded_from_sfm": true,
+   "width": 1280,
+   "height": 853,
+   "facade_points": 2,
+   "note": "fewer than five facade corners marked: camera not solved"
+  },
+  {
+   "photo": "TMoCA-0019.jpg",
+   "excluded_from_sfm": false,
+   "width": 960,
+   "height": 640,
+   "facade_points": 6,
+   "facade_rms_px": 5.07,
+   "focal_px": 2230.7,
+   "hfov_deg": 24.3,
+   "camera_distance_to_facade_m": 37.3,
+   "scoop_predicted_miss_px": {
+    "scoop_top_left": 107.6,
+    "scoop_top_right": 99.1
+   },
+   "scoop_fit": {
+    "depth_behind_facade_m": 27.27,
+    "top_m": 20.38,
+    "rms_px": 6.64,
+    "depth_p5_p95_m": [
+     1.0,
+     45.0
+    ],
+    "top_p5_p95_m": [
+     13.3,
+     40.0
+    ],
+    "focal_p5_p95_px": [
+     0,
+     3846
+    ],
+    "trials": 400
+   },
+   "fit_at_model_depth": {
+    "width_m": 3.45,
+    "top_m": 15.32,
+    "rms_px": 9.78,
+    "width_p5_p95_m": [
+     2.88,
+     20.0
+    ],
+    "top_p5_p95_m": [
+     13.72,
+     40.0
+    ]
+   },
+   "all_eight": {
+    "rms_px": 6.97,
+    "focal_px": 1085.5
+   }
+  },
+  {
+   "photo": "TMoCA-0022.jpg",
+   "excluded_from_sfm": false,
+   "width": 960,
+   "height": 610,
+   "facade_points": 2,
+   "note": "fewer than five facade corners marked: camera not solved"
+  },
+  {
+   "photo": "TMoCA-0025.jpg",
+   "excluded_from_sfm": false,
+   "width": 960,
+   "height": 599,
+   "facade_points": 6,
+   "facade_rms_px": 5.86,
+   "focal_px": 1463.0,
+   "hfov_deg": 36.3,
+   "camera_distance_to_facade_m": 21.7,
+   "scoop_predicted_miss_px": {
+    "scoop_top_left": 54.4,
+    "scoop_top_right": 39.4
+   },
+   "scoop_fit": {
+    "depth_behind_facade_m": 24.75,
+    "top_m": 17.13,
+    "rms_px": 0.84,
+    "depth_p5_p95_m": [
+     8.9,
+     41.9
+    ],
+    "top_p5_p95_m": [
+     11.3,
+     27.2
+    ],
+    "focal_p5_p95_px": [
+     591,
+     1983
+    ],
+    "trials": 400
+   },
+   "fit_at_model_depth": {
+    "width_m": 3.79,
+    "top_m": 13.75,
+    "rms_px": 13.85,
+    "width_p5_p95_m": [
+     3.19,
+     6.23
+    ],
+    "top_p5_p95_m": [
+     12.35,
+     16.17
+    ]
+   },
+   "all_eight": {
+    "rms_px": 8.43,
+    "focal_px": 1187.5
+   }
+  },
+  {
+   "photo": "TMoCA-0057.jpg",
+   "excluded_from_sfm": false,
+   "width": 960,
+   "height": 720,
+   "facade_points": 6,
+   "facade_rms_px": 5.61,
+   "focal_px": 1220.0,
+   "hfov_deg": 43.0,
+   "camera_distance_to_facade_m": 22.1,
+   "scoop_predicted_miss_px": {
+    "scoop_top_left": 56.3,
+    "scoop_top_right": 51.7
+   },
+   "scoop_fit": {
+    "depth_behind_facade_m": 24.14,
+    "top_m": 18.16,
+    "rms_px": 7.48,
+    "depth_p5_p95_m": [
+     14.9,
+     35.5
+    ],
+    "top_p5_p95_m": [
+     13.1,
+     24.3
+    ],
+    "focal_p5_p95_px": [
+     977,
+     1560
+    ],
+    "trials": 400
+   },
+   "fit_at_model_depth": {
+    "width_m": 3.32,
+    "top_m": 14.45,
+    "rms_px": 2.84,
+    "width_p5_p95_m": [
+     2.83,
+     3.81
+    ],
+    "top_p5_p95_m": [
+     12.92,
+     16.1
+    ]
+   },
+   "all_eight": {
+    "rms_px": 7.26,
+    "focal_px": 750.3
+   }
+  }
+ ]
+}

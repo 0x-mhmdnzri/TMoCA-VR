@@ -14,6 +14,7 @@ Round of 24 December 2026, method 1 of the image-to-3D plan: recover the cameras
 | `pipelines/sfm_scale.py` | Metric scale from tape or laser lengths between marked points, each length predicted by the others |
 | `pipelines/sfm_geom.py` | Shared projection and triangulation (lens distortion removed) |
 | `commons-2026-12-25*.json` | Folder-mode test on the 10 new Commons photos |
+| `pipelines/pnp.py`, `pnp.json` | Method 2: per-photo cameras from marked corners at model positions, scoop prediction and fits, joint triangulation |
 
 ## Entrance and facade: 37 photos
 
@@ -72,3 +73,40 @@ The processing steps of [FIELD_CAPTURE_PLAN.md](FIELD_CAPTURE_PLAN.md) §10 now 
 - **Model dimensions (kind "model").** Front width 11.8 m, opening 6.2 × 3.1 m. Predicted from each other, the lengths miss by −0.6 %, +2.7 % and −2.0 %. The plan's 1 % rule would reject this scale, which matches the ~3 % found earlier.
 - **Synthetic lengths (model units × 40, kind "measured").** These were accepted with zero error. Making one of them 2 % longer led to rejection.
 - `sfm_measure.py` was rerun after moving its triangulation into `sfm_geom.py`. Its output file is byte-identical.
+
+
+## Method 2: cameras from marked corners (PnP), 27 December 2026
+
+`pipelines/pnp.py` solves each photo's camera, focal length included, from the corners in `exterior-landmarks.json` at their `build.ts` positions. It uses OpenCV single-view calibration with square pixels, a centred principal point and no distortion. The 3D points are model values, so this tests consistency, not truth. Photos 0001, 0012 and 0022 have fewer than five facade corners marked and were not solved.
+
+| Photo | Facade-only fit | Focal 5–95 % (3 px mark noise) | Scoop miss predicted by the facade camera | All eight corners solved together |
+|---|---|---|---|---|
+| 0019 | 5.1 px | 0–3,846 px | 99–108 px | 6.97 px RMS |
+| 0025 | 5.9 px | 591–1,983 px | 39–54 px | 8.43 px RMS |
+| 0057 | 5.6 px | 977–1,560 px | 52–56 px | 7.26 px RMS (focal 750 px) |
+
+**How to read this:**
+- **The facade-only cameras are poorly conditioned.** The six facade corners lie in one plane seen almost head-on, so focal length and distance trade off.
+- **An independent check confirms it.** The forecourt lantern rows (`build.ts` positions) were projected into 0019. With the facade-only camera they run away from the viewer and upwards. With the eight-corner camera they run towards the viewer and grow, as in the photo, though about one lantern height too high. This was checked by eye on local overlays in `reports/comparisons/pnp/`, which are gitignored.
+- **The misses are not evidence.** The scoop misses predicted by the facade-only cameras say little.
+- **The photos fit the model scoop.** With the scoop in place, every solved photo fits within 7–8.4 px, a little above the 2–5 px marking precision.
+- **One exception: photo 0057.** Its facade-only focal band is narrower, and the eight-corner focal length (750 px) falls outside it. It shows some tension with the model scoop.
+
+**Fits with the facade camera fixed:**
+- The scoop face moved along the axis lands 24–27 m behind the facade, with its top at 17–20 m. The 5–95 % bands are 1–45, 8.9–41.9 and 14.9–35.5 m, and all of them contain the model's 16.6 m.
+- Kept at the model's depth, the scoop would be 3.3–3.8 m wide with its top at 13.7–15.3 m. The model has 4.6 m and 12.56 m.
+- Joint triangulation from the three photos gives bands that are unbounded on one side.
+
+**Conclusion.** Method 2 neither rejects nor determines the scoop. The model is unchanged.
+
+Side notes for whoever corrects the model next:
+- The `build.ts` comment above the scoops says "12.8 m to the top", while the code builds 12.56 m.
+- The photos show the forecourt railing as heavy square dark frames, where the model has a thin bar lattice.
+
+## Method 4: image-to-3D for a generic prop
+
+The forecourt lantern is the only generic prop that appears sharply in a solved photo (0019, sources 0001 and 0019 in `build.ts`). Measured on a grid at full resolution:
+- **Lantern heads.** Two head-on faces are 26 × 23 px and 27.5 × 31 px, so the height-to-width ratio is 0.89 and 1.13. One pixel is about 4 % at this size, and the two views disagree by 25 %. The model head is about 1.0, between the two.
+- **Post.** The post measures about 0.68 of the head width in one view. The model has 0.89.
+
+The blender-image-to-3d skill's blockout gate needs proportions within 5 % and IoU 0.85. These photos cannot support either, so no asset was built from them. A photo of a lantern taken at 1 to 2 m (see FIELD_CAPTURE_PLAN.md) would.

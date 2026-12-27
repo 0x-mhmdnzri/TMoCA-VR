@@ -203,7 +203,7 @@ build();void museumWorks();simplify();start();translate();controls(()=>{wake(fal
 $('ref').src='ref15.jpg'
 // Eyes adapt gently between daylight and the galleries.
 const outside=()=>['entry','garden','court','terrace','air'].includes(here)&&!(here==='entry'&&(rig.position.x+rig.position.z)*Math.SQRT1_2<24.2)
-let fresh=true,drawnIn=''
+let fresh=true,drawnIn=NaN
 let last=performance.now(),frame=0
 const step=(...s:string[])=>+s.some(k=>keys.has(k))
 const plan=$('plan')
@@ -228,7 +228,11 @@ function walkTour(dt:number){
 }
 
 function movedFloor(y:number,target:number,dt:number){return Math.abs(y-target)>.32?target:T.MathUtils.damp(y,target,15,dt)}
-let pose='',restAt=0
+let restAt=0
+// Last drawn pose, rounded to 0.1 mm and 0.0001 rad; compared as numbers to keep strings out of the frame loop.
+const pose=new Float64Array(6).fill(NaN),posed=new Float64Array(6)
+const walkDir=new T.Vector3(),upAxis=new T.Vector3(0,1,0),headAt=new T.Vector3()
+const windy=new Set(['pool','1','ramp','court','entry','terrace','garden','air']),openRooms=new Set(['court','terrace','5','cafe']),plantRooms=new Set(['entry','garden','air'])
 let again=false,lastLeafShadow=-Infinity
 const still0=new T.Vector3(0,0,-1),trail=new T.Vector3(),trail2=new T.Vector3()
 const stats={ahead:aheadStats,ratio:1,frames:[] as number[],calls:0,tris:0}
@@ -301,16 +305,16 @@ renderer.setAnimationLoop(()=>{
  if(frame>4){stats.frames.push(now-last);if(stats.frames.length>600)stats.frames.shift()}
  const gap=now-last;last=now
  if(cinema.on&&!renderer.xr.isPresenting){film(dt);invalidate()}else if(renderer.xr.isPresenting)updateXR(dt);else{
- const dir=new T.Vector3(step('KeyD','ArrowRight')-step('KeyA','ArrowLeft')+stick.x,0,step('KeyS','ArrowDown')-step('KeyW','ArrowUp')+stick.y).clampLength(0,1).applyAxisAngle(new T.Vector3(0,1,0),look)
+ const dir=walkDir.set(step('KeyD','ArrowRight')-step('KeyA','ArrowLeft')+stick.x,0,step('KeyS','ArrowDown')-step('KeyW','ArrowUp')+stick.y).clampLength(0,1).applyAxisAngle(upAxis,look)
  if(leg>=0)walkTour(dt);
  // Speeding up takes about a tenth of a second; stopping is quicker (src/walk.ts, checked at 30 to 144 Hz by tests/motion.mjs).
  dir.multiplyScalar(+$('speed').value*(keys.has('ShiftLeft')||keys.has('ShiftRight')?2.2:1));stride(velocity,dir.x,dir.z,dt)
  if(here!=='air')move(rig.position,velocity.x*dt,velocity.z*dt)
  eyeY=movedFloor(eyeY,rig.position.y,dt);camera.position.set(0,desktop.eye+eyeY-rig.position.y+atlas.height(now),0);camera.rotation.set(pitch,look,0)
  }
- if(doors(renderer.xr.isPresenting?camera.getWorldPosition(new T.Vector3()).setY(rig.position.y):rig.position,dt))invalidate()
+ if(doors(renderer.xr.isPresenting?camera.getWorldPosition(headAt).setY(rig.position.y):rig.position,dt))invalidate()
  const news=tick(dt,detailed());if(news){if(news>1)renderer.shadowMap.needsUpdate=true;invalidate()}
- const leafy=season.value.toArray().slice(0,2).map(v=>Math.round(v*8)).join();if(ready&&leafy!==drawnIn){drawnIn=leafy;portraits(renderer,light)}
+ const leafy=Math.round(season.value.x*8)*1009+Math.round(season.value.y*8);if(ready&&leafy!==drawnIn){drawnIn=leafy;portraits(renderer,light)}
  // Dilating takes longer than closing. The first frame starts adapted.
  const goal=Math.log(adapted(here,outside())),held=Math.log(renderer.toneMappingExposure),drift=goal-held
  if(fresh&&frame>1){fresh=false;renderer.toneMappingExposure=Math.exp(goal);invalidate()}
@@ -325,12 +329,14 @@ renderer.setAnimationLoop(()=>{
  }
  listen(here,Math.hypot(rig.position.x-trail.x,rig.position.z-trail.z),dt);trail.copy(rig.position)
  // A still scene needs no redraw; this keeps CPU-only machines and batteries idle.
- const next=[...rig.position.toArray(),eyeY,look,pitch].map(v=>v.toFixed(4)).join(),moved=next!==pose
- if(moved){pose=next;restAt=now}
+ posed[0]=rig.position.x;posed[1]=rig.position.y;posed[2]=rig.position.z;posed[3]=eyeY;posed[4]=look;posed[5]=pitch
+ let moved=false
+ for(let i=0;i<6;i++){const r=Math.round(posed[i]*1e4);if(r!==pose[i]){pose[i]=r;moved=true}}
+ if(moved)restAt=now
  const changed=sharpen(!moved&&now-restAt>350)
  if(ready&&flock(scene,camera,dt,detailed(),outside(),cinema.on&&cinema.shot===shots.length-1))invalidate()
  rainRate.value=Math.min(1,air.weather.rain*.5)
- if(detailed()&&['pool','1','ramp','court','entry','terrace','garden','air'].includes(here)&&now-wind.value.w*1000>40){
+ if(detailed()&&windy.has(here)&&now-wind.value.w*1000>40){
   wind.value.w=now/1000;invalidate()
   // Sun pose can stay constant for minutes while the crowns move.
   if(outside()&&air.sun.el>0&&air.weather.wind>.1&&now-lastLeafShadow>125){
@@ -347,7 +353,7 @@ renderer.setAnimationLoop(()=>{
  }
  if(!renderer.xr.isPresenting&&!moved&&!changed&&!take())return
  if(moved)adapt(gap)
- const open=['court','terrace','5','cafe'].includes(here)||here==='3'&&rig.position.y<-1.4||here==='1'&&rig.position.z-rig.position.x>14
+ const open=openRooms.has(here)||here==='3'&&rig.position.y<-1.4||here==='1'&&rig.position.z-rig.position.x>14
  planting??=scene.getObjectByName('Planting')
  if(ready){if(renderer.shadowMap.needsUpdate){tend(rig.position);again=true}else if(renderer.xr.isPresenting)tend(rig.position,still0,Math.PI);else{tend(rig.position,camera.getWorldDirection(trail2),Math.atan(Math.tan(camera.fov*Math.PI/360)*Math.hypot(1,camera.aspect)));if(again){again=false;invalidate()}}
  if(!software)mow(rig.position.x,rig.position.z,grassReach())}
@@ -358,7 +364,7 @@ renderer.setAnimationLoop(()=>{
   tend(rig.position)
   again=true
  })
- if(planting)planting.visible=open||['entry','garden','air'].includes(here)
+ if(planting)planting.visible=open||plantRooms.has(here)
  cull(here==='air',open)
  const wet=air.weather.snow>.05?2:air.weather.rain>.05?1:0;if(fall(scene,camera.getWorldPosition(trail2),wet&&detailed()&&outside()?wet:0,air.sky))invalidate()
  stats.ratio=renderer.getPixelRatio()

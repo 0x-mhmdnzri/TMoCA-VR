@@ -1,0 +1,759 @@
+{
+ "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+ "profile": "Balanced",
+ "viewport": [
+  960,
+  540
+ ],
+ "frames": 90,
+ "gpu_paths": false,
+ "stops": {
+  "entry": {
+   "frame_ms": {
+    "median": 1642.15,
+    "p95": 2823.5,
+    "p99": 7027.6
+   },
+   "js_ms_per_frame": 120.682,
+   "gc_ms_per_frame": 0.803,
+   "sampled_alloc_kb_per_frame": 1.65,
+   "median_calls": 572.5,
+   "median_triangles": 965166.0,
+   "inclusive_ms_per_frame": {
+    "sharpen": 102.25,
+    "draw": 14.762,
+    "tend": 0.486,
+    "cull": 0.268,
+    "tick": 0.024
+   },
+   "setSize_callers_ms_per_frame": {
+    "WebGLRenderer.setPixelRatio < sharpen < (anonymous) < onAnimationFrame": 102.221
+   },
+   "top_self_ms_per_frame": [
+    [
+     "WebGLRenderer.setSize index-CRpr6uxc.js:31861",
+     102.221
+    ],
+    [
+     "projectObject index-CRpr6uxc.js:32328",
+     1.101
+    ],
+    [
+     "setProgram index-CRpr6uxc.js:32590",
+     0.941
+    ],
+    [
+     "getParameters index-CRpr6uxc.js:27227",
+     0.814
+    ],
+    [
+     "(garbage collector)",
+     0.803
+    ],
+    [
+     "(anonymous)",
+     0.784
+    ],
+    [
+     "uniformMatrix4fv :0",
+     0.768
+    ],
+    [
+     "clearLines index-CRpr6uxc.js:48577",
+     0.62
+    ],
+    [
+     "WebGLRenderer.renderBufferDirect index-CRpr6uxc.js:32049",
+     0.545
+    ],
+    [
+     "bindVertexArray :0",
+     0.544
+    ],
+    [
+     "updateMatrixWorld index-CRpr6uxc.js:8251",
+     0.537
+    ],
+    [
+     "saveCache index-CRpr6uxc.js:24229",
+     0.492
+    ],
+    [
+     "tend index-CRpr6uxc.js:34481",
+     0.486
+    ],
+    [
+     "copyArray index-CRpr6uxc.js:25870",
+     0.451
+    ],
+    [
+     "renderObjects index-CRpr6uxc.js:32467",
+     0.399
+    ],
+    [
+     "renderObject index-CRpr6uxc.js:32483",
+     0.394
+    ],
+    [
+     "needsUpdate index-CRpr6uxc.js:24205",
+     0.369
+    ],
+    [
+     "bindBuffer :0",
+     0.35
+    ],
+    [
+     "flatten index-CRpr6uxc.js:25845",
+     0.349
+    ],
+    [
+     "multiplyMatrices index-CRpr6uxc.js:6578",
+     0.346
+    ],
+    [
+     "drawElements :0",
+     0.339
+    ],
+    [
+     "intersectsObject index-CRpr6uxc.js:14310",
+     0.323
+    ],
+    [
+     "drawElementsInstanced :0",
+     0.27
+    ],
+    [
+     "refreshUniformsCommon index-CRpr6uxc.js:31213",
+     0.253
+    ],
+    [
+     "getObjectByProperty index-CRpr6uxc.js:8106",
+     0.245
+    ]
+   ],
+   "top_alloc_kb_per_frame": [
+    [
+     "setValueM4 index-CRpr6uxc.js:25972",
+     0.22
+    ],
+    [
+     "cloneUniforms index-CRpr6uxc.js:11800",
+     0.19
+    ],
+    [
+     "update index-CRpr6uxc.js:25792",
+     0.18
+    ],
+    [
+     "(anonymous) index-CRpr6uxc.js:48518",
+     0.16
+    ],
+    [
+     "setup index-CRpr6uxc.js:24135",
+     0.14
+    ],
+    [
+     "innerSerialize :221",
+     0.1
+    ],
+    [
+     "push :0",
+     0.1
+    ],
+    [
+     "hypot :0",
+     0.06
+    ],
+    [
+     "getBindingState index-CRpr6uxc.js:24164",
+     0.05
+    ],
+    [
+     "getProgram index-CRpr6uxc.js:32501",
+     0.05
+    ],
+    [
+     "(anonymous) :1",
+     0.05
+    ],
+    [
+     "(BYTECODE_COMPILER) :0",
+     0.05
+    ],
+    [
+     "createBuffer index-CRpr6uxc.js:23113",
+     0.04
+    ],
+    [
+     "clone index-CRpr6uxc.js:3275",
+     0.04
+    ],
+    [
+     "addEventListener index-CRpr6uxc.js:199",
+     0.04
+    ]
+   ]
+  },
+  "garden": {
+   "frame_ms": {
+    "median": 1402.25,
+    "p95": 2059.7,
+    "p99": 6506
+   },
+   "js_ms_per_frame": 62.622,
+   "gc_ms_per_frame": 0.468,
+   "sampled_alloc_kb_per_frame": 0.54,
+   "median_calls": 479.0,
+   "median_triangles": 903310.0,
+   "inclusive_ms_per_frame": {
+    "draw": 60.155,
+    "cull": 0.245,
+    "tend": 0.208,
+    "sharpen": 0.044,
+    "tick": 0.04
+   },
+   "setSize_callers_ms_per_frame": {
+    "WebGLRenderer.setPixelRatio < sharpen < (anonymous) < onAnimationFrame": 0.044
+   },
+   "top_self_ms_per_frame": [
+    [
+     "getShaderInfoLog :0",
+     29.001
+    ],
+    [
+     "getProgramInfoLog :0",
+     18.976
+    ],
+    [
+     "projectObject index-CRpr6uxc.js:32328",
+     0.916
+    ],
+    [
+     "texSubImage2D :0",
+     0.655
+    ],
+    [
+     "WebGLRenderer.renderBufferDirect index-CRpr6uxc.js:32049",
+     0.629
+    ],
+    [
+     "setProgram index-CRpr6uxc.js:32590",
+     0.594
+    ],
+    [
+     "bindBuffer :0",
+     0.56
+    ],
+    [
+     "saveCache index-CRpr6uxc.js:24229",
+     0.543
+    ],
+    [
+     "getParameters index-CRpr6uxc.js:27227",
+     0.529
+    ],
+    [
+     "(garbage collector)",
+     0.468
+    ],
+    [
+     "clearLines index-CRpr6uxc.js:48577",
+     0.445
+    ],
+    [
+     "updateMatrixWorld index-CRpr6uxc.js:8251",
+     0.444
+    ],
+    [
+     "ground index-CRpr6uxc.js:35351",
+     0.412
+    ],
+    [
+     "bindVertexArray :0",
+     0.349
+    ],
+    [
+     "uniformMatrix4fv :0",
+     0.33
+    ],
+    [
+     "renderObject index-CRpr6uxc.js:32483",
+     0.312
+    ],
+    [
+     "vertexAttribPointer :0",
+     0.301
+    ],
+    [
+     "setupVertexAttributes index-CRpr6uxc.js:24295",
+     0.289
+    ],
+    [
+     "intersectsObject index-CRpr6uxc.js:14310",
+     0.282
+    ],
+    [
+     "drawElements :0",
+     0.248
+    ],
+    [
+     "getProgramCacheKey index-CRpr6uxc.js:27442",
+     0.245
+    ],
+    [
+     "setValue index-CRpr6uxc.js:26470",
+     0.24
+    ],
+    [
+     "painterSortStable index-CRpr6uxc.js:27693",
+     0.239
+    ],
+    [
+     "update index-CRpr6uxc.js:23204",
+     0.225
+    ],
+    [
+     "drawElementsInstanced :0",
+     0.222
+    ]
+   ],
+   "top_alloc_kb_per_frame": [
+    [
+     "addEventListener index-CRpr6uxc.js:199",
+     0.09
+    ],
+    [
+     "setValueM3 index-CRpr6uxc.js:25958",
+     0.09
+    ],
+    [
+     "cloneUniforms index-CRpr6uxc.js:11800",
+     0.05
+    ],
+    [
+     "refreshMaterialUniforms index-CRpr6uxc.js:31170",
+     0.04
+    ],
+    [
+     "setBlending index-CRpr6uxc.js:28840",
+     0.04
+    ],
+    [
+     "setValueT1 index-CRpr6uxc.js:26088",
+     0.04
+    ],
+    [
+     "setValueV1f index-CRpr6uxc.js:25886",
+     0.04
+    ],
+    [
+     "fetchAttributeLocations index-CRpr6uxc.js:26608",
+     0.04
+    ],
+    [
+     "refreshUniformsCommon index-CRpr6uxc.js:31213",
+     0.04
+    ],
+    [
+     "(anonymous) index-CRpr6uxc.js:48518",
+     0.04
+    ],
+    [
+     "(root) :0",
+     0.0
+    ],
+    [
+     "onAnimationFrame index-CRpr6uxc.js:23088",
+     0.0
+    ],
+    [
+     "onAnimationFrame index-CRpr6uxc.js:32222",
+     0.0
+    ],
+    [
+     "(anonymous) index-CRpr6uxc.js:52081",
+     0.0
+    ],
+    [
+     "draw index-CRpr6uxc.js:52232",
+     0.0
+    ]
+   ]
+  },
+  "court": {
+   "frame_ms": {
+    "median": 1333.0,
+    "p95": 1737.8,
+    "p99": 2366.6
+   },
+   "js_ms_per_frame": 18.251,
+   "gc_ms_per_frame": 0.724,
+   "sampled_alloc_kb_per_frame": 1.31,
+   "median_calls": 668.5,
+   "median_triangles": 947185.0,
+   "inclusive_ms_per_frame": {
+    "draw": 15.452,
+    "tend": 0.182,
+    "cull": 0.085,
+    "sharpen": 0.047,
+    "tick": 0.011,
+    "doors": 0.01
+   },
+   "setSize_callers_ms_per_frame": {
+    "WebGLRenderer.setPixelRatio < sharpen < (anonymous) < onAnimationFrame": 0.047
+   },
+   "top_self_ms_per_frame": [
+    [
+     "WebGLRenderer.renderBufferDirect index-CRpr6uxc.js:32049",
+     1.261
+    ],
+    [
+     "projectObject index-CRpr6uxc.js:32328",
+     1.165
+    ],
+    [
+     "setProgram index-CRpr6uxc.js:32590",
+     0.888
+    ],
+    [
+     "getParameters index-CRpr6uxc.js:27227",
+     0.808
+    ],
+    [
+     "(garbage collector)",
+     0.724
+    ],
+    [
+     "uniformMatrix4fv :0",
+     0.714
+    ],
+    [
+     "ground index-CRpr6uxc.js:35351",
+     0.533
+    ],
+    [
+     "updateMatrixWorld index-CRpr6uxc.js:8251",
+     0.491
+    ],
+    [
+     "clearLines index-CRpr6uxc.js:48577",
+     0.485
+    ],
+    [
+     "update index-CRpr6uxc.js:23204",
+     0.473
+    ],
+    [
+     "getProgramCacheKey index-CRpr6uxc.js:27442",
+     0.408
+    ],
+    [
+     "vertexAttribPointer :0",
+     0.368
+    ],
+    [
+     "needsUpdate index-CRpr6uxc.js:24205",
+     0.357
+    ],
+    [
+     "intersectsObject index-CRpr6uxc.js:14310",
+     0.354
+    ],
+    [
+     "flatten index-CRpr6uxc.js:25845",
+     0.331
+    ],
+    [
+     "copyArray index-CRpr6uxc.js:25870",
+     0.313
+    ],
+    [
+     "upload index-CRpr6uxc.js:26478",
+     0.301
+    ],
+    [
+     "setValueV3f index-CRpr6uxc.js:25906",
+     0.275
+    ],
+    [
+     "getProgram index-CRpr6uxc.js:32501",
+     0.273
+    ],
+    [
+     "refreshUniformsCommon index-CRpr6uxc.js:31213",
+     0.256
+    ],
+    [
+     "drawElements :0",
+     0.249
+    ],
+    [
+     "arraysEqual index-CRpr6uxc.js:25863",
+     0.242
+    ],
+    [
+     "bindVertexArray :0",
+     0.241
+    ],
+    [
+     "useProgram :0",
+     0.234
+    ],
+    [
+     "setupVertexAttributes index-CRpr6uxc.js:24295",
+     0.22
+    ]
+   ],
+   "top_alloc_kb_per_frame": [
+    [
+     "cloneUniforms index-CRpr6uxc.js:11800",
+     0.46
+    ],
+    [
+     "setup index-CRpr6uxc.js:24135",
+     0.46
+    ],
+    [
+     "setValueM4 index-CRpr6uxc.js:25972",
+     0.09
+    ],
+    [
+     "push :0",
+     0.07
+    ],
+    [
+     "update index-CRpr6uxc.js:25792",
+     0.04
+    ],
+    [
+     "setValue index-CRpr6uxc.js:26425",
+     0.04
+    ],
+    [
+     "setProgram index-CRpr6uxc.js:32590",
+     0.04
+    ],
+    [
+     "setBlending index-CRpr6uxc.js:28840",
+     0.04
+    ],
+    [
+     "setValueM3 index-CRpr6uxc.js:25958",
+     0.04
+    ],
+    [
+     "(root) :0",
+     0.0
+    ],
+    [
+     "onAnimationFrame index-CRpr6uxc.js:23088",
+     0.0
+    ],
+    [
+     "onAnimationFrame index-CRpr6uxc.js:32222",
+     0.0
+    ],
+    [
+     "(anonymous) index-CRpr6uxc.js:52081",
+     0.0
+    ],
+    [
+     "draw index-CRpr6uxc.js:52232",
+     0.0
+    ],
+    [
+     "WebGLRenderer.render index-CRpr6uxc.js:32241",
+     0.0
+    ]
+   ]
+  },
+  "1": {
+   "frame_ms": {
+    "median": 1106.7,
+    "p95": 1467,
+    "p99": 5511.6
+   },
+   "js_ms_per_frame": 60.679,
+   "gc_ms_per_frame": 0.93,
+   "sampled_alloc_kb_per_frame": 0.54,
+   "median_calls": 483.0,
+   "median_triangles": 873670.0,
+   "inclusive_ms_per_frame": {
+    "sharpen": 47.264,
+    "draw": 10.64,
+    "tend": 0.431,
+    "cull": 0.207,
+    "compose": 0.051,
+    "tick": 0.017
+   },
+   "setSize_callers_ms_per_frame": {
+    "WebGLRenderer.setPixelRatio < sharpen < (anonymous) < onAnimationFrame": 47.264
+   },
+   "top_self_ms_per_frame": [
+    [
+     "WebGLRenderer.setSize index-CRpr6uxc.js:31861",
+     47.264
+    ],
+    [
+     "(garbage collector)",
+     0.93
+    ],
+    [
+     "projectObject index-CRpr6uxc.js:32328",
+     0.908
+    ],
+    [
+     "vertexAttribPointer :0",
+     0.713
+    ],
+    [
+     "clearLines index-CRpr6uxc.js:48577",
+     0.631
+    ],
+    [
+     "WebGLRenderer.renderBufferDirect index-CRpr6uxc.js:32049",
+     0.525
+    ],
+    [
+     "bindBuffer :0",
+     0.498
+    ],
+    [
+     "setProgram index-CRpr6uxc.js:32590",
+     0.488
+    ],
+    [
+     "update index-CRpr6uxc.js:23204",
+     0.468
+    ],
+    [
+     "updateMatrixWorld index-CRpr6uxc.js:8251",
+     0.459
+    ],
+    [
+     "tend index-CRpr6uxc.js:34481",
+     0.38
+    ],
+    [
+     "bindVertexArray :0",
+     0.379
+    ],
+    [
+     "saveCache index-CRpr6uxc.js:24229",
+     0.372
+    ],
+    [
+     "copyArray index-CRpr6uxc.js:25870",
+     0.343
+    ],
+    [
+     "setupVertexAttributes index-CRpr6uxc.js:24295",
+     0.341
+    ],
+    [
+     "drawElementsInstanced :0",
+     0.329
+    ],
+    [
+     "uniformMatrix4fv :0",
+     0.296
+    ],
+    [
+     "intersectsObject index-CRpr6uxc.js:14310",
+     0.273
+    ],
+    [
+     "multiplyMatrices index-CRpr6uxc.js:6578",
+     0.248
+    ],
+    [
+     "getParameters index-CRpr6uxc.js:27227",
+     0.24
+    ],
+    [
+     "refreshUniformsCommon index-CRpr6uxc.js:31213",
+     0.239
+    ],
+    [
+     "getObjectByProperty index-CRpr6uxc.js:8106",
+     0.199
+    ],
+    [
+     "flatten index-CRpr6uxc.js:25845",
+     0.186
+    ],
+    [
+     "setup index-CRpr6uxc.js:24135",
+     0.162
+    ],
+    [
+     "LinearToSRGB index-CRpr6uxc.js:3454",
+     0.155
+    ]
+   ],
+   "top_alloc_kb_per_frame": [
+    [
+     "setValueM4 index-CRpr6uxc.js:25972",
+     0.13
+    ],
+    [
+     "cloneUniforms index-CRpr6uxc.js:11800",
+     0.09
+    ],
+    [
+     "update index-CRpr6uxc.js:25792",
+     0.09
+    ],
+    [
+     "setValueM3 index-CRpr6uxc.js:25958",
+     0.09
+    ],
+    [
+     "push :0",
+     0.05
+    ],
+    [
+     "setup index-CRpr6uxc.js:24135",
+     0.04
+    ],
+    [
+     "refreshUniformsCommon index-CRpr6uxc.js:31213",
+     0.04
+    ],
+    [
+     "(root) :0",
+     0.0
+    ],
+    [
+     "onAnimationFrame index-CRpr6uxc.js:23088",
+     0.0
+    ],
+    [
+     "onAnimationFrame index-CRpr6uxc.js:32222",
+     0.0
+    ],
+    [
+     "(anonymous) index-CRpr6uxc.js:52081",
+     0.0
+    ],
+    [
+     "draw index-CRpr6uxc.js:52232",
+     0.0
+    ],
+    [
+     "WebGLRenderer.render index-CRpr6uxc.js:32241",
+     0.0
+    ],
+    [
+     "projectObject index-CRpr6uxc.js:32328",
+     0.0
+    ],
+    [
+     "renderScene index-CRpr6uxc.js:32386",
+     0.0
+    ]
+   ]
+  }
+ },
+ "errors": []
+}

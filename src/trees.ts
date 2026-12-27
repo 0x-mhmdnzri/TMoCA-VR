@@ -145,7 +145,7 @@ function fadeMesh(mesh:T.InstancedMesh){
    #include <opaque_fragment>`)
  }
 }
-type Stand={mesh:T.InstancedMesh,kind:Kind,variant:number,level:number}
+type Stand={mesh:T.InstancedMesh,kind:Kind,variant:number,level:number,fade?:Float32Array,fadeAttribute?:T.InstancedBufferAttribute}
 const stands:Stand[]=[],at=new T.Vector3(1e9,0,0)
 const group=new T.Group();group.name='Planting'
 const portraitCount=software?1:3
@@ -220,38 +220,73 @@ function thinTiles(eye:T.Vector3){
   mesh.visible=lo>0
  }
 }
+// Hot plant data for the per-frame pass, as flat arrays (structure of arrays). A plant's transform and tint
+// never change, so they are composed once here instead of every frame; only the draw slot does.
+const KINDS:Kind[]=['plane','pine','broad','bush','hedge'],SMALL=1,PARK=2
+const hot={n:-1,x:new Float64Array(0),z:new Float64Array(0),cachedY:new Float64Array(0),made:new Uint8Array(0),flags:new Uint8Array(0),kind:new Uint8Array(0),variant:new Uint8Array(0),farVariant:new Uint8Array(0),matrix:new Float32Array(0),tint:new Float32Array(0)}
+function reserve(){
+ const n=garden.length
+ Object.assign(hot,{n,x:new Float64Array(n),z:new Float64Array(n),cachedY:new Float64Array(n),made:new Uint8Array(n),flags:new Uint8Array(n),kind:new Uint8Array(n),variant:new Uint8Array(n),farVariant:new Uint8Array(n),matrix:new Float32Array(n*16),tint:new Float32Array(n*3)})
+ garden.forEach((p,i)=>{
+  hot.x[i]=p.x;hot.z[i]=p.z
+  hot.flags[i]=(p.kind==='bush'||p.kind==='hedge'?SMALL:0)|(p.park?PARK:0);hot.kind[i]=KINDS.indexOf(p.kind)
+  hot.variant[i]=p.variant%variants(p.kind);hot.farVariant[i]=p.variant%portraitCount
+ })
+}
+function compose(i:number){
+ const p=garden[i],small=(hot.flags[i]&SMALL)!==0,width=p.park?1.14+.4*((p.tone*11)%1):1
+ M.compose(O.set(p.x,p.y,p.z),Q.setFromAxisAngle(UP,p.turn),S.set(width,small?1:.92+.2*p.tone,width).multiplyScalar(p.scale)).toArray(hot.matrix,i*16)
+ tint.setRGB(.86+.3*p.tone,.9+.16*p.tone,.82+.2*((p.tone*7)%1))
+ if(p.park)tint.multiplyScalar(.82+.38*((p.tone*13)%1))
+ tint.toArray(hot.tint,i*3);hot.made[i]=1;hot.cachedY[i]=p.y
+}
+// Stands by kind, detail level and variant, so a plant finds its meshes without scanning them all.
+let buckets:(Stand[]|undefined)[]=[],bucketed=-1
+function sortStands(){
+ buckets=[];bucketed=stands.length+far.length
+ for(const s of [...stands,...far]){
+  const key=((KINDS.indexOf(s.kind)*4+s.level)<<4)+s.variant;(buckets[key]??=[]).push(s)
+  const a=s.mesh.geometry.getAttribute('lodFade') as T.InstancedBufferAttribute|undefined
+  s.fadeAttribute=software?undefined:a;s.fade=software?undefined:a?.array as Float32Array|undefined
+ }
+}
 export function tend(eye:T.Vector3,view?:T.Vector3,spread=0){
  if(view&&eye.distanceToSquared(at)<.25&&view.angleTo(facing)<.12)return false
  thinTiles(eye)
  at.copy(eye);if(view)facing.copy(view);else facing.set(0,0,0)
  const limit=Math.cos(Math.min(Math.PI,spread+.2)),vx=view?.x??0,vz=view?.z??0,flatView=Math.hypot(vx,vz)
+ if(garden.length!==hot.n)reserve()
+ if(stands.length+far.length!==bucketed)sortStands()
  for(const s of stands)s.mesh.count=0
  for(const f of far)f.mesh.count=0
- for(const p of garden){
- if(p.park&&!Number.isFinite(p.y))continue
- const d=Math.hypot(p.x-eye.x,p.y-eye.y,p.z-eye.z),small=p.kind==='bush'||p.kind==='hedge',level=d<reach.near?0:d<reach.mid||small?1:2
- if(view&&d>9&&flatView>.5&&((p.x-eye.x)*vx+(p.z-eye.z)*vz)/flatView<limit*Math.hypot(p.x-eye.x,p.z-eye.z)-4.5)continue
- const width=p.park?1.14+.4*((p.tone*11)%1):1
- M.compose(O.set(p.x,p.y,p.z),Q.setFromAxisAngle(UP,p.turn),S.set(width,small?1:.92+.2*p.tone,width).multiplyScalar(p.scale))
- tint.setRGB(.86+.3*p.tone,.9+.16*p.tone,.82+.2*((p.tone*7)%1))
- if(p.park)tint.multiplyScalar(.82+.38*((p.tone*13)%1))
- if(small&&d>(software?45:125))continue
- const near=p.park?Math.min(14,reach.near):reach.near
- const mid=p.park?Math.min(39,reach.mid):reach.mid
- const first=software?0:1-T.MathUtils.smoothstep(d,near-3,near+3)
- const last=small||!far.length?0:software?+(level===2):T.MathUtils.smoothstep(d,mid-6,mid+6)
- for(const lod of [0,1,2,3]){
- const fraction=lod===3?(reach.blades?1-T.MathUtils.smoothstep(d,3,5):0):lod===0?first:lod===2?-last:first>0?first-1:1-last
- if(!fraction)continue
- const variant=p.variant%(lod===2?portraitCount:variants(p.kind))
- for(const s of lod===2?far:stands){
- if(s.kind!==p.kind||s.level!==lod||s.variant!==variant)continue
- if(!software)s.mesh.geometry.getAttribute("lodFade").setX(s.mesh.count,fraction)
- s.mesh.setMatrixAt(s.mesh.count,M);s.mesh.setColorAt(s.mesh.count++,tint)
+ const {x:ex,y:ey,z:ez}=eye,smallReach=software?45:125,blade=reach.blades
+ for(let i=0;i<hot.n;i++){
+  const y=garden[i].y,flags=hot.flags[i]                                       // park ground heights arrive later (park.ts)
+  if((flags&PARK)!==0&&!Number.isFinite(y))continue
+  if(hot.made[i]!==1||hot.cachedY[i]!==y)compose(i)
+  // Math.sqrt, not Math.hypot: hypot is about 25 times slower in V8 (tests/simd_cull_bench.mjs) and the scene has no
+  // coordinates where its overflow protection matters.
+  const dx=hot.x[i]-ex,dy=y-ey,dz=hot.z[i]-ez,flat2=dx*dx+dz*dz,d=Math.sqrt(flat2+dy*dy),small=(flags&SMALL)!==0
+  if(view&&d>9&&flatView>.5&&(dx*vx+dz*vz)/flatView<limit*Math.sqrt(flat2)-4.5)continue
+  if(small&&d>smallReach)continue
+  const level=d<reach.near?0:d<reach.mid||small?1:2
+  const park=(flags&PARK)!==0,near=park?Math.min(14,reach.near):reach.near,mid=park?Math.min(39,reach.mid):reach.mid
+  const first=software?0:1-T.MathUtils.smoothstep(d,near-3,near+3)
+  const last=small||!far.length?0:software?+(level===2):T.MathUtils.smoothstep(d,mid-6,mid+6)
+  for(let lod=0;lod<4;lod++){
+   const fraction=lod===3?(blade?1-T.MathUtils.smoothstep(d,3,5):0):lod===0?first:lod===2?-last:first>0?first-1:1-last
+   if(!fraction)continue
+   const list=buckets[((hot.kind[i]*4+lod)<<4)+(lod===2?hot.farVariant[i]:hot.variant[i])]
+   if(!list)continue
+   for(const s of list){
+    const c=s.mesh.count++,m=s.mesh.instanceMatrix.array as Float32Array
+    if(s.fade)s.fade[c]=fraction
+    for(let k=0;k<16;k++)m[c*16+k]=hot.matrix[i*16+k]
+    const t=s.mesh.instanceColor!.array as Float32Array;t[c*3]=hot.tint[i*3];t[c*3+1]=hot.tint[i*3+1];t[c*3+2]=hot.tint[i*3+2]
+   }
+  }
  }
- }
- }
- for(const {mesh} of [...stands,...far]){if(!software)mesh.geometry.getAttribute("lodFade").needsUpdate=true;mesh.visible=mesh.count>0;mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true}
+ for(const list of [stands,far])for(const s of list){const {mesh}=s;if(s.fadeAttribute)s.fadeAttribute.needsUpdate=true;mesh.visible=mesh.count>0;mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true}
  return true
 }
 // Reuse side and overhead views of several grown crowns for the distant park.

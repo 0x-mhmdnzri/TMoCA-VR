@@ -12,7 +12,7 @@ const species=[
  ['House sparrow',.16,0x80634b,3300],['Common myna',.24,0x503932,1900],
  ['Feral pigeon',.33,0x778292,410],['Hooded crow',.46,0x444448,270]
 ] as const
-const V=T.Vector3,pose=new T.Object3D(),eye=new V(),delta=new V()
+const V=T.Vector3,pose=new T.Object3D(),eye=new V(),delta=new V(),aim=new V(),heard=new V()
 const clock={value:0},group=new T.Group()
 function make(i:number){
  const [name,size,colour,hz]=species[i]
@@ -115,7 +115,7 @@ export function flock(scene:T.Scene,camera:T.Camera,dt:number,enabled:boolean,op
    b.time=0;b.mode=mode
    if(mode==='perch'||mode==='depart'){
     impact=0;twig.value.set(home.x,home.y,home.z,.045)
-    const q=camera.worldToLocal(p.clone())
+    const q=camera.worldToLocal(heard.copy(p))
     birdCall(q.x,q.y,q.z,mode==='perch'?b.hz:0,open)
    }
   }
@@ -127,8 +127,8 @@ export function flock(scene:T.Scene,camera:T.Camera,dt:number,enabled:boolean,op
    v.set(0,0,0)
    if(near||b.time>6+size*10+j)change('depart')
   }else{
-   const out=b.mode==='depart',target=home.clone()
-   if(out)target.add(new V(7,5,Math.sin(clock.value*.8)*7))
+   const out=b.mode==='depart',target=aim.copy(home)
+   if(out){target.x+=7;target.y+=5;target.z+=Math.sin(clock.value*.8)*7}
    const steering=target.sub(p),dist=steering.length()
    if(out&&b.time>4)change('approach')
    if(!out&&dist<1&&b.mode!=='flare')change('flare')

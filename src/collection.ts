@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {rooms,level} from './offices'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
+import {phone} from './device'
 
 type RecordData={id:string,title:string,details:string,image?:Blob}
 type Slot={id:string,room:string,plane:T.BufferGeometry,original:T.CanvasTexture,center:T.Vector3,normal:T.Vector3,
@@ -16,8 +17,9 @@ export function register(room:string,plane:T.BufferGeometry,original:T.CanvasTex
 }
 
 function signs(scene:T.Scene,art:T.Group){
- const board=document.createElement('canvas');board.width=board.height=4096
- const g=board.getContext('2d')!,plates:T.BufferGeometry[]=[],doors:T.BufferGeometry[]=[]
+ const board=document.createElement('canvas'),k=phone?.5:1;board.width=board.height=4096*k
+ const g=board.getContext('2d')!;g.setTransform(k,0,0,k,0,0)   // phones: half-size board, same layout
+ const plates:T.BufferGeometry[]=[],doors:T.BufferGeometry[]=[]
  let i=0
  function label(pos:T.Vector3,normal:T.Vector3,w:number,h:number,first:string,second:string,office=false){
   const x=i%16*256,y=Math.floor(i/16)*128;i++

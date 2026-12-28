@@ -1,0 +1,103 @@
+{
+ "base": "localhost:port",
+ "gpu_path": true,
+ "loaded": {
+  "pixelRatio": 2,
+  "drawingBuffer": [
+   780,
+   1688
+  ],
+  "antialias": true,
+  "textures_gpu_mb": 350.9,
+  "decoded_images_cpu_mb": 250.6,
+  "canvas_mb": 47.4,
+  "shadow_mb": 33.6,
+  "geometry_mb": 226.4,
+  "textures": 104,
+  "phone_copies": 53,
+  "info": {
+   "geometries": 526,
+   "textures": 116
+  },
+  "largest": [
+   {
+    "name": "MeshStandardMaterial",
+    "w": 2048,
+    "h": 1980,
+    "mb": 21.63
+   },
+   {
+    "name": "MeshStandardMaterial",
+    "w": 2048,
+    "h": 1980,
+    "mb": 21.63
+   },
+   {
+    "name": "localGrid",
+    "w": 2049,
+    "h": 2049,
+    "mb": 8.4
+   },
+   {
+    "name": "regional",
+    "w": 2049,
+    "h": 2049,
+    "mb": 8.4
+   },
+   {
+    "name": "MeshStandardMaterial",
+    "w": 1024,
+    "h": 1280,
+    "mb": 6.99
+   },
+   {
+    "name": "MeshStandardMaterial",
+    "w": 1024,
+    "h": 1280,
+    "mb": 6.99
+   },
+   {
+    "name": "MeshStandardMaterial",
+    "w": 1024,
+    "h": 1280,
+    "mb": 6.99
+   },
+   {
+    "name": "MeshStandardMaterial",
+    "w": 1024,
+    "h": 1280,
+    "mb": 6.99
+   },
+   {
+    "name": "MeshStandardMaterial",
+    "w": 1024,
+    "h": 1280,
+    "mb": 6.99
+   },
+   {
+    "name": "MeshStandardMaterial",
+    "w": 1024,
+    "h": 1280,
+    "mb": 6.99
+   },
+   {
+    "name": "MeshStandardMaterial",
+    "w": 1024,
+    "h": 1280,
+    "mb": 6.99
+   },
+   {
+    "name": "MeshStandardMaterial",
+    "w": 1024,
+    "h": 1280,
+    "mb": 6.99
+   }
+  ],
+  "heap_mb": 298.5,
+  "profile": 2
+ },
+ "address_bar_round_trips": 5,
+ "canvas_reallocations": 0,
+ "page_loads": 1,
+ "errors": []
+}

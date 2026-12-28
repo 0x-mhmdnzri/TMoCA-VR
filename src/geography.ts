@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {sky} from './daylight'
 import {site} from './astro'
-import {software,preferAdaptive} from './device'
+import {software,preferAdaptive,phone} from './device'
 
 // Local east and south in metres. The two grids share a centre and exact sample positions.
 const grids=[30,120].map(()=>({value:null as T.DataTexture|null}))
@@ -153,7 +153,8 @@ export function geography(scene:T.Scene,manager:T.LoadingManager){
  let last=0
  function tessellate(){
    const focal=innerHeight*devicePixelRatio/(2*Math.tan(Math.PI/6))
-   const segments=software||adaptive?64:2**Math.ceil(Math.log2(Math.max(64,focal/5)))
+   // Phones: a tall portrait screen at ratio 3 asked for 512 segments, 586 MB of tiles (tests/phone_memory.py); 128 keeps 55 MB.
+   const segments=software||adaptive?64:Math.min(phone?128:Infinity,2**Math.ceil(Math.log2(Math.max(64,focal/5))))
    if(last===segments)return
    last=segments
    for(const tile of group.children)(tile as T.Mesh).geometry.dispose()

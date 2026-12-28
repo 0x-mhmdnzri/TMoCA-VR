@@ -1,0 +1,101 @@
+{
+ "base": "localhost:port",
+ "gpu_path": true,
+ "loaded": {
+  "pixelRatio": 3,
+  "drawingBuffer": [
+   1170,
+   2532
+  ],
+  "antialias": true,
+  "textures_gpu_mb": 1390.8,
+  "decoded_images_cpu_mb": 1030.5,
+  "canvas_mb": 106.6,
+  "shadow_mb": 33.6,
+  "textures": 104,
+  "info": {
+   "geometries": 671,
+   "textures": 116
+  },
+  "largest": [
+   {
+    "name": "concrete_wall_009_diff.jpg",
+    "w": 4096,
+    "h": 4096,
+    "mb": 89.48
+   },
+   {
+    "name": "concrete_wall_009_nor_gl.jpg",
+    "w": 4096,
+    "h": 4096,
+    "mb": 89.48
+   },
+   {
+    "name": "concrete_wall_009_rough.jpg",
+    "w": 4096,
+    "h": 4096,
+    "mb": 89.48
+   },
+   {
+    "name": "wood_table_001_diff.jpg",
+    "w": 4096,
+    "h": 4096,
+    "mb": 89.48
+   },
+   {
+    "name": "wood_table_001_nor_gl.jpg",
+    "w": 4096,
+    "h": 4096,
+    "mb": 89.48
+   },
+   {
+    "name": "white_plaster_02_diff.jpg",
+    "w": 4096,
+    "h": 4096,
+    "mb": 89.48
+   },
+   {
+    "name": "white_plaster_02_nor_gl.jpg",
+    "w": 4096,
+    "h": 4096,
+    "mb": 89.48
+   },
+   {
+    "name": "white_plaster_02_rough.jpg",
+    "w": 4096,
+    "h": 4096,
+    "mb": 89.48
+   },
+   {
+    "name": "MeshStandardMaterial",
+    "w": 4096,
+    "h": 3960,
+    "mb": 86.51
+   },
+   {
+    "name": "MeshStandardMaterial",
+    "w": 4096,
+    "h": 3960,
+    "mb": 86.51
+   },
+   {
+    "name": "foliage.webp",
+    "w": 2048,
+    "h": 2048,
+    "mb": 22.37
+   },
+   {
+    "name": "planebark.webp",
+    "w": 1024,
+    "h": 2048,
+    "mb": 11.18
+   }
+  ],
+  "heap_mb": 853.3,
+  "profile": 2
+ },
+ "address_bar_round_trips": 5,
+ "canvas_reallocations": 0,
+ "page_loads": 1,
+ "errors": []
+}

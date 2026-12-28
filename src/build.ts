@@ -21,10 +21,13 @@ import {street} from './street'
 import {sow} from './grass'
 import {bakedFor} from './light.json'
 import {target} from './relight'
-import {software} from './device'
+import {software,phone} from './device'
+import reduced from './phone.json'
 import {Reflector} from 'three/addons/objects/Reflector.js'
 export const scene=new T.Scene(),wallLines:number[][]=[],obstacles:number[][]=[]
 export const manager=new T.LoadingManager(),loader=new T.TextureLoader(manager)
+// Phones load the reduced copies written by pipelines/phone.py, through this manager and the default one.
+if(phone){const listed=new Set(reduced.files),swap=(url:string)=>listed.has(url)?'phone/'+url:url;manager.setURLModifier(swap);T.DefaultLoadingManager.setURLModifier(swap)}
 const P=Math.PI,tau=2*P,H=X(916),W=X(920),D=Z(366)
 // Leg of the chamfered atrium corner that opens to the court.
 const PORTAL=3.1

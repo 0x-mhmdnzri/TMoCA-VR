@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {SIZE} from './light'
 import info from './light.json'
+import {phone} from './device'
 // Puts the baked light pages together for the present sun, sky and lamps. Runs on the GPU and only when one of them changes.
 export const PAGES=info.names.length,rows=info.rows
 export const weights=Array.from({length:PAGES},()=>new T.Vector3())
@@ -26,14 +27,18 @@ export function unpack(renderer:T.WebGLRenderer,manager:T.LoadingManager,done:()
  const copy=new T.ShaderMaterial({vertexShader,depthTest:false,depthWrite:false,transparent:true,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneFactor,blendSrcAlpha:T.OneFactor,blendDstAlpha:T.OneFactor,uniforms:{page:{value:null},mask:{value:new T.Vector4()}},fragmentShader:'uniform sampler2D page;uniform vec4 mask;void main(){gl_FragColor=mask*texelFetch(page,ivec2(gl_FragCoord.xy),0).r;}'})
  const colour=renderer.getClearColor(new T.Color()),alpha=renderer.getClearAlpha();renderer.setClearColor(0,0);for(const p of packs){renderer.setRenderTarget(p);renderer.clear()}renderer.setRenderTarget(null);renderer.setClearColor(colour,alpha)
  const finish=()=>{if(!--left){copy.dispose();ready=true;done()}}
- for(const [file,first] of [['a',0],['b',6]] as const)loader.load(`light-${file}.webp`,image=>{
+ // Each download decodes to about 98 MB. Phones take them one after the other, so only one is held at a time.
+ const page=(file:'a'|'b',first:number,then?:()=>void)=>loader.load(`light-${file}.webp`,image=>{
  const c=document.createElement('canvas');c.width=SIZE;c.height=rows;const g=c.getContext('2d',{willReadFrequently:true})!
  for(let i=0;i<6;i++){
  g.drawImage(image,0,-i*rows);const t=new T.CanvasTexture(c);t.flipY=false;t.generateMipmaps=false;t.minFilter=t.magFilter=T.NearestFilter
  const n=first+i;copy.uniforms.page.value=t;copy.uniforms.mask.value.set(0,0,0,0).setComponent(n%4,1);draw(renderer,packs[n>>2],copy);t.dispose()
  }
- finish()
+ c.width=c.height=0                                     // release the canvas backing store now, not at the next collection
+ finish();then?.()
  })
+ // The held item keeps the manager from reporting completion between the two pages.
+ if(phone){manager.itemStart('light pages');page('a',0,()=>{page('b',6);manager.itemEnd('light pages')})}else{page('a',0);page('b',6)}
  loader.load('light-hue.webp',image=>{const t=new T.Texture(image);t.flipY=false;t.generateMipmaps=false;t.minFilter=t.magFilter=T.NearestFilter;t.needsUpdate=true;hue.value=t;finish()})
 }
 export function compose(renderer:T.WebGLRenderer){if(ready)draw(renderer,target,mixer)}

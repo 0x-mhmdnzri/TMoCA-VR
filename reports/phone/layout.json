@@ -1,0 +1,83 @@
+{
+ "320x568": {
+  "intro": [],
+  "walk": [],
+  "menu": [],
+  "plan": [],
+  "walk-en": [],
+  "menu-en": [],
+  "errors": []
+ },
+ "360x640": {
+  "intro": [],
+  "walk": [],
+  "menu": [],
+  "plan": [],
+  "walk-en": [],
+  "menu-en": [],
+  "errors": []
+ },
+ "375x667": {
+  "intro": [],
+  "walk": [],
+  "menu": [],
+  "plan": [],
+  "walk-en": [],
+  "menu-en": [],
+  "errors": []
+ },
+ "390x844": {
+  "intro": [],
+  "walk": [],
+  "menu": [],
+  "plan": [],
+  "walk-en": [],
+  "menu-en": [],
+  "errors": []
+ },
+ "430x932": {
+  "intro": [],
+  "walk": [],
+  "menu": [],
+  "plan": [],
+  "walk-en": [],
+  "menu-en": [],
+  "errors": []
+ },
+ "568x320": {
+  "intro": [],
+  "walk": [],
+  "menu": [],
+  "plan": [],
+  "walk-en": [],
+  "menu-en": [],
+  "errors": []
+ },
+ "844x390": {
+  "intro": [],
+  "walk": [],
+  "menu": [],
+  "plan": [],
+  "walk-en": [],
+  "menu-en": [],
+  "errors": []
+ },
+ "768x1024": {
+  "intro": [],
+  "walk": [],
+  "menu": [],
+  "plan": [],
+  "walk-en": [],
+  "menu-en": [],
+  "errors": []
+ },
+ "1024x768": {
+  "intro": [],
+  "walk": [],
+  "menu": [],
+  "plan": [],
+  "walk-en": [],
+  "menu-en": [],
+  "errors": []
+ }
+}

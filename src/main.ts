@@ -23,7 +23,7 @@ import {compose,dust,cinematic,grade} from './volume'
 import {fall} from './rain'
 import {controls,words} from './controls'
 import {desktop,renderer,camera,rig,quality,grassReach,profile,localReflections,start,sun,detailed,cull,adapt,simplify,invalidate,take,sharpen,still} from './render'
-import {software,preferAdaptive} from './device'
+import {software,preferAdaptive,phone} from './device'
 import {floor,move,clear} from './motion'
 import {stops,tour} from './layout'
 import {doors} from './door'
@@ -82,12 +82,20 @@ function play(){
 function menu(){document.exitPointerLock?.();toggle($('menu'));$('where').value=here}
 $('settings').onclick=menu;$('lang').onclick=()=>{en=!en;translate()}
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+// iPhone Safari has no element fullscreen: the button would do nothing there.
+$('full').hidden=!document.fullscreenEnabled
+// Overlays are placed from the measured header and footer, which change height with the language, the width and the visit state.
+{
+ const root=document.documentElement.style,head=document.querySelector('header')!,foot=document.querySelector('footer')!
+ const measure=()=>{root.setProperty('--head',head.offsetHeight+'px');root.setProperty('--foot',foot.offsetHeight+'px')}
+ new ResizeObserver(measure).observe(head);new ResizeObserver(measure).observe(foot);measure()
+}
 $('where').onchange=()=>go($('where').value)
 const graphics=$('quality') as unknown as HTMLSelectElement
 const lensToggle=$('cinematic') as HTMLInputElement
 lensToggle.disabled=software
 lensToggle.onchange=()=>{cinematic.value=lensToggle.checked&&!software;invalidate()}
-graphics.selectedIndex=software?2:innerWidth<750?2:preferAdaptive?5:1;graphics.onchange=()=>quality(graphics.selectedIndex)
+graphics.selectedIndex=software?2:phone||innerWidth<750?2:preferAdaptive?5:1;graphics.onchange=()=>quality(graphics.selectedIndex)
 $('enter').onclick=play
 $('cinema').onclick=()=>cinema.on?cut():action()
 $('tour').onclick=()=>{if(cinema.on)cut();if(leg>=0){leg=-1;document.body.classList.remove('touring');return}sound($('audio').checked);go('1');leg=0;stuck=0;playing=true;document.body.classList.add('play','touring')}
@@ -134,10 +142,10 @@ async function museumWorks(){
  shelf.cull(rig.position);Object.assign(window,{works,shelf,registry});invalidate()
 }
 let dragging=false
-const down={x:0,y:0,t:0}
+const down={x:0,y:0,t:0},touchAt={x:0,y:0,id:-1}
 renderer.domElement.onpointerdown=e=>{
  if(isOpen($('menu'))){hide($('menu'));return}
- down.x=e.clientX;down.y=e.clientY;down.t=performance.now()
+ down.x=touchAt.x=e.clientX;down.y=touchAt.y=e.clientY;touchAt.id=e.pointerId;down.t=performance.now()
  // With the view locked to the mouse, a click opens whatever is in the middle of the screen.
  if(document.pointerLockElement&&works?.focus){works.activate();document.exitPointerLock();return}
  halt();dragging=true;renderer.domElement.setPointerCapture(e.pointerId)
@@ -155,7 +163,12 @@ renderer.domElement.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse
 document.onpointermove=e=>{
  if(!document.pointerLockElement&&(!dragging||e.target!==renderer.domElement))return
  const gain=+$('sensitivity').value*(e.pointerType==='touch'?.005:.002)
- look-=e.movementX*gain;pitch=T.MathUtils.clamp(pitch-e.movementY*gain,-1.49,1.49)
+ // Touch and pen: movementX/Y is not dependable for them on every mobile browser, so the step is measured from the last position.
+ const own=e.pointerType!=='mouse'&&!document.pointerLockElement
+ if(own&&e.pointerId!==touchAt.id)return
+ const dx=own?e.clientX-touchAt.x:e.movementX,dy=own?e.clientY-touchAt.y:e.movementY
+ touchAt.x=e.clientX;touchAt.y=e.clientY
+ look-=dx*gain;pitch=T.MathUtils.clamp(pitch-dy*gain,-1.49,1.49)
 }
 $('stick').onpointerdown=e=>{halt();$('stick').setPointerCapture(e.pointerId)}
 $('stick').onpointermove=e=>{if($('stick').hasPointerCapture(e.pointerId))stick.set(e.offsetX-46,e.offsetY-46).divideScalar(40).clampLength(0,1)}

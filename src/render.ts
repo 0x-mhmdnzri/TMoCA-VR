@@ -6,7 +6,7 @@ import {sky as air} from './daylight'
 import {begin} from './environment'
 import {scene,pane,sky,zones,manager,optics} from './build'
 import {terrainQuality} from './geography'
-import {software} from './device'
+import {software,phone} from './device'
 // Contact-hardening sun shadows (PCSS) for Cinematic Ultra. The penumbra of a directional light grows with the distance between
 // blocker and receiver times the sun's angular diameter (0.53 degrees). The light's shadow.radius, unused by PCF soft, carries the
 // switch and the scale: above 1.5 it is the penumbra width in texels per unit of light-space depth; at 1 the stock filter runs.
@@ -102,9 +102,11 @@ export function resize(){
  renderer.setSize(innerWidth,innerHeight)
  camera.fov=desktop.verticalFov;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()
 }
-const cap=()=>profile===5&&!software
+// Phones: at most 2 device pixels per CSS pixel and 2.4 MP in all. At ratio 3 the multisampled canvas alone took 107 MB.
+const pocket=()=>phone?Math.min(2,Math.sqrt(2.4e6/Math.max(1,innerWidth*innerHeight))):Infinity
+const cap=()=>Math.min(pocket(),profile===5&&!software
  ?Math.min(devicePixelRatio,budgets[5].ratio,Math.sqrt(1920*1080/Math.max(1,innerWidth*innerHeight)))
- :!software&&profile!==3?devicePixelRatio:Math.min(devicePixelRatio,budgets[profile].ratio)
+ :!software&&profile!==3?devicePixelRatio:Math.min(devicePixelRatio,budgets[profile].ratio))
 let low=1
 window.onresize=resize
 // Retain adjacent zones in a buffer around the visitor. The shadow pass sees all zones.

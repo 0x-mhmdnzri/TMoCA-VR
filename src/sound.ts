@@ -9,7 +9,10 @@ const floorOf=(id:string):Floor=>id==='entry'?'setts':id==='garden'?'grass':['1'
 const steps:Record<Floor,[number,number,number,number]>={setts:[1500,.8,.07,.34],stone:[1150,1.1,.06,.3],rubber:[420,.9,.07,.2],carpet:[230,.8,.08,.13],grass:[2600,.5,.12,.1]}
 const outside=(id:string)=>['entry','garden','court','terrace','air'].includes(id)
 function start(){
- ctx=new AudioContext();master=ctx.createGain();master.gain.value=.7;master.connect(ctx.destination)
+ // Older Safari has only the prefixed constructor; without either the visit stays silent instead of failing.
+ const Audio=window.AudioContext??(window as unknown as {webkitAudioContext?:typeof AudioContext}).webkitAudioContext
+ if(!Audio)return
+ ctx=new Audio();master=ctx.createGain();master.gain.value=.7;master.connect(ctx.destination)
  noise=ctx.createBuffer(1,ctx.sampleRate*4,ctx.sampleRate)
  const n=noise.getChannelData(0);for(let i=0;i<n.length;i++)n[i]=random()
  const tail=ctx.createBuffer(2,ctx.sampleRate*1.9|0,ctx.sampleRate)

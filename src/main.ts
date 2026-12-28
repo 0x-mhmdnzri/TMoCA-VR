@@ -23,7 +23,7 @@ import {compose,dust,cinematic,grade} from './volume'
 import {fall} from './rain'
 import {controls,words} from './controls'
 import {desktop,renderer,camera,rig,quality,grassReach,profile,localReflections,start,sun,detailed,cull,adapt,simplify,invalidate,take,sharpen,still} from './render'
-import {software,preferAdaptive,phone} from './device'
+import {software,preferAdaptive,phone,failures,cautious,fail,retry} from './device'
 import {floor,move,clear} from './motion'
 import {stops,tour} from './layout'
 import {doors} from './door'
@@ -34,6 +34,8 @@ import {show,hide,toggle,isOpen,MOTION} from './transitions'
 const $=(s:string)=>document.getElementById(s) as HTMLInputElement
 let eyeY=0,en=false,look=0,pitch=0,here='1',playing=false
 let leg=-1,stuck=0
+// Double-tap target on the floor: walked to like a tour leg, through the same collision as the stick.
+let walkTo:{x:number,z:number}|null=null
 const word=(a:string,b:string)=>en?b:a
 const names:Record<string,string[]>={cinemaLink:['راهروی سینماتک','Cinema passage'],air:['نمای هوایی','Aerial view'],entry:['ورودی','Entrance'],garden:['باغ','Garden'],pool:['حوض روغن','Oil pool'],ramp:['رمپ','Ramp'],link:['مسیر ارتباطی','Passage'],return:['تراز پایین','Lower hall'],court:['حیاط','Court'],terrace:['حیاط، تراز بالا','Court, upper terrace'],books:['کتاب‌فروشی','Bookshop'],library:['کتابخانه','Library'],cinema:['سینماتک','Cinema'],cafe:['کافه','Café'],'1':['سرسرای مرکزی','Atrium']}
 const notes:Record<string,string[]>={
@@ -58,10 +60,10 @@ function note(k:string){return notes[['2','3','4','6'].includes(k)?'vault':k]?.[
 function name(k:string){return names[k]?.[+en]??word('گالری ','Gallery ')+k}
 function translate(){
  document.documentElement.dir=en?'ltr':'rtl';document.documentElement.lang=en?'en':'fa'
- const strings={annexName:['طبقات تفسیری زیرزمین','Interpretive lower levels'],planToggle:['پلان','Plan'],title:['موزه هنرهای معاصر تهران','Tehran Museum of Contemporary Art'],enter:['شروع بازدید ←','Start the visit →'],tour:['تور خودکار','Guided walk'],cinema:['نمای سینمایی','Cinematic view'],artName:['تابلوهای فرضی','Placeholder art'],audioName:['صدا','Sound'],settings:['راهنما و تنظیمات','Controls'],dest:['مقصد','Go to'],vel:['سرعت','Speed'],sens:['حساسیت','Sensitivity'],seat:['حالت نشسته','Seated VR'],turn:['چرخش پیوسته','Smooth turn'],tele:['فقط پرش در VR','Teleport only'],compare:['تطبیق عکس','Photo overlay'],gfx:['کیفیت','Quality'],guide:['بازسازی آزمایشی · ابعاد و مسیرها تخمینی‌اند','Experimental reconstruction · Estimated dimensions and routes'],help:['حرکت با WASD یا فلش، دویدن با Shift، نگاه با ماوس یا لمس، آزادسازی با Esc، پلان با P، تور با T، تنظیمات با M و مقایسه با C','WASD or arrows to walk · Shift to run · drag to look · Esc releases mouse · P plan · T tour · M menu · C compare'],note:['شماره‌گذاری و مکان خدمات قطعی نیست. تابلوها ساختگی‌اند و آثار موزه را نشان نمی‌دهند. VR به هدست سازگار نیاز دارد.','Room numbering and amenities are approximate. Paintings are invented, not collection works. VR requires compatible hardware.']}
+ const strings={annexName:['طبقات تفسیری زیرزمین','Interpretive lower levels'],planToggle:['پلان','Plan'],title:['موزه هنرهای معاصر تهران','Tehran Museum of Contemporary Art'],enter:['شروع بازدید ←','Start the visit →'],tour:['تور خودکار','Guided walk'],cinema:['نمای سینمایی','Cinematic view'],artName:['تابلوهای فرضی','Placeholder art'],audioName:['صدا','Sound'],settings:['راهنما و تنظیمات','Controls'],dest:['مقصد','Go to'],vel:['سرعت','Speed'],sens:['حساسیت','Sensitivity'],seat:['حالت نشسته','Seated VR'],turn:['چرخش پیوسته','Smooth turn'],tele:['فقط پرش در VR','Teleport only'],compare:['تطبیق عکس','Photo overlay'],gfx:['کیفیت','Quality'],guide:['بازسازی آزمایشی · ابعاد و مسیرها تخمینی‌اند','Experimental reconstruction · Estimated dimensions and routes'],help:touch?['برای نگاه کردن انگشت را روی صفحه بکشید، با دایرهٔ پایین راه بروید، روی کف دو بار ضربه بزنید تا به آنجا بروید و برای جزئیات هر اثر روی آن ضربه بزنید.','Drag to look · walk with the ring at the bottom · double-tap the floor to go there · tap a work for its details']:['حرکت با WASD یا فلش، دویدن با Shift، نگاه با ماوس یا لمس، آزادسازی با Esc، پلان با P، تور با T، تنظیمات با M و مقایسه با C','WASD or arrows to walk · Shift to run · drag to look · Esc releases mouse · P plan · T tour · M menu · C compare'],note:['شماره‌گذاری و مکان خدمات قطعی نیست. تابلوها ساختگی‌اند و آثار موزه را نشان نمی‌دهند. VR به هدست سازگار نیاز دارد.','Room numbering and amenities are approximate. Paintings are invented, not collection works. VR requires compatible hardware.']}
  for(const [k,v] of Object.entries(strings))$(k).textContent=v[+en]
  atlas.translate()
- $('lang').textContent=en?'فا':'EN';label();words(en)
+ $('lang').textContent=en?'فا':'EN';label();words(en);enterText();hint()
  if(shelf){shelf.english=en;shelf.plaques();invalidate()}if(works){works.english=en;if(works.open)works.show(works.open)}
  $('where').innerHTML=['air',...Object.keys(stops)].map(k=>'<option value="'+k+'">'+name(k)+'</option>').join('')
 }
@@ -76,8 +78,19 @@ function go(k:string){
 // Close-range views for judging materials: no walking limits, no interface.
 function view(x:number,y:number,z:number,turn:number,tilt:number){leg=-1;velocity.set(0,0,0);rig.position.set(x,y-desktop.eye,z);eyeY=y-desktop.eye;look=turn;pitch=tilt;here='garden';label();invalidate()}
 function play(){
- playing=true;sound($('audio').checked);document.body.classList.add('play');hide($('menu'))
+ playing=true;sound($('audio').checked);document.body.classList.add('play');hide($('menu'));teach()
  if(matchMedia('(pointer:fine)').matches)renderer.domElement.requestPointerLock()?.catch(()=>{})
+}
+// Touch screens: a short note on the gestures at the first start, gone after the first use or ten seconds; kept as read per browser.
+const touch=matchMedia('(pointer:coarse)').matches
+const gesture=document.createElement('div');gesture.id='gesture';gesture.hidden=true;document.body.append(gesture)
+let shown=false
+function hint(){gesture.innerHTML=word('<b>انگشت را بکشید</b> تا نگاه کنید · <b>دایره</b> برای راه رفتن · <b>دو ضربه</b> روی کف برای رفتن به آنجا · <b>یک ضربه</b> روی اثر برای جزئیات','<b>Drag</b> to look · <b>the ring</b> to walk · <b>double-tap</b> the floor to go there · <b>tap</b> a work for details')}
+function seen(_kind:string){if(!shown)return;shown=false;gesture.hidden=true;try{localStorage.setItem('tmoca-gestures','1')}catch{}}
+function teach(){
+ let read=false;try{read=localStorage.getItem('tmoca-gestures')==='1'}catch{}
+ if(!touch||read||shown)return
+ shown=true;hint();gesture.hidden=false;setTimeout(()=>seen('time'),10000)
 }
 function menu(){document.exitPointerLock?.();toggle($('menu'));$('where').value=here}
 $('settings').onclick=menu;$('lang').onclick=()=>{en=!en;translate()}
@@ -90,6 +103,15 @@ $('full').hidden=!document.fullscreenEnabled
  const measure=()=>{root.setProperty('--head',head.offsetHeight+'px');root.setProperty('--foot',foot.offsetHeight+'px')}
  new ResizeObserver(measure).observe(head);new ResizeObserver(measure).observe(foot);measure()
 }
+// A phone that lost its page here before gets the lighter view, and says so (src/device.ts).
+if(phone&&(failures>=1||cautious)){
+ const bar=document.createElement('div');bar.id='lighter';bar.setAttribute('role','status')
+ const draw=()=>{bar.dir=en?'ltr':'rtl';bar.innerHTML='<span>'+(cautious?word('نمای سبک‌تر برای آیفون و آی‌پد: نمای کامل بیش از حافظهٔ مجاز سافاری لازم دارد.','Lighter view for iPhone and iPad: the full view needs more memory than Safari allows a page.'):word('نمای سبک‌تر: نمای کامل روی این گوشی حافظه کم آورد.','Lighter view: the full view ran out of memory on this phone.'))+'</span><button id="tryFull"></button><button id="dismiss" aria-label="'+word('بستن','Close')+'">×</button>';bar.querySelector('#tryFull')!.textContent=word('نمای کامل','Full view');(bar.querySelector('#tryFull') as HTMLButtonElement).onclick=retry;(bar.querySelector('#dismiss') as HTMLButtonElement).onclick=()=>bar.remove()}
+ // A row of the header, so that the plan, the menu and the map button, placed from the header's height, stay clear of it.
+ draw();document.querySelector('header')!.append(bar);$('lang').addEventListener('click',()=>bar.isConnected&&draw())
+}
+// iOS drops the WebGL context under memory pressure; the textures cannot come back on a phone (build.ts), so load again, lighter.
+renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();if(phone)fail()})
 $('where').onchange=()=>go($('where').value)
 const graphics=$('quality') as unknown as HTMLSelectElement
 const lensToggle=$('cinematic') as HTMLInputElement
@@ -127,7 +149,7 @@ window.onkeydown=e=>{
 }
 window.onkeyup=e=>keys.delete(e.code)
 window.onblur=()=>{keys.clear();stick.set(0,0)}
-const halt=()=>{leg=-1;document.body.classList.remove('touring');if(cinema.on)cut()}
+const halt=()=>{leg=-1;walkTo=null;document.body.classList.remove('touring');if(cinema.on)cut()}
 // Works on the walls: slots from the building, content from public/artworks and the curator's edits.
 let works:ArtworkInteractionSystem|null=null,shelf:ArtworkSlotManager|null=null,pointerMoved=false
 const pointer=new T.Vector2(),aimRay=new T.Raycaster()
@@ -153,11 +175,20 @@ renderer.domElement.onpointerdown=e=>{
 }
 renderer.domElement.onpointercancel=()=>dragging=false
 // A short tap or click without dragging selects the work or plaque under it.
+// A second tap within 350 ms and 40 px of the first, on the floor and nothing else, walks there.
+const tapped={t:-1e9,x:0,y:0}
 renderer.domElement.onpointerup=e=>{
  dragging=false
- if(!works||document.pointerLockElement||Math.hypot(e.clientX-down.x,e.clientY-down.y)>6||performance.now()-down.t>450)return
+ if(document.pointerLockElement||Math.hypot(e.clientX-down.x,e.clientY-down.y)>6||performance.now()-down.t>450)return
  const b=renderer.domElement.getBoundingClientRect(),ndc=new T.Vector2((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1),r=new T.Raycaster()
- r.setFromCamera(ndc,camera);const t=works.cast(r.ray.origin,r.ray.direction);if(t)works.activate(t)
+ r.setFromCamera(ndc,camera);const t=works?.cast(r.ray.origin,r.ray.direction);if(t){works!.activate(t);tapped.t=-1e9;return}
+ const now=performance.now(),second=now-tapped.t<350&&Math.hypot(e.clientX-tapped.x,e.clientY-tapped.y)<40
+ Object.assign(tapped,{t:second?-1e9:now,x:e.clientX,y:e.clientY})
+ if(!second||!playing||here==='air'||e.pointerType==='mouse')return
+ const o=r.ray.origin,d=r.ray.direction,k=(rig.position.y-o.y)/d.y
+ if(!(d.y<-.02&&k>0&&k<30))return
+ const x=o.x+d.x*k,z=o.z+d.z*k,g=floor(x,z,rig.position.y)
+ if(g&&Math.abs(g.y-rig.position.y)<.6&&clear(x,z,g.y)){leg=-1;document.body.classList.remove('touring');walkTo={x,z};stuck=0;seen('tap')}
 }
 renderer.domElement.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const b=renderer.domElement.getBoundingClientRect();pointer.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);pointerMoved=true})
 document.onpointermove=e=>{
@@ -169,10 +200,13 @@ document.onpointermove=e=>{
  const dx=own?e.clientX-touchAt.x:e.movementX,dy=own?e.clientY-touchAt.y:e.movementY
  touchAt.x=e.clientX;touchAt.y=e.clientY
  look-=dx*gain;pitch=T.MathUtils.clamp(pitch-dy*gain,-1.49,1.49)
+ if(own&&Math.abs(dx)+Math.abs(dy)>0)seen('drag')
 }
 $('stick').onpointerdown=e=>{halt();$('stick').setPointerCapture(e.pointerId)}
-$('stick').onpointermove=e=>{if($('stick').hasPointerCapture(e.pointerId))stick.set(e.offsetX-46,e.offsetY-46).divideScalar(40).clampLength(0,1)}
-$('stick').onpointerup=$('stick').onpointercancel=()=>stick.set(0,0)
+// The knob follows the thumb, up to the edge of the ring.
+const knob=(x:number,y:number)=>{$('stick').style.setProperty('--x',x*30+'px');$('stick').style.setProperty('--y',y*30+'px')}
+$('stick').onpointermove=e=>{if(!$('stick').hasPointerCapture(e.pointerId))return;stick.set(e.offsetX-46,e.offsetY-46).divideScalar(40).clampLength(0,1);knob(stick.x,stick.y);seen('stick')}
+$('stick').onpointerup=$('stick').onpointercancel=()=>{stick.set(0,0);knob(0,0)}
 $('photo').onchange=()=>{
  const id=+$('photo').value
  if(!id){hide($('ref'));return}
@@ -182,8 +216,12 @@ $('photo').onchange=()=>{
  if(id===9501)rig.position.z+=1.4
  $('ref').src='ref'+id+'.jpg';show($('ref'))
 }
-manager.onProgress=(_,a,b)=>$('meter').style.width=100*a/b+'%'
+// The start button says how far loading has come and waits for it.
+let loaded=0
+const enterText=()=>{const b=$('enter') as HTMLButtonElement;b.disabled=loaded<1;b.textContent=loaded<1?word('در حال بارگذاری… ','Loading… ')+Math.round(loaded*100).toLocaleString(en?'en':'fa')+(en?'%':'٪'):word('شروع بازدید ←','Start the visit →')}
+manager.onProgress=(_,a,b)=>{$('meter').style.width=100*a/b+'%';loaded=Math.min(.99,a/b);enterText()}
 manager.onLoad=()=>{
+ loaded=1;enterText()
  hide($('meter'),MOTION.cover);if(!scene.getObjectByName('Planting'))return
  seatPark(localElevation())
  portraits(renderer,light);if(!software)survey(renderer,scene,m=>m.name==='grass'||m.name==='terrain');ready=true;atlas.toggle.disabled=false;tend(rig.position);renderer.shadowMap.needsUpdate=true;invalidate()
@@ -240,6 +278,15 @@ function walkTour(dt:number){
  if(stuck>2)halt()
 }
 
+function walkGoal(dt:number){
+ const p=rig.position,dx=walkTo!.x-p.x,dz=walkTo!.z-p.z,d=Math.hypot(dx,dz)
+ if(d<.3){walkTo=null;return}
+ const s=Math.min(d,dt*+$('speed').value),ox=p.x,oz=p.z
+ face(dx,dz,1-Math.exp(-dt*3));move(p,dx/d*s,dz/d*s)
+ stuck=Math.hypot(p.x-ox,p.z-oz)<s*.2?stuck+dt:0
+ if(stuck>.8)walkTo=null
+ invalidate()
+}
 function movedFloor(y:number,target:number,dt:number){return Math.abs(y-target)>.32?target:T.MathUtils.damp(y,target,15,dt)}
 let restAt=0
 // Last drawn pose, rounded to 0.1 mm and 0.0001 rad; compared as numbers to keep strings out of the frame loop.
@@ -319,7 +366,7 @@ renderer.setAnimationLoop(()=>{
  const gap=now-last;last=now
  if(cinema.on&&!renderer.xr.isPresenting){film(dt);invalidate()}else if(renderer.xr.isPresenting)updateXR(dt);else{
  const dir=walkDir.set(step('KeyD','ArrowRight')-step('KeyA','ArrowLeft')+stick.x,0,step('KeyS','ArrowDown')-step('KeyW','ArrowUp')+stick.y).clampLength(0,1).applyAxisAngle(upAxis,look)
- if(leg>=0)walkTour(dt);
+ if(leg>=0)walkTour(dt);else if(walkTo)walkGoal(dt)
  // Speeding up takes about a tenth of a second; stopping is quicker (src/walk.ts, checked at 30 to 144 Hz by tests/motion.mjs).
  dir.multiplyScalar(+$('speed').value*(keys.has('ShiftLeft')||keys.has('ShiftRight')?2.2:1));stride(velocity,dir.x,dir.z,dt)
  if(here!=='air')move(rig.position,velocity.x*dt,velocity.z*dt)

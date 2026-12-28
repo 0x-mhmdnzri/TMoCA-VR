@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {flat} from './light'
-import {software} from './device'
+import {software,phone} from './device'
 import {sky} from './daylight'
 import {atlas,barkOf,foliage,closeLeaves} from './nature'
 // Branching trees. Forms follow photographs (reports/TREE_RECONSTRUCTION_REPORT.md): oriental plane, Tehran pine, a dense broadleaf of
@@ -163,7 +163,8 @@ export function grow(scene:T.Scene,manager:T.LoadingManager){
  }
  for(const [kind,f] of Object.entries(forms) as ['plane'|'pine'|'broad',Form][]){
  for(let v=0;v<f.variants;v++)for(const level of software?[1]:[0,1]){
- const [wood,green,blades]=shape(f,91+v*977+f.cell*31,software?.12:level?.3:1);add(wood,barks[f.bark],kind,v,level);add(green,leaf[+f.deciduous].m,kind,v,level,leaf[+f.deciduous].depth)
+ // Phones: lighter near crowns (120 MB of planting at full detail, tests/phone_memory.py).
+ const [wood,green,blades]=shape(f,91+v*977+f.cell*31,software?.12:level?.3:phone?.6:1);add(wood,barks[f.bark],kind,v,level);add(green,leaf[+f.deciduous].m,kind,v,level,leaf[+f.deciduous].depth)
  if(blades)add(blades,close.m,kind,v,3,close.depth)
  }
  }
@@ -187,7 +188,9 @@ function growTiles(){
  }
  for(const trees of cells.values()){
   const first=trees[0]
-  const source=far.find(s=>s.kind===first.kind&&s.variant===Math.floor(first.tone*portraitCount))!
+  // A kind with no portrait (seen in WebKit on the lite path) is left out of the distant park instead of stopping the load.
+  const source=far.find(s=>s.kind===first.kind&&s.variant===Math.floor(first.tone*portraitCount))
+  if(!source)continue
   const geometry=source.mesh.geometry.clone()
   if(!software)geometry.setAttribute('lodFade',new T.InstancedBufferAttribute(new Float32Array(trees.length).fill(1),1))
   const mesh=new T.InstancedMesh(geometry,source.mesh.material,trees.length)

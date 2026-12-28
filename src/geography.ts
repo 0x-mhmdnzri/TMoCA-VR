@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {sky} from './daylight'
 import {site} from './astro'
-import {software,preferAdaptive,phone} from './device'
+import {software,preferAdaptive,phone,failures} from './device'
 
 // Local east and south in metres. The two grids share a centre and exact sample positions.
 const grids=[30,120].map(()=>({value:null as T.DataTexture|null}))
@@ -136,6 +136,8 @@ export function terrainQuality(fast:boolean){
 // Concentric clipmap tiles. Collapse alternate boundary vertices onto the next grid.
 // The entire walkable site fits inside the innermost ring, so its origin never moves.
 export function geography(scene:T.Scene,manager:T.LoadingManager){
+ // A phone that failed twice in this tab goes without the mountains and the city (src/device.ts): 17 MB of height data and their tiles.
+ if(failures>=2)return
  const group=new T.Group()
  group.name='Alborz DEM'
  const loader=new T.FileLoader(manager).setResponseType('arraybuffer')

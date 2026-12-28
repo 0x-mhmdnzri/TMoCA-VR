@@ -26,7 +26,7 @@ CHECK = r'''(state)=>{
  const shown=e=>{if(!e)return false;const s=getComputedStyle(e);if(s.display==='none'||s.visibility==='hidden'||+s.opacity===0)return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0}
  const box=e=>e.getBoundingClientRect()
  const name=e=>e.id?'#'+e.id:e.className?'.'+String(e.className).split(' ')[0]:e.tagName
- const parts=[...document.querySelectorAll('header button,header select,#aerialToggle,#stick,#menu,#plan,#loc,#about,#intro,#artPanel')].filter(shown)
+ const parts=[...document.querySelectorAll('header button,header select,#aerialToggle,#stick,#menu,#plan,#loc,#about,#intro,#artPanel,#lighter')].filter(shown)
  for(const e of parts){const r=box(e);if(r.left<-.5||r.top<-.5||r.right>vw+.5||r.bottom>vh+.5)problems.push(`${name(e)} outside the screen: ${[r.left,r.top,r.right,r.bottom].map(Math.round)}`)}
  if(document.documentElement.scrollWidth>vw+.5)problems.push('page scrolls sideways')
  // Overlap: pairs of independent overlays. Header buttons are checked among themselves.

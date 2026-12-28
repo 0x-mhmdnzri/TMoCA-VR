@@ -216,7 +216,7 @@ export class ArtworkSlotManager{
   for(const m of this.plaqueMeshes){this.root.remove(m);m.geometry.dispose()}
   this.plaqueMeshes=[]
   const list=[...this.shown.values()],per=COLS*ROWS
-  while(this.pages.length<Math.ceil(list.length/per)){const c=document.createElement('canvas'),k=phone?.5:1;c.width=CELL[0]*COLS*k;c.height=CELL[1]*ROWS*k;c.getContext('2d')!.setTransform(k,0,0,k,0,0);const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=software?2:maxAniso;this.pages.push({canvas:c,tex})}
+  while(this.pages.length<Math.ceil(list.length/per)){const c=document.createElement('canvas'),k=phone?.375:1;c.width=CELL[0]*COLS*k;c.height=CELL[1]*ROWS*k;c.getContext('2d')!.setTransform(k,0,0,k,0,0);const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=software?2:maxAniso;this.pages.push({canvas:c,tex})}
   const bodies:T.BufferGeometry[]=[],faces:T.BufferGeometry[][]=this.pages.map(()=>[])
   const shape=new T.Shape(),w=PLAQUE.w/2-.0015,h=PLAQUE.h/2-.0015,r=.003
   shape.moveTo(-w+r,-h);shape.lineTo(w-r,-h);shape.quadraticCurveTo(w,-h,w,-h+r);shape.lineTo(w,h-r);shape.quadraticCurveTo(w,h,w-r,h);shape.lineTo(-w+r,h);shape.quadraticCurveTo(-w,h,-w,h-r);shape.lineTo(-w,-h+r);shape.quadraticCurveTo(-w,-h,-w+r,-h)

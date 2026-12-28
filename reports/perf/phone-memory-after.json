@@ -8,29 +8,29 @@
    1688
   ],
   "antialias": true,
-  "textures_gpu_mb": 350.9,
-  "decoded_images_cpu_mb": 250.6,
+  "textures_gpu_mb": 237.6,
+  "decoded_images_cpu_mb": 75.9,
   "canvas_mb": 47.4,
   "shadow_mb": 33.6,
-  "geometry_mb": 226.4,
+  "geometry_mb": 186.7,
   "textures": 104,
-  "phone_copies": 53,
+  "phone_copies": 0,
   "info": {
-   "geometries": 526,
+   "geometries": 651,
    "textures": 116
   },
   "largest": [
    {
     "name": "MeshStandardMaterial",
-    "w": 2048,
-    "h": 1980,
-    "mb": 21.63
+    "w": 1536,
+    "h": 1485,
+    "mb": 12.17
    },
    {
     "name": "MeshStandardMaterial",
-    "w": 2048,
-    "h": 1980,
-    "mb": 21.63
+    "w": 1536,
+    "h": 1485,
+    "mb": 12.17
    },
    {
     "name": "localGrid",
@@ -93,7 +93,7 @@
     "mb": 6.99
    }
   ],
-  "heap_mb": 298.5,
+  "heap_mb": 262.7,
   "profile": 2
  },
  "address_bar_round_trips": 5,

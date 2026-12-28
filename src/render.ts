@@ -6,7 +6,7 @@ import {sky as air} from './daylight'
 import {begin} from './environment'
 import {scene,pane,sky,zones,manager,optics} from './build'
 import {terrainQuality} from './geography'
-import {software,phone} from './device'
+import {software,phone,cpu} from './device'
 // Contact-hardening sun shadows (PCSS) for Cinematic Ultra. The penumbra of a directional light grows with the distance between
 // blocker and receiver times the sun's angular diameter (0.53 degrees). The light's shadow.radius, unused by PCF soft, carries the
 // switch and the scale: above 1.5 it is the penumbra width in texels per unit of light-space depth; at 1 the stock filter runs.
@@ -81,7 +81,7 @@ export function quality(i:number){
  profile=i;terrainQuality(i===5);optics(detailed());renderer.shadowMap.enabled=true
  air.steps.value=software?10:budgets[i].steps
  sampleTime=count=0
- const size=Math.min(renderer.capabilities.maxTextureSize,software?2048:budgets[i].shadow)
+ const size=Math.min(renderer.capabilities.maxTextureSize,software?(phone?1024:2048):budgets[i].shadow)   // lite phones: 1024, 22 MB less
  // The offset must span the filter: about two and a half shadow texels, or grazing beams stripe themselves.
  sun.shadow.normalBias=software?.2:1.65*152/size;           // software: .09 left light speckle on the zinc vaults; .2 and .35 give the same clean result
  sun.shadow.mapSize.set(size,size);sun.shadow.map?.dispose();sun.shadow.map=null
@@ -93,12 +93,12 @@ export function quality(i:number){
  const oil=scene.getObjectByName('oil') as T.Mesh&{getRenderTarget?:()=>T.WebGLRenderTarget},r=software?512:i===4?2048:1024;oil.getRenderTarget?.().setSize(r,r)
  reach.blades=detailed()
  reach.near=i===4&&!software?44:i===5?12:26;reach.mid=software?20:i===4?140:i===5?39:78
- void hd(scene,i===4&&!software,renderer.capabilities.getMaxAnisotropy(),invalidate)
+ void hd(scene,i===4&&!software&&!phone,renderer.capabilities.getMaxAnisotropy(),invalidate)
  resize()
 }
 export function resize(){
  if(renderer.xr.isPresenting)return
- low=Math.min(cap(),software?.6:9);renderer.setPixelRatio(low);invalidate()
+ low=Math.min(cap(),cpu?.6:software?1:9);renderer.setPixelRatio(low);invalidate()
  renderer.setSize(innerWidth,innerHeight)
  camera.fov=desktop.verticalFov;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()
 }

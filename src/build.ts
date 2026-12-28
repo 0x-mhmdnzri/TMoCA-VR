@@ -28,6 +28,16 @@ export const scene=new T.Scene(),wallLines:number[][]=[],obstacles:number[][]=[]
 export const manager=new T.LoadingManager(),loader=new T.TextureLoader(manager)
 // Phones load the reduced copies written by pipelines/phone.py, through this manager and the default one.
 if(phone){const listed=new Set(reduced.files),swap=(url:string)=>listed.has(url)?'phone/'+url:url;manager.setURLModifier(swap);T.DefaultLoadingManager.setURLModifier(swap)}
+// Phones: once a file texture is on the GPU, drop the decoded copy its image element holds (250 MB in all, tests/phone_memory.py).
+// Nothing uploads these again: phones get no HD swap, no file texture is cloned, and a lost context reloads the page (main.ts).
+if(phone){
+ const load=T.TextureLoader.prototype.load
+ T.TextureLoader.prototype.load=function(this:T.TextureLoader,...a:Parameters<typeof load>){
+  const t=load.apply(this,a)
+  t.onUpdate=()=>{const i=t.image;if(i instanceof HTMLImageElement)t.image={width:i.naturalWidth,height:i.naturalHeight}}
+  return t
+ }
+}
 const P=Math.PI,tau=2*P,H=X(916),W=X(920),D=Z(366)
 // Leg of the chamfered atrium corner that opens to the court.
 const PORTAL=3.1

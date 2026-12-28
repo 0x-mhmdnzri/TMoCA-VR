@@ -52,7 +52,9 @@ export class ArtworkInteractionSystem{
  }
  private cue(){
   const t=this.focus;toggle(this.hint,!!t&&this.open===null)
-  if(t)this.hint.textContent=this.english?(t.kind==='plaque'?'E · read the label':'E · about this work'):(t.kind==='plaque'?'E · خواندن برچسب':'E · دربارهٔ اثر')
+  // On touch screens the key is a tap.
+  const key=matchMedia('(pointer:coarse)').matches?(this.english?'Tap':'ضربه'):'E'
+  if(t)this.hint.textContent=key+' · '+(this.english?(t.kind==='plaque'?'read the label':'about this work'):(t.kind==='plaque'?'خواندن برچسب':'دربارهٔ اثر'))
  }
  activate(t=this.focus){if(t)this.show(t.slot);return !!t}
  show(slotId:string){

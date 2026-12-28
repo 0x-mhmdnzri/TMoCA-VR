@@ -1,6 +1,6 @@
 """Phone memory budget: what a phone has to hold once the visit has loaded.
 
-Emulates a 390x844 phone at device pixel ratio 3 with touch and a mobile user agent. By default the page takes the GPU path a
+Emulates a 390x844 Android phone at device pixel ratio 3 with touch. By default the page takes the GPU path a
 real phone takes (?gpu), so the numbers describe that path rather than the software fallback. Software rendering here means the
 GPU memory is computed from the textures and buffers the page created, not read from a driver.
 
@@ -14,8 +14,8 @@ args = [a for a in sys.argv[1:] if not a.startswith('--')]
 base = args[0] if args else os.environ.get('TMOCA_URL', 'http://127.0.0.1:5186')
 out = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else None
 gpu = '--no-gpu' not in sys.argv
-UA = ('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) '
-      'Version/18.0 Mobile/15E148 Safari/604.1')
+# An Android phone: iPhone and iPad start on the lighter view (src/device.ts); Android keeps the full phone path measured here.
+UA = ('Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36')
 
 MEASURE = r'''()=>{
  const seen=new Set(),rows=[];let gpu=0,cpu=0,copies=0
